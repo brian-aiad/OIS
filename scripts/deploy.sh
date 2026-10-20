@@ -20,7 +20,9 @@ APP_DIR="$REPO_ROOT/original-insurance"
 STATIC_OUT="$REPO_ROOT/.vercel/output/static"
 PRERENDER_SNAPSHOT=""
 cleanup() {
-  [[ -n "$PRERENDER_SNAPSHOT" && -d "$PRERENDER_SNAPSHOT" ]] && rm -rf "$PRERENDER_SNAPSHOT"
+  if [[ -n "$PRERENDER_SNAPSHOT" && -d "$PRERENDER_SNAPSHOT" ]]; then
+    rm -rf "$PRERENDER_SNAPSHOT"
+  fi
 }
 trap cleanup EXIT
 
