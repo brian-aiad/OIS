@@ -1,5 +1,7 @@
 # Original Insurance Website
 
+Start with the [project structure and workspace guide](docs/PROJECT_STRUCTURE.md) to find source, assets, commands and shared context.
+
 Astro 7.3.5 static website for Original Insurance Services in Downey, California.
 
 ## Repo Layout
