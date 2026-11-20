@@ -1,6 +1,6 @@
 # AI Workflow
 
-This repo is shared between Codex and Claude. Keep instructions short, current, and consistent so agents do not reverse each other's work.
+Start with [AGENTS.md](../AGENTS.md) for the shared OneDrive `AI_Brain/WORKFLOW.md` and `Projects/original-insurance/CONTEXT.md`. That shared context is the maintained status and handoff record. This document preserves repository-specific technical rules and dated implementation evidence.
 
 ## Project Facts
 
@@ -59,7 +59,7 @@ npm run validate:schema
 - Imported Astro image assets live under `original-insurance/src/assets/`.
 - Do not keep raw audit JSON in git; keep summaries only.
 
-## Current Important Docs
+## Technical references and dated handoffs
 
 - `docs/handoffs/HANDOFF_CLAUDE_2026-05-26.md`
 - `docs/seo/SEO_CONVENTIONS.md`
@@ -67,7 +67,11 @@ npm run validate:schema
 - `docs/ops/PHOTOGRAPHY_NEEDS.md`
 - `docs/ops/REVIEW_ACQUISITION_PLAYBOOK.md`
 
-## Current rebuild (2026-10-05)
+## Dated implementation checkpoints
+
+The sections below record earlier implementation and verification dates. Treat assertions about missing setup, deployment, or pending work as historical observations; verify current status in the shared project context before acting. Keep technical guidance that still matches the code.
+
+### Rebuild (2026-10-05)
 
 - See `docs/handoffs/REBUILD_2026-10-05.md` for the route inventory, issue matrix, validation and remaining external work.
 - `src/data/pages.json` preserves the original 25 canonical routes (now 27 with the assistance and market pages); `src/data/site.ts` owns business contact details.
@@ -76,7 +80,7 @@ npm run validate:schema
 - Public email: `contact@originalinsurance.net`. Mailbox setup and the Web3Forms recipient are account-side configuration.
 - Follow `docs/ops/VISUAL_SYSTEM_2026-10-12.md`: navy, white, and blue-gray surfaces; DM Sans throughout, with technical line illustrations; consistent framed coverage illustrations. Real office photographs identify the actual business. Do not restore the previous beige/oversized-serif review treatment.
 
-## Quote module handoff (2026-10-12)
+### Quote module handoff (2026-10-12)
 
 - Read `docs/ops/INTAKE_SETUP.md` and `docs/ops/INTAKE_REUSE.md` before changing the intake module.
 - Standard question IDs and validation are stable; custom questions/wording are part of saved settings. Use the configured catalog in rendering, validation, and email so custom answers cannot disappear.
@@ -86,7 +90,7 @@ npm run validate:schema
 
 - The follow-up usability changes and verification are in `docs/ops/INTAKE_USABILITY_REVIEW.md`. `test:intake-usability` covers direct review corrections, question placement/movement, preview controls, sharing state, and conflict recovery; run it sequentially with the other local browser suites.
 
-## Visual refinement (2026-10-12)
+### Visual refinement (2026-10-12)
 
 - Shared design tokens live in `src/styles/tokens.css`; the marketing stylesheet entry is `src/styles/index.css`, with family rules before `refinement.css`. Keep this import order stable.
 - `CoverageExplorer.astro` progressively enhances three static, linked coverage panels into keyboard-accessible tabs. Keep no-JavaScript guide access.
@@ -94,7 +98,7 @@ npm run validate:schema
 - Intake presentation uses `intake-brand.css` and shared tokens. Its operational behavior remains separate from marketing scripts.
 - The checkout was already missing repo-root `.vercel/project.json` at the start of this pass. SEO lint reaches that final assertion and fails there. Do not fabricate project IDs or bypass the check; restore the correct existing project link before deployment.
 
-## Acquisition rebuild (2026-10-12, authoritative follow-up)
+### Acquisition rebuild (2026-10-12, authoritative follow-up)
 
 - Read `docs/handoffs/ACQUISITION_REBUILD_2026-10-12.md` and `docs/rebuild/ASSET_PROVENANCE_2026-10-12.md`. These supersede earlier visual notes where they differ.
 - 27 content routes; `/es` is Spanish human-assistance content, not a full translated form. `/insurance-markets` contains the user-supplied 24-market network.

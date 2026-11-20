@@ -38,6 +38,8 @@ Read [AI_WORKFLOW.md](AI_WORKFLOW.md) before source, routing or deployment chang
 
 ## Shared context
 
+Start with [AI workflow and shared context](../AGENTS.md), including the shared `WORKFLOW.md` and the project context below.
+
 Read the shared OneDrive `Downloads/AI_Brain/START_HERE.md`, then `Projects/original-insurance/CONTEXT.md`. Keep current changes, checks, commit and remaining work there. The repository documents how the code works; the shared context records the current cross-device handoff.
 
 Original supplied material belongs in the brain's project `Assets/Originals` category when appropriate; optimized runtime assets stay in this repository. Store review packages under `Reviews` and source notes under `Notes/Sources`. Keep credentials, private operational data and dependencies device-local.

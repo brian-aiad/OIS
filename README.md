@@ -1,5 +1,7 @@
 # Original Insurance Website
 
+[AI workflow and shared context](AGENTS.md)
+
 Start with the [project structure and workspace guide](docs/PROJECT_STRUCTURE.md) to find source, assets, commands and shared context.
 
 Astro 7.3.5 static website for Original Insurance Services in Downey, California.
@@ -41,7 +43,7 @@ The dev server is pinned to `http://localhost:3002` with `strictPort: true`.
 
 ## Notes For AI Agents
 
-Claude and Codex share the same operating rules in `docs/AI_WORKFLOW.md`. Keep that file, `AGENTS.md`, `CLAUDE.md`, and `.claude/skills/original-insurance-seo/SKILL.md` aligned when SEO or deployment behavior changes.
+Start with `AGENTS.md` for the shared OneDrive AI_Brain workflow and current project context. `docs/AI_WORKFLOW.md` holds repository-specific technical and deployment rules. Keep those technical rules and `.claude/skills/original-insurance-seo/SKILL.md` aligned when behavior changes; keep current handoff/status updates in the shared brain.
 
 ## Native quote intake
 

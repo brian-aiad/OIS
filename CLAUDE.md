@@ -1,5 +1,7 @@
 # Original Insurance Website - Claude Instructions
 
+Start with [AGENTS.md](AGENTS.md) for the OneDrive AI_Brain workflow and this project's current shared context. Keep the project rules below; record current status in the shared brain.
+
 Claude and Codex share this repo. Read `docs/AI_WORKFLOW.md` before changing code, SEO routing, deployment scripts, or generated assets.
 
 Critical rules:
@@ -14,7 +16,7 @@ Critical rules:
 - Do not add `SearchAction` or `{search_term_string}` schema; the site has no public search feature.
 - Do not delete `.vercel/project.json`; it links the repo to the correct Vercel project.
 
-Current source-of-truth docs:
+Technical references and dated handoffs:
 
 - `docs/AI_WORKFLOW.md`
 - `docs/handoffs/HANDOFF_CLAUDE_2026-05-26.md`
