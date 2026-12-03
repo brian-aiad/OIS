@@ -10,8 +10,8 @@ Use the existing real project directory for this device:
 
 | Device | Canonical project |
 |---|---|
-| Windows | `%USERPROFILE%/Desktop/Projects/ois_website` |
-| Mac | `~/Code/Projects/ois_website` |
+| Windows | `%USERPROFILE%/Desktop/Projects/OIS` |
+| Mac | `~/Code/Projects/OIS` |
 
 Windows uses one real Desktop Projects folder. The Mac uses its real local Projects folder outside its iCloud-synced Desktop. These are actual folders, not project shortcuts. `OLD_Projects` inside each Projects directory retains older projects.
 
@@ -40,7 +40,7 @@ Read [AI_WORKFLOW.md](AI_WORKFLOW.md) before source, routing or deployment chang
 
 Start with [AI workflow and shared context](../AGENTS.md), including the shared `WORKFLOW.md` and the project context below.
 
-Read the shared OneDrive `Downloads/AI_Brain/START_HERE.md`, then `Projects/original-insurance/CONTEXT.md`. Keep current changes, checks, commit and remaining work there. The repository documents how the code works; the shared context records the current cross-device handoff.
+Read the shared OneDrive `Downloads/AI_Brain/START_HERE.md`, then `Projects/OIS/CONTEXT.md`. Keep current changes, checks, commit and remaining work there. The repository documents how the code works; the shared context records the current cross-device handoff.
 
 Original supplied material belongs in the brain's project `Assets/Originals` category when appropriate; optimized runtime assets stay in this repository. Store review packages under `Reviews` and source notes under `Notes/Sources`. Keep credentials, private operational data and dependencies device-local.
 

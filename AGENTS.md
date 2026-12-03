@@ -7,9 +7,9 @@ The single maintained project context is in OneDrive's `Downloads/AI_Brain`:
 - Windows: `%USERPROFILE%\OneDrive\Downloads\AI_Brain`
 - Mac: `~/Library/CloudStorage/OneDrive-Personal/Downloads/AI_Brain`
 
-Before work, read `START_HERE.md`, `WORKFLOW.md`, and `Projects/original-insurance/CONTEXT.md` in that brain. Follow this repository's technical and release rules as well.
+Before work, read `START_HERE.md`, `WORKFLOW.md`, and `Projects/OIS/CONTEXT.md` in that brain. Follow this repository's technical and release rules as well.
 
-Reuse the existing real checkout: Windows `%USERPROFILE%/Desktop/Projects/ois_website`; Mac `~/Code/Projects/ois_website`. Inspect branch, remotes, and local changes, preserve unfinished work, fetch the existing origin, and reconcile the intended shared branch safely. Do not create another permanent clone for an iteration.
+Reuse the existing real checkout: Windows `%USERPROFILE%/Desktop/Projects/OIS`; Mac `~/Code/Projects/OIS`. Inspect branch, remotes, and local changes, preserve unfinished work, fetch the existing origin, and reconcile the intended shared branch safely. Do not create another permanent clone for an iteration.
 
 After meaningful work, run the required and relevant checks, commit and push according to the user's authorization, then update the shared project `CONTEXT.md` with date/device, verified result, branch/commit, checks, remaining work, and next step. Verify receiving-device source and note contents before claiming synchronization.
 

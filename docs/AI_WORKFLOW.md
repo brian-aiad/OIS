@@ -1,6 +1,6 @@
 # AI Workflow
 
-Start with [AGENTS.md](../AGENTS.md) for the shared OneDrive `AI_Brain/WORKFLOW.md` and `Projects/original-insurance/CONTEXT.md`. That shared context is the maintained status and handoff record. This document preserves repository-specific technical rules and dated implementation evidence.
+Start with [AGENTS.md](../AGENTS.md) for the shared OneDrive `AI_Brain/WORKFLOW.md` and `Projects/OIS/CONTEXT.md`. That shared context is the maintained status and handoff record. This document preserves repository-specific technical rules and dated implementation evidence.
 
 ## Project Facts
 
