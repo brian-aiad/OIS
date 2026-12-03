@@ -2,7 +2,7 @@
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { signInStudio } from './qa-studio-auth.mjs';
 const base = 'http://127.0.0.1:3002';
 const initial = await (await fetch(base + '/api/intake?action=config')).json();
 assert.equal(initial.local, true);
@@ -20,11 +20,7 @@ const post = (action, data) =>
   context.request.post(base + '/api/intake?action=' + action, { data, headers: { Origin: base } });
 const next = () => page.getByRole('button', { name: 'Continue', exact: true }).click();
 try {
-  await page.goto(base + '/admin');
-  await page
-    .getByLabel('Admin password')
-    .fill(readFileSync('.intake-local-password', 'utf8').trim());
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await signInStudio(context, page, base);
   await page.locator('.studio').waitFor();
   auth = true;
   assert.equal(await page.locator('[data-share]').getAttribute('open'), null);

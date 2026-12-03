@@ -2,9 +2,11 @@
 
 [AI workflow and shared context](AGENTS.md)
 
+OIS Hub development: [setup and verification](docs/ois-hub/SETUP.md). Private build instructions, business context and the current local checkpoint are ignored files in `docs/ois-hub/`; they are not published in this repository.
+
 Start with the [project structure and workspace guide](docs/PROJECT_STRUCTURE.md) to find source, assets, commands and shared context.
 
-Astro 7.3.5 static website for Original Insurance Services in Downey, California.
+Astro 7.4.14 static website for Original Insurance Services in Downey, California. Requires Node 22.23.4 or a later Node 22 patch.
 
 ## Repo Layout
 
@@ -47,6 +49,6 @@ Start with `AGENTS.md` for the shared OneDrive AI_Brain workflow and current pro
 
 ## Native quote intake
 
-`/quote` is the branded customer intake flow; `/admin` is the protected form studio. See [intake setup](docs/ops/INTAKE_SETUP.md) for local login, email previews, production configuration, and tests. Quotzal remains a separate, unchanged project.
+`/quote` is the branded customer intake flow; `/admin` is the employee workspace and `/admin/form-studio` is the owner-only quote editor when the hub is enabled. See [hub setup](docs/ois-hub/SETUP.md) and [intake setup](docs/ops/INTAKE_SETUP.md). Quotzal remains a separate project.
 
 Form editor/admin guide and future agency reuse: [docs/ops/INTAKE_REUSE.md](docs/ops/INTAKE_REUSE.md). Includes VIN decoding, custom questions, mobile workflows, email behavior, and monthly-service boundaries.

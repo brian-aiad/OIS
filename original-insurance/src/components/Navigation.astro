@@ -43,6 +43,8 @@ const links = spanish
       <a href={contact.phoneHref}>
         <bdi>{contact.phone}</bdi>
       </a>
+      <span class="utility-separator"> / </span>
+      <a href="/admin">Employee login</a>
     </span>
   </div>
 </nav>
@@ -121,6 +123,9 @@ const links = spanish
     </button>
   </div>
   <nav aria-label="Mobile navigation">
+    <a href="/admin">
+      Employee login <Icon />
+    </a>
     <a href="/">
       {spanish ? 'Sitio en inglés' : 'Home'} <Icon />
     </a>

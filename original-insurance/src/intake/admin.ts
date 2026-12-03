@@ -20,6 +20,7 @@ let selected = 'auto';
 let sectionIndex = 0;
 let recipient = '';
 let local = false;
+let usingHub = false;
 let saving = false;
 let shareType = '';
 let mobilePreview = false;
@@ -285,6 +286,16 @@ function render() {
   root.querySelector('[data-logout]')!.addEventListener('click', async () => {
     if (dirty() && !confirm('Discard your unsaved changes and sign out?')) return;
     try {
+      if (usingHub) {
+        const response = await fetch('/api/hub?action=logout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: '{}',
+        });
+        if (!response.ok) throw Error('Sign out failed');
+        window.location.assign('/admin');
+        return;
+      }
       await api('logout', {});
       config = undefined;
       saved = '';
@@ -327,9 +338,14 @@ async function save() {
 async function init() {
   try {
     const session = await api('session');
+    usingHub = session.hub === true;
     local = session.local;
     recipient = session.recipient;
     if (!session.authenticated) {
+      if (session.hub) {
+        root.innerHTML = `<main id="main" class="login-layout"><section class="login-card"><h1>Owner access required</h1><p>Sign in with Aiman’s employee account to manage the quote form.</p><a class="primary-button" href="/admin">Employee login</a></section></main>`;
+        return;
+      }
       login();
       return;
     }

@@ -2,6 +2,7 @@ import { cleanContext, type QuoteContext } from '../intake/context';
 import { quoteEmail } from './email';
 import { agency } from '../intake/agency';
 import { decodeVin, VinLookupError } from './vin';
+import { hubEnabled, hubOwner, hubService, captureHubNotification } from './hub';
 import { createHmac, randomBytes, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -230,13 +231,16 @@ async function readBody(req: Request, maxBytes = 65536): Promise<Record<string, 
 export async function handleIntake(req: Request): Promise<Response> {
   try {
     const action = new URL(req.url).searchParams.get('action') || 'config';
+    const isAdmin = hubEnabled() ? await hubOwner(req) : authenticated(req);
     if (req.method === 'GET') {
-      if (action === 'config') return json({ config: await getConfig(), local: local() });
+      if (action === 'config')
+        return json({ config: await getConfig(), local: local(), hub: hubEnabled() });
       if (action === 'session')
         return json({
-          authenticated: authenticated(req),
+          authenticated: isAdmin,
+          hub: hubEnabled(),
           local: local(),
-          recipient: authenticated(req) ? process.env.INTAKE_EMAIL_TO || agency.email : undefined,
+          recipient: isAdmin ? process.env.INTAKE_EMAIL_TO || agency.email : undefined,
         });
       throw new HttpError(404, 'Not found.');
     }
@@ -251,6 +255,7 @@ export async function handleIntake(req: Request): Promise<Response> {
       return json(await decodeVin(body.vin));
     }
     if (action === 'login') {
+      if (hubEnabled()) throw new HttpError(403, 'Use your individual employee login at /admin.');
       await limit(req, 'login', 8);
       const hash = process.env.INTAKE_ADMIN_PASSWORD_HASH;
       if (!hash || !/^[a-f0-9]{32}:[a-f0-9]{128}$/.test(hash))
@@ -266,7 +271,7 @@ export async function handleIntake(req: Request): Promise<Response> {
     }
     if (action === 'logout') return json({ ok: true }, 200, { 'Set-Cookie': cookie(req, true) });
     if (action === 'save') {
-      if (!authenticated(req))
+      if (!isAdmin)
         throw new HttpError(
           401,
           'Your session expired. Sign in again; your changes are still here.',
@@ -280,6 +285,12 @@ export async function handleIntake(req: Request): Promise<Response> {
       return json({ config: await saveConfig(config) });
     }
     if (action === 'submit') {
+      // Development lead capture is not a substitute for production underwriting delivery.
+      if (hubEnabled() && !local())
+        throw new HttpError(
+          503,
+          'Online requests are temporarily unavailable. Please call our office.',
+        );
       await limit(req, 'submit', 12);
       if (body.website)
         throw new HttpError(400, 'We couldn’t accept this request. Please call our office.');
@@ -301,7 +312,47 @@ export async function handleIntake(req: Request): Promise<Response> {
       }
       const context = cleanContext(body.context);
       if (type.id !== 'auto') delete context.need;
-      await send(configuredCoverage(config, type), answers, body.id, context);
+      if (hubEnabled()) {
+        const service = hubService();
+        const contact = answers.contact[0];
+        const accepted = await service.rpc('hub_accept_inquiry', {
+          payload: {
+            request_id: body.id,
+            fingerprint: createHash('sha256')
+              .update(JSON.stringify({ type: type.id, answers, context }))
+              .digest('hex'),
+            name: contact.name,
+            email: contact.email,
+            phone: contact.phone,
+            product: type.id,
+            language: contact.language,
+            method: contact.method,
+            time: contact.time,
+            attribution: context,
+          },
+        });
+        if (accepted.error)
+          throw new HttpError(
+            accepted.error.code === '23505' ? 409 : 503,
+            accepted.error.code === '23505'
+              ? 'This reference was already submitted with different answers. Start a new request.'
+              : 'Your inquiry was not confirmed. Please retry; your answers are still here.',
+          );
+        // The database transaction is the acceptance boundary. Notification errors cannot erase it.
+        try {
+          await captureHubNotification(service, accepted.data);
+        } catch {
+          /* Pending outbox remains recoverable. */
+        }
+        // Keep the existing full formatted synthetic quote capture; it is never a cloud activity note.
+        if (local()) {
+          try {
+            await send(configuredCoverage(config, type), answers, body.id, context);
+          } catch {
+            /* Lead is saved. */
+          }
+        }
+      } else await send(configuredCoverage(config, type), answers, body.id, context);
       return json({ ok: true, reference: body.id, local: local() });
     }
     throw new HttpError(404, 'Not found.');

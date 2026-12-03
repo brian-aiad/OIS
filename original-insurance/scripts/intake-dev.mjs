@@ -5,6 +5,26 @@ export function intakeDev() {
     name: 'ois-intake-dev',
     configureServer(server) {
       Object.assign(process.env, loadEnv('development', process.cwd(), ''));
+      Object.assign(process.env, loadEnv('hub', process.cwd(), ''));
+      server.middlewares.use('/api/hub', async (req, res) => {
+        try {
+          const { handleHub } = await server.ssrLoadModule('/src/server/hub.ts');
+          const response = await handleHub(
+            new Request(`http://${req.headers.host}/api/hub${req.url === '/' ? '' : req.url}`, {
+              method: req.method,
+              headers: req.headers,
+              ...(req.method !== 'GET' && req.method !== 'HEAD'
+                ? { body: req, duplex: 'half' }
+                : {}),
+            }),
+          );
+          res.writeHead(response.status, Object.fromEntries(response.headers));
+          res.end(Buffer.from(await response.arrayBuffer()));
+        } catch {
+          res.writeHead(503, { 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ error: 'Employee service unavailable.' }));
+        }
+      });
       server.middlewares.use('/api/intake', async (req, res) => {
         try {
           const { handleIntake } = await server.ssrLoadModule('/src/server/intake.ts');

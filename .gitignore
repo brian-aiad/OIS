@@ -21,3 +21,9 @@ output/
 .intake-local/
 
 .intake-local-password
+
+# Private OIS build brief/business notes and synthetic account credentials.
+/docs/ois-hub/MASTER_CODEX_PROMPT.md
+/docs/ois-hub/PROJECT_CONTEXT.md
+/docs/ois-hub/BUILD_STATUS.md
+.hub-local/

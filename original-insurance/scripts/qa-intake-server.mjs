@@ -18,6 +18,7 @@ try {
   const salt = randomBytes(16).toString('hex');
   Object.assign(process.env, {
     VERCEL: '1',
+    OIS_HUB_ENABLED: 'false',
     INTAKE_LOCAL_MODE: 'true',
     INTAKE_ORIGIN: 'https://originalinsurance.net',
     INTAKE_SESSION_SECRET: randomBytes(32).toString('hex'),

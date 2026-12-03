@@ -20,6 +20,7 @@ export default defineConfig({
           '**/.git/**',
           '**/.intake-local/**',
           '**/.intake-local-password',
+          '**/.hub-local/**',
         ],
       },
     },

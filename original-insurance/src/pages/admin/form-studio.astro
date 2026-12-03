@@ -1,0 +1,20 @@
+---
+import Intake from '../../layouts/Intake.astro';
+---
+
+<Intake title="Form studio" path="/admin/form-studio" admin>
+  <a class="text-link" href="/admin">
+    ← Back to Today
+  </a>
+  <div id="admin-root">
+    <main id="main" class="admin-loading">
+      <p role="status">Opening quote form settings…</p>
+    </main>
+  </div>
+  <noscript>
+    <p>Please enable JavaScript to manage your form.</p>
+  </noscript>
+  <script>
+    import '../../intake/admin';
+  </script>
+</Intake>

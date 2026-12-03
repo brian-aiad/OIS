@@ -1,19 +1,33 @@
 ---
-import Intake from '../layouts/Intake.astro';
+import '@fontsource-variable/dm-sans';
+import '../styles/hub.css';
 ---
 
-<Intake title="Form studio" path="/admin" admin>
-  <div id="admin-root">
-    <main id="main" class="admin-loading">
-      <div class="loading-card" role="status">
-        <span class="loading-dot"></span>Opening your workspace…
-      </div>
-    </main>
-  </div>
-  <noscript>
-    <p class="notice">Please enable JavaScript to sign in and manage your form.</p>
-  </noscript>
-  <script>
-    import '../intake/admin';
-  </script>
-</Intake>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content="Original Insurance employee workspace." />
+    <link rel="canonical" href="https://originalinsurance.net/admin" />
+    <link rel="icon" href="/favicon.png" />
+    <title>Today | Original Insurance</title>
+  </head>
+  <body class="hub">
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <div id="hub-root">
+      <main id="main">
+        <p role="status">Opening your agency workspace…</p>
+      </main>
+    </div>
+    <noscript>
+      <p>Enable JavaScript to use the employee workspace.</p>
+    </noscript>
+    <script>
+      import '../hub/app';
+    </script>
+  </body>
+</html>

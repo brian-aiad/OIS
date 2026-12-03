@@ -5,6 +5,7 @@ import { createServer } from 'vite';
 import { readFileSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
+import { signInStudio } from './qa-studio-auth.mjs';
 const base = 'http://127.0.0.1:3002',
   out = resolve('../output/playwright');
 mkdirSync(out, { recursive: true });
@@ -86,11 +87,7 @@ async function fillSection(section, index = 0) {
   }
 }
 try {
-  await page.goto(base + '/admin');
-  await page
-    .getByLabel('Admin password')
-    .fill(readFileSync('.intake-local-password', 'utf8').trim());
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await signInStudio(ctx, page, base);
   await page.locator('.studio').waitFor();
   auth = true;
   // Start from a predictable catalog, without destroying pre-test preferences.

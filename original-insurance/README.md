@@ -1,6 +1,6 @@
 # Original Insurance App
 
-Astro 7.3.5 static site for `https://originalinsurance.net`. Quote requests use the existing Quotzal integration; the general contact form uses Web3Forms.
+Astro 7.4.14 static site for `https://originalinsurance.net`, using Node 22.23.4 or a later Node 22 patch. Quote requests use native `/quote` intake; the general contact form uses Web3Forms. See [OIS Hub setup](../docs/ois-hub/SETUP.md) for the hosted development backend and employee workspace.
 
 ## Commands
 

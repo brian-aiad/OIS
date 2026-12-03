@@ -103,7 +103,7 @@ try {
     for (const link of meta.links.filter((l) => l.startsWith('/') && !l.startsWith('//'))) {
       const target = new URL(link, base + item.path).pathname;
       assert.ok(
-        target === '/quote' || pages.some((p) => p.path === target),
+        ['/quote', '/admin'].includes(target) || pages.some((p) => p.path === target),
         item.path + ' broken link ' + link,
       );
     }

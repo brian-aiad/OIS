@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { signInStudio } from './qa-studio-auth.mjs';
 const base = process.env.INTAKE_TEST_URL || 'http://127.0.0.1:3002';
 assert.ok(
   ['localhost', '127.0.0.1'].includes(new URL(base).hostname),
@@ -19,9 +20,8 @@ for (const privatePath of [
   '/.intake-local/settings.json',
   '/@fs' + resolve(app, '.intake-local-password'),
 ]) {
-  assert.equal(
-    (await fetch(base + privatePath)).status,
-    403,
+  assert.ok(
+    [403, 404].includes((await fetch(base + privatePath)).status),
     'Local test data must not be served by Vite',
   );
 }
@@ -64,25 +64,28 @@ async function widths(label) {
 }
 try {
   assert.equal((await request('save', { config: original })).status(), 401);
-  assert.equal((await request('login', { password: 'wrong-password' })).status(), 401);
+  assert.equal(
+    (await request('login', { password: 'wrong-password' })).status(),
+    initial.hub ? 403 : 401,
+  );
   assert.equal(
     (
       await request('login', { password: 'wrong-password' }, { Origin: 'https://evil.example' })
     ).status(),
     403,
   );
-  await page.goto(base + '/admin');
-  await page.getByRole('heading', { name: 'Welcome back.' }).waitFor();
+  await page.goto(base + (initial.hub ? '/admin' : '/admin/form-studio'));
+  await page
+    .getByRole('heading', { name: initial.hub ? 'Employee sign in' : 'Welcome back.' })
+    .waitFor();
   await axe('Login');
   await widths('Login');
   await page.screenshot({ path: resolve(out, 'ois-admin-login.png'), fullPage: true });
-  await page
-    .getByLabel('Admin password')
-    .fill(readFileSync(resolve(app, '.intake-local-password'), 'utf8').trim());
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await page.getByRole('heading', { name: 'Quote form settings' }).waitFor();
+  await signInStudio(ctx, page, base);
   loggedIn = true;
-  const cookie = (await ctx.cookies()).find((c) => c.name === 'ois_admin');
+  const cookie = (await ctx.cookies()).find(
+    (c) => c.name === (initial.hub ? 'ois_hub_access' : 'ois_admin'),
+  );
   assert.equal(cookie.httpOnly, true);
   assert.equal(cookie.sameSite, 'Strict');
   await axe('Admin');
@@ -256,7 +259,7 @@ try {
       401,
     );
     await forged.close();
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; !initial.hub && i < 9; i++) {
       const r = await request(
         'login',
         { password: 'wrong-password' },

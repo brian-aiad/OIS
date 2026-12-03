@@ -6,7 +6,7 @@ Start with [AGENTS.md](../AGENTS.md) for the shared OneDrive `AI_Brain/WORKFLOW.
 
 - Site: `https://originalinsurance.net`
 - Business: Original Insurance Services, Downey CA
-- Stack: Astro 7.3.5, TypeScript, native CSS, static HTML
+- Stack: Astro 7.4.14, Node 22.23.4+, TypeScript, native CSS, static HTML
 - App directory: `original-insurance/`
 - Dev server: `http://localhost:3002`
 - Deployment: Vercel, using repo-root `scripts/deploy.sh`

@@ -22,7 +22,7 @@ const PROD_ORIGIN = 'https://originalinsurance.net';
 const PREFERRED_HOME_IMAGE = `${PROD_ORIGIN}/images/southern-california-insurance-v3.webp`;
 
 // Pages that should NOT have BreadcrumbList (home only)
-const NO_BREADCRUMB = new Set(['/', '/quote', '/admin']);
+const NO_BREADCRUMB = new Set(['/', '/quote', '/admin', '/admin/form-studio']);
 
 // Google is deprecating FAQ rich results and review snippets are not valid for this site.
 // Keep visible FAQ/review content, but do not emit these JSON-LD types.
@@ -32,6 +32,7 @@ const DEPRECATED_SCHEMA_TYPES = new Set(['FAQPage', 'Review', 'AggregateRating',
 // /faq, /about, /contact, /services explicitly excluded — see SKILL.md schema rules.
 const NO_INSURANCE_AGENCY = new Set([
   '/admin',
+  '/admin/form-studio',
   '/es',
   '/insurance-markets',
   '/quote',
@@ -125,7 +126,19 @@ for (const { path: htmlPath, route } of files) {
   console.log(`\n  📄 ${routeKey} (${blocks.length} JSON-LD blocks)`);
 
   // 1. Must have at least one JSON-LD block
-  check(routeKey, blocks.length > 0, 'No JSON-LD found');
+  const employeePage = routeKey === '/admin' || routeKey.startsWith('/admin/');
+  if (employeePage) {
+    check(
+      routeKey,
+      /<meta[^>]+name="robots"[^>]+content="noindex,\s*nofollow"/.test(html),
+      'Employee page must be noindex, nofollow',
+    );
+    check(
+      routeKey,
+      !/vercel-insights|speed-insights|_vercel\/insights/.test(html),
+      'Employee page must not include analytics',
+    );
+  } else check(routeKey, blocks.length > 0, 'No JSON-LD found');
 
   // 2. Must not have parse errors
   check(routeKey, !types.includes('__parseError'), 'JSON-LD parse error detected');
