@@ -9,7 +9,7 @@ Astro 7.3.5 static website for Original Insurance Services in Downey, California
 ## Repo Layout
 
 ```text
-ois_website/
+OIS/
   AGENTS.md                         Codex instructions
   CLAUDE.md                         Claude instructions
   docs/                             handoffs, SEO notes, audits, brand sources

@@ -5,7 +5,7 @@
 #   bash scripts/deploy.sh            # deploy to production
 #   bash scripts/deploy.sh --dry-run  # print what would happen, touch nothing
 #
-# Must be run from repo root (ois_website/).
+# Must be run from repo root (OIS/).
 # Requires: node, npm, vercel CLI authenticated.
 
 set -euo pipefail
@@ -133,7 +133,7 @@ fi
 
 cd "$REPO_ROOT"
 DEPLOY_OUTPUT=$(vercel deploy --prebuilt --prod 2>&1)
-DEPLOY_URL=$(echo "$DEPLOY_OUTPUT" | grep -oE 'https://ois-website-[^[:space:]]+\.vercel\.app' | head -1)
+DEPLOY_URL=$(echo "$DEPLOY_OUTPUT" | grep -oE 'https://ois-[^[:space:]]+\.vercel\.app' | head -1)
 echo "$DEPLOY_OUTPUT" | grep -E "Production:|Inspect:|Ready"
 ok "Deployed: $DEPLOY_URL"
 
