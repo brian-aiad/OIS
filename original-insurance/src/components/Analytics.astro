@@ -26,17 +26,19 @@ const pageLocation = origin + Astro.url.pathname;
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   });
-  if (/^(?:www\.)?originalinsurance\.net$/.test(location.hostname))
-    window.addEventListener(
-      'load',
-      () => {
-        window.setTimeout(() => {
-          const script = document.createElement('script');
-          script.async = true;
-          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZDREMBRV97';
-          document.head.appendChild(script);
-        }, 4000);
-      },
-      { once: true },
-    );
+  // Fetch the tag asynchronously once the document is ready, not four seconds after load.
+  // Visitors may tap to call and leave before the old timer ran.
+  if (/^(?:www\.)?originalinsurance\.net$/.test(location.hostname)) {
+    const loadTag = () => {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZDREMBRV97';
+      document.head.appendChild(script);
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadTag, { once: true });
+    } else {
+      loadTag();
+    }
+  }
 </script>

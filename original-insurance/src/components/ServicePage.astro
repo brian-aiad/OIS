@@ -36,6 +36,7 @@ const chapters = page.sections.filter(
   alt={service.alt}
   imageCaption="Coverage illustration"
   variant="service-hero"
+  callFirst={service.key === 'auto' || service.key === 'sr22'}
 >
   {documents && <CoverageDiagram slot="visual" type={service.key} />}
 </PageHero>
@@ -52,6 +53,8 @@ const chapters = page.sections.filter(
           <>
             <a href="/sr22-insurance-downey">SR-22 help</a>
             <a href="/no-license-auto-insurance-downey">License questions</a>
+            <a href="/insurance/lynwood">Car insurance in Lynwood</a>
+            <a href="/insurance/pico-rivera">Car insurance in Pico Rivera</a>
           </>
         )}
       </nav>

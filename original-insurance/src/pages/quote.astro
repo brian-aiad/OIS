@@ -59,7 +59,9 @@ import { agency } from '../intake/agency';
         </div>
       </noscript>
       <footer class="quote-footer">
-        <span>Your information goes to {agency.name}.</span>
+        <span>
+          Prefer to talk? <a href={agency.phoneHref}>Call {agency.phone}</a>.
+        </span>
         <a href="/privacy" target="_blank" rel="noopener">
           Privacy notice ↗
         </a>

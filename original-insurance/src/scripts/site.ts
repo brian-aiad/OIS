@@ -20,10 +20,24 @@ if (intentRoutes[location.pathname])
 document.addEventListener('click', (event) => {
   const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
   const scheme = link?.getAttribute('href')?.split(':')[0];
-  if (scheme && ['tel', 'sms', 'mailto'].includes(scheme)) {
+  if (link && scheme && ['tel', 'sms', 'mailto'].includes(scheme)) {
+    const placement = link.closest('.mobile-actions')
+      ? 'mobile'
+      : link.closest('header')
+        ? 'header'
+        : link.closest('footer')
+          ? 'footer'
+          : link.closest('.home-hero,.page-hero')
+            ? 'hero'
+            : location.pathname === '/es'
+              ? 'spanish'
+              : location.pathname.startsWith('/insurance/')
+                ? 'city'
+                : 'content';
     if (scheme === 'tel' || scheme === 'sms')
-      trackAction(scheme === 'tel' ? 'phone_click' : 'text_click');
+      trackAction(scheme === 'tel' ? 'phone_click' : 'text_click', { placement });
     trackAction('contact_click', {
+      placement,
       contact_method: scheme === 'tel' ? 'phone' : scheme === 'sms' ? 'text' : 'email',
     });
   }

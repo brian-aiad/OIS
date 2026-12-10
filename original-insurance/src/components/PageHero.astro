@@ -13,6 +13,8 @@ interface Props {
   imageCaption?: string;
   variant?: string;
   quote?: boolean;
+  callFirst?: boolean;
+  quoteText?: string;
 }
 const {
   label,
@@ -23,6 +25,8 @@ const {
   imageCaption = 'Downey, California',
   variant = '',
   quote = true,
+  callFirst = false,
+  quoteText = quoteLabel(Astro.url.pathname),
 } = Astro.props;
 ---
 
@@ -45,12 +49,25 @@ const {
         <p class="lede">{text}</p>
         {quote && (
           <div class="actions">
-            <a href={quoteUrl} data-quote class="button button-ink">
-              {quoteLabel(Astro.url.pathname)} <Icon />
-            </a>
-            <a href={contact.phoneHref} class="text-link">
-              Call our team <Icon name="phone" size={17} />
-            </a>
+            {callFirst ? (
+              <>
+                <a href={contact.phoneHref} class="button button-ink">
+                  <Icon name="phone" size={18} /> Call {contact.phone}
+                </a>
+                <a href={quoteUrl} data-quote class="text-link">
+                  {quoteText} <Icon />
+                </a>
+              </>
+            ) : (
+              <>
+                <a href={quoteUrl} data-quote class="button button-ink">
+                  {quoteText} <Icon />
+                </a>
+                <a href={contact.phoneHref} class="text-link">
+                  Call our team <Icon name="phone" size={17} />
+                </a>
+              </>
+            )}
           </div>
         )}
         <slot />

@@ -37,12 +37,12 @@ const quoteUrl = quoteHref(Astro.url.pathname);
           the options. You choose the coverage.
         </p>
         <div class="actions">
-          <a href={quoteUrl} data-quote class="button button-ink">
-            Get a quote <Icon />
-          </a>
-          <a href={contact.phoneHref} class="hero-call">
+          <a href={contact.phoneHref} class="button button-ink">
             <Icon name="phone" size={18} />
-            <span>{contact.phone}</span>
+            Call {contact.phone}
+          </a>
+          <a href={quoteUrl} data-quote class="hero-call">
+            Get a quote <Icon />
           </a>
         </div>
         <p class="hero-footnote">
