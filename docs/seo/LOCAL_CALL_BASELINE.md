@@ -7,6 +7,6 @@ November Business Profile email baseline: 325 views, 3 call-button clicks, 3 web
 Release checks:
 1. Verify the selected production quote provider loads and routes quotes correctly before sending additional website traffic. Legacy configuration returned HTTP 500 and the proposed Quotzal form returned 404 on December 9. A page shell responding HTTP 200 is not a successful form.
 2. Verify the public guide, three call-first landing pages, source attribution from a fresh mobile click, and correct quote fallback. Make no test calls or test submissions without the office authorizing the test method.
-3. Verify one tap event per button action via Google Tag Assistant, and compare actual connected and qualified calls with office call logs before claiming lead growth.
+3. Verify one phone_click event per tap via Google Tag Assistant, including the quote header, outage card and footer. Do not add contact_click to phone_click totals. Compare connected and qualified calls with office call logs. After a quote provider is verified, run the separately approved Pico Rivera Rent-to-staff acceptance check.
 
 No advertising is needed for this verification pass. No fake reviews, artificial clicks, tracking phone number swap, or near-duplicate city pages.

@@ -69,10 +69,7 @@ try {
       initialTags + 1,
       'analytics script should be requested once per page',
     );
-    assert.equal(
-      (await page.locator('main h1').innerText()).replace(/\s+/g, ' ').trim(),
-      heading,
-    );
+    assert.equal((await page.locator('main h1').innerText()).replace(/\s+/g, ' ').trim(), heading);
     const primary = page.locator('main .actions .button').first();
     assert.equal(await primary.getAttribute('href'), 'tel:+13105388666');
     assert.ok(await primary.isVisible());
@@ -101,7 +98,22 @@ try {
   }
   await page.goto(output + '/quote?type=home', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Try again' }).waitFor();
-  assert.ok(await page.locator('.quote-footer a[href="tel:+13105388666"]').isVisible());
+  for (const [selector, placement] of [
+    ['.header-help', 'header'],
+    ['#quote-root a[href^="tel:"]', 'content'],
+    ['.quote-footer a[href^="tel:"]', 'footer'],
+  ]) {
+    const phone = page.locator(selector);
+    assert.equal(await phone.getAttribute('href'), 'tel:+13105388666');
+    assert.ok(await phone.isVisible());
+    const calls = () =>
+      page.evaluate(() => window.eventsForTest.filter(({ name }) => name === 'phone_click'));
+    const before = (await calls()).length;
+    await phone.click();
+    const after = await calls();
+    assert.equal(after.length, before + 1, 'one phone_click per quote tap');
+    assert.deepEqual(after.at(-1).parameters, { source_page: '/quote', placement });
+  }
   console.log(
     'Mobile call buttons, two distinct click placements, private-query exclusion, Pico Rivera renters handoff, and quote outage phone fallback passed.',
   );

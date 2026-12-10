@@ -18,6 +18,19 @@ import { api, ApiError, escape as e, icon } from './ui';
 
 const root = document.querySelector<HTMLElement>('#quote-root')!;
 const progress = document.querySelector<HTMLElement>('#quote-progress')!;
+
+// Delegate once so fallback links inserted after a failed load or retry are also measured.
+// Do not intercept the phone action; tracking is best effort.
+document.addEventListener('click', (event) => {
+  const phone = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="tel:"]');
+  if (!phone || phone.getAttribute('href') !== agency.phoneHref) return;
+  const placement = phone.closest('header')
+    ? 'header'
+    : phone.closest('footer')
+      ? 'footer'
+      : 'content';
+  trackAction('phone_click', { placement });
+});
 type Row = Record<string, string>;
 type VinState = {
   loading?: boolean;
