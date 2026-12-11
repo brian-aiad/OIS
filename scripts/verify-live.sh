@@ -38,10 +38,10 @@ mapfile -t canonical_urls < <(
     | sed -E 's#</?loc>##g'
 )
 
-if [[ ${#canonical_urls[@]} -eq 25 ]]; then
-  ok "25 canonical URLs found"
+if [[ ${#canonical_urls[@]} -eq 27 ]]; then
+  ok "27 canonical URLs found"
 else
-  fail "Expected 25 canonical URLs, found ${#canonical_urls[@]}"
+  fail "Expected 27 canonical URLs, found ${#canonical_urls[@]}"
 fi
 
 city_count=$(printf '%s\n' "${canonical_urls[@]}" | grep -c '^https://originalinsurance\.net/insurance/' || true)
