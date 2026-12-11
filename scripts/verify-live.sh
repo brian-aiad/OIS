@@ -206,7 +206,7 @@ if [[ "$home_search_action" -eq 0 ]]; then ok "Homepage: no query-based SearchAc
 
 echo ""
 echo "Homepage preferred image:"
-preferred_image="$PROD/images/ois-california-coverage-illustration-v2-2026.jpg"
+preferred_image="$PROD/images/social/original-insurance.jpg"
 preferred_headers="$(curl -sS -I --max-redirs 0 "$preferred_image" | tr -d '\r')"
 preferred_code="$(printf '%s\n' "$preferred_headers" | awk '/^HTTP\// { print $2; exit }')"
 preferred_type="$(printf '%s\n' "$preferred_headers" | awk 'BEGIN { IGNORECASE=1 } /^content-type:/ { sub(/^[^:]+:[[:space:]]*/, ""); print; exit }')"
@@ -217,8 +217,20 @@ else
 fi
 if [[ "$home_html" == *"<meta property=\"og:image\" content=\"$preferred_image\""* ]]; then ok "Homepage og:image matches"; else fail "Homepage og:image is missing or incorrect"; fi
 if [[ "$home_html" == *'"primaryImageOfPage"'* && "$home_html" == *"$preferred_image"* ]]; then ok "Homepage primaryImageOfPage matches"; else fail "Homepage primaryImageOfPage is missing or incorrect"; fi
-if [[ "$home_html" == *'california-coverage-editorial-v2.'* ]]; then ok "Preferred image is visibly embedded"; else fail "Preferred image is not visibly embedded"; fi
-if [[ "$sitemap" == *'<image:loc>https://originalinsurance.net/images/ois-california-coverage-illustration-v2-2026.jpg</image:loc>'* ]]; then ok "Preferred image is in sitemap"; else fail "Preferred image is missing from sitemap"; fi
+if [[ "$home_html" == *'southern-california-auto-home-business-v3.'* ]]; then ok "Preferred image is visibly embedded"; else fail "Preferred image is not visibly embedded"; fi
+if [[ "$sitemap" == *'<image:loc>https://originalinsurance.net/images/southern-california-insurance-v3.webp</image:loc>'* ]]; then ok "Preferred image is in sitemap"; else fail "Preferred image is missing from sitemap"; fi
+
+echo ""
+echo "Quotzal customer and staff handoff:"
+for pair in '/quote|https://quotzal.com/f/original-insurance' '/quote?lang=es|https://quotzal.com/f/original-insurance?lang=es' '/admin|https://quotzal.com/a/original-insurance/login'; do
+  IFS='|' read -r entry expected <<< "$pair"
+  code="$(status_code "$PROD$entry")"
+  target="$(redirect_location "$PROD$entry")"
+  if [[ "$code" == "307" && "$target" == "$expected" ]]; then ok "$entry reaches the live Quotzal agency"; else fail "$entry returned $code -> $target"; fi
+done
+if [[ "$(status_code "$PROD/api/intake")" == "409" ]]; then ok "Legacy intake writer is disabled"; else fail "Legacy intake must return 409"; fi
+quote_config="$(curl -fsS 'https://quotzal.com/api/forms/original-insurance?action=config' || true)"
+if [[ "$quote_config" == *'"synthetic":false'* && "$quote_config" == *'"slug":"original-insurance"'* ]]; then ok "Public Quotzal config is live, not practice"; else fail "Public Quotzal configuration is unavailable or not live"; fi
 
 echo ""
 echo "Homepage city links (expected all 12):"
