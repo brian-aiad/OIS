@@ -167,9 +167,11 @@ if $PREVIEW; then
   ok "Protected preview deployed. Run the authenticated hosted journey checks before accepting it."
   exit 0
 fi
-DEPLOY_OUTPUT=$(vercel deploy --prebuilt --prod --yes --env OIS_QUOTZAL_PUBLIC_FORM_ENABLED=true --env OIS_QUOTZAL_STAFF_REDIRECT_ENABLED=true --env OIS_QUOTZAL_LEGACY_WRITES_PAUSED=true --env OIS_QUOTZAL_AGENCY=original-insurance --env OIS_QUOTZAL_ORIGIN=https://quotzal.com 2>&1)
-DEPLOY_URL=$(echo "$DEPLOY_OUTPUT" | grep -oE 'https://ois-[^[:space:]]+\.vercel\.app' | head -1)
-echo "$DEPLOY_OUTPUT" | grep -E "Production:|Inspect:|Ready"
+DEPLOY_OUTPUT=$(vercel deploy --prebuilt --prod --yes --json --env OIS_QUOTZAL_PUBLIC_FORM_ENABLED=true --env OIS_QUOTZAL_STAFF_REDIRECT_ENABLED=true --env OIS_QUOTZAL_LEGACY_WRITES_PAUSED=true --env OIS_QUOTZAL_AGENCY=original-insurance --env OIS_QUOTZAL_ORIGIN=https://quotzal.com) || fail "Vercel production deployment failed"
+mkdir -p "$REPO_ROOT/output/release-readiness"
+DEPLOY_RECEIPT="$REPO_ROOT/output/release-readiness/ois-production-deploy.json"
+printf '%s\n' "$DEPLOY_OUTPUT" > "$DEPLOY_RECEIPT"
+DEPLOY_URL=$(node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).deployment;if(!d||d.readyState!=="READY"||!d.url)process.exit(1);console.log(d.url)' "$DEPLOY_RECEIPT") || fail "Vercel did not return a ready deployment receipt"
 ok "Deployed: $DEPLOY_URL"
 
 # ── Step 7: Wait for CDN and verify ──────────────────────────────────────────
