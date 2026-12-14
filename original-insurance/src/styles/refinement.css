@@ -227,7 +227,7 @@ h2 em {
 .explorer-panels {
   min-width: 0;
 }
-.explorer-panels article[hidden] {
+.explorer-panels [data-coverage-panel][hidden] {
   display: none;
 }
 .explorer-image {

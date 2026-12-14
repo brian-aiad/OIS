@@ -37,7 +37,7 @@ const details = [
   </div>
   <div class="explorer-panels">
     {coverage.slice(0, 3).map((item, i) => (
-      <article id={`coverage-panel-${item.key}`} data-coverage-panel={i}>
+      <div id={`coverage-panel-${item.key}`} data-coverage-panel={i}>
         <a
           class="explorer-image"
           href={item.path}
@@ -60,11 +60,15 @@ const details = [
               {quoteLabel(item.path)} <Icon />
             </a>
             <a href={item.path} class="text-link">
-              Compare coverage types <Icon />
+              {item.key === 'auto'
+                ? 'Auto insurance options'
+                : item.key === 'home'
+                  ? 'Home and renters insurance'
+                  : 'Commercial auto coverage'} <Icon />
             </a>
           </div>
         </div>
-      </article>
+      </div>
     ))}
   </div>
 </div>

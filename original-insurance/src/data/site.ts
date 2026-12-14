@@ -1,4 +1,9 @@
 export const origin = 'https://originalinsurance.net';
+export const agencyLicense = {
+  name: 'Original Group, Inc.',
+  number: '0E08517',
+  lookup: 'https://cdicloud.insurance.ca.gov/cal/LicenseNumberSearch',
+};
 export const quoteUrl = '/quote';
 export const contact = {
   phone: '(310) 538-8666',

@@ -5,7 +5,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import EditorialTrust from '../components/EditorialTrust.astro';
 import { intentRoutes } from '../intake/context';
-import { origin, contact, cities, coverage } from '../data/site';
+import { agencyLicense, origin, contact, cities, coverage } from '../data/site';
 import '@fontsource-variable/dm-sans';
 import displayFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 import '../styles/index.css';
@@ -55,6 +55,13 @@ const schemas: Record<string, unknown>[] = [
     name: title,
     description,
     inLanguage: lang,
+    ...(!noindex && {
+      isPartOf: { '@id': origin + '/#website' },
+      publisher: { '@id': origin + '/#agency' },
+    }),
+    ...(['/about', '/team', '/locations', '/contact'].includes(path) && {
+      about: { '@id': origin + '/#agency' },
+    }),
     ...(path === '/'
       ? {
           thumbnailUrl: imageUrl,
@@ -74,11 +81,11 @@ if (agency && !noindex) {
     '@type': 'InsuranceAgency',
     '@id': origin + '/#agency',
     name: 'Original Insurance Services',
-    legalName: 'Original Group, Inc.',
+    legalName: agencyLicense.name,
     identifier: {
       '@type': 'PropertyValue',
       propertyID: 'California Department of Insurance license',
-      value: '0E08517',
+      value: agencyLicense.number,
     },
     url: origin + '/',
     telephone,
@@ -107,6 +114,7 @@ if (agency && !noindex) {
       '@type': 'ContactPoint',
       telephone,
       contactType: 'customer service',
+      url: origin + '/contact',
       availableLanguage: ['English', 'Spanish', 'Arabic'],
     },
     sameAs: [mapsProfile, contact.yelpProfile, 'https://www.linkedin.com/company/original-insurance-services/'],
@@ -133,6 +141,7 @@ if (path === '/')
     '@id': origin + '/#website',
     name: 'Original Insurance Services',
     alternateName: 'Original Insurance',
+    publisher: { '@id': origin + '/#agency' },
     url: origin + '/',
   });
 if (path !== '/' && !noindex)

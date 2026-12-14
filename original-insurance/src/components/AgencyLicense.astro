@@ -1,0 +1,64 @@
+---
+import { agencyLicense } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  spanish?: boolean;
+  compact?: boolean;
+}
+const { spanish = false, compact = false } = Astro.props;
+---
+
+<a
+  class:list={['agency-license', { compact }]}
+  href={agencyLicense.lookup}
+  target="_blank"
+  rel="noreferrer"
+>
+  <Icon name="shield" size={18} />
+  {spanish ? 'Ver licencia de CA' : 'Check CA license'} {agencyLicense.number}
+  <Icon name="diagonal" size={14} />
+</a>
+
+<style>
+  a.agency-license {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    gap: 7px;
+    font-weight: 550;
+    line-height: 1.35;
+    font-size: 13px;
+    text-underline-offset: 3px;
+  }
+  a.agency-license:hover {
+    text-decoration: underline;
+  }
+  a.agency-license:not(.compact) {
+    grid-column: 1 / -1;
+    min-height: 44px;
+    margin-top: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--footer-rule);
+    border-radius: 6px;
+    color: var(--paper);
+  }
+  a.agency-license:not(.compact) :global(svg) {
+    color: var(--gold);
+  }
+  a.agency-license.compact {
+    color: var(--color-brand-blue);
+    min-height: 26px;
+  }
+  @media (max-width: 760px) {
+    a.agency-license.compact {
+      min-height: 36px;
+      font-size: 12px;
+      gap: 4px;
+    }
+    a.agency-license.compact :global(svg:first-child) {
+      display: none;
+    }
+  }
+</style>

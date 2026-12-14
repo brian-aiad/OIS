@@ -5,6 +5,7 @@ import Icon from './Icon.astro';
 import Process from './Process.astro';
 import CTA from './CTA.astro';
 import Reviews from './Reviews.astro';
+import { agencyLicense } from '../data/site';
 ---
 
 <PageHero
@@ -53,6 +54,11 @@ import Reviews from './Reviews.astro';
           You can speak with our team in English, Spanish, or Arabic. Whether you visit the office
           or get in touch from home, you have a place to bring your questions before choosing a
           policy—and when you need help with documents, renewals, or carrier contacts afterward.
+        </p>
+        <p>
+          To check our agency’s license, enter <strong>{agencyLicense.number}</strong> in the
+          <a href={agencyLicense.lookup} target="_blank" rel="noreferrer">California Department of Insurance lookup</a>.
+          The business name on the license is {agencyLicense.name}
         </p>
         <a href="/services" class="text-link">
           Explore the coverage we help with <Icon />

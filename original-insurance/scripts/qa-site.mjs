@@ -100,6 +100,20 @@ try {
     assert.equal(meta.main, 1);
     assert.equal(meta.noindex, false);
     assert.deepEqual(meta.canonical, ['https://originalinsurance.net' + item.path]);
+    const lookup = page.locator('footer .agency-license');
+    assert.equal(
+      await lookup.getAttribute('href'),
+      'https://cdicloud.insurance.ca.gov/cal/LicenseNumberSearch',
+    );
+    assert.match(await lookup.innerText(), /0E08517/);
+    assert.match(await lookup.innerText(), item.path === '/es' ? /Ver licencia/ : /Check CA license/);
+    if (item.path === '/') {
+      assert.equal(
+        await page.locator('.hero-proof .agency-license').getAttribute('href'),
+        await lookup.getAttribute('href'),
+      );
+      assert.equal(await page.getByRole('link', { name: /Downey\s*Our office city/i }).count(), 1);
+    }
     if (item.path === '/' || item.path === '/contact') {
       assert.equal(await page.locator('main .team-link[href="/team"] img').count(), 3);
     }

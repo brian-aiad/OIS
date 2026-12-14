@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import TeamLink from '../components/TeamLink.astro';
+import AgencyLicense from '../components/AgencyLicense.astro';
 import Reviews from '../components/Reviews.astro';
 import AreaLinks from '../components/AreaLinks.astro';
 import CTA from '../components/CTA.astro';
@@ -75,8 +76,8 @@ const quoteUrl = quoteHref(Astro.url.pathname);
         <span>Serving individuals, families & businesses</span>
       </div>
       <div>
-        <strong>Your independent broker</strong>
-        <span>Options from multiple insurance carriers</span>
+        <strong>Independent broker</strong>
+        <AgencyLicense compact />
       </div>
       <div>
         <strong>In your language</strong>
