@@ -3,61 +3,7 @@ import { contact } from '../data/site';
 import CoverageCards from './CoverageCards.astro';
 import CTA from './CTA.astro';
 import Icon from './Icon.astro';
-const groups = [
-  {
-    id: 'personal',
-    label: 'Auto',
-    title: 'Auto insurance',
-    items: ['auto', 'auto-payments', 'auto-review', 'lapse'],
-  },
-  {
-    id: 'housing',
-    label: 'Home & renters',
-    title: 'Home, condo & renters insurance',
-    items: ['home', 'condo', 'renters', 'property', 'flood', 'umbrella'],
-  },
-  {
-    id: 'work',
-    label: 'Business',
-    title: 'Business insurance',
-    items: [
-      'business',
-      'commercial',
-      'general-liability',
-      'workers-comp',
-      'business-package',
-      'contractors',
-      'certificates',
-      'commercial-insurance',
-      'business-quotes',
-      'business-renewal',
-    ],
-  },
-  {
-    id: 'family',
-    label: 'Life',
-    title: 'Life insurance',
-    items: ['life', 'term-life', 'whole-life', 'final-expense'],
-  },
-  {
-    id: 'recreational',
-    label: 'Motorcycle, RV & boat',
-    title: 'Motorcycle, RV & boat insurance',
-    items: ['motorcycle', 'riding-gear', 'rv', 'boat'],
-  },
-  {
-    id: 'drivers',
-    label: 'SR-22 & licensing',
-    title: 'SR-22 filings and license questions',
-    items: ['sr22', 'foreign-license', 'no-license'],
-  },
-  {
-    id: 'policy-help',
-    label: 'Policy help',
-    title: 'Help with your current policy',
-    items: ['policy-review', 'proof', 'paperwork'],
-  },
-] as const;
+import { coverageGroups as groups } from '../data/coverage-catalog';
 ---
 
 <section class="guide-intro" id="directory">
@@ -91,7 +37,6 @@ const groups = [
       {groups.map((g) => (
         <a href={'#' + g.id}>{g.label}</a>
       ))}
-      <a href="#office-services">Office services</a>
     </nav>
   </div>
 </section>
@@ -100,22 +45,19 @@ const groups = [
     <section class="directory-group" id={g.id}>
       <div class="container">
         <div class="group-title">
-          <h2>{g.title}</h2>
+          <h2>{g.label}</h2>
           <a href="#directory">All services ↑</a>
         </div>
-        <CoverageCards ids={g.items} showGuides />
+        {g.id === 'office-services' && (
+          <p>Call before visiting to confirm availability, fees and what to bring.</p>
+        )}
+        <CoverageCards ids={g.items} />
       </div>
     </section>
   ))}
 </div>
-<section class="section catalog-office" id="office-services">
+<section class="catalog-office">
   <div class="container">
-    <div class="group-title">
-      <h2>Services at our Downey office.</h2>
-      <a href="#directory">All services ↑</a>
-    </div>
-    <p>Call before your visit to confirm availability, fees and what to bring.</p>
-    <CoverageCards ids={['notary', 'translation', 'registration']} />
     <p class="policy-note">
       Availability and coverage depend on the insurer and policy terms. A quote request does not
       start coverage. Photos illustrate examples of each service.

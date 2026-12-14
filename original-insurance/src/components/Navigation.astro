@@ -5,7 +5,11 @@ import Icon from './Icon.astro';
 import { contact, coverage } from '../data/site';
 import { quoteHref } from '../intake/context';
 const spanish = Astro.url.pathname === '/es';
-const quoteUrl = quoteHref(Astro.url.pathname, spanish ? 'es' : undefined);
+interface Props {
+  productQuote?: string;
+}
+const quoteUrl =
+  Astro.props.productQuote ?? quoteHref(Astro.url.pathname, spanish ? 'es' : undefined);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = spanish
   ? [

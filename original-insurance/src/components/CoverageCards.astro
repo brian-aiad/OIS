@@ -5,15 +5,13 @@ import { catalog } from '../data/coverage-catalog';
 import { contact } from '../data/site';
 interface Props {
   ids: readonly (typeof catalog)[number]['id'][];
-  showGuides?: boolean;
 }
-const { ids, showGuides = false } = Astro.props;
+const { ids } = Astro.props;
 const items = ids.map((key) => catalog.find((row) => row.id === key)!);
 ---
 
-<div class:list={['coverage-deck', { paired: items.length === 2 || items.length === 4 }]}>
+<div class:list={['coverage-deck', { paired: [2, 4, 8].includes(items.length) }]}>
   {items.map((item) => {
-    const guide = showGuides && !item.route.startsWith('/services#') && item.route !== '/contact';
     const call = item.intent === 'call';
     return (
       <article id={item.id} class="coverage-tile">
@@ -40,16 +38,9 @@ const items = ids.map((key) => catalog.find((row) => row.id === key)!);
                 Request a quote <Icon size={16} />
               </a>
             )}
-            {guide && (
-              <a href={item.route} aria-label={'Read the guide for ' + item.title}>
-                Read guide
-              </a>
-            )}
-            {!guide && !call && (
-              <a href={contact.phoneHref} aria-label={'Call about ' + item.title}>
-                Call a broker
-              </a>
-            )}
+            <a href={'/services/' + item.id} aria-label={'View details for ' + item.title}>
+              View details
+            </a>
           </div>
         </div>
       </article>

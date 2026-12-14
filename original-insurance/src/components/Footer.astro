@@ -1,6 +1,7 @@
 ---
 import { contact, coverage } from '../data/site';
 import Icon from './Icon.astro';
+import AgencyLicense from './AgencyLicense.astro';
 import '../styles/footer.css';
 const spanish = Astro.url.pathname === '/es';
 const companyLinks = [
@@ -30,6 +31,7 @@ const companyLinks = [
           <address>{contact.address}</address>
           <p>Lunes a viernes · 10:00 a. m.–5:30 p. m., hora del Pacífico.</p>
           <a href={contact.emailHref}>Correo electrónico</a>
+          <AgencyLicense spanish />
         </div>
         <nav aria-label="Ayuda y contacto">
           <a href="/es#opciones">Opciones de seguro</a>
@@ -88,6 +90,7 @@ const companyLinks = [
               <br />
               English · Spanish · Arabic
             </p>
+            <AgencyLicense />
           </div>
           <nav aria-label="Footer coverage">
             <h2>Coverage</h2>
@@ -186,9 +189,6 @@ const companyLinks = [
           <div>
             <a href="/privacy">Privacy</a>
             <a href="/accessibility">Accessibility</a>
-            <a href="https://cdicloud.insurance.ca.gov/cal/" target="_blank" rel="noreferrer">
-              Verify a license ↗
-            </a>
             <a href="#top">Back to top ↑</a>
           </div>
         </div>

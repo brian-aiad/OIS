@@ -5,7 +5,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import EditorialTrust from '../components/EditorialTrust.astro';
 import { intentRoutes } from '../intake/context';
-import { origin, contact, cities, coverage } from '../data/site';
+import { agencyLicense, origin, contact, cities, coverage } from '../data/site';
 import '@fontsource-variable/dm-sans';
 import displayFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 import '../styles/index.css';
@@ -17,6 +17,9 @@ interface Props {
   label?: string;
   editorial?: boolean;
   noindex?: boolean;
+  campaignPage?: boolean;
+  productQuote?: string;
+  imageAlt?: string;
   image?: string;
 }
 const {
@@ -27,6 +30,9 @@ const {
   label = '',
   editorial = false,
   noindex = false,
+  campaignPage = false,
+  productQuote,
+  imageAlt = 'Insurance coverage and personal service from Original Insurance in Downey',
   image,
 } = Astro.props;
 const canonical = origin + (path === '/' ? '/' : path.replace(/\/$/, ''));
@@ -55,6 +61,13 @@ const schemas: Record<string, unknown>[] = [
     name: title,
     description,
     inLanguage: lang,
+    ...(!noindex && {
+      isPartOf: { '@id': origin + '/#website' },
+      publisher: { '@id': origin + '/#agency' },
+    }),
+    ...(['/about', '/team', '/locations', '/contact'].includes(path) && {
+      about: { '@id': origin + '/#agency' },
+    }),
     ...(path === '/'
       ? {
           thumbnailUrl: imageUrl,
@@ -74,11 +87,11 @@ if (agency && !noindex) {
     '@type': 'InsuranceAgency',
     '@id': origin + '/#agency',
     name: 'Original Insurance Services',
-    legalName: 'Original Group, Inc.',
+    legalName: agencyLicense.name,
     identifier: {
       '@type': 'PropertyValue',
       propertyID: 'California Department of Insurance license',
-      value: '0E08517',
+      value: agencyLicense.number,
     },
     url: origin + '/',
     telephone,
@@ -107,14 +120,20 @@ if (agency && !noindex) {
       '@type': 'ContactPoint',
       telephone,
       contactType: 'customer service',
+      url: origin + '/contact',
       availableLanguage: ['English', 'Spanish', 'Arabic'],
     },
-    sameAs: [mapsProfile, contact.yelpProfile, 'https://www.linkedin.com/company/original-insurance-services/'],
+    sameAs: [
+      mapsProfile,
+      contact.yelpProfile,
+      'https://www.linkedin.com/company/original-insurance-services/',
+    ],
   });
 }
-const service = path === '/business-insurance-downey'
-  ? { name: 'Small business insurance', description }
-  : coverage.find((c) => c.path === path);
+const service =
+  path === '/business-insurance-downey'
+    ? { name: 'Small business insurance', description }
+    : coverage.find((c) => c.path === path);
 if (service)
   schemas.push({
     '@context': 'https://schema.org',
@@ -133,6 +152,7 @@ if (path === '/')
     '@id': origin + '/#website',
     name: 'Original Insurance Services',
     alternateName: 'Original Insurance',
+    publisher: { '@id': origin + '/#agency' },
     url: origin + '/',
   });
 if (path !== '/' && !noindex)
@@ -141,17 +161,27 @@ if (path !== '/' && !noindex)
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
-      ...(path.startsWith('/insurance/')
+      ...(campaignPage
         ? [
             {
               '@type': 'ListItem',
               position: 2,
-              name: 'Service areas',
-              item: origin + '/locations',
+              name: 'Coverage and services',
+              item: origin + '/services',
             },
             { '@type': 'ListItem', position: 3, name: label, item: canonical },
           ]
-        : [{ '@type': 'ListItem', position: 2, name: label || title, item: canonical }]),
+        : path.startsWith('/insurance/')
+          ? [
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Service areas',
+                item: origin + '/locations',
+              },
+              { '@type': 'ListItem', position: 3, name: label, item: canonical },
+            ]
+          : [{ '@type': 'ListItem', position: 2, name: label || title, item: canonical }]),
     ],
   });
 ---
@@ -170,7 +200,7 @@ if (path !== '/' && !noindex)
     <meta
       name="robots"
       content={
-        noindex
+        noindex || campaignPage
           ? 'noindex, follow'
           : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
       }
@@ -185,10 +215,7 @@ if (path !== '/' && !noindex)
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta
-      property="og:image:alt"
-      content="Insurance coverage and personal service from Original Insurance in Downey"
-    />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -205,13 +232,13 @@ if (path !== '/' && !noindex)
     <Analytics />
   </head>
   <body>
-    <Navigation />
+    <Navigation productQuote={productQuote} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     {editorial && <EditorialTrust />}
     <Footer />
-    {!noindex && <MobileActions lang={lang} />}
+    {!noindex && <MobileActions lang={lang} productQuote={productQuote} />}
 
     <script src="../scripts/site.ts"></script>
   </body>

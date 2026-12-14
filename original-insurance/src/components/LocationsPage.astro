@@ -2,7 +2,7 @@
 import PageHero from './PageHero.astro';
 import AreaLinks from './AreaLinks.astro';
 import Icon from './Icon.astro';
-import { contact, officeVisit } from '../data/site';
+import { agencyLicense, contact, officeVisit } from '../data/site';
 ---
 
 <PageHero
@@ -67,9 +67,9 @@ import { contact, officeVisit } from '../data/site';
             service? Call first and we can explain what to bring.
           </p>
           <p>
-            Original Group, Inc. does business as Original Insurance Services. You can verify our
-            agency license, 0E08517, with the
-            <a href="https://cdicloud.insurance.ca.gov/cal/LicenseNumberSearch"
+            {agencyLicense.name} does business as Original Insurance Services. You can check our
+            agency license, {agencyLicense.number}, with the
+            <a href={agencyLicense.lookup}
               >California Department of Insurance</a
             >.
           </p>

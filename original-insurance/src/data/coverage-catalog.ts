@@ -26,7 +26,7 @@ export const catalog = [
     alt: 'Modern condo homes with balconies and palm trees',
     description:
       'Where does your association’s master policy stop? Bring its insurance summary so we can compare it with options for your unit’s interior, belongings, liability and loss assessments.',
-    intent: 'home',
+    intent: 'home&need=condo',
     route: '/home-insurance-downey-ca',
   },
   {
@@ -36,7 +36,7 @@ export const catalog = [
     alt: 'A couple unpacking records and boxes in a new apartment',
     description:
       'Moving into a rental? Tell us what you own and what your lease requires. We can compare personal property limits, liability options and deductibles, then explain how to request proof for your landlord.',
-    intent: 'home',
+    intent: 'home&need=renters',
     route: '/home-insurance-downey-ca',
   },
   {
@@ -46,7 +46,7 @@ export const catalog = [
     alt: 'A baker holding a tray of conchas outside her shop',
     description:
       'Opening a shop or signing a lease? Tell us about your customers, space, equipment and employees. We’ll review your requirements and compare available liability, property and business owners policies.',
-    intent: 'other',
+    intent: 'other&need=business',
     route: '/business-insurance-downey',
   },
   {
@@ -96,7 +96,7 @@ export const catalog = [
     alt: 'Two workers measuring timber at a residential building site',
     description:
       'Hiring your first employee or expanding a crew? Gather job duties, estimated payroll and work locations. Our brokers can help you prepare a workers’ compensation quote request for your California business.',
-    intent: 'other',
+    intent: 'other&need=workers-comp',
     route: '/business-insurance-downey#workers-comp',
   },
   {
@@ -126,7 +126,7 @@ export const catalog = [
     alt: 'Single-story stucco home with a front lawn and palm trees',
     description:
       'Has your roof, plumbing or living space changed? Bring your renewal and any upgrade details. Compare dwelling limits, deductibles and exclusions, and ask which options are available for your property.',
-    intent: 'home',
+    intent: 'home&need=homeowners',
     route: '/home-insurance-downey-ca',
   },
   {
@@ -146,7 +146,7 @@ export const catalog = [
     alt: 'Bike shop owner working on a bicycle',
     description:
       'Does a client or landlord require liability insurance? Bring the exact contract language, requested limits and deadline. We’ll compare available options for your work and explain how to request a certificate of insurance.',
-    intent: 'other',
+    intent: 'other&need=general-liability',
     route: '/business-insurance-downey#general-liability',
   },
   {
@@ -196,7 +196,7 @@ export const catalog = [
     alt: 'Contractor reading plans on a building site',
     description:
       'Bidding on a job? Bring the insurance requirements and a description of the work you and your subcontractors do. We’ll help you compare the requested limits with your options.',
-    intent: 'other',
+    intent: 'other&need=business',
     route: '/business-insurance-downey',
   },
   {
@@ -206,7 +206,7 @@ export const catalog = [
     alt: 'Pet groomer working with a golden retriever',
     description:
       'Describe your premises, equipment and inventory. Ask which property and liability coverages can fit into a single policy and what needs separate protection.',
-    intent: 'other',
+    intent: 'other&need=business-package',
     route: '/business-insurance-downey#business-package',
   },
   {
@@ -266,7 +266,7 @@ export const catalog = [
     alt: 'Food truck operator at the service window',
     description:
       'A food truck is a kitchen, a workplace and a vehicle. Walk us through a typical day in your business. We can review which equipment, premises, liability and vehicle exposures to discuss with insurers.',
-    intent: 'other',
+    intent: 'other&need=business',
     route: '/business-insurance-downey',
   },
   {
@@ -276,7 +276,7 @@ export const catalog = [
     alt: 'Local caterer preparing a tray for a delivery',
     description:
       'Getting a first business quote? Have your services, annual sales estimate, staffing and locations ready. We can help compare limits, deductibles and exclusions across available options.',
-    intent: 'other',
+    intent: 'other&need=business',
     route: '/business-insurance-downey',
   },
   {
@@ -286,7 +286,7 @@ export const catalog = [
     alt: 'Business owner reviewing changes on a laptop',
     description:
       'Did you hire staff, move into a larger space or buy equipment? Bring your renewal and a list of changes. We’ll review how this year’s operations compare with the details on your policy.',
-    intent: 'other',
+    intent: 'other&need=business',
     route: '/business-insurance-downey',
   },
   {
@@ -361,12 +361,161 @@ export const catalog = [
   },
   {
     id: 'registration',
-    title: 'Vehicle Registration Assistance',
+    title: 'Insurance Proof for Vehicle Registration',
     image: 'ois-registration-coverage.webp',
     alt: 'Gray sedan parked along a Southern California street',
     description:
-      'Renewal, title transfer or plate request? Contact our Downey office to confirm the assistance currently available, documents to bring, fees and where your request can be completed.',
+      'If a registration notice asks for insurance information, we can help you check the vehicle and policy details. For registration, plates or title transfers, confirm the authorized location directly with the California DMV.',
     intent: 'call',
     route: '/services#registration',
   },
+  {
+    id: 'used-car',
+    title: 'Used Car Insurance',
+    image: 'ois-used-car-coverage.webp',
+    alt: 'A driver holding the keys to a silver hatchback',
+    description:
+      'Buying from a dealer or a private seller? Have the VIN, pickup date and financing details ready. We’ll compare insurance options and help you check when coverage would start.',
+    intent: 'auto',
+    route: '/auto-insurance-downey-ca',
+  },
+  {
+    id: 'restaurant',
+    title: 'Restaurant Insurance',
+    image: 'ois-restaurant-coverage.webp',
+    alt: 'A restaurant owner setting tables before opening',
+    description:
+      'Opening a café or renewing a restaurant lease? Tell us about your kitchen, equipment, staff and catering orders. We’ll check available options for property, liability and workers’ compensation.',
+    intent: 'other&need=business',
+    route: '/business-insurance-downey',
+  },
+  {
+    id: 'delivery',
+    title: 'Delivery Vehicle Insurance',
+    image: 'ois-delivery-coverage.webp',
+    alt: 'A florist carrying flowers to a delivery vehicle',
+    description:
+      'Do you deliver flowers, meals or supplies? Tell us who owns the vehicle, what you carry and whether you use a delivery app. We’ll review the driving you do and check which policies may fit.',
+    intent: 'commercial',
+    route: '/commercial-auto-insurance-downey',
+  },
+  {
+    id: 'non-owner',
+    title: 'Non-Owner Auto Insurance',
+    image: 'ois-non-owner-coverage.webp',
+    alt: 'A driver borrowing a relative’s parked car',
+    description:
+      'Do you borrow a car occasionally or need an SR-22 without owning a vehicle? Tell us which cars you use and how often. We’ll check non-owner options and any restrictions for vehicles in your household.',
+    intent: 'auto',
+    route: '/auto-insurance-downey-ca',
+  },
+  {
+    id: 'earthquake',
+    title: 'Earthquake Insurance',
+    image: 'ois-earthquake-coverage.webp',
+    alt: 'A tile-roofed bungalow in Southern California',
+    description:
+      'Wondering how an earthquake deductible would work for your home? Bring your home policy and a recent earthquake offer. We can walk through the dollar amounts and check available options.',
+    intent: 'home',
+    route: '/home-insurance-downey-ca',
+  },
+  {
+    id: 'landlord',
+    title: 'Rental Property Insurance',
+    image: 'ois-landlord-coverage.webp',
+    alt: 'A property owner outside a Southern California rental building',
+    description:
+      'Renting out a home or duplex? Tell us how many units you own, who occupies them and how long tenants stay. Ask us to review options for the building, rental income and liability.',
+    intent: 'home',
+    route: '/home-insurance-downey-ca',
+  },
+  {
+    id: 'professional',
+    title: 'Professional Liability Insurance Options',
+    image: 'ois-professional-coverage.webp',
+    alt: 'A designer reviewing a drawing with a client',
+    description:
+      'Does your client contract ask for errors and omissions insurance? Bring the wording and a sample of the services you provide. We can check whether a professional liability option is available for your field.',
+    intent: 'other&need=business',
+    route: '/business-insurance-downey',
+  },
+  {
+    id: 'retail',
+    title: 'Retail Store Insurance',
+    image: 'ois-retail-coverage.webp',
+    alt: 'A record store owner sorting albums at his shop',
+    description:
+      'What would it cost to replace your busiest season’s inventory? Bring your lease and a list of fixtures and stock. We’ll review options for your shop, including property and customer liability.',
+    intent: 'other&need=business',
+    route: '/business-insurance-downey',
+  },
 ] as const;
+
+export const coverageGroups = [
+  {
+    id: 'personal',
+    label: 'Auto Insurance',
+    items: ['auto', 'used-car', 'non-owner', 'auto-review', 'auto-payments', 'lapse'],
+  },
+  {
+    id: 'housing',
+    label: 'Home & Renters',
+    items: ['home', 'condo', 'renters', 'landlord', 'property', 'earthquake', 'flood', 'umbrella'],
+  },
+  {
+    id: 'work',
+    label: 'Business Insurance',
+    items: [
+      'business',
+      'business-package',
+      'general-liability',
+      'workers-comp',
+      'professional',
+      'commercial-insurance',
+    ],
+  },
+  {
+    id: 'industries',
+    label: 'Business by Industry',
+    items: ['restaurant', 'retail', 'contractors'],
+  },
+  {
+    id: 'business-help',
+    label: 'Business Policy Help',
+    items: ['business-quotes', 'business-renewal', 'certificates'],
+  },
+  {
+    id: 'commercial-vehicles',
+    label: 'Commercial Auto',
+    items: ['commercial', 'delivery'],
+  },
+  {
+    id: 'family',
+    label: 'Life Insurance',
+    items: ['life', 'term-life', 'whole-life', 'final-expense'],
+  },
+  {
+    id: 'recreational',
+    label: 'Motorcycle, RV & Boat',
+    items: ['motorcycle', 'riding-gear', 'rv', 'boat'],
+  },
+  {
+    id: 'drivers',
+    label: 'SR-22 & Licensing',
+    items: ['sr22', 'foreign-license', 'no-license'],
+  },
+  {
+    id: 'policy-help',
+    label: 'Policy Help',
+    items: ['policy-review', 'proof', 'paperwork', 'registration'],
+  },
+  {
+    id: 'office-services',
+    label: 'Office Services',
+    items: ['notary', 'translation'],
+  },
+] as const satisfies ReadonlyArray<{
+  id: string;
+  label: string;
+  items: readonly (typeof catalog)[number]['id'][];
+}>;

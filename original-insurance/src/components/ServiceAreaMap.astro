@@ -36,7 +36,7 @@ const downey = serviceArea.find((city) => city.slug === 'downey')!;
       {serviceArea.map((city) => (
         <a
           href={`/insurance/${city.slug}`}
-          aria-label={`${city.name}${city.slug === 'downey' ? ', our office city' : ', service area'}`}
+          aria-label={city.slug === 'downey' ? undefined : `${city.name}, service area`}
           class:list={[
             'area-point',
             { 'area-office': city.slug === 'downey', 'area-current': city.slug === current },

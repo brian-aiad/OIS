@@ -171,6 +171,7 @@ for (const { path: htmlPath, route } of files) {
         routeKey,
         agencyBlock?.telephone === '+13105388666' &&
           agencyBlock.contactPoint?.telephone === agencyBlock.telephone &&
+          agencyBlock.contactPoint?.url === 'https://originalinsurance.net/contact' &&
           !agencyBlock.email &&
           !agencyBlock.contactPoint?.email,
         'InsuranceAgency and its contact point must use the main office phone only',
@@ -223,6 +224,15 @@ for (const { path: htmlPath, route } of files) {
   // 7. Homepage needs WebSite identity schema without a query-based SearchAction.
   if (routeKey === '/') {
     const hasWebSite = types.includes('WebSite');
+    const website = blocks.find((b) => b['@type'] === 'WebSite');
+    const homepage = blocks.find((b) => b['@type'] === 'WebPage');
+    check(
+      routeKey,
+      website?.publisher?.['@id'] === 'https://originalinsurance.net/#agency' &&
+        homepage?.isPartOf?.['@id'] === website?.['@id'] &&
+        homepage?.publisher?.['@id'] === website?.publisher?.['@id'],
+      'Homepage and website must reference the same agency',
+    );
     const hasWebPage = types.includes('WebPage');
     check(routeKey, hasWebSite, 'Homepage is missing WebSite schema');
     check(routeKey, hasWebPage, 'Homepage is missing WebPage schema');

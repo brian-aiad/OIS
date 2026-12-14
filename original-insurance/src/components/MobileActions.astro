@@ -4,6 +4,7 @@ import { quoteHref } from '../intake/context';
 import Icon from './Icon.astro';
 interface Props {
   lang?: 'en' | 'es';
+  productQuote?: string;
 }
 const { lang = 'en' } = Astro.props;
 const policyHelp = Astro.url.pathname === '/contact';
@@ -24,7 +25,11 @@ const policyHelp = Astro.url.pathname === '/contact';
   <a
     class="mobile-quote"
     href={
-      policyHelp ? '#contact-form' : lang === 'es' ? '/es#opciones' : quoteHref(Astro.url.pathname)
+      policyHelp
+        ? '#contact-form'
+        : lang === 'es'
+          ? '/es#opciones'
+          : (Astro.props.productQuote ?? quoteHref(Astro.url.pathname))
     }
     data-quote={lang === 'es' || policyHelp ? undefined : true}
   >

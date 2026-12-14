@@ -6,6 +6,11 @@
   "ignoreCommand": "exit 0",
   "redirects": [
     {
+      "source": "/services/:product/",
+      "destination": "/services/:product",
+      "permanent": true
+    },
+    {
       "source": "/business-insurance-downey/",
       "destination": "/business-insurance-downey",
       "permanent": true
