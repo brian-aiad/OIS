@@ -1,0 +1,171 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { catalog } from '../data/coverage-catalog';
+import { contact } from '../data/site';
+interface Props {
+  ids: readonly (typeof catalog)[number]['id'][];
+  showGuides?: boolean;
+}
+const { ids, showGuides = false } = Astro.props;
+const items = ids.map((key) => catalog.find((row) => row.id === key)!);
+---
+
+<div class:list={['coverage-deck', { paired: items.length === 2 || items.length === 4 }]}>
+  {items.map((item) => {
+    const guide = showGuides && !item.route.startsWith('/services#');
+    const call = item.intent === 'call';
+    return (
+      <article id={item.id} class="coverage-tile">
+        <Photo
+          src={item.image}
+          alt={item.alt}
+          widths={[400, 720, 1080]}
+          sizes="(max-width: 650px) 92vw, (max-width: 1000px) 45vw, 37vw"
+        />
+        <div class="coverage-info">
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+          <div class="coverage-links">
+            {call ? (
+              <a href={contact.phoneHref}>
+                <Icon name="phone" size={16} /> Call about a certificate
+              </a>
+            ) : (
+              <a
+                href={'/quote?type=' + item.intent}
+                data-quote
+                aria-label={'Request a quote for ' + item.title}
+              >
+                Request a quote <Icon size={16} />
+              </a>
+            )}
+            {guide && (
+              <a href={item.route} aria-label={'Read the guide for ' + item.title}>
+                Read guide
+              </a>
+            )}
+            {!guide && !call && (
+              <a href={contact.phoneHref} aria-label={'Call about ' + item.title}>
+                Call a broker
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  })}
+</div>
+<style>
+  .coverage-deck {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .coverage-deck.paired {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .coverage-tile {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    scroll-margin-top: 125px;
+  }
+  .coverage-tile:target {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+  .coverage-tile :global(picture) {
+    display: block;
+  }
+  .coverage-tile :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.57;
+    height: auto;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+  .paired .coverage-tile :global(img) {
+    aspect-ratio: 1.94;
+  }
+  .coverage-tile:is(
+      #renters,
+      #sr22,
+      #workers-comp,
+      #term-life,
+      #life,
+      #contractors,
+      #general-liability
+    )
+    :global(img) {
+    object-position: 50% 22%;
+  }
+  .coverage-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: clamp(20px, 2vw, 28px);
+    text-align: left;
+  }
+  .coverage-info h3 {
+    font-size: clamp(22px, 1.9vw, 27px);
+    line-height: 1.13;
+    letter-spacing: -0.035em;
+    color: var(--color-brand-navy);
+    margin: 0;
+  }
+  .coverage-info p {
+    margin: 13px 0 20px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #445769;
+  }
+  .coverage-links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    border-top: 1px solid #dce3e9;
+    padding-top: 12px;
+    justify-content: space-between;
+  }
+  .coverage-links a {
+    color: var(--color-brand-blue);
+    font-weight: 700;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .coverage-links a + a {
+    font-weight: 600;
+    color: var(--color-brand-navy);
+  }
+  .coverage-links a:hover {
+    color: #0d2033;
+    text-decoration-thickness: 2px;
+  }
+  @media (max-width: 1020px) {
+    .coverage-deck {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+  }
+  @media (max-width: 680px) {
+    .coverage-deck,
+    .coverage-deck.paired {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .paired .coverage-tile :global(img) {
+      aspect-ratio: 1.57;
+    }
+  }
+</style>

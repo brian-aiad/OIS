@@ -11,7 +11,7 @@ import FAQ from './FAQ.astro';
 import CTA from './CTA.astro';
 import CarrierMarkets from './CarrierMarkets.astro';
 import Photo from './Photo.astro';
-import LineMotif from './LineMotif.astro';
+import CoverageCards from './CoverageCards.astro';
 import PreparationChecklist from './PreparationChecklist.astro';
 interface Props {
   page: PageData;
@@ -32,14 +32,12 @@ const chapters = page.sections.filter(
   label={guide.label}
   title={guide.headline}
   text={guide.intro}
-  image={documents ? undefined : service.image}
+  image={service.image}
   alt={service.alt}
-  imageCaption="Coverage illustration"
+  imageCaption={service.name}
   variant="service-hero"
   callFirst={service.key === 'auto' || service.key === 'sr22'}
->
-  {documents && <CoverageDiagram slot="visual" type={service.key} />}
-</PageHero>
+/>
 <section class="section service-overview">
   <div class:list={['container', 'overview-grid', { 'overview-wide': documents }]}>
     <div class="overview-copy">
@@ -48,8 +46,9 @@ const chapters = page.sections.filter(
       <p>{guide.summary}</p>
       {service.key === 'auto' && (
         <p>
-          Have your current limits and deductibles handy. <a href="/locations">Visit our Downey office</a>
-          {' '}Monday through Friday, 10 a.m. to 5:30 p.m. Pacific. We can help in English, Spanish and Arabic.
+          Have your current limits and deductibles handy.{' '}
+          <a href="/locations">Visit our Downey office</a> Monday through Friday, 10 a.m. to 5:30
+          p.m. Pacific. We can help in English, Spanish and Arabic.
         </p>
       )}
       <nav class="guide-quick-paths" aria-label="Coverage next steps">
@@ -88,6 +87,31 @@ const chapters = page.sections.filter(
     ))}
   </div>
 </section>
+{(service.key === 'auto' || service.key === 'home' || service.key === 'commercial') && (
+  <section class="section guide-choices">
+    <div class="container">
+      <h2>
+        {service.key === 'auto'
+          ? 'Compare price and protection'
+          : service.key === 'home'
+            ? 'Do you own a condo or rent your home?'
+            : 'Insurance for the rest of your business'}
+      </h2>
+      <CoverageCards
+        ids={
+          service.key === 'auto'
+            ? ['auto-payments', 'auto-review']
+            : service.key === 'home'
+              ? ['condo', 'renters']
+              : ['contractors', 'general-liability']
+        }
+      />
+      <a class="text-link" style="margin-top:22px" href="/services">
+        Explore all insurance services <Icon />
+      </a>
+    </div>
+  </section>
+)}
 <section class="section service-editorial-guide">
   <div class="container guide-layout">
     <aside class="guide-nav">
@@ -228,11 +252,7 @@ const chapters = page.sections.filter(
         .slice(0, 3)
         .map((c) => (
           <a href={c.path}>
-            {c.key === 'sr22' || c.key === 'no-license' ? (
-              <LineMotif kind="document" />
-            ) : (
-              <Photo src={c.image} alt="" sizes="100px" />
-            )}
+            <Photo src={c.image} alt="" sizes="100px" />
             <div>
               <h3>{c.name}</h3>
               <span class="related-detail">

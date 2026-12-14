@@ -33,8 +33,8 @@ export const coverage = [
     short: 'For everyday driving.',
     description:
       'Compare liability, comprehensive, collision, and available discounts around the way you drive.',
-    image: 'auto-coverage-editorial-v4.png',
-    alt: 'Conceptual illustration of a silver crossover viewed from behind on a California residential street',
+    image: 'ois-auto-coverage.webp',
+    alt: 'Navy crossover traveling along a palm-lined residential street',
   },
   {
     key: 'home',
@@ -42,8 +42,8 @@ export const coverage = [
     path: '/home-insurance-downey-ca',
     short: 'For the place you live.',
     description: 'Review coverage for your home or rental, belongings, and personal liability.',
-    image: 'home-coverage-editorial-v3.png',
-    alt: 'Conceptual illustration of a California bungalow',
+    image: 'ois-home-coverage.webp',
+    alt: 'Single-story stucco home with a front lawn and palm trees',
   },
   {
     key: 'commercial',
@@ -52,8 +52,8 @@ export const coverage = [
     short: 'For vehicles used for work.',
     description:
       'Coverage for work trucks, vans, and business vehicles, based on how you use them.',
-    image: 'commercial-coverage-editorial-v3.png',
-    alt: 'Conceptual illustration of a work van and pickup outside a workshop',
+    image: 'ois-commercial-coverage.webp',
+    alt: 'A business owner loading a white work van outside a warehouse',
   },
   {
     key: 'sr22',
@@ -61,8 +61,8 @@ export const coverage = [
     path: '/sr22-insurance-downey',
     short: 'A clearer next step.',
     description: 'Understand the policy, the insurer’s filing, and your DMV requirements.',
-    image: 'coverage-documents-illustration.png',
-    alt: 'Editorial illustration of a policy folder and car keys on a desk',
+    image: 'ois-sr22-coverage.webp',
+    alt: 'Driver reading a notice during a phone call',
   },
   {
     key: 'no-license',
@@ -71,8 +71,8 @@ export const coverage = [
     short: 'Let’s understand your situation.',
     description:
       'Carrier-specific options for foreign-license holders and non-driving vehicle owners.',
-    image: 'coverage-documents-illustration.png',
-    alt: 'Editorial illustration of documents prepared for a coverage review',
+    image: 'ois-no-license-coverage.webp',
+    alt: 'Vehicle keys on a folder with a car parked outside',
   },
 ];
 export const additional = [
