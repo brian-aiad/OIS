@@ -7,8 +7,10 @@ const pageLocation = origin + Astro.url.pathname;
   window.dataLayer = window.dataLayer || [];
   window.gtag =
     window.gtag ||
-    function (...args) {
-      window.dataLayer.push(args);
+    function () {
+      // Preserve the Google tag command format for config and conversion events.
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer.push(arguments);
     };
   let referrer = '';
   try {
@@ -23,12 +25,19 @@ const pageLocation = origin + Astro.url.pathname;
   // Accept only known public campaign identities, never arbitrary URL values.
   const params = new URLSearchParams(location.search);
   const source = params.get('utm_source');
-  const campaign =
-    source === 'bing' && params.get('utm_campaign') === 'bing_places'
-      ? { campaign_source: 'bing', campaign_medium: 'organic', campaign_name: 'bing_places' }
-      : source === 'linkedin'
-        ? { campaign_source: 'linkedin', campaign_medium: 'social', campaign_name: 'linkedin_page' }
-        : {};
+  const campaignName = params.get('utm_campaign');
+  let campaign = {};
+  if (source === 'bing' && campaignName === 'bing_places') {
+    campaign = { campaign_source: 'bing', campaign_medium: 'organic', campaign_name: 'bing_places' };
+  } else if (source === 'linkedin') {
+    campaign = {
+      campaign_source: 'linkedin',
+      campaign_medium: 'social',
+      campaign_name: campaignName === 'downey_office' ? 'downey_office' : 'linkedin_page',
+    };
+  } else if (source === 'google' && campaignName === 'ois_coverage') {
+    campaign = { campaign_source: 'google', campaign_medium: 'organic', campaign_name: 'ois_coverage' };
+  }
   gtag('config', 'G-ZDREMBRV97', {
     ...campaign,
     page_location: pageLocation,

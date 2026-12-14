@@ -1,0 +1,45 @@
+// Exercise the exact inline tag with a local stub. No network requests or customer data.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+const source = readFileSync(new URL('../src/components/Analytics.astro', import.meta.url), 'utf8');
+const inline = source.match(/<script[^>]*>([\s\S]*?)<\/script>/)?.[1];
+assert.ok(inline);
+const cases = [
+  ['?utm_source=linkedin&utm_medium=organic_social&utm_campaign=downey_office&utm_content=renewal_check', 'downey_office'],
+  ['?utm_source=linkedin&utm_campaign=untrusted', 'linkedin_page'],
+  ['?utm_source=google&utm_campaign=ois_coverage', 'ois_coverage'],
+  ['?utm_source=bing&utm_campaign=bing_places', 'bing_places'],
+  ['?utm_source=untrusted&utm_campaign=untrusted', undefined],
+  ['', undefined],
+];
+for (const [query, campaign] of cases) {
+  const loaded = [];
+  const pageLocation = 'https://originalinsurance.net/locations';
+  const scope = {
+    URL, URLSearchParams, pageLocation,
+    location: { hostname: 'originalinsurance.net', search: query + (query ? '&' : '?') + 'secret=untrusted' },
+    document: {
+      referrer: 'https://example.org/untrusted?secret=untrusted',
+      readyState: 'complete',
+      createElement: () => ({}),
+      head: { appendChild: (el) => loaded.push(el.src) },
+    },
+  };
+  scope.window = scope;
+  runInNewContext(inline, scope);
+  for (const event of ['phone_click', 'directions_click']) scope.gtag('event', event, { source_page: '/locations' });
+  const queue = scope.dataLayer;
+  assert.equal(loaded.length, 1);
+  assert.deepEqual(Array.from(queue, x => x[0]), ['set', 'js', 'config', 'event', 'event']);
+  assert.ok(queue.every(x => Object.prototype.toString.call(x) === '[object Arguments]'));
+  const config = queue[2][2];
+  assert.equal(config.campaign_name, campaign);
+  assert.equal(config.page_location, pageLocation);
+  assert.equal(config.page_referrer, 'https://example.org');
+  assert.equal(config.allow_google_signals, false);
+  assert.equal(config.allow_ad_personalization_signals, false);
+  assert.ok(!JSON.stringify(queue).includes('untrusted'));
+}
+console.log('Six campaign and privacy cases passed for phone and directions events.');
