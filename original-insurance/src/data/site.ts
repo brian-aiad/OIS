@@ -3,6 +3,7 @@ export const quoteUrl = '/quote';
 export const contact = {
   phone: '(310) 538-8666',
   phoneHref: 'tel:+13105388666',
+  yelpProfile: 'https://www.yelp.com/biz/original-insurance-services-downey-2',
   googleProfile:
     'https://www.google.com/maps/place/Original+Insurance+Services/data=!4m2!3m1!1s0x0:0x9813f5f469ddd619',
   email: 'contact@originalinsurance.net',

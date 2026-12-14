@@ -138,6 +138,7 @@ const companyLinks = [
               {[
                 ...companyLinks,
                 { href: contact.googleProfile, label: 'Google reviews ↗' },
+                { href: contact.yelpProfile, label: 'Yelp ↗' },
                 {
                   href: 'https://www.linkedin.com/company/original-insurance-services/',
                   label: 'LinkedIn ↗',
@@ -168,6 +169,9 @@ const companyLinks = [
         <nav class="footer-social" aria-label="Reviews and social media">
           <a href={contact.googleProfile} target="_blank" rel="noreferrer">
             Google reviews ↗
+          </a>
+          <a href={contact.yelpProfile} target="_blank" rel="noreferrer">
+            Yelp ↗
           </a>
           <a
             href="https://www.linkedin.com/company/original-insurance-services/"

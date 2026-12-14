@@ -181,9 +181,11 @@ for (const { path: htmlPath, route } of files) {
         agencyBlock?.hasMap?.endsWith('!1s0x0:0x9813f5f469ddd619') &&
           Array.isArray(profiles) &&
           profiles.includes(agencyBlock.hasMap) &&
+          profiles.includes('https://www.yelp.com/biz/original-insurance-services-downey-2') &&
+          !profiles.some((url) => url.includes('original-insurance-services-gardena')) &&
           profiles.includes('https://www.linkedin.com/company/original-insurance-services/') &&
           !profiles.some((url) => /g\.page\/original-insurance|facebook\.com\/157258154314691/.test(url)),
-        'InsuranceAgency must link to the verified Downey map and company profiles',
+        'InsuranceAgency must link to the verified Downey map, Yelp and LinkedIn profiles',
       );
       if (agencyBlock && agencyBlock.url && agencyBlock.url !== HOMEPAGE_URL) {
         check(
