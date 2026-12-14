@@ -1,5 +1,5 @@
 ---
-import { additional, contact } from '../data/site';
+import { contact } from '../data/site';
 import CoverageCards from './CoverageCards.astro';
 import CTA from './CTA.astro';
 import Icon from './Icon.astro';
@@ -8,13 +8,13 @@ const groups = [
     id: 'personal',
     label: 'Auto',
     title: 'Auto insurance',
-    items: ['auto', 'auto-payments', 'auto-review'],
+    items: ['auto', 'auto-payments', 'auto-review', 'lapse'],
   },
   {
     id: 'housing',
     label: 'Home & renters',
     title: 'Home, condo & renters insurance',
-    items: ['home', 'condo', 'renters', 'flood', 'umbrella'],
+    items: ['home', 'condo', 'renters', 'property', 'flood', 'umbrella'],
   },
   {
     id: 'work',
@@ -28,6 +28,9 @@ const groups = [
       'business-package',
       'contractors',
       'certificates',
+      'commercial-insurance',
+      'business-quotes',
+      'business-renewal',
     ],
   },
   {
@@ -40,13 +43,19 @@ const groups = [
     id: 'recreational',
     label: 'Motorcycle, RV & boat',
     title: 'Motorcycle, RV & boat insurance',
-    items: ['motorcycle', 'rv', 'boat'],
+    items: ['motorcycle', 'riding-gear', 'rv', 'boat'],
   },
   {
     id: 'drivers',
     label: 'SR-22 & licensing',
     title: 'SR-22 filings and license questions',
     items: ['sr22', 'foreign-license', 'no-license'],
+  },
+  {
+    id: 'policy-help',
+    label: 'Policy help',
+    title: 'Help with your current policy',
+    items: ['policy-review', 'proof', 'paperwork'],
   },
 ] as const;
 ---
@@ -106,17 +115,7 @@ const groups = [
       <a href="#directory">All services ↑</a>
     </div>
     <p>Call before your visit to confirm availability, fees and what to bring.</p>
-    <div class="additional-services">
-      {additional.slice(4).map((s) => (
-        <article id={s.id}>
-          <div>
-            <h3>{s.name}</h3>
-            <p>{s.text}</p>
-            <a href={contact.phoneHref}>Call about {s.name.toLowerCase()} ↗</a>
-          </div>
-        </article>
-      ))}
-    </div>
+    <CoverageCards ids={['notary', 'translation', 'registration']} />
     <p class="policy-note">
       Availability and coverage depend on the insurer and policy terms. A quote request does not
       start coverage. Photos illustrate examples of each service.

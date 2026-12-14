@@ -249,4 +249,124 @@ export const catalog = [
     intent: 'call',
     route: '/business-insurance-downey',
   },
+  {
+    id: 'property',
+    title: 'Property Insurance',
+    image: 'ois-property-coverage.webp',
+    alt: 'A woman carrying a box into a new home',
+    description:
+      'Moving to a new property or changing how you use it? Tell us who lives there and what you own. Our brokers can review the building, personal property and liability questions that apply to your situation.',
+    intent: 'home',
+    route: '/home-insurance-downey-ca',
+  },
+  {
+    id: 'commercial-insurance',
+    title: 'Commercial Insurance',
+    image: 'ois-commercial-insurance-coverage.webp',
+    alt: 'Food truck operator at the service window',
+    description:
+      'A food truck is a kitchen, a workplace and a vehicle. Walk us through a typical day in your business. We can review which equipment, premises, liability and vehicle exposures to discuss with insurers.',
+    intent: 'other',
+    route: '/business-insurance-downey',
+  },
+  {
+    id: 'business-quotes',
+    title: 'Business Insurance Quotes',
+    image: 'ois-business-quotes-coverage.webp',
+    alt: 'Local caterer preparing a tray for a delivery',
+    description:
+      'Getting a first business quote? Have your services, annual sales estimate, staffing and locations ready. We can help compare limits, deductibles and exclusions across available options.',
+    intent: 'other',
+    route: '/business-insurance-downey',
+  },
+  {
+    id: 'business-renewal',
+    title: 'Commercial Insurance Renewals',
+    image: 'ois-business-renewal-coverage.webp',
+    alt: 'Business owner reviewing changes on a laptop',
+    description:
+      'Did you hire staff, move into a larger space or buy equipment? Bring your renewal and a list of changes. We’ll review how this year’s operations compare with the details on your policy.',
+    intent: 'other',
+    route: '/business-insurance-downey',
+  },
+  {
+    id: 'policy-review',
+    title: 'Insurance Policy Reviews',
+    image: 'ois-policy-review-coverage.webp',
+    alt: 'Two people reviewing their policy together',
+    description:
+      'Bring the declarations page from your latest policy. We can check names, addresses, insured items, limits and deductibles with you and flag questions to discuss before renewal.',
+    intent: 'call',
+    route: '/contact',
+  },
+  {
+    id: 'riding-gear',
+    title: 'Motorcycle Accessories Coverage Review',
+    image: 'ois-riding-gear-coverage.webp',
+    alt: 'Detail of a motorcycle parked in Southern California',
+    description:
+      'Added luggage, upgraded equipment or customized your bike? Gather receipts and a parts list. We can explain how to check for accessory limits and discuss available options with the insurer.',
+    intent: 'motorcycle',
+    route: '/services#motorcycle',
+  },
+  {
+    id: 'proof',
+    title: 'Proof of Insurance and Start Dates',
+    image: 'ois-proof-coverage.webp',
+    alt: 'Customer checking the time while carrying a folder',
+    description:
+      'Need proof for a lender, dealer or property manager? Tell us who needs the document and by when. We can check what the insurer has issued and review the effective date shown.',
+    intent: 'call',
+    route: '/contact',
+  },
+  {
+    id: 'lapse',
+    title: 'Auto Insurance After a Lapse',
+    image: 'ois-lapse-coverage.webp',
+    alt: 'Driver calling from her parked car',
+    description:
+      'If your auto policy ended, bring the previous coverage dates and any notice. We’ll check which insurers may consider your situation. Confirm an effective date before you drive.',
+    intent: 'auto',
+    route: '/auto-insurance-downey-ca',
+  },
+  {
+    id: 'paperwork',
+    title: 'Insurance Paperwork Assistance',
+    image: 'ois-paperwork-coverage.webp',
+    alt: 'A family looking over insurance paperwork',
+    description:
+      'A notice can be hard to interpret. Have the letter and its due date ready when you call. Our team can help you identify what is being requested and which details to confirm with the insurer.',
+    intent: 'call',
+    route: '/contact',
+  },
+  {
+    id: 'notary',
+    title: 'Notary Public Services',
+    image: 'ois-notary-coverage.webp',
+    alt: 'Documents and a pen on an office desk',
+    description:
+      'Call the Downey office before your visit to confirm notary availability, fees and identification requirements. Tell us the document type and how many people need to sign.',
+    intent: 'call',
+    route: '/services#notary',
+  },
+  {
+    id: 'translation',
+    title: 'Document Translation',
+    image: 'ois-translation-coverage.webp',
+    alt: 'Two women discussing a document',
+    description:
+      'Which organization will receive your document? Check its language and certification requirements first. Ask our Downey team about translation options in English, Spanish and Arabic.',
+    intent: 'call',
+    route: '/services#translation',
+  },
+  {
+    id: 'registration',
+    title: 'Vehicle Registration Assistance',
+    image: 'ois-registration-coverage.webp',
+    alt: 'Gray sedan parked along a Southern California street',
+    description:
+      'Renewal, title transfer or plate request? Contact our Downey office to confirm the assistance currently available, documents to bring, fees and where your request can be completed.',
+    intent: 'call',
+    route: '/services#registration',
+  },
 ] as const;

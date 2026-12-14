@@ -13,7 +13,7 @@ const items = ids.map((key) => catalog.find((row) => row.id === key)!);
 
 <div class:list={['coverage-deck', { paired: items.length === 2 || items.length === 4 }]}>
   {items.map((item) => {
-    const guide = showGuides && !item.route.startsWith('/services#');
+    const guide = showGuides && !item.route.startsWith('/services#') && item.route !== '/contact';
     const call = item.intent === 'call';
     return (
       <article id={item.id} class="coverage-tile">
@@ -29,7 +29,7 @@ const items = ids.map((key) => catalog.find((row) => row.id === key)!);
           <div class="coverage-links">
             {call ? (
               <a href={contact.phoneHref}>
-                <Icon name="phone" size={16} /> Call about a certificate
+                <Icon name="phone" size={16} /> Call the office
               </a>
             ) : (
               <a
