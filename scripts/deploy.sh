@@ -65,14 +65,22 @@ fi
 # ── Step 2: npm build (Astro type checking + static HTML + optimized images) ─────────────
 log "Building Astro static pages and optimized assets..."
 if $DRY_RUN; then
-  dryrun "cd $APP_DIR && npm run build"
+  dryrun "Build for $TARGET and verify production contact delivery settings before publishing"
 else
+  if $PREVIEW; then
+    cd "$APP_DIR"
+    npm run build || fail "Preview build failed"
+  else
+    # This snapshot replaces the Vercel build's HTML, so it needs the production form key.
+    cd "$REPO_ROOT"
+    vercel env run --environment production -- npm --prefix original-insurance run build:production \
+      || fail "Production build or contact configuration check failed"
+  fi
   cd "$APP_DIR"
-  npm run build || fail "npm run build failed"
   mkdir -p "$REPO_ROOT/output/release-readiness"
   PRERENDER_SNAPSHOT="$(mktemp -d "$REPO_ROOT/output/release-readiness/prerender.XXXXXX")"
   cp -R "$APP_DIR/dist/." "$PRERENDER_SNAPSHOT/"
-  ok "Build complete — 25 pages prerendered in dist/"
+  ok "Build complete — prerendered pages saved in dist/"
 fi
 
 # ── Step 3: Schema validation ────────────────────────────────────────────────

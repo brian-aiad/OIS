@@ -68,7 +68,8 @@ bash scripts/deploy.sh
 
 ### Contact form
 
-- Verify `VITE_WEB3FORMS_KEY` exists in the deployment environment.
+- Verify the OIS Vercel production config contains `PUBLIC_WEB3FORMS_KEY`. This public form identifier belongs to the agency mailbox. The deployment script builds and checks the static contact form with the production config before uploading. The older `VITE_WEB3FORMS_KEY` is a local fallback.
+- Verify both the provider's acceptance and the matching message in the OIS inbox when a live delivery test is authorized. Use a unique synthetic marker. The automated site suite mocks delivery.
 - Confirm `https://api.web3forms.com/submit` is permitted by Content Security Policy.
 - Submit only synthetic test data.
 - Confirm success and failure states are readable and keyboard accessible.

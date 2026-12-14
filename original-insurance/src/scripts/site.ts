@@ -178,45 +178,57 @@ setupMotion();
 reducedMotion.addEventListener('change', setupMotion);
 
 const form = document.querySelector<HTMLFormElement>('#contact-form');
+form
+  ?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('#name, #message')
+  .forEach((field) => {
+    field.addEventListener('input', () => field.setCustomValidity(''));
+  });
 form?.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (!form.reportValidity()) return;
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const label = button.querySelector('span')!;
   const status = document.querySelector<HTMLElement>('#form-status')!;
   if (button.disabled) return;
+  for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+    '#name, #message',
+  )) {
+    field.setCustomValidity(field.value.trim() ? '' : 'Please enter more than spaces.');
+  }
+  if (!form.reportValidity()) return;
   const data = new FormData(form);
   if (data.get('botcheck')) return;
   button.disabled = true;
-  button.textContent = 'Sending your message…';
+  label.textContent = 'Sending…';
   form.setAttribute('aria-busy', 'true');
   status.textContent = '';
   status.removeAttribute('data-state');
   try {
     if (!data.get('access_key')) throw new Error('missing configuration');
-    const response = await fetch('https://api.web3forms.com/submit', {
+    const response = await fetch(form.action, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(Object.fromEntries(data)),
       signal: AbortSignal.timeout(20000),
     });
     const result = await response.json();
-    if (!response.ok || !result.success) throw new Error('submission failed');
-    trackAction('contact_message_sent');
-    trackAction('contact_submit');
-    status.dataset.state = 'success';
-    status.textContent =
-      'Thank you. Your message has been received. Our team will follow up during office hours.';
-    form.reset();
+    if (!response.ok || result.success !== true) throw new Error('submission failed');
   } catch {
     status.dataset.state = 'error';
     status.textContent =
-      'Your message could not be confirmed. Your details are still here—please try again, or call (310) 538-8666.';
+      'We couldn’t confirm your message was sent. Your details are still here. Try again, email us below or call (310) 538-8666.';
+    status.focus();
+    return;
   } finally {
     button.disabled = false;
-    button.textContent = 'Send message';
+    label.textContent = 'Send message';
     form.removeAttribute('aria-busy');
-    status.focus();
   }
+  form.reset();
+  status.dataset.state = 'success';
+  status.textContent = 'Message sent. Our team will follow up during office hours.';
+  status.focus();
+  trackAction('contact_message_sent');
+  trackAction('contact_submit');
 });
 
 document

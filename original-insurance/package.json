@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "build:production": "npm run build && node scripts/check-contact-delivery.mjs",
     "lint": "eslint src",
     "preview": "astro preview",
     "validate:schema": "node scripts/validate-schema.mjs",

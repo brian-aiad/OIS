@@ -4,6 +4,7 @@ import art from '../assets/southern-california-auto-home-business-v3.png';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
+import TeamLink from '../components/TeamLink.astro';
 import Reviews from '../components/Reviews.astro';
 import AreaLinks from '../components/AreaLinks.astro';
 import CTA from '../components/CTA.astro';
@@ -42,12 +43,12 @@ const quoteUrl = quoteHref(Astro.url.pathname);
             Get a quote <Icon />
           </a>
         </div>
-        <p class="hero-footnote">
-          Downey office ·{' '}
+        <div class="hero-footnote">
+          <TeamLink />
           <a href="/es" lang="es" data-spanish>
             ¿Prefiere español?
           </a>
-        </p>
+        </div>
       </div>
       <figure class="home-hero-art">
         <Picture
@@ -166,9 +167,14 @@ const quoteUrl = quoteHref(Astro.url.pathname);
           in Downey. We can help in English, Spanish, and Arabic.
         </p>
         <p>Already have a policy? Contact us about documents, renewals, or coverage questions.</p>
-        <a href="/contact" class="text-link">
-          Contact us about a policy <Icon />
-        </a>
+        <div class="office-links">
+          <a href="/contact#contact-form" class="text-link">
+            Send a message <Icon />
+          </a>
+          <a href="/team" class="text-link">
+            Meet our team <Icon />
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -222,3 +228,26 @@ const quoteUrl = quoteHref(Astro.url.pathname);
   </section>
   <CTA />
 </Base>
+
+<style>
+  .hero-footnote,
+  .office-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 24px;
+  }
+  .hero-footnote [data-spanish] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 760px) {
+    .hero-footnote,
+    .office-links {
+      column-gap: 14px;
+    }
+  }
+</style>

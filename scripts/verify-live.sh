@@ -191,6 +191,14 @@ if [[ "$security_txt" == *'Contact: mailto:contact@originalinsurance.net'* && "$
 if [[ "$root_security_code" == "308" && "$root_security_location" == "/.well-known/security.txt" ]]; then ok "/security.txt redirects to RFC location"; else fail "/security.txt did not permanently redirect to RFC location"; fi
 
 echo ""
+echo "Contact form:"
+contact_html=$(curl -fsS "$PROD/contact" || true)
+if grep -Eq '<input [^>]*name="access_key"[^>]*value="[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}"' <<< "$contact_html"; then
+  ok "Contact form routing key present"
+else
+  fail "Contact form routing key missing or malformed"
+fi
+
 echo "Schema audit:"
 home_html="$(curl -sS "$PROD/")"
 about_ia=$(curl -sS "$PROD/about" | grep -c "InsuranceAgency" || true)

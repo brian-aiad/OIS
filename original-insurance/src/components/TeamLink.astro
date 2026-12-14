@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import aiman from '../assets/team/aiman.webp';
+import yolanda from '../assets/team/yolanda.webp';
+import gabriel from '../assets/team/gabriel-moreno.webp';
+import Icon from './Icon.astro';
+---
+
+<a class="team-link" href="/team">
+  <span aria-hidden="true">
+    {[aiman, yolanda, gabriel].map((photo) => (
+      <Image src={photo} alt="" width={80} height={80} loading="eager" />
+    ))}
+  </span>
+  Meet our team <Icon size={17} />
+</a>
+
+<style>
+  .team-link,
+  span {
+    display: inline-flex;
+    align-items: center;
+  }
+  .team-link {
+    min-height: 44px;
+    color: var(--color-brand-blue);
+    font-size: 15px;
+    font-weight: 600;
+    gap: 10px;
+  }
+  .team-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .team-link img {
+    width: 40px;
+    border: 2px solid var(--sand);
+    border-radius: 50%;
+  }
+  .team-link img + img {
+    margin-left: -12px;
+  }
+  @media (max-width: 760px) {
+    .team-link {
+      font-size: 13px;
+      gap: 6px;
+    }
+    .team-link img {
+      width: 34px;
+    }
+  }
+</style>

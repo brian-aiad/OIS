@@ -26,10 +26,6 @@
     transform: scaleX(1);
   }
 }
-.hero-footnote a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 @media (prefers-reduced-motion: reduce) {
   .home-hero-art::after {
     animation: none;

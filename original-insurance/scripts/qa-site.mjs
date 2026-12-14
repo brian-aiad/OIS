@@ -100,11 +100,15 @@ try {
     assert.equal(meta.main, 1);
     assert.equal(meta.noindex, false);
     assert.deepEqual(meta.canonical, ['https://originalinsurance.net' + item.path]);
+    if (item.path === '/' || item.path === '/contact') {
+      assert.equal(await page.locator('main .team-link[href="/team"] img').count(), 3);
+    }
     if (item.path === '/team') {
       assert.equal(
-        await page.locator('.team-hero .text-link').getAttribute('href'),
+        await page.locator('.team-hero a[href^="tel:"]').getAttribute('href'),
         'tel:+13105388666',
       );
+      assert.equal(await page.locator('.team-hero a[href="/contact#contact-form"]').count(), 1);
       const profiles = page.locator('main .team-owner, main .members li');
       assert.equal(await profiles.count(), 28);
       const names = await profiles.locator('h2, h3').allTextContents();
@@ -320,11 +324,18 @@ try {
   await page.locator('#message').fill('Mocked browser test, never sent.');
   // This static checkout need not contain production contact credentials. The request is mocked below.
   await page.locator('[name="access_key"]').evaluate((input) => {
-    input.value = 'qa-mocked-contact-key';
+    if (!input.value) {
+      input.value = 'qa-mocked-contact-key';
+      input.form.querySelector('[type="submit"]').disabled = false;
+    }
   });
   let requestCount = 0;
   await page.route('https://api.web3forms.com/submit', async (route) => {
     requestCount++;
+    const payload = route.request().postDataJSON();
+    assert.equal(payload.email, 'qa@example.com');
+    assert.equal(payload.topic, 'General question');
+    assert.equal(payload.message, 'Mocked browser test, never sent.');
     await route.fulfill({
       status: 500,
       contentType: 'application/json',
@@ -334,6 +345,11 @@ try {
   await page.locator('button[type="submit"]').click();
   await page.locator('#form-status[data-state="error"]').waitFor();
   assert.equal(await page.locator('#message').inputValue(), 'Mocked browser test, never sent.');
+  assert.equal(await page.locator('#email').inputValue(), 'qa@example.com');
+  assert.equal(
+    await page.locator('.contact-email-option a').getAttribute('href'),
+    'mailto:contact@originalinsurance.net',
+  );
   await page.unroute('https://api.web3forms.com/submit');
   await page.route('https://api.web3forms.com/submit', async (route) => {
     requestCount++;
@@ -343,7 +359,10 @@ try {
       body: JSON.stringify({ success: true }),
     });
   });
-  await page.locator('button[type="submit"]').click();
+  await page.locator('#contact-form').evaluate((form) => {
+    form.requestSubmit();
+    form.requestSubmit();
+  });
   await page.locator('#form-status[data-state="success"]').waitFor();
   assert.equal(await page.locator('#name').inputValue(), '');
   assert.equal(requestCount, 2);

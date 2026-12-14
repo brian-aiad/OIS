@@ -1,3 +1,16 @@
+.contact-team-link {
+  margin-top: 16px;
+}
+.contact-email-option {
+  margin-top: 18px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.contact-email-option a {
+  color: var(--color-brand-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .contact-workspace {
   padding-top: 0;
 }

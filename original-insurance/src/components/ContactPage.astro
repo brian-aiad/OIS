@@ -1,12 +1,17 @@
 ---
 import PageHero from './PageHero.astro';
 import Photo from './Photo.astro';
+import TeamLink from './TeamLink.astro';
 import LineMotif from './LineMotif.astro';
 import Icon from './Icon.astro';
 import { contact } from '../data/site';
 import { quoteHref } from '../intake/context';
 const quoteUrl = quoteHref(Astro.url.pathname);
-const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || import.meta.env.VITE_WEB3FORMS_KEY || '';
+const key = (
+  import.meta.env.PUBLIC_WEB3FORMS_KEY ||
+  import.meta.env.VITE_WEB3FORMS_KEY ||
+  ''
+).trim();
 ---
 
 <PageHero
@@ -20,11 +25,14 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || import.meta.env.VITE_WEB3FOR
       Call our team <Icon name="phone" />
     </a>
     <a href="#contact-form" class="text-link">
-      Ask a question <Icon />
+      Send a message <Icon />
     </a>
     <a href={quoteUrl} data-quote class="text-link">
       Looking for a quote? <Icon />
     </a>
+  </div>
+  <div class="contact-team-link">
+    <TeamLink />
   </div>
 </PageHero>
 <section class="section contact-workspace" aria-label="Contact options and message form">
@@ -87,19 +95,17 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || import.meta.env.VITE_WEB3FOR
     <div class="form-panel">
       <div class="contact-form-heading">
         <p class="eyebrow">Questions & policy support</p>
-        <h2>How can we help?</h2>
-        <p>Tell us a little about what you need. Our team will follow up during office hours.</p>
+        <h2 id="message-heading">Send a message</h2>
+        <p>Your message goes to our office by email. We’ll reply during office hours.</p>
       </div>
       <div class="policy-support">
-        <strong>Already a customer?</strong>
-        <p>
-          Use this form for policy questions, documents, billing, or help finding the right claims
-          contact. Requests do not change coverage until confirmed by the agency or insurer.
-        </p>
+        <strong>Policy changes</strong>
+        <p>Changes take effect only after the agency or insurer confirms them.</p>
       </div>
       <p class="contact-required-note">Required fields are marked with an asterisk (*).</p>
       <form
         id="contact-form"
+        aria-labelledby="message-heading"
         class="contact-form"
         action="https://api.web3forms.com/submit"
         method="POST"
@@ -170,14 +176,20 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || import.meta.env.VITE_WEB3FOR
           Please don’t include Social Security numbers, payment details, or driver’s-license images.
           Read our <a href="/privacy">privacy notice</a>.
         </p>
-        <button type="submit" class="button button-ink">
-          Send message <Icon />
+        <button type="submit" class="button button-ink" disabled={!key}>
+          <span>Send message</span> <Icon />
         </button>
+        {!key && (
+          <p class="form-note">Online messaging is unavailable. Please use the email below.</p>
+        )}
         <p id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
         <noscript>
           <p class="form-note">Submitting opens our form provider’s confirmation page.</p>
         </noscript>
       </form>
+      <p class="contact-email-option">
+        Prefer to email us directly? <a href={contact.emailHref}>{contact.email}</a>
+      </p>
     </div>
   </div>
 </section>
