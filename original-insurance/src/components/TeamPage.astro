@@ -47,6 +47,11 @@ const quoteUrl = quoteHref(Astro.url.pathname);
             Get a quote <Icon size={16} />
           </a>
         )}
+        {id === 'business' && (
+          <a href="/business-insurance-downey" class="text-link">
+            Business coverage <Icon size={16} />
+          </a>
+        )}
         {id === 'service' && (
           <a href="/contact#contact-form" class="text-link">
             Ask about your policy <Icon size={16} />
@@ -119,8 +124,8 @@ const quoteUrl = quoteHref(Astro.url.pathname);
   }
   .directory section {
     display: grid;
-    grid-template-columns: 29% 1fr;
-    gap: 6%;
+    grid-template-columns: 26% minmax(0, 1fr);
+    gap: 5%;
     align-items: center;
     padding-block: clamp(32px, 4vw, 54px);
   }
@@ -131,15 +136,17 @@ const quoteUrl = quoteHref(Astro.url.pathname);
     margin-top: 10px;
   }
   .members {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    justify-content: center;
+    --gap: clamp(16px, 1.9vw, 32px);
     list-style: none;
     padding: 0;
     margin: 0;
-    gap: clamp(16px, 2.5vw, 42px);
+    gap: var(--gap);
     text-align: center;
   }
   .members li {
+    width: calc((100% - var(--gap) * 3) / 4);
     margin: 0;
   }
   .members img {
@@ -147,11 +154,11 @@ const quoteUrl = quoteHref(Astro.url.pathname);
     margin: 0 auto 14px;
   }
   h3 {
-    font-size: clamp(18px, 1.55vw, 22px);
+    font-size: clamp(17px, 1.4vw, 21px);
   }
   .role {
     margin-top: 4px;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.4;
     color: var(--color-brand-blue);
     text-wrap: balance;
@@ -184,6 +191,19 @@ const quoteUrl = quoteHref(Astro.url.pathname);
       width: min(100%, 174px);
     }
   }
+  @media (min-width: 631px) and (max-width: 760px) {
+    .members {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 26px;
+    }
+    .members li {
+      width: 100%;
+    }
+    #operations .members {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
   @media (max-width: 630px) {
     :global(.page-hero.team-hero .page-hero-copy h1) {
       margin-bottom: 12px;
@@ -201,11 +221,12 @@ const quoteUrl = quoteHref(Astro.url.pathname);
       margin-top: 8px;
     }
     .members {
-      grid-template-columns: 1fr;
+      flex-direction: column;
       text-align: left;
       gap: 20px;
     }
     .members li {
+      width: 100%;
       display: flex;
       align-items: center;
       gap: 18px;

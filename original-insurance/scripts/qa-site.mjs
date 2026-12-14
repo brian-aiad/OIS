@@ -110,13 +110,13 @@ try {
       );
       assert.equal(await page.locator('.team-hero a[href="/contact#contact-form"]').count(), 1);
       const profiles = page.locator('main .team-owner, main .members li');
-      assert.equal(await profiles.count(), 10);
+      assert.equal(await profiles.count(), 16);
       const names = await profiles.locator('h2, h3').allTextContents();
-      assert.equal(new Set(names).size, 10, 'Each team member appears once');
+      assert.equal(new Set(names).size, 16, 'Each team member appears once');
       assert.equal(
         new Set(await profiles.locator('img').evaluateAll((imgs) => imgs.map((img) => img.src)))
           .size,
-        10,
+        16,
       );
       assert.equal(await profiles.filter({ hasText: 'Head of Marketing' }).count(), 1);
       for (const [section, name, role] of [
@@ -134,7 +134,7 @@ try {
           .locator('#sales .role')
           .filter({ hasText: /^Sales Representative$/ })
           .count(),
-        3,
+        4,
       );
       assert.equal(
         await page
@@ -143,6 +143,20 @@ try {
           .count(),
         2,
       );
+      assert.deepEqual(
+        await page
+          .locator('.directory section')
+          .evaluateAll((groups) =>
+            groups.map((group) => [group.id, group.querySelectorAll('li').length]),
+          ),
+        [
+          ['sales', 4],
+          ['business', 4],
+          ['service', 4],
+          ['operations', 3],
+        ],
+      );
+      assert.equal(await page.locator('#business a[href="/business-insurance-downey"]').count(), 1);
       assert.equal(await page.locator('#sales a[data-quote]').count(), 1);
       assert.equal(await page.locator('#service a[href="/contact#contact-form"]').count(), 1);
       assert.equal(await page.locator('#operations a[href="/about"]').count(), 1);
