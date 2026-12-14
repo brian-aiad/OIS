@@ -116,6 +116,14 @@ for (const { path: htmlPath, route } of files) {
   totalFiles++;
 
   const html = readFileSync(htmlPath, 'utf-8');
+  check(
+    routeKey,
+    !/\b(?:sms|smsto|mms):|(?:310\D{0,3})429\D?6777/i.test(html),
+    'Do not publish SMS links or the retired text number',
+  );
+  for (const [, number] of html.matchAll(/href=["']tel:([^"']+)["']/gi)) {
+    check(routeKey, number === '+13105388666', 'Use only the main Downey office phone');
+  }
   const blocks = extractJsonLd(html);
   const types = blocks.flatMap((b) => {
     if (b.__parseError) return ['__parseError'];
@@ -151,6 +159,32 @@ for (const { path: htmlPath, route } of files) {
     // For non-city pages, InsuranceAgency url must be homepage, not the page's own URL.
     if (hasInsuranceAgency) {
       const agencyBlock = blocks.find((b) => b['@type'] === 'InsuranceAgency');
+      check(
+        routeKey,
+        agencyBlock?.legalName === 'Original Group, Inc.' &&
+          agencyBlock.identifier?.value === '0E08517' &&
+          agencyBlock.address?.addressLocality === 'Downey' &&
+          agencyBlock.address?.postalCode === '90240',
+        'InsuranceAgency must identify the licensed Downey office',
+      );
+      check(
+        routeKey,
+        agencyBlock?.telephone === '+13105388666' &&
+          agencyBlock.contactPoint?.telephone === agencyBlock.telephone &&
+          !agencyBlock.email &&
+          !agencyBlock.contactPoint?.email,
+        'InsuranceAgency and its contact point must use the main office phone only',
+      );
+      const profiles = agencyBlock?.sameAs;
+      check(
+        routeKey,
+        agencyBlock?.hasMap?.endsWith('!1s0x0:0x9813f5f469ddd619') &&
+          Array.isArray(profiles) &&
+          profiles.includes(agencyBlock.hasMap) &&
+          profiles.includes('https://www.linkedin.com/company/original-insurance-services/') &&
+          !profiles.some((url) => /g\.page\/original-insurance|facebook\.com\/157258154314691/.test(url)),
+        'InsuranceAgency must link to the verified Downey map and company profiles',
+      );
       if (agencyBlock && agencyBlock.url && agencyBlock.url !== HOMEPAGE_URL) {
         check(
           routeKey,

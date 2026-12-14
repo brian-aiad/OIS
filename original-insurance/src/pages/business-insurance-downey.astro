@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PreparationChecklist from '../components/PreparationChecklist.astro';
+import Icon from '../components/Icon.astro';
+import { contact } from '../data/site';
+import { getPage } from '../data/content';
+const page = getPage('/business-insurance-downey');
+const options = [
+  {
+    id: 'general-liability',
+    title: 'General liability',
+    text: 'Describe your work, where you work, your customers and any subcontractors. Have estimated annual sales and the requested liability limits ready. We can check available options for the actual operation.',
+  },
+  {
+    id: 'business-package',
+    title: 'Business owner’s policy',
+    text: 'Tell us whether you rent or own your premises and what equipment, stock or other property you want to protect. Ask which property and liability coverages are included, and which exclusions or separate policies need attention.',
+  },
+  {
+    id: 'workers-comp',
+    title: 'Workers’ compensation',
+    text: 'Have your business activities, employee duties, estimated payroll and work locations ready. If you already have coverage, have the policy and available loss information ready for the broker. Do not send employee medical information through this form.',
+  },
+];
+---
+
+<Base
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  label="Business insurance"
+  editorial
+>
+  <PageHero
+    label="Business insurance"
+    title="Small business insurance in Downey, CA"
+    text="Opening a shop, signing a lease or bidding on a job? Original Insurance Services is an independent brokerage. We help business owners compare general liability, commercial property and workers’ compensation options."
+    callFirst
+    quoteText="Start a quote"
+    image="commercial-coverage-editorial-v3.png"
+    alt="Conceptual illustration of a work van and pickup outside a workshop"
+    imageCaption="Business coverage illustration"
+    variant="service-hero"
+  />
+  <section class="section service-overview">
+    <div class="container">
+      <p class="eyebrow">Contracts and leases</p>
+      <h2>What does your landlord or customer require?</h2>
+      <p>
+        Start with the insurance section of the lease or contract. A bakery opening a storefront
+        might need to discuss its ovens, inventory and customer traffic. A contractor bidding on
+        a job may need to review the requested liability limits, subcontractors and work vehicles.
+        Tell us who needs proof of insurance and when it is due.
+      </p>
+      <p>
+        Have your current declarations page handy when you call. We can compare the requirements
+        with your existing coverage and explain what to ask about before you sign. For an in-person
+        review, <a href="/locations">visit our office at {contact.address}</a> Monday through Friday,
+        10 a.m. to 5:30 p.m. Pacific.
+      </p>
+      <p>
+        A quote or certificate request does not bind coverage. Confirm coverage, endorsements and
+        effective dates with the broker and insurer before relying on them.
+      </p>
+      <div class="coverage-rows">
+        {options.map((option) => (
+          <article class="coverage-row" id={option.id}>
+            <div>
+              <h3>{option.title}</h3>
+              <a class="text-link" href={contact.phoneHref}>
+                Discuss {option.title.toLowerCase()} <Icon />
+              </a>
+            </div>
+            <p>{option.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section service-overview">
+    <div class="container overview-grid">
+      <article>
+        <h2>Do you use a van or pickup for work?</h2>
+        <p>
+          Prepare the vehicles, drivers, travel radius and actual work use. Customer contracts may
+          also specify vehicle coverage. Commercial auto is a separate conversation from general
+          liability or workers’ compensation.
+        </p>
+        <a href="/commercial-auto-insurance-downey" class="text-link">
+          Compare commercial auto for work vehicles <Icon />
+        </a>
+      </article>
+      <article>
+        <h2>Already insured and need a certificate?</h2>
+        <p>
+          Contact the team servicing your current policy. Have the certificate holder’s details,
+          requirements and deadline ready. We will explain how the request is handled and whether an
+          insurer needs to review changes. A certificate does not change the policy.
+        </p>
+        <a href="/contact#contact-form" class="text-link">
+          Request help with an existing policy <Icon />
+        </a>
+        <p>
+          <a href={contact.phoneHref}>
+            Call {contact.phone} about a certificate
+          </a>
+        </p>
+      </article>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <PreparationChecklist
+        kind="business"
+        items={[
+          'Business activities and locations',
+          'Customer or landlord insurance requirements',
+          'Employees, duties and estimated payroll',
+          'Current policies and available loss information',
+          'Work vehicles and driver details, if applicable',
+        ]}
+      />
+      <h2>How do I compare business insurance quotes?</h2>
+      <p>
+        Compare the business activities, locations and property listed on each quote. Then check
+        limits, deductibles, exclusions, endorsements and the total cost for the same policy term.
+        Ask which contract requirements still need the insurer’s approval. Each insurer determines
+        eligibility and pricing.
+      </p>
+      <div class="actions">
+        <a class="button button-ink" href="/contact#contact-form">
+          Ask for a business insurance call <Icon />
+        </a>
+        <a class="text-link" href={contact.phoneHref}>
+          Call our Downey team <Icon name="phone" />
+        </a>
+      </div>
+      <p>
+        English, Spanish and Arabic assistance is available. <a href="/es">Atención en español</a>.
+      </p>
+      <p>
+        <a
+          href="https://www.insurance.ca.gov/01-consumers/105-type/95-guides/09-comm/CommercialGuide.cfm"
+          target="_blank"
+          rel="noreferrer"
+        >
+          California Department of Insurance commercial insurance guide ↗
+        </a>
+      </p>
+      <p>
+        <a href="https://www.dir.ca.gov/DWC/faqs.html" target="_blank" rel="noreferrer">
+          California workers’ compensation questions for employers ↗
+        </a>
+      </p>
+      <p class="fine-print">
+        Updated December 14, 2026. General information only. Policy terms and insurer decisions control.
+      </p>
+    </div>
+  </section>
+</Base>

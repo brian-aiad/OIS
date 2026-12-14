@@ -1,8 +1,8 @@
 [
   {
     "path": "/",
-    "title": "Independent Insurance Broker in Downey, CA | Original",
-    "description": "Personal insurance guidance from an independent Downey broker since 1999. Compare auto, home and business coverage in English, Spanish or Arabic.",
+    "title": "Downey Insurance Broker | Original Insurance Services",
+    "description": "Compare auto, home and business insurance with Original Insurance Services in Downey. Call (310) 538-8666 for help in English, Spanish or Arabic.",
     "sections": [],
     "faq": []
   },
@@ -15,8 +15,8 @@
   },
   {
     "path": "/locations",
-    "title": "Downey Insurance Office, Hours & Directions | Original",
-    "description": "Visit Original Insurance Services at 9907-B Paramount Boulevard in Downey. Find weekday hours, directions, parking and contact information.",
+    "title": "Downey Insurance Office & Directions | Original Insurance",
+    "description": "Visit the only Original Insurance Services office at 9907-B Paramount Blvd, Downey, CA 90240. Open weekdays 10 a.m. to 5:30 p.m. Call (310) 538-8666.",
     "sections": [],
     "faq": []
   },
@@ -37,7 +37,7 @@
   {
     "path": "/contact",
     "title": "Contact Original Insurance Services in Downey, CA",
-    "description": "Call, text, email or visit our Downey insurance office. Open Monday through Friday, 10:00 a.m. to 5:30 p.m. English, Spanish and Arabic.",
+    "description": "Call (310) 538-8666, email us or visit our Downey insurance office. Open Monday through Friday, 10:00 a.m. to 5:30 p.m. English, Spanish and Arabic.",
     "sections": [],
     "faq": []
   },
@@ -135,7 +135,7 @@
           },
           {
             "q": "Can I get help in Spanish or Arabic?",
-            "a": "Yes. Our Downey office provides service in English, Spanish, and Arabic. Ask for the language you prefer when you call, text, or visit so our team can explain the available options clearly."
+            "a": "Yes. Our Downey office provides service in English, Spanish, and Arabic. Ask for the language you prefer when you call or visit so our team can explain the available options clearly."
           }
         ]
       }
@@ -169,7 +169,7 @@
           "General messages",
           "Quote requests",
           "Site analytics",
-          "Calls, texts, and email"
+          "Calls and email"
         ],
         "paragraphs": [
           "We use service providers for defined website functions. Their systems may process information under their own privacy terms.",
@@ -199,12 +199,17 @@
     "sections": [
       {
         "title": "Our accessibility approach",
-        "subheads": ["Keyboard access", "Readable structure", "Responsive layouts", "Human help"],
+        "subheads": [
+          "Keyboard access",
+          "Readable structure",
+          "Responsive layouts",
+          "Human help"
+        ],
         "paragraphs": [
           "Navigation and interactive controls are designed to remain usable without a mouse.",
           "Pages use descriptive headings, labels, link text, and image alternatives to support assistive technology.",
           "Content is designed for phones, tablets, desktops, zoom, and reduced-motion preferences.",
-          "Our team can assist by phone, text, email, or in person in English, Spanish, and Arabic."
+          "Our team can assist by phone, by email, or in person in English, Spanish, and Arabic."
         ]
       },
       {
@@ -219,8 +224,8 @@
   },
   {
     "path": "/auto-insurance-downey-ca",
-    "title": "Auto Insurance Quotes in Downey | Original Insurance",
-    "description": "Compare auto coverage from multiple insurance markets with our Downey team. Get help with limits, deductibles and your next quote. Spanish assistance available.",
+    "title": "Auto Insurance in Downey, CA | Original Insurance Services",
+    "description": "Compare car insurance quotes with an independent broker in Downey. Call (310) 538-8666 to review limits and deductibles in English, Spanish or Arabic.",
     "sections": [
       {
         "title": "How much car insurance costs in Downey",
@@ -497,7 +502,7 @@
         "title": "We serve Downey and Southeast LA in English, Spanish, and Arabic",
         "subheads": [],
         "paragraphs": [
-          "Our Downey team provides service in English, Spanish, and Arabic. Ask for your preferred language when you call, text, or visit.",
+          "Our Downey team provides service in English, Spanish, and Arabic. Ask for your preferred language when you call or visit.",
           "We explain the proposed coverage, exclusions, and your responsibilities as the policyholder. Bring your questions so we can review the details together."
         ]
       }
@@ -553,8 +558,8 @@
   },
   {
     "path": "/insurance/downey",
-    "title": "Insurance Help from Our Downey Office | Original Insurance",
-    "description": "Visit our Paramount Boulevard office in Downey or get help by phone. Explore auto, home and business coverage, hours, and what to prepare for a quote.",
+    "title": "Downey Insurance Agency | Auto, Home & Business Quotes",
+    "description": "Call Original Insurance Services at (310) 538-8666 for quotes or visit our Downey office at 9907 Paramount Blvd, Suite B. English, Spanish and Arabic.",
     "sections": [],
     "faq": []
   },
@@ -575,7 +580,7 @@
   {
     "path": "/insurance/lynwood",
     "title": "Car Insurance in Lynwood, CA | Original Insurance",
-    "description": "Car insurance and SR-22 help for Lynwood drivers from our Downey office. Compare available carriers with service in English, Spanish and Arabic.",
+    "description": "Compare auto insurance quotes in Lynwood with an independent broker in Downey. Call for car insurance, SR-22 questions, or help in Spanish.",
     "sections": [],
     "faq": []
   },
@@ -589,7 +594,7 @@
   {
     "path": "/insurance/whittier",
     "title": "Insurance Options for Whittier Drivers | Original",
-    "description": "Review auto coverage and renewal changes with Original Insurance. Our Downey office serves Whittier by phone, text and online, with Spanish assistance.",
+    "description": "Review auto coverage and renewal changes with Original Insurance. Our Downey office serves Whittier by phone or online, with Spanish assistance.",
     "sections": [],
     "faq": []
   },
@@ -616,8 +621,8 @@
   },
   {
     "path": "/insurance/pico-rivera",
-    "title": "Auto Insurance in Pico Rivera, CA | Original Insurance",
-    "description": "Compare auto, SR-22, home and commercial insurance options for Pico Rivera with an independent broker based nearby in Downey.",
+    "title": "Auto & Renters Insurance in Pico Rivera, CA | Original",
+    "description": "Compare auto and renters insurance in Pico Rivera with a nearby independent broker. Call our Downey office or start the right quote online.",
     "sections": [],
     "faq": []
   },
@@ -646,6 +651,13 @@
     "path": "/es",
     "title": "Seguros en Downey: atención en español | Original Insurance",
     "description": "Hable en español con Original Insurance Services en Downey. Consulte opciones de seguro de auto, casa o negocio, trámite de SR-22 y ayuda con su póliza.",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/business-insurance-downey",
+    "title": "Small-Business Insurance in Downey | Original Insurance Services",
+    "description": "Compare small business insurance in Downey, CA. Discuss general liability, property and workers’ compensation with a broker. Call (310) 538-8666.",
     "sections": [],
     "faq": []
   }

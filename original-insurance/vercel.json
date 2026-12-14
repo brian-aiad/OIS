@@ -6,6 +6,11 @@
   "ignoreCommand": "exit 0",
   "redirects": [
     {
+      "source": "/business-insurance-downey/",
+      "destination": "/business-insurance-downey",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true

@@ -13,30 +13,42 @@ const pageLocation = origin + Astro.url.pathname;
   let referrer = '';
   try {
     const url = new URL(document.referrer);
-    referrer = url.origin + url.pathname;
+    referrer = url.origin;
   } catch {
     /* An empty referrer is valid for direct visits. */
   }
   // Strip query strings before the tag can observe them. Never put quote answers in events.
   gtag('set', { page_location: pageLocation, page_referrer: referrer });
   gtag('js', new Date());
+  // Accept only known public campaign identities, never arbitrary URL values.
+  const params = new URLSearchParams(location.search);
+  const source = params.get('utm_source');
+  const campaign =
+    source === 'bing' && params.get('utm_campaign') === 'bing_places'
+      ? { campaign_source: 'bing', campaign_medium: 'organic', campaign_name: 'bing_places' }
+      : source === 'linkedin'
+        ? { campaign_source: 'linkedin', campaign_medium: 'social', campaign_name: 'linkedin_page' }
+        : {};
   gtag('config', 'G-ZDREMBRV97', {
+    ...campaign,
     page_location: pageLocation,
     page_referrer: referrer,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   });
-  if (/^(?:www\.)?originalinsurance\.net$/.test(location.hostname))
-    window.addEventListener(
-      'load',
-      () => {
-        window.setTimeout(() => {
-          const script = document.createElement('script');
-          script.async = true;
-          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZDREMBRV97';
-          document.head.appendChild(script);
-        }, 4000);
-      },
-      { once: true },
-    );
+  // Fetch the tag asynchronously once the document is ready, not four seconds after load.
+  // Visitors may tap to call and leave before the old timer ran.
+  if (/^(?:www\.)?originalinsurance\.net$/.test(location.hostname)) {
+    const loadTag = () => {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZDREMBRV97';
+      document.head.appendChild(script);
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadTag, { once: true });
+    } else {
+      loadTag();
+    }
+  }
 </script>

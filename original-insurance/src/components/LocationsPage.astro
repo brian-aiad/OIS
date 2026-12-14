@@ -8,9 +8,9 @@ import { contact, officeVisit } from '../data/site';
 <PageHero
   label="Our Downey office"
   title="Visit our Downey office."
-  text="Walk-ins are welcome at our Paramount Boulevard office. Bring your questions, your current policy, or simply an idea of what you need."
+  text="Downey is our only office. Our former Gardena and Hawthorne offices are permanently closed. Visit us at Suite B on Paramount Boulevard or call the same main number for help with your policy."
   image="ois-storefront-real.jpg"
-  alt="The Original Insurance Services office on Paramount Boulevard"
+  alt="Original Insurance Services entrance under the red awning at 9907-B Paramount Boulevard in Downey"
   quote={false}
 >
   <div class="visit-at-a-glance">
@@ -25,7 +25,7 @@ import { contact, officeVisit } from '../data/site';
         Get directions <Icon name="pin" />
       </a>
       <a class="text-link" href={contact.phoneHref}>
-        Call before your visit <Icon name="phone" size={17} />
+        Call {contact.phone} <Icon name="phone" size={17} />
       </a>
     </div>
   </div>
@@ -33,8 +33,8 @@ import { contact, officeVisit } from '../data/site';
 <section class="section locations-visit" aria-label="Plan your visit">
   <div class="container visit-layout">
     <div class="locations-map-column">
-      <p class="eyebrow">One local office. A personal welcome.</p>
-      <h2>Find our office.</h2>
+      <p class="eyebrow">Original Insurance Services</p>
+      <h2>Find our Downey office.</h2>
       <button class="text-link" data-copy-address={contact.address}>
         Copy office address <Icon />
       </button>
@@ -46,7 +46,7 @@ import { contact, officeVisit } from '../data/site';
           <small>9907-B Paramount Blvd · Downey</small>
         </div>
         <iframe
-          title="Map showing the Original Insurance office in Downey"
+          title="Map showing Original Insurance Services at 9907-B Paramount Boulevard, Downey"
           src="https://www.google.com/maps?q=9907B+Paramount+Blvd+Downey+CA+90240&output=embed"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
@@ -61,10 +61,17 @@ import { contact, officeVisit } from '../data/site';
       <div class="locations-prepare">
         <Icon name="file" size={25} />
         <div>
-          <h3>A useful place to start.</h3>
+          <h3>Before your visit</h3>
           <p>
             Bring your questions and your current policy if you have one. Coming in for a specific
             service? Call first and we can explain what to bring.
+          </p>
+          <p>
+            Original Group, Inc. does business as Original Insurance Services. You can verify our
+            agency license, 0E08517, with the
+            <a href="https://cdicloud.insurance.ca.gov/cal/LicenseNumberSearch"
+              >California Department of Insurance</a
+            >.
           </p>
         </div>
       </div>
@@ -101,7 +108,7 @@ import { contact, officeVisit } from '../data/site';
         <div>
           <h3>In your language</h3>
           <p>
-            English, Spanish, and Arabic. You can also work with us by phone, text, or email if you
+            English, Spanish, and Arabic. You can also work with us by phone or email if you
             prefer not to visit.
           </p>
           <a href="/contact" class="text-link">

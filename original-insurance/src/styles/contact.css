@@ -122,24 +122,13 @@
     gap: 30px;
   }
   .contact-workspace .contact-channels {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0 20px;
     margin-top: 16px;
   }
   .contact-workspace .contact-channels > a {
     gap: 9px;
     padding-block: 17px;
-  }
-  .contact-workspace .contact-channels > a:nth-child(-n + 2) {
-    display: block;
-  }
-  .contact-workspace .contact-channels > a:nth-child(-n + 2) > svg {
-    width: 18px;
-    height: 18px;
-    margin-bottom: 10px;
-  }
-  .contact-workspace .contact-channels > a:nth-child(n + 3) {
-    grid-column: 1 / -1;
   }
   .contact-workspace .contact-channels strong {
     font-size: 16px;

@@ -3,8 +3,8 @@ export const quoteUrl = '/quote';
 export const contact = {
   phone: '(310) 538-8666',
   phoneHref: 'tel:+13105388666',
-  text: '(310) 429-6777',
-  textHref: 'sms:+13104296777',
+  googleProfile:
+    'https://www.google.com/maps/place/Original+Insurance+Services/data=!4m2!3m1!1s0x0:0x9813f5f469ddd619',
   email: 'contact@originalinsurance.net',
   emailHref: 'mailto:contact@originalinsurance.net',
   address: '9907-B Paramount Blvd, Downey, CA 90240',

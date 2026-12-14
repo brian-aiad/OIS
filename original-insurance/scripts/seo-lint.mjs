@@ -25,6 +25,7 @@ const expected = [
   '/sr22-insurance-downey',
   '/no-license-auto-insurance-downey',
   '/commercial-auto-insurance-downey',
+  '/business-insurance-downey',
   ...[
     'downey',
     'norwalk',

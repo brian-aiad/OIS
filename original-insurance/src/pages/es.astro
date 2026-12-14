@@ -58,8 +58,8 @@ const options = [
           <a class="button button-ink" href={contact.phoneHref}>
             Llamar en español <Icon name="phone" />
           </a>
-          <a class="text-link" href={contact.textHref}>
-            Enviar un mensaje <Icon />
+          <a class="text-link" href={contact.emailHref}>
+            Escribir por correo electrónico <Icon />
           </a>
         </div>
         <p>Lunes a viernes, 10:00 a. m.–5:30 p. m., hora del Pacífico.</p>
@@ -79,7 +79,7 @@ const options = [
     <div class="container">
       <h2>¿En qué podemos ayudarle?</h2>
       <p>
-        Puede llamar o enviarnos un mensaje. Si prefiere empezar por internet, el formulario de
+        Puede llamarnos o escribirnos por correo electrónico. Si prefiere empezar por internet, el formulario de
         cotización está en inglés. Le indicaremos al equipo que prefiere atención en español.
       </p>
       <div class="assistance-options">
@@ -122,16 +122,17 @@ const options = [
           Llamar al {contact.phone} <Icon />
         </a>
         <p>
-          No envíe números de Seguro Social, datos de pago ni documentos de identidad por mensaje de
-          texto.
+          No envíe números de Seguro Social, datos de pago ni documentos de identidad por correo
+          electrónico.
         </p>
       </div>
       <div id="oficina">
         <h2>Visítenos en Downey.</h2>
+        <p>Downey es nuestra única oficina. Las oficinas de Gardena y Hawthorne cerraron definitivamente.</p>
         <address>{contact.address}</address>
         <p>
           Atendemos a clientes de Downey y las comunidades cercanas desde esta oficina. También
-          puede comunicarse por teléfono o mensaje.
+          puede comunicarse por teléfono o correo electrónico.
         </p>
         <a class="button button-ink" href={contact.maps} target="_blank" rel="noreferrer">
           Cómo llegar <Icon name="pin" />

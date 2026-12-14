@@ -14,6 +14,26 @@ const { page } = Astro.props;
 const slug = page.path.split('/').pop()!;
 const city = cities.find((c) => c.slug === slug)!;
 const local = slug === 'downey';
+const leadPage = slug === 'lynwood' || slug === 'pico-rivera';
+const leadContent =
+  slug === 'lynwood'
+    ? {
+        title: 'Auto insurance in Lynwood, CA',
+        overview:
+          'Compare auto quotes with an independent broker serving Lynwood from Downey. Call to review your current policy, ask about SR-22 filing, or get help in Spanish.',
+        heading: 'What to have ready for a Lynwood auto quote',
+        details:
+          'Have your renewal notice or current declarations page handy. Tell us which drivers use the car, where it is kept overnight, and what limits and deductibles you want to compare. If you need an SR-22, tell us up front so we can discuss available options.',
+      }
+    : {
+        title: 'Auto and renters insurance in Pico Rivera, CA',
+        overview:
+          'Compare car insurance or get help with a renters policy for your Pico Rivera home. Our Downey office can explain the options by phone in English, Spanish, or Arabic.',
+        heading: 'Compare car and renters coverage',
+        details:
+          'For auto, start with your current limits and deductibles so you can compare the same coverage. For renters, have your move-in date and any landlord requirements handy. Ask us to compare separate policies with any available bundle before choosing.',
+      };
+const rentersQuote = contextHref('/quote?type=home&need=renters', { city: slug });
 const focus =
   slug === 'commerce'
     ? 'business owners and drivers'
@@ -44,17 +64,25 @@ const unique: Record<string, string> = {
   commerce:
     'For a work vehicle, prepare driver information, VINs, operating radius, and any contract or certificate requirements. Personal and business use need a careful review.',
   downey:
-    'Our office is at 9907-B Paramount Boulevard in Downey. Walk-ins are welcome on weekdays, and phone, text, and online help are available if a visit is not convenient.',
+    'Our only office is in Downey. Walk in Monday through Friday from 10 a.m. to 5:30 p.m. Pacific. If you are comparing a renewal, bring the page showing your current limits, deductibles and premium.',
 };
 ---
 
 <PageHero
   label={`${city.name}, California`}
-  title={`Insurance in ${city.name}, California.`}
+  title={local
+    ? 'Independent insurance broker in Downey, CA'
+    : slug === 'norwalk'
+      ? 'Car insurance quotes for Norwalk drivers'
+      : leadPage ? leadContent.title : `Insurance in ${city.name}, California.`}
+  callFirst={leadPage || local || slug === 'norwalk'}
+  quoteText={leadPage ? 'Get an auto quote' : undefined}
   text={
-    local
-      ? 'Independent insurance guidance from our Paramount Boulevard office since 1999. Compare coverage for your home, vehicles, family, and business.'
-      : `Personal help for ${city.name} ${focus}, from our nearby Downey office. Compare available carriers with a team that explains your options.`
+    leadPage
+      ? leadContent.overview
+      : local
+        ? 'Call Original Insurance Services or visit Suite B at 9907 Paramount Blvd. Compare auto, home and business coverage in English, Spanish or Arabic.'
+        : `Personal help for ${city.name} ${focus}, from our nearby Downey office. Compare available carriers with a team that explains your options.`
   }
   image="ois-storefront-real.jpg"
   imageCaption={local ? 'Our Downey office' : `Serving ${city.name} from Downey`}
@@ -75,17 +103,29 @@ const unique: Record<string, string> = {
     <div>
       <p class="eyebrow">A useful place to begin</p>
       <h2>
-        {local ? 'Insurance help from our Downey office.' : `Compare coverage in ${city.name}.`}
+        {leadPage
+          ? leadContent.heading
+          : local
+            ? 'Insurance help from our Downey office.'
+            : `Compare coverage in ${city.name}.`}
       </h2>
-      <p>{unique[slug]}</p>
+      <p>{leadPage ? leadContent.details : unique[slug]}</p>
       <p>
         We compare the actual driver, vehicle, garaging address, use, limits, and deductibles. A
         generic citywide price cannot tell you what your individual policy will cost.
       </p>
       <div class="actions">
         <a href={quoteUrl} data-quote class="button button-ink">
-          Compare my options <Icon />
+          {leadPage ? 'Get an auto quote' : 'Compare my options'} <Icon />
         </a>
+        {local && (
+          <a href="/locations" class="text-link">Get directions to Suite B <Icon /></a>
+        )}
+        {slug === 'pico-rivera' && (
+          <a href={rentersQuote} data-quote class="text-link">
+            Get a renters quote <Icon />
+          </a>
+        )}
       </div>
     </div>
     <aside class="city-note">
@@ -152,6 +192,7 @@ const unique: Record<string, string> = {
   <div class="container">
     <h2>Need a different kind of help?</h2>
     <nav class="city-help-links" aria-label="Special coverage and local help">
+      {local && <a href="/business-insurance-downey">Small business coverage <Icon /></a>}
       <a href={contextHref('/sr22-insurance-downey', { city: slug })}>
         SR-22 filing questions <Icon />
       </a>

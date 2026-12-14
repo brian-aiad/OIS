@@ -11,10 +11,10 @@ export const guides: Record<
   }
 > = {
   auto: {
-    label: 'Auto insurance in Downey, CA',
-    headline: 'Auto insurance for your everyday miles.',
+    label: 'Auto insurance',
+    headline: 'Compare auto insurance in Downey, CA',
     intro:
-      'A commute, a school run, a weekend away. Compare auto insurance with an independent Downey broker who takes the time to understand how you drive.',
+      'Buying a car or reviewing a renewal? An independent broker at Original Insurance Services can compare quotes for the same drivers, vehicles and coverage limits.',
     overview: 'Start with the coverage. Then compare the price.',
     summary:
       'An auto quote is only useful when the details are right. We review your drivers, vehicles, use, mileage, limits, and deductibles before comparing available carrier options.',

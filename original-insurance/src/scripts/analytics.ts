@@ -8,7 +8,6 @@ const events = new Set([
   'quote_step_completed',
   'quote_submit',
   'phone_click',
-  'text_click',
   'contact_submit',
   'directions_click',
   'carrier_section_interaction',
@@ -19,6 +18,8 @@ const types = new Set(['auto', 'home', 'commercial', 'motorcycle', 'rv', 'boat',
 const routes = new Set([
   '/',
   '/services',
+  '/business-insurance-downey',
+  '/team',
   '/locations',
   '/about',
   '/contact',
@@ -38,7 +39,7 @@ export function trackAction(name: string, raw: Record<string, string | number> =
   if (typeof raw.coverage === 'string' && types.has(raw.coverage))
     parameters.coverage = raw.coverage;
   if (Number.isInteger(raw.step) && +raw.step >= 0 && +raw.step <= 30) parameters.step = +raw.step;
-  if (['phone', 'text', 'email'].includes(String(raw.contact_method)))
+  if (['phone', 'email'].includes(String(raw.contact_method)))
     parameters.contact_method = raw.contact_method;
   if (['all', 'auto', 'property', 'commercial'].includes(String(raw.category)))
     parameters.category = raw.category;

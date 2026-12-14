@@ -112,8 +112,11 @@ const audiences = [
                 </a>
               </div>
             ) : (
-              <a href={`/quote?type=${s.id === 'business' ? 'other' : s.id}`} data-quote>
-                {s.id === 'business' ? 'Ask about business coverage' : `Get a ${s.id} quote`} ↗
+              <a
+                href={s.id === 'business' ? '/business-insurance-downey' : `/quote?type=${s.id}`}
+                data-quote={s.id !== 'business' || undefined}
+              >
+                {s.id === 'business' ? 'Explore small business insurance' : `Get a ${s.id} quote`} ↗
               </a>
             )}
           </div>

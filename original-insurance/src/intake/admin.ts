@@ -255,7 +255,7 @@ function render() {
   root.querySelector('[data-copy-message]')!.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(invitation());
-      toast('Invitation copied. Paste it into your text message or email.');
+      toast('Invitation copied. Paste it into your email.');
     } catch {
       root.querySelector<HTMLTextAreaElement>('#invitation')?.select();
       toast('Select and copy the invitation above.', true);

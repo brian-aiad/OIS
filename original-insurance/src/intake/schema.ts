@@ -33,7 +33,7 @@ const contact: Section = {
       id: 'method',
       label: 'Best way to reach you',
       kind: 'select',
-      options: ['Phone call', 'Text message', 'Email'],
+      options: ['Phone call', 'Email'],
     },
     {
       id: 'time',
@@ -629,7 +629,7 @@ export function validateAnswers(raw: unknown, config: FormConfig, type: Coverage
       'The same VIN appears on more than one vehicle. Remove the duplicate or correct its VIN.',
     );
   if (
-    ['Phone call', 'Text message'].includes(clean.contact?.[0]?.method || '') &&
+    clean.contact?.[0]?.method === 'Phone call' &&
     !clean.contact?.[0]?.phone
   )
     throw new Error('Enter a phone number for your chosen contact method, or choose Email.');

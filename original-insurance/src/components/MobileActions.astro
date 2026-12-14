@@ -17,9 +17,9 @@ const policyHelp = Astro.url.pathname === '/contact';
     <Icon name="phone" size={18} />
     {lang === 'es' ? 'Llamar' : 'Call'}
   </a>
-  <a href={contact.textHref}>
+  <a href={contact.emailHref}>
     <Icon name="mail" size={18} />
-    {lang === 'es' ? 'Mensaje' : 'Text'}
+    {lang === 'es' ? 'Correo' : 'Email'}
   </a>
   <a
     class="mobile-quote"

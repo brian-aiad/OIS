@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { contact } from '../data/site';
 
 const reviews = [
   {
@@ -34,7 +35,7 @@ const reviews = [
       </div>
       <div class="customer-stories-actions">
         <a
-          href="https://g.page/original-insurance"
+          href={contact.googleProfile}
           target="_blank"
           rel="noreferrer"
           class="text-link"
