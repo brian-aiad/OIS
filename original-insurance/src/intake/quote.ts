@@ -315,7 +315,7 @@ function validateStep() {
       if (
         !message &&
         f.id === 'phone' &&
-        ['Phone call', 'Text message'].includes(answers.contact[0].method || '') &&
+        answers.contact[0].method === 'Phone call' &&
         !el.value.trim()
       )
         message = 'Enter a phone number for your preferred contact method.';

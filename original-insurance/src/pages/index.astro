@@ -16,8 +16,8 @@ const quoteUrl = quoteHref(Astro.url.pathname);
 ---
 
 <Base
-  title="Independent Insurance Broker in Downey, CA | Original"
-  description="Personal insurance guidance from an independent Downey broker since 1999. Compare auto, home and business coverage in English, Spanish or Arabic."
+  title="Downey Insurance Broker | Original Insurance Services"
+  description="Compare auto, home and business insurance with Original Insurance Services in Downey. Call (310) 538-8666 for help in English, Spanish or Arabic."
   path="/"
   editorial
 >
@@ -27,14 +27,11 @@ const quoteUrl = quoteHref(Astro.url.pathname);
         <p class="eyebrow">
           <span class="small-line"></span>Independent insurance · Downey, CA
         </p>
-        <h1>
-          Insurance options.
-          <br />
-          <em>A local team.</em>
-        </h1>
+        <h1>Compare auto, home and business insurance in Downey</h1>
         <p class="lede">
-          Compare auto, home, and business insurance with an independent Downey broker. We explain
-          the options. You choose the coverage.
+          Original Insurance Services is an independent insurance broker in Downey. We compare
+          coverage, deductibles and prices for families and small businesses. Talk with us in
+          English, Spanish or Arabic.
         </p>
         <div class="actions">
           <a href={quoteUrl} data-quote class="button button-ink">
@@ -159,14 +156,14 @@ const quoteUrl = quoteHref(Astro.url.pathname);
         </div>
       </div>
       <div class="personal-copy">
-        <p class="eyebrow">Visit, call, or text</p>
+        <p class="eyebrow">Our Downey office</p>
         <h2>
           A local office.
           <br />A team you can call.
         </h2>
         <p>
-          Call, text, or stop by our Paramount Boulevard office. We can help in English, Spanish,
-          and Arabic.
+          Call <a href={contact.phoneHref}>{contact.phone}</a> or visit 9907 Paramount Blvd, Suite B,
+          in Downey. We can help in English, Spanish, and Arabic.
         </p>
         <p>Already have a policy? Contact us about documents, renewals, or coverage questions.</p>
         <a href="/contact" class="text-link">

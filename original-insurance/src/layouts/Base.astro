@@ -65,15 +65,23 @@ const schemas: Record<string, unknown>[] = [
       : {}),
   },
 ];
-if (agency && !noindex)
+if (agency && !noindex) {
+  const telephone = contact.phoneHref.replace(/^tel:/, '');
+  const mapsProfile = contact.googleProfile;
   schemas.push({
     '@context': 'https://schema.org',
     '@type': 'InsuranceAgency',
     '@id': origin + '/#agency',
     name: 'Original Insurance Services',
+    legalName: 'Original Group, Inc.',
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'California Department of Insurance license',
+      value: '0E08517',
+    },
     url: origin + '/',
-    telephone: '+1-310-538-8666',
-    email: contact.email,
+    telephone,
+    hasMap: mapsProfile,
     foundingDate: '1999',
     image: [origin + '/images/ois-storefront-real.jpg'],
     logo: origin + '/logo.png',
@@ -96,16 +104,13 @@ if (agency && !noindex)
     ],
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+1-310-538-8666',
+      telephone,
       contactType: 'customer service',
       availableLanguage: ['English', 'Spanish', 'Arabic'],
     },
-    sameAs: [
-      'https://www.facebook.com/157258154314691/',
-      'https://www.linkedin.com/company/original-insurance-services/',
-      'https://g.page/original-insurance',
-    ],
+    sameAs: [mapsProfile, 'https://www.linkedin.com/company/original-insurance-services/'],
   });
+}
 const service = coverage.find((c) => c.path === path);
 if (service)
   schemas.push({

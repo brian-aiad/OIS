@@ -20,11 +20,11 @@ if (intentRoutes[location.pathname])
 document.addEventListener('click', (event) => {
   const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
   const scheme = link?.getAttribute('href')?.split(':')[0];
-  if (scheme && ['tel', 'sms', 'mailto'].includes(scheme)) {
-    if (scheme === 'tel' || scheme === 'sms')
-      trackAction(scheme === 'tel' ? 'phone_click' : 'text_click');
+  if (scheme && ['tel', 'mailto'].includes(scheme)) {
+    if (scheme === 'tel')
+      trackAction('phone_click');
     trackAction('contact_click', {
-      contact_method: scheme === 'tel' ? 'phone' : scheme === 'sms' ? 'text' : 'email',
+      contact_method: scheme === 'tel' ? 'phone' : 'email',
     });
   }
 });

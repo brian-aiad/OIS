@@ -210,10 +210,6 @@
     line-height: 1.5;
     padding-block: 5px;
   }
-  .footer-office > a[href^='sms:'] {
-    align-self: center;
-    justify-self: end;
-  }
   .footer-office p:not(.footer-brand) {
     grid-column: 1 / -1;
     font-size: 13px;

@@ -28,7 +28,7 @@ const companyLinks = [
           <p class="footer-brand">Original Insurance Services</p>
           <address>{contact.address}</address>
           <p>Lunes a viernes · 10:00 a. m.–5:30 p. m., hora del Pacífico.</p>
-          <a href={contact.textHref}>Enviar un mensaje</a>
+          <a href={contact.emailHref}>Correo electrónico</a>
         </div>
         <nav aria-label="Ayuda y contacto">
           <a href="/es#opciones">Opciones de seguro</a>
@@ -80,7 +80,6 @@ const companyLinks = [
               <br />
               Downey, CA 90240 <span aria-hidden="true">↗</span>
             </a>
-            <a href={contact.textHref}>Text our team</a>
             <a href={contact.emailHref}>{contact.email}</a>
             <p>
               Mon–Fri · 10 AM–5:30 PM Pacific
@@ -136,8 +135,7 @@ const companyLinks = [
             <div>
               {[
                 ...companyLinks,
-                { href: 'https://g.page/original-insurance', label: 'Google reviews ↗' },
-                { href: 'https://www.facebook.com/157258154314691/', label: 'Facebook ↗' },
+                { href: contact.googleProfile, label: 'Google reviews ↗' },
                 {
                   href: 'https://www.linkedin.com/company/original-insurance-services/',
                   label: 'LinkedIn ↗',
@@ -166,11 +164,8 @@ const companyLinks = [
           </details>
         </nav>
         <nav class="footer-social" aria-label="Reviews and social media">
-          <a href="https://g.page/original-insurance" target="_blank" rel="noreferrer">
+          <a href={contact.googleProfile} target="_blank" rel="noreferrer">
             Google reviews ↗
-          </a>
-          <a href="https://www.facebook.com/157258154314691/" target="_blank" rel="noreferrer">
-            Facebook ↗
           </a>
           <a
             href="https://www.linkedin.com/company/original-insurance-services/"
