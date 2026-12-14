@@ -38,10 +38,10 @@ mapfile -t canonical_urls < <(
     | sed -E 's#</?loc>##g'
 )
 
-if [[ ${#canonical_urls[@]} -eq 28 ]] && [[ "$sitemap" == *"<loc>$PROD/team</loc>"* ]]; then
-  ok "28 canonical URLs found, including the team directory"
+if [[ ${#canonical_urls[@]} -eq 29 ]] && [[ "$sitemap" == *"<loc>$PROD/team</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/business-insurance-downey</loc>"* ]]; then
+  ok "29 canonical URLs found, including the team directory and business insurance"
 else
-  fail "Expected 28 canonical URLs including /team, found ${#canonical_urls[@]}"
+  fail "Expected 29 canonical URLs including /team and /business-insurance-downey, found ${#canonical_urls[@]}"
 fi
 
 city_count=$(printf '%s\n' "${canonical_urls[@]}" | grep -c '^https://originalinsurance\.net/insurance/' || true)

@@ -22,7 +22,6 @@ const routes = new Set([
   '/team',
   '/locations',
   '/about',
-  '/team',
   '/contact',
   '/faq',
   '/es',

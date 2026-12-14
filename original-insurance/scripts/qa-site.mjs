@@ -110,18 +110,18 @@ try {
       );
       assert.equal(await page.locator('.team-hero a[href="/contact#contact-form"]').count(), 1);
       const profiles = page.locator('main .team-owner, main .members li');
-      assert.equal(await profiles.count(), 28);
+      assert.equal(await profiles.count(), 10);
       const names = await profiles.locator('h2, h3').allTextContents();
-      assert.equal(new Set(names).size, 28, 'Each team member appears once');
+      assert.equal(new Set(names).size, 10, 'Each team member appears once');
       assert.equal(
         new Set(await profiles.locator('img').evaluateAll((imgs) => imgs.map((img) => img.src)))
           .size,
-        28,
+        10,
       );
       assert.equal(await profiles.filter({ hasText: 'Head of Marketing' }).count(), 1);
       for (const [section, name, role] of [
-        ['.team-owner', 'Aiman', 'Owner, President & Principal Broker'],
-        ['#sales-marketing li', 'Amira', 'Head of Marketing'],
+        ['.team-owner', 'Aiman', 'Owner & Principal Broker'],
+        ['#operations li', 'Amira', 'Head of Marketing'],
         ['#operations li', 'Brian Aiad', 'Head of IT'],
       ]) {
         const member = page
@@ -129,10 +129,23 @@ try {
           .filter({ has: page.getByRole('heading', { name, exact: true }) });
         assert.equal(await member.locator('.role').innerText(), role);
       }
-      for (const link of await page.locator('#departments a').all()) {
-        const hash = await link.getAttribute('href');
-        assert.equal(await page.locator(hash + ' h2').innerText(), (await link.innerText()).trim());
-      }
+      assert.equal(
+        await page
+          .locator('#sales .role')
+          .filter({ hasText: /^Sales Representative$/ })
+          .count(),
+        3,
+      );
+      assert.equal(
+        await page
+          .locator('#service .role')
+          .filter({ hasText: /^Customer Service Representative$/ })
+          .count(),
+        2,
+      );
+      assert.equal(await page.locator('#sales a[data-quote]').count(), 1);
+      assert.equal(await page.locator('#service a[href="/contact#contact-form"]').count(), 1);
+      assert.equal(await page.locator('#operations a[href="/about"]').count(), 1);
     }
     for (const link of meta.links.filter((l) => l.startsWith('/') && !l.startsWith('//'))) {
       const target = new URL(link, base + item.path).pathname;
