@@ -16,19 +16,19 @@ const key = (
 
 <PageHero
   label="Contact & support"
-  title="Talk with our Downey team."
-  text="A coverage question, a policy change, or something you’re unsure about. Tell us what’s on your mind."
+  title="How can we help?"
+  text="Call our Downey office for help with documents, policy changes or renewals. For a new policy, request a quote online."
   quote={false}
 >
   <div class="actions contact-intro-actions">
     <a href={contact.phoneHref} class="button button-ink">
-      Call our team <Icon name="phone" />
+      <Icon name="phone" /> Call {contact.phone}
     </a>
     <a href="#contact-form" class="text-link">
       Send a message <Icon />
     </a>
     <a href={quoteUrl} data-quote class="text-link">
-      Looking for a quote? <Icon />
+      Start a quote <Icon />
     </a>
   </div>
   <div class="contact-team-link">
@@ -39,7 +39,7 @@ const key = (
   <div class="container contact-layout">
     <div class="contact-direct">
       <h2 class="sr-only">Ways to reach our team</h2>
-      <p class="eyebrow">Your local team, within reach</p>
+      <p class="eyebrow">Downey office</p>
       <div class="contact-channels">
         <a href={contact.phoneHref}>
           <Icon name="phone" />
@@ -89,7 +89,7 @@ const key = (
           src="ois-consultation-room-real.jpg"
           alt="A consultation room at the Original Insurance office"
         />
-        <figcaption>A place to talk things through. Inside our Downey office.</figcaption>
+        <figcaption>Our consultation room in Downey</figcaption>
       </figure>
     </div>
     <div class="form-panel">

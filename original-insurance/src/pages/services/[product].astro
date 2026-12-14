@@ -93,11 +93,22 @@ const related = group.items
     <div class="preparation">
       <div>
         <h2>What to have ready</h2>
-        <ul>
+        <ul class="ready-list">
           {guide.ready.map((entry) => (
-            <li>{entry}</li>
+            <li>
+              <label>
+                <input type="checkbox" autocomplete="off" />
+                <span>{entry}</span>
+              </label>
+            </li>
           ))}
         </ul>
+        <div class="guide-actions" hidden>
+          <span role="status" aria-live="polite"></span>
+          <button type="button" class="print-list">
+            Print this guide
+          </button>
+        </div>
       </div>
       <div class="question">
         <h2>A question to ask</h2>
@@ -124,7 +135,109 @@ const related = group.items
   </section>
 </Base>
 
+<script>
+  const panel = document.querySelector<HTMLElement>('.product .guide-actions');
+  if (panel) {
+    const items = [...document.querySelectorAll<HTMLInputElement>('.ready-list input')];
+    const progress = panel.querySelector('span')!;
+    function countReady() {
+      progress.textContent =
+        items.filter((field) => field.checked).length + ' of ' + items.length + ' ready';
+    }
+    panel.hidden = false;
+    countReady();
+    items.forEach((item) => item.addEventListener('change', countReady));
+    panel.querySelector('button')!.addEventListener('click', () => window.print());
+    window.addEventListener('pageshow', countReady);
+  }
+</script>
 <style>
+  ul.ready-list {
+    list-style: none;
+    padding: 0;
+  }
+  .ready-list li {
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ready-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.5;
+    padding-block: 12px;
+    cursor: pointer;
+  }
+  .ready-list input {
+    flex: none;
+    accent-color: var(--color-brand-blue);
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    cursor: pointer;
+  }
+  .ready-list input:checked + span {
+    color: var(--success);
+    font-weight: 600;
+  }
+  .guide-actions:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 15px;
+  }
+  .print-list {
+    color: var(--color-brand-blue);
+    min-height: 44px;
+    border: 0;
+    font-weight: 700;
+    background: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media print {
+    :global(body:has(.product) :is(header, footer, nav, dialog, .mobile-actions, .utility-bar)),
+    .photo,
+    .related,
+    .guide-actions:not([hidden]),
+    .opening a:not([href^='tel:']) {
+      display: none;
+    }
+    section.product {
+      padding: 0;
+      width: 100%;
+      margin: 0;
+    }
+    .product .opening,
+    .product .preparation {
+      display: block;
+      padding: 0;
+      margin: 16px 0;
+    }
+    .product .question {
+      margin-top: 18px;
+      padding: 12px;
+      background: white;
+      border: 1px solid #999;
+    }
+    .product .question :is(h2, p),
+    .product .button {
+      color: #142b44;
+      background: white;
+    }
+    .product .question p,
+    .product .intro {
+      font-size: 16px;
+    }
+    .product h1 {
+      font-size: 28px;
+    }
+  }
+
   .product {
     padding-block: clamp(20px, 4vw, 48px) 64px;
     scroll-margin-top: 105px;

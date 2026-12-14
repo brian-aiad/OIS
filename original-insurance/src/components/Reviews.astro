@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { contact } from '../data/site';
+import { reviewMilestone, contact } from '../data/site';
 
 const reviews = [
   {
@@ -26,20 +26,15 @@ const reviews = [
 ];
 ---
 
-<section class="customer-stories section" data-review-gallery>
+<section id="reviews" class="customer-stories section" data-review-gallery>
   <div class="container">
     <div class="customer-stories-heading">
       <div>
-        <p class="eyebrow">From our customers</p>
-        <h2>In our customers’ words.</h2>
+        <p class="eyebrow">{reviewMilestone} Google reviews</p>
+        <h2>What customers say about OIS</h2>
       </div>
       <div class="customer-stories-actions">
-        <a
-          href={contact.googleProfile}
-          target="_blank"
-          rel="noreferrer"
-          class="text-link"
-        >
+        <a href={contact.googleProfile} target="_blank" rel="noreferrer" class="text-link">
           Read our Google reviews <Icon name="diagonal" size={17} />
         </a>
         <div class="review-controls" hidden>

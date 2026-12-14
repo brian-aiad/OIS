@@ -1,0 +1,233 @@
+---
+import { catalog } from '../data/coverage-catalog';
+import { contact } from '../data/site';
+import Icon from './Icon.astro';
+
+const aliases: Partial<Record<(typeof catalog)[number]['id'], string>> = {
+  auto: 'car vehicle personal coche carro automóvil',
+  commercial: 'work van work truck company vehicle fleet business car contractor pickup camioneta',
+  'general-liability': 'gl contractor liability cgl',
+  'workers-comp': 'payroll workers compensation employee injury',
+  'business-package': 'bop business owners policy',
+  professional: 'errors omissions e&o professional liability',
+  certificates: 'certificate of insurance coi additional insured',
+  delivery: 'delivery driver courier van',
+  home: 'house property homeowners casa vivienda',
+  renters: 'apartment tenant lease move in rental inquilinos renta',
+  landlord: 'rental owner property duplex',
+  life: 'family protection vida',
+  sr22: 'sr 22 reinstatement dmv filing',
+  proof: 'insurance card id card proof documents',
+  notary: 'notarize notario',
+  registration: 'dmv vehicle renewal',
+  'foreign-license': 'foreign drivers license international licencia',
+  'business-renewal': 'renew business policy',
+};
+---
+
+<section class="guide-finder" aria-label="Find a service" hidden>
+  <label for="find-insurance">Find insurance or policy help</label>
+  <div class="finder-field">
+    <Icon name="search" size={22} />
+    <input
+      id="find-insurance"
+      placeholder="Try work van, renters or SR-22"
+      type="search"
+      autocomplete="off"
+      spellcheck="false"
+      maxlength="70"
+      aria-controls="service-matches"
+    />
+    <button type="button" hidden>
+      Clear
+    </button>
+  </div>
+  <p role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="service-matches" hidden>
+    {catalog.map(({ id, title }) => (
+      <a href={'/services/' + id} data-keywords={aliases[id] ?? ''} hidden>
+        {title}
+        <Icon size={16} />
+      </a>
+    ))}
+    <a class="finder-fallback" href={contact.phoneHref} hidden>
+      Ask a broker at {contact.phone} <Icon name="phone" size={17} />
+    </a>
+  </div>
+</section>
+<script>
+  function setupFinder(root: HTMLElement) {
+    const field = root.querySelector('input')!;
+    const clear = root.querySelector('button')!;
+    const status = root.querySelector('[role="status"]')!;
+    const list = root.querySelector<HTMLElement>('#service-matches')!;
+    const fallback = list.querySelector<HTMLAnchorElement>('.finder-fallback')!;
+    const normalize = (value: string) =>
+      value
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '');
+    const entries = [...list.querySelectorAll<HTMLAnchorElement>('[data-keywords]')].map(
+      (node) => ({
+        node,
+        title: normalize(node.textContent ?? ''),
+        other: normalize(node.dataset.keywords ?? ''),
+      }),
+    );
+    function update() {
+      const search = field.value.trim();
+      const tokens = search.split(/\s+/).map(normalize).filter(Boolean);
+      let count = 0;
+      for (const { node, title, other } of entries) {
+        node.hidden =
+          !tokens.length || !tokens.every((t) => title.includes(t) || other.includes(t));
+        if (!node.hidden) count++;
+      }
+      list.hidden = clear.hidden = !search;
+      fallback.hidden = count > 0 || !search;
+      status.textContent = !search
+        ? ''
+        : count
+          ? count + (count === 1 ? ' service found' : ' services found')
+          : 'No match. Try another term or call us.';
+    }
+    function reset() {
+      field.value = '';
+      update();
+      field.focus();
+    }
+    field.addEventListener('input', update);
+    field.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        reset();
+      }
+      if (e.key === 'Enter' || e.key === 'ArrowDown') {
+        const first = list.querySelector<HTMLAnchorElement>('a:not([hidden])');
+        if (first && !list.hidden) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    list.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        reset();
+      }
+    });
+    clear.addEventListener('click', reset);
+    root.hidden = false;
+    update();
+  }
+  document.querySelectorAll<HTMLElement>('.guide-finder').forEach(setupFinder);
+</script>
+<style>
+  .guide-finder {
+    width: 100%;
+    text-align: left;
+    min-width: 0;
+  }
+  .guide-finder [hidden],
+  .guide-finder[hidden],
+  .guide-finder [role='status']:empty {
+    display: none;
+  }
+  .guide-finder label {
+    display: block;
+    margin: 0 0 9px;
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 680;
+  }
+  .finder-field {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: white;
+    border: 1px solid #8399ac;
+    padding: 0 15px;
+    border-radius: 8px;
+    color: var(--color-brand-blue);
+  }
+  .finder-field:focus-within {
+    outline: 3px solid #245da0;
+    outline-offset: 3px;
+  }
+  .finder-field input {
+    color: var(--ink);
+    width: 100%;
+    height: 54px;
+    font: inherit;
+    font-size: 16px;
+    min-width: 0;
+    border: none;
+    background: none;
+    outline: 0;
+    padding: 0;
+  }
+  .finder-field input::placeholder {
+    color: #556b81;
+    opacity: 1;
+  }
+  .finder-field input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .finder-field button {
+    color: #174e87;
+    min-height: 44px;
+    font-weight: 660;
+    font-size: 14px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .guide-finder [role='status'] {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.4;
+    margin: 12px 0 5px;
+  }
+  #service-matches {
+    max-height: 255px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 4px 8px 6px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  #service-matches a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 8px;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--ink);
+    min-height: 47px;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  #service-matches a[hidden] {
+    display: none;
+  }
+  #service-matches a:not(:last-child) {
+    border-bottom: 1px solid var(--line);
+  }
+  #service-matches a:is(:hover, :focus-visible) {
+    color: #174e87;
+    background: #eef5fb;
+  }
+  @media (max-width: 530px) {
+    .finder-field {
+      padding: 0 10px;
+      gap: 7px;
+    }
+    .finder-field input::placeholder {
+      font-size: 14px;
+    }
+  }
+</style>

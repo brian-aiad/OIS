@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, extname } from 'node:path';
 import { createServer } from 'node:http';
 import assert from 'node:assert/strict';
@@ -11,6 +11,15 @@ const out = resolve(app, '../output/playwright');
 mkdirSync(out, { recursive: true });
 const config = JSON.parse(readFileSync(resolve(app, 'vercel.json')));
 const pages = JSON.parse(readFileSync(resolve(app, 'src/data/pages.json')));
+const productPaths = new Set(
+  readdirSync(resolve(app, 'dist/services'), { withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isDirectory() && existsSync(resolve(app, 'dist/services', entry.name, 'index.html')),
+    )
+    .map((entry) => '/services/' + entry.name),
+);
+assert.ok(productPaths.size >= 45, 'Product guides are missing');
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css',
@@ -106,7 +115,10 @@ try {
       'https://cdicloud.insurance.ca.gov/cal/LicenseNumberSearch',
     );
     assert.match(await lookup.innerText(), /0E08517/);
-    assert.match(await lookup.innerText(), item.path === '/es' ? /Ver licencia/ : /Check CA license/);
+    assert.match(
+      await lookup.innerText(),
+      item.path === '/es' ? /Ver licencia/ : /Check CA license/,
+    );
     if (item.path === '/') {
       assert.equal(
         await page.locator('.hero-proof .agency-license').getAttribute('href'),
@@ -175,10 +187,41 @@ try {
       assert.equal(await page.locator('#service a[href="/contact#contact-form"]').count(), 1);
       assert.equal(await page.locator('#operations a[href="/about"]').count(), 1);
     }
+    if (item.path === '/' || item.path === '/services') {
+      const search = page.locator('#find-insurance');
+      const matches = page.locator('#service-matches [data-keywords]');
+      assert.equal(await matches.count(), productPaths.size);
+      assert.deepEqual(
+        new Set(await matches.evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')))),
+        productPaths,
+      );
+      for (const [query, slug] of [
+        ['work van', 'commercial'],
+        ['inquilinos', 'renters'],
+        ['sr 22', 'sr22'],
+        ['proof', 'proof'],
+      ]) {
+        await search.fill(query);
+        assert.ok(
+          await page.locator('#service-matches a[href="/services/' + slug + '"]').isVisible(),
+          query,
+        );
+      }
+      await search.fill('zzzz');
+      assert.ok(await page.locator('.finder-fallback').isVisible());
+      await search.press('Escape');
+      assert.ok(await page.locator('#service-matches').isHidden());
+    }
+    for (const slug of item.path === '/' ? ['commercial', 'renters', 'life'] : []) {
+      assert.equal(
+        await page.locator('#service-matches a[href="/services/' + slug + '"]').count(),
+        1,
+      );
+    }
     for (const link of meta.links.filter((l) => l.startsWith('/') && !l.startsWith('//'))) {
       const target = new URL(link, base + item.path).pathname;
       assert.ok(
-        target === '/quote' || pages.some((p) => p.path === target),
+        target === '/quote' || productPaths.has(target) || pages.some((p) => p.path === target),
         item.path + ' broken link ' + link,
       );
     }
@@ -357,12 +400,6 @@ try {
   }
   // Form validation, mocked success/failure. No real customer messages are sent.
   await page.goto(base + '/contact');
-  await page.locator('button[type="submit"]').click();
-  assert.equal(await page.locator('#name').evaluate((e) => e.validity.valueMissing), true);
-  await page.locator('#name').fill('QA Test');
-  await page.locator('#email').fill('qa@example.com');
-  await page.locator('#topic').selectOption('General question');
-  await page.locator('#message').fill('Mocked browser test, never sent.');
   // This static checkout need not contain production contact credentials. The request is mocked below.
   await page.locator('[name="access_key"]').evaluate((input) => {
     if (!input.value) {
@@ -370,6 +407,12 @@ try {
       input.form.querySelector('[type="submit"]').disabled = false;
     }
   });
+  await page.locator('button[type="submit"]').click();
+  assert.equal(await page.locator('#name').evaluate((e) => e.validity.valueMissing), true);
+  await page.locator('#name').fill('QA Test');
+  await page.locator('#email').fill('qa@example.com');
+  await page.locator('#topic').selectOption('General question');
+  await page.locator('#message').fill('Mocked browser test, never sent.');
   let requestCount = 0;
   await page.route('https://api.web3forms.com/submit', async (route) => {
     requestCount++;

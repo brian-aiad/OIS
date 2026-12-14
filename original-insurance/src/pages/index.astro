@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import art from '../assets/southern-california-auto-home-business-v3.png';
+import ServiceFinder from '../components/ServiceFinder.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
@@ -12,7 +13,7 @@ import CTA from '../components/CTA.astro';
 import FAQ from '../components/FAQ.astro';
 import CoverageExplorer from '../components/CoverageExplorer.astro';
 import CarrierMarkets from '../components/CarrierMarkets.astro';
-import { additional, contact } from '../data/site';
+import { additional, contact, reviewMilestone } from '../data/site';
 import { quoteHref } from '../intake/context';
 const quoteUrl = quoteHref(Astro.url.pathname);
 ---
@@ -24,64 +25,68 @@ const quoteUrl = quoteHref(Astro.url.pathname);
   editorial
 >
   <section class="home-hero">
-    <div class="container home-hero-grid">
-      <div class="home-hero-copy">
-        <p class="eyebrow">
-          <span class="small-line"></span>Independent insurance · Downey, CA
-        </p>
-        <h1>Compare auto, home and business insurance in Downey</h1>
-        <p class="lede">
-          Original Insurance Services is an independent insurance broker in Downey. We compare
-          coverage, deductibles and prices for families and small businesses. Talk with us in
-          English, Spanish or Arabic.
-        </p>
-        <div class="actions">
-          <a href={contact.phoneHref} class="button button-ink">
-            <Icon name="phone" size={18} />
-            Call {contact.phone}
-          </a>
-          <a href={quoteUrl} data-quote class="hero-call">
-            Get a quote <Icon />
-          </a>
+    <div class="downey-intro">
+      <div class="container home-hero-grid">
+        <div class="home-hero-copy">
+          <p class="eyebrow">
+            <Icon name="pin" size={18} />
+            Independent insurance in Downey, CA
+          </p>
+          <h1>Your insurance broker in Downey</h1>
+          <p class="lede">
+            Compare auto, home, life and business insurance with a local agent. We’ll walk you
+            through prices, limits and deductibles.
+          </p>
+          <div class="actions">
+            <a href={contact.phoneHref} class="button button-ink">
+              <Icon name="phone" size={18} /> Call {contact.phone}
+            </a>
+            <a href={quoteUrl} data-quote class="hero-call">
+              Get a quote <Icon size={18} />
+            </a>
+          </div>
+          <p class="hero-footnote">Mon–Fri, 10 a.m. to 5:30 p.m. Pacific</p>
         </div>
-        <div class="hero-footnote">
-          <TeamLink />
-          <a href="/es" lang="es" data-spanish>
-            ¿Prefiere español?
-          </a>
-        </div>
+        <figure class="home-hero-art">
+          <Picture
+            src={art}
+            formats={['avif']}
+            fallbackFormat="webp"
+            widths={[480, 800, 1100, art.width]}
+            sizes="(max-width: 760px) 100vw, 60vw"
+            alt="Conceptual illustration of a Southern California home, car, and small business"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
       </div>
-      <figure class="home-hero-art">
-        <Picture
-          src={art}
-          formats={['avif']}
-          fallbackFormat="webp"
-          widths={[480, 800, 1100, art.width]}
-          sizes="(max-width: 760px) 100vw, 55vw"
-          alt="Conceptual illustration of a Southern California home, car, and small business"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <figcaption>
-          <span>Auto. Home. Business.</span>
-          <a href="#coverage">
-            Explore your options <Icon />
-          </a>
-        </figcaption>
-      </figure>
     </div>
     <div class="container hero-proof">
       <div>
         <strong>Since 1999</strong>
-        <span>Serving individuals, families & businesses</span>
+        <a href="/about">
+          Our story <Icon size={15} />
+        </a>
+      </div>
+      <div>
+        <strong>{reviewMilestone} Google reviews</strong>
+        <a href="#reviews">
+          Read reviews <Icon size={15} />
+        </a>
+      </div>
+      <div>
+        <strong>Three languages</strong>
+        <span>
+          English ·{' '}
+          <a href="/es" lang="es" data-spanish>
+            Español
+          </a>{' '}
+          · <bdi lang="ar">العربية</bdi>
+        </span>
       </div>
       <div>
         <strong>Independent broker</strong>
         <AgencyLicense compact />
-      </div>
-      <div>
-        <strong>In your language</strong>
-        <span>English · Español · العربية</span>
       </div>
     </div>
   </section>
@@ -89,22 +94,12 @@ const quoteUrl = quoteHref(Astro.url.pathname);
     <div class="container">
       <div class="section-heading split-heading">
         <div>
-          <p class="eyebrow">Coverage & services</p>
-          <h2>
-            Find the coverage
-            <br />
-            you need.
-          </h2>
-        </div>
-        <div>
-          <p>
-            Start with what you need to insure. We’ll help you compare available policies, explain
-            the differences, and choose your next step.
-          </p>
+          <h2>What can we help you insure?</h2>
           <a href="/services" class="text-link">
-            Explore all coverage <Icon />
+            Explore all coverage and services <Icon />
           </a>
         </div>
+        <ServiceFinder />
       </div>
       <CoverageExplorer />
       <nav class="coverage-directory" aria-label="Additional coverage and office services">
@@ -120,7 +115,15 @@ const quoteUrl = quoteHref(Astro.url.pathname);
         <div>
           <h3>More insurance</h3>
           {additional.slice(0, 4).map((service) => (
-            <a href={service.id === 'business' ? '/business-insurance-downey' : `/services#${service.id}`}>
+            <a
+              href={
+                service.id === 'business'
+                  ? '/business-insurance-downey'
+                  : service.id === 'recreational'
+                    ? '/services#recreational'
+                    : `/services/${service.id}`
+              }
+            >
               {service.name}
               <Icon size={16} />
             </a>
@@ -129,7 +132,7 @@ const quoteUrl = quoteHref(Astro.url.pathname);
         <div>
           <h3>Office services</h3>
           {additional.slice(4).map((service) => (
-            <a href={`/services#${service.id}`}>
+            <a href={`/services/${service.id}`}>
               {service.name}
               <Icon size={16} />
             </a>
@@ -159,22 +162,17 @@ const quoteUrl = quoteHref(Astro.url.pathname);
       </div>
       <div class="personal-copy">
         <p class="eyebrow">Our Downey office</p>
-        <h2>
-          A local office.
-          <br />A team you can call.
-        </h2>
+        <h2>Visit us on Paramount Boulevard</h2>
         <p>
-          Call <a href={contact.phoneHref}>{contact.phone}</a> or visit 9907 Paramount Blvd, Suite B,
-          in Downey. We can help in English, Spanish, and Arabic.
+          Find us at 9907 Paramount Blvd, Suite B, Downey. Stop by on weekdays from 10 a.m. to 5:30
+          p.m. or <a href={contact.phoneHref}>call {contact.phone}</a>.
         </p>
         <p>Already have a policy? Contact us about documents, renewals, or coverage questions.</p>
         <div class="office-links">
           <a href="/contact#contact-form" class="text-link">
-            Send a message <Icon />
+            Get policy help <Icon />
           </a>
-          <a href="/team" class="text-link">
-            Meet our team <Icon />
-          </a>
+          <TeamLink />
         </div>
       </div>
     </div>
@@ -195,13 +193,13 @@ const quoteUrl = quoteHref(Astro.url.pathname);
           More insurance answers <Icon />
         </a>
         <aside class="question-note">
-          <p class="eyebrow">A useful starting point</p>
+          <p class="eyebrow">For your first call</p>
           <div class="question-note-heading">
-            <h3>Have your current policy handy.</h3>
+            <h3>Have a policy already?</h3>
           </div>
           <p>
-            It helps us compare the same limits and deductibles. If this is your first policy, we
-            can explain what information to gather.
+            Have your declarations page nearby. It lists your current limits and deductibles. If
+            you’re buying your first policy, we’ll explain what to gather.
           </p>
         </aside>
       </div>
@@ -221,7 +219,7 @@ const quoteUrl = quoteHref(Astro.url.pathname);
           },
           {
             q: 'Can you help after I buy a policy?',
-            a: 'Yes. Contact us about documents, renewals, and coverage questions. For claims, we can help you find the right carrier contact and understand the next steps; the insurer decides coverage and settlement.',
+            a: 'Yes. Contact us about documents, renewals, and coverage questions. For claims, we can help you find the right carrier contact and understand the next steps. The insurer decides coverage and settlement.',
           },
         ]}
       />

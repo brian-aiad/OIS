@@ -45,14 +45,10 @@ const options = [
     <div class="container spanish-hero-grid">
       <div>
         <p class="eyebrow">Original Insurance Services · Downey, California</p>
-        <h1>
-          Sus preguntas.
-          <br />
-          En su idioma.
-        </h1>
+        <h1>Seguros en Downey, en español</h1>
         <p class="lede">
-          Hable con nuestro equipo en español sobre su seguro de auto, casa o negocio. Somos una
-          agencia independiente: le explicamos las opciones disponibles para que pueda decidir.
+          Compare seguros de auto, vivienda y negocio con un agente local. Le explicamos cuánto
+          cuesta cada opción, qué cubre y qué deducible tendría que pagar.
         </p>
         <div class="actions">
           <a class="button button-ink" href={contact.phoneHref}>
@@ -79,8 +75,9 @@ const options = [
     <div class="container">
       <h2>¿En qué podemos ayudarle?</h2>
       <p>
-        Puede llamarnos o escribirnos por correo electrónico. Si prefiere empezar por internet, el formulario de
-        cotización está en inglés. Le indicaremos al equipo que prefiere atención en español.
+        Elija una opción para empezar su cotización en español. Si el formulario se abre en otro
+        idioma, seleccione «Español» en la parte superior. También puede llamarnos o escribirnos por
+        correo electrónico.
       </p>
       <div class="assistance-options">
         {options.map(([key, title, text]) => (
@@ -102,7 +99,7 @@ const options = [
               href={`/quote?type=${key === 'sr22' || key === 'license' ? 'auto' : key}&lang=es${key === 'sr22' || key === 'license' ? `&need=${key}` : ''}`}
               data-quote
             >
-              Empezar en línea <span>(formulario en inglés)</span>
+              Cotizar en español
               <Icon size={18} />
             </a>
           </div>
@@ -128,7 +125,10 @@ const options = [
       </div>
       <div id="oficina">
         <h2>Visítenos en Downey.</h2>
-        <p>Downey es nuestra única oficina. Las oficinas de Gardena y Hawthorne cerraron definitivamente.</p>
+        <p>
+          Downey es nuestra única oficina. Las oficinas de Gardena y Hawthorne cerraron
+          definitivamente.
+        </p>
         <address>{contact.address}</address>
         <p>
           Atendemos a clientes de Downey y las comunidades cercanas desde esta oficina. También

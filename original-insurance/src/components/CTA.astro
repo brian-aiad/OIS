@@ -33,15 +33,15 @@ interface Props {
   text?: string;
 }
 const {
-  title = 'Ready to compare insurance?',
-  text = 'Tell us what you need to protect. We’ll help you understand the options and choose your next step.',
+  title = 'Ready to compare your options?',
+  text = 'Call our Downey office or request a quote online. We’ll explain what each option covers and what it costs.',
 } = Astro.props;
 ---
 
 <section class:list={['cta-section', 'conversion-cta', `cta-${variant}`]} data-reveal>
   <div class="container cta-inner">
     <div>
-      <p class="eyebrow">Your next step</p>
+      <p class="eyebrow">Original Insurance Services</p>
       <h2>{title}</h2>
       <p>{text}</p>
     </div>

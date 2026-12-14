@@ -5,13 +5,13 @@ import Icon from './Icon.astro';
 import Process from './Process.astro';
 import CTA from './CTA.astro';
 import Reviews from './Reviews.astro';
-import { agencyLicense } from '../data/site';
+import { agencyLicense, contact, reviewMilestone } from '../data/site';
 ---
 
 <PageHero
-  label="Our story · Since 1999"
-  title="Independent insurance. Here in Downey."
-  text="Original Insurance Services is an independent brokerage on Paramount Boulevard. We help individuals, families, and businesses compare coverage and understand what they’re buying."
+  label="Our story"
+  title="Independent insurance since 1999"
+  text="At our Downey office, you can sit down with a broker, bring in a renewal notice and compare what different policies would cover."
   image="ois-office-interior-real.jpg"
   alt="Inside the Original Insurance office, with teal walls and wood floors"
   quote={false}
@@ -24,11 +24,11 @@ import { agencyLicense } from '../data/site';
   <div class="container">
     <div class="original-story-heading">
       <div>
-        <p class="eyebrow">The story behind Original</p>
+        <p class="eyebrow">How we work</p>
         <h2 id="original-story-title">
-          Independent insurance
+          Comparing
           <br />
-          since 1999.
+          your options
         </h2>
       </div>
       <div class="original-story-mark" aria-label="Established 1999">
@@ -39,26 +39,25 @@ import { agencyLicense } from '../data/site';
     </div>
     <div class="original-story-copy">
       <p class="original-story-lead">
-        Original Insurance Services has been helping people understand their insurance options since
-        1999. Today, our independent brokerage serves individuals, families, and businesses from our
-        office on Paramount Boulevard in Downey.
+        Two quotes can look similar until you compare what you would pay out of pocket. We walk
+        through that difference with you before you choose.
       </p>
       <div>
         <p>
-          A first car, a home to look after, a vehicle you use for work—each starts a different
-          conversation. We ask about the details, compare available insurance companies, and explain
-          what the price includes. Limits, deductibles, and exclusions should be part of the
-          conversation, too.
+          Say you use a pickup for school runs and to carry tools between job sites. We ask who
+          drives it, how you use it for work and what you want to protect. Then we compare available
+          policies, including the limits, deductibles and exclusions.
         </p>
         <p>
-          You can speak with our team in English, Spanish, or Arabic. Whether you visit the office
-          or get in touch from home, you have a place to bring your questions before choosing a
-          policy—and when you need help with documents, renewals, or carrier contacts afterward.
+          After you choose a policy, you can call the same office for proof of insurance, renewal
+          questions or help reaching your insurance company.
         </p>
         <p>
           To check our agency’s license, enter <strong>{agencyLicense.number}</strong> in the
-          <a href={agencyLicense.lookup} target="_blank" rel="noreferrer">California Department of Insurance lookup</a>.
-          The business name on the license is {agencyLicense.name}
+          <a href={agencyLicense.lookup} target="_blank" rel="noreferrer">
+            California Department of Insurance lookup
+          </a>
+          . The business name on the license is {agencyLicense.name}
         </p>
         <a href="/services" class="text-link">
           Explore the coverage we help with <Icon />
@@ -67,7 +66,7 @@ import { agencyLicense } from '../data/site';
     </div>
     <div class="original-history" aria-label="Our history">
       <div class="original-history-heading">
-        <p class="eyebrow">From our beginning to your next policy</p>
+        <p class="eyebrow">Our history</p>
         <span>Independent advice. A local team.</span>
       </div>
       <ol class="original-history-line">
@@ -76,10 +75,21 @@ import { agencyLicense } from '../data/site';
             <span></span>
           </div>
           <p class="original-history-date">1999</p>
-          <h3>Our story begins.</h3>
+          <h3>Original Insurance opens</h3>
           <p>
-            Original Insurance Services is established. The agency begins helping customers compare
-            insurance coverage.
+            We started helping families and business owners compare insurance in Southern
+            California.
+          </p>
+        </li>
+        <li>
+          <div class="original-history-marker" aria-hidden="true">
+            <span></span>
+          </div>
+          <p class="original-history-date">2018</p>
+          <h3>Customers share their experiences</h3>
+          <p>
+            Our Google review history goes back to at least 2018. Customers describe what it’s like
+            to work with our brokers.
           </p>
         </li>
         <li>
@@ -87,10 +97,12 @@ import { agencyLicense } from '../data/site';
             <span></span>
           </div>
           <p class="original-history-date">Today</p>
-          <h3>Here in Downey. Within reach.</h3>
+          <h3>{reviewMilestone} Google reviews</h3>
           <p>
-            Visit our local office or connect by phone, by email, or online. Our team offers
-            help in English, Spanish, and Arabic.
+            <a href={contact.googleProfile} target="_blank" rel="noreferrer">
+              Read customer reviews on Google
+            </a>{' '}
+            or speak to our Downey team in English, Spanish or Arabic.
           </p>
         </li>
       </ol>

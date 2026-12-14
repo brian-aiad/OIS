@@ -1,5 +1,6 @@
 ---
 import { contact } from '../data/site';
+import ServiceFinder from './ServiceFinder.astro';
 import CoverageCards from './CoverageCards.astro';
 import CTA from './CTA.astro';
 import Icon from './Icon.astro';
@@ -16,7 +17,7 @@ import { coverageGroups as groups } from '../data/coverage-catalog';
     <div class="intro-spread">
       <div>
         <p class="eyebrow">Independent insurance broker in Downey</p>
-        <h1>What would you like to insure?</h1>
+        <h1>Insurance and policy services</h1>
       </div>
       <div>
         <p class="intro-text">
@@ -33,6 +34,7 @@ import { coverageGroups as groups } from '../data/coverage-catalog';
         </div>
       </div>
     </div>
+    <ServiceFinder />
     <nav class="category-nav" aria-label="Choose a coverage category">
       {groups.map((g) => (
         <a href={'#' + g.id}>{g.label}</a>

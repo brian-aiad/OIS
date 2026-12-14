@@ -1,3 +1,6 @@
+// A conservative floor, verified Dec 14, 2026 against the public Downey listing and agency profile.
+// Recheck before raising it. Keep ratings and counts out of structured data.
+export const reviewMilestone = '100+';
 export const origin = 'https://originalinsurance.net';
 export const agencyLicense = {
   name: 'Original Group, Inc.',
