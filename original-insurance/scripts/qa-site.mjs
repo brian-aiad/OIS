@@ -100,6 +100,36 @@ try {
     assert.equal(meta.main, 1);
     assert.equal(meta.noindex, false);
     assert.deepEqual(meta.canonical, ['https://originalinsurance.net' + item.path]);
+    if (item.path === '/team') {
+      assert.equal(
+        await page.locator('.team-hero .text-link').getAttribute('href'),
+        'tel:+13105388666',
+      );
+      const profiles = page.locator('main .team-owner, main .members li');
+      assert.equal(await profiles.count(), 28);
+      const names = await profiles.locator('h2, h3').allTextContents();
+      assert.equal(new Set(names).size, 28, 'Each team member appears once');
+      assert.equal(
+        new Set(await profiles.locator('img').evaluateAll((imgs) => imgs.map((img) => img.src)))
+          .size,
+        28,
+      );
+      assert.equal(await profiles.filter({ hasText: 'Head of Marketing' }).count(), 1);
+      for (const [section, name, role] of [
+        ['.team-owner', 'Aiman', 'Owner, President & Principal Broker'],
+        ['#sales-marketing li', 'Amira', 'Head of Marketing'],
+        ['#operations li', 'Brian Aiad', 'Head of IT'],
+      ]) {
+        const member = page
+          .locator(section)
+          .filter({ has: page.getByRole('heading', { name, exact: true }) });
+        assert.equal(await member.locator('.role').innerText(), role);
+      }
+      for (const link of await page.locator('#departments a').all()) {
+        const hash = await link.getAttribute('href');
+        assert.equal(await page.locator(hash + ' h2').innerText(), (await link.innerText()).trim());
+      }
+    }
     for (const link of meta.links.filter((l) => l.startsWith('/') && !l.startsWith('//'))) {
       const target = new URL(link, base + item.path).pathname;
       assert.ok(
@@ -141,6 +171,7 @@ try {
       [
         '/',
         '/about',
+        '/team',
         '/contact',
         '/services',
         '/locations',

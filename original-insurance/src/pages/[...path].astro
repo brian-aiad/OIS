@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { pages, type PageData } from '../data/content';
 import { cities, coverage } from '../data/site';
 import AboutPage from '../components/AboutPage.astro';
+import TeamPage from '../components/TeamPage.astro';
 import ContactPage from '../components/ContactPage.astro';
 import ServicesPage from '../components/ServicesPage.astro';
 import LocationsPage from '../components/LocationsPage.astro';
@@ -28,6 +29,7 @@ const label = city
     ? service.name
     : {
         '/about': 'Our story',
+        '/team': 'Our team',
         '/services': 'Coverage & services',
         '/locations': 'Our Downey office',
         '/contact': 'Contact',
@@ -42,9 +44,10 @@ const label = city
   description={page.description}
   path={path}
   label={label}
-  editorial={!['/contact', '/locations', '/privacy', '/accessibility'].includes(path)}
+  editorial={!['/team', '/contact', '/locations', '/privacy', '/accessibility'].includes(path)}
 >
   {path === '/about' && <AboutPage />}
+  {path === '/team' && <TeamPage />}
   {path === '/contact' && <ContactPage />}
   {path === '/services' && <ServicesPage />}
   {path === '/locations' && <LocationsPage />}

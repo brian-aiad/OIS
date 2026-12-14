@@ -37,6 +37,7 @@ const NO_INSURANCE_AGENCY = new Set([
   '/quote',
   '/faq',
   '/about',
+  '/team',
   '/contact',
   '/services',
   '/privacy',

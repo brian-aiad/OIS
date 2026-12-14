@@ -15,6 +15,7 @@ const expected = [
   '/es',
   '/locations',
   '/about',
+  '/team',
   '/contact',
   '/faq',
   '/privacy',
@@ -149,5 +150,5 @@ assert.ok(expiry > Date.now() && expiry < Date.now() + 366 * 86400000, 'security
 assert.ok(security.includes('Contact: mailto:contact@originalinsurance.net'));
 assert.ok(existsSync(join(root, '../.vercel/project.json')), 'Vercel project link missing');
 console.log(
-  'SEO source checks passed: all 27 routes, metadata, sitemap, static architecture, 26 slash redirects, legacy redirects, query cleanup, 410, 404, schema safeguards, images, and security.txt.',
+  `SEO source checks passed: all ${expected.length} routes, metadata, sitemap, static architecture, ${expected.length - 1} slash redirects, legacy redirects, query cleanup, 410, 404, schema safeguards, images, and security.txt.`,
 );

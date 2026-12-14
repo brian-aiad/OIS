@@ -38,10 +38,10 @@ mapfile -t canonical_urls < <(
     | sed -E 's#</?loc>##g'
 )
 
-if [[ ${#canonical_urls[@]} -eq 27 ]]; then
-  ok "27 canonical URLs found"
+if [[ ${#canonical_urls[@]} -eq 28 ]] && [[ "$sitemap" == *"<loc>$PROD/team</loc>"* ]]; then
+  ok "28 canonical URLs found, including the team directory"
 else
-  fail "Expected 27 canonical URLs, found ${#canonical_urls[@]}"
+  fail "Expected 28 canonical URLs including /team, found ${#canonical_urls[@]}"
 fi
 
 city_count=$(printf '%s\n' "${canonical_urls[@]}" | grep -c '^https://originalinsurance\.net/insurance/' || true)
@@ -245,7 +245,7 @@ done
 
 echo ""
 echo "No search_term_string pollution in indexable source:"
-for path in / /faq /about /services; do
+for path in / /faq /about /team /services; do
   hits=$(curl -sS "$PROD$path" | grep -c "search_term_string" || true)
   if [[ "$hits" -eq 0 ]]; then ok "0 hits on $path"; else fail "$hits hit(s) on $path"; fi
 done
