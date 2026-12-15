@@ -1,0 +1,138 @@
+---
+import { Picture } from 'astro:assets';
+import art from '../assets/southern-california-auto-home-business-v3.png';
+import { quoteHref } from '../intake/context';
+import { contact } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  spanish?: boolean;
+  productQuotes?: Record<string, string>;
+}
+const { spanish: es = false, productQuotes } = Astro.props;
+const starts = [
+  ['Auto', 'Auto', 'car', '/auto-insurance-downey-ca'],
+  ['Home', 'Casa', 'home', '/home-insurance-downey-ca'],
+  ['Life', 'Vida', 'heart', '/services/life'],
+  ['Business', 'Negocio', 'briefcase', '/business-insurance-downey'],
+] as const;
+const places = [
+  ['home', 'Home', 'Casa', '/home-insurance-downey-ca', '/es/seguro-de-vivienda-downey'],
+  ['auto', 'Auto', 'Auto', '/auto-insurance-downey-ca', '/es/seguro-de-auto-downey'],
+  ['business', 'Business', 'Negocio', '/business-insurance-downey', '/es/seguro-comercial-downey'],
+] as const;
+---
+
+<div class="downey-intro">
+  <div class="container home-hero-grid">
+    <div class="home-hero-copy">
+      <p class="eyebrow">
+        <Icon name="pin" size={18} />
+        {es ? 'Agencia independiente desde 1999' : 'Independent since 1999'}
+      </p>
+      <h1>
+        {es ? (
+          <>
+            Seguros en Downey, <span>en español</span>
+          </>
+        ) : (
+          'Your insurance broker in Downey'
+        )}
+      </h1>
+      <p class="lede">
+        {es
+          ? 'Compare precios, coberturas y deducibles con un agente local. Cotice en línea o llámenos en español.'
+          : 'Compare prices, coverage and deductibles with a local broker. Start online or call us in English, Spanish or Arabic.'}
+      </p>
+      <nav class="quote-start" aria-label={es ? 'Cotizar un seguro' : 'Start an insurance quote'}>
+        <strong>{es ? '¿Qué quiere asegurar?' : 'What would you like to insure?'}</strong>
+        <div>
+          {starts.map(([label, nombre, icon, href]) => (
+            <a
+              href={quoteHref(href, es ? 'es' : undefined)}
+              data-quote
+              aria-label={
+                es ? 'Cotizar seguro de ' + nombre.toLowerCase() : label + ' insurance quote'
+              }
+            >
+              <Icon name={icon} size={26} />
+              {es ? nombre : label}
+            </a>
+          ))}
+        </div>
+      </nav>
+      <div class="actions">
+        <a
+          href={es ? '/quote?lang=es' : '/quote'}
+          data-quote
+          data-start-es={es || undefined}
+          data-product-quotes={es ? JSON.stringify(productQuotes) : undefined}
+        >
+          {es ? 'Cotizar en español' : 'All quote options'} <Icon size={17} />
+        </a>
+        <a
+          href={contact.phoneHref}
+          class="hero-call"
+          aria-label={es ? 'Llamar en español al ' + contact.phone : undefined}
+        >
+          <Icon name="phone" size={17} /> {contact.phone}
+        </a>
+      </div>
+      <p class="hero-footnote">
+        {es ? (
+          <>
+            <a href={contact.emailHref}>
+              <Icon name="mail" size={16} /> Escríbanos
+            </a>
+            <span>Lun–vie, 10 a. m. a 5:30 p. m. (Pacífico)</span>
+          </>
+        ) : (
+          <>
+            <a href="/es" lang="es" data-spanish>
+              Hablamos español <Icon size={16} />
+            </a>
+            <span>Mon–Fri, 10 a.m. to 5:30 p.m. Pacific</span>
+          </>
+        )}
+      </p>
+      {es && <p class="spanish-context" role="status" hidden></p>}
+    </div>
+    <figure class="home-hero-art">
+      <Picture
+        src={art}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={[480, 800, 1100, 1500, art.width].filter((w) => w <= art.width)}
+        sizes="(max-width: 760px) 100vw, 60vw"
+        alt={
+          es
+            ? 'Ilustración de una casa, un auto y un negocio en el sur de California'
+            : 'Conceptual illustration of a Southern California home, car, and small business'
+        }
+        loading="eager"
+        fetchpriority="high"
+      />
+      <nav
+        class="street"
+        aria-label={
+          es ? 'Explorar los seguros de la ilustración' : 'Explore coverage in the illustration'
+        }
+      >
+        {places.map(([id, title, nombre, url, destino]) => (
+          <a
+            href={es ? destino : url}
+            data-scene={id}
+            aria-label={
+              es
+                ? 'Ver opciones de seguro de ' + nombre.toLowerCase()
+                : 'Show ' + title.toLowerCase() + ' insurance options'
+            }
+          >
+            {es ? nombre : title}
+            <Icon name="plus" size={14} />
+          </a>
+        ))}
+      </nav>
+    </figure>
+  </div>
+</div>

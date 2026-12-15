@@ -434,19 +434,13 @@
   flex-shrink: 0;
 }
 
-.spanish-hero-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: center;
-  gap: var(--space-12);
-}
 .spanish-office-visual {
-  margin: 0;
+  margin: 24px 0;
   border-bottom: 3px solid var(--color-brand-blue);
 }
 .spanish-office-visual img {
   width: 100%;
-  aspect-ratio: 4/3;
+  aspect-ratio: 16/9;
   object-fit: cover;
 }
 .spanish-office-visual figcaption {
@@ -495,12 +489,8 @@
   background: var(--color-surface-soft);
 }
 @media (max-width: 760px) {
-  .spanish-hero-grid,
   .city-help-links {
     grid-template-columns: 1fr;
-  }
-  .spanish-office-visual img {
-    aspect-ratio: 16/9;
   }
   .explorer-actions {
     flex-direction: row;

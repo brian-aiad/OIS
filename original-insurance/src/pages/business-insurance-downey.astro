@@ -1,23 +1,13 @@
 ---
-import { getImage } from 'astro:assets';
-import bakery from '../assets/photos/ois-business-coverage.webp';
 import Photo from '../components/Photo.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import PreparationChecklist from '../components/PreparationChecklist.astro';
 import Icon from '../components/Icon.astro';
-import { contact } from '../data/site';
+import { contact, coverageMenu } from '../data/site';
 import { getPage } from '../data/content';
 const page = getPage('/business-insurance-downey');
-const social = await getImage({
-  src: bakery,
-  format: 'jpeg',
-  width: 1200,
-  height: 630,
-  fit: 'cover',
-  quality: 85,
-});
-const imageAlt = 'Baker outside a neighborhood shop with a tray of fresh conchas';
+const business = coverageMenu.find((item) => item.path === page.path)!;
 const options = [
   {
     id: 'general-liability',
@@ -41,8 +31,8 @@ const options = [
   title={page.title}
   description={page.description}
   path={page.path}
-  image={social.src}
-  imageAlt={imageAlt}
+  leadPhoto={business.image}
+  imageAlt={business.alt}
   label="Business insurance"
   editorial
 >
@@ -52,8 +42,8 @@ const options = [
     text="Opening a shop, signing a lease or bidding on a job? Original Insurance Services is an independent brokerage. We help business owners compare general liability, commercial property and workers’ compensation options."
     callFirst
     quoteText="Get a business quote"
-    image="ois-business-coverage.webp"
-    alt={imageAlt}
+    image={business.image}
+    alt={business.alt}
     imageCaption="Small business insurance"
     variant="service-hero"
   />

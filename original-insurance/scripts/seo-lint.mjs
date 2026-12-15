@@ -210,7 +210,8 @@ const preferred = origin + '/images/southern-california-insurance-v3.webp';
 assert.ok(sitemap.includes('<image:loc>' + preferred + '</image:loc>'));
 assert.ok(
   existsSync(join(root, 'public/images/southern-california-insurance-v3.webp')) &&
-    read('src/pages/index.astro').includes('southern-california-auto-home-business-v3.png'),
+    ['index', 'es'].every((file) => read('src/pages/' + file + '.astro').includes('<HomeIntro')) &&
+    read('src/components/HomeIntro.astro').includes('southern-california-auto-home-business-v3.png'),
 );
 const security = read('public/.well-known/security.txt');
 const expiry = Date.parse(security.match(/^Expires:\s*(.+)$/m)?.[1]);

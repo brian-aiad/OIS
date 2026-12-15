@@ -1,6 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
@@ -30,15 +28,6 @@ const groups = [
   ['life', 'Life', 'Vida'],
 ];
 const history = posts.filter((p) => p.year).sort((a, b) => Number(b.year) - Number(a.year));
-const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*', { eager: true });
-const social = await getImage({
-  src: photos['../assets/photos/' + lead.image].default,
-  format: 'jpeg',
-  width: 1200,
-  height: 630,
-  fit: 'cover',
-  quality: 85,
-});
 const blog = es ? 'Blog de seguros' : 'Insurance blog';
 const date = (iso: string) => blogDate(iso, lang);
 const deposits = story?.source.startsWith('https://www.fdic.gov/');
@@ -51,7 +40,7 @@ const serviceTeam = ['business', 'delivery'].includes(lead.id) ? 'business' : 's
   lang={lang}
   path={page.path}
   label={story?.title ?? blog}
-  image={social.src}
+  leadPhoto={lead.image}
   imageAlt={lead.alt}
   productQuote={story?.quote}
   alternate={alternate}

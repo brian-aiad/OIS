@@ -53,7 +53,8 @@ try {
     );
   });
   for (const [path, heading] of [
-    ['/', 'Compare auto, home and business insurance in Downey'],
+    ['/', 'Your insurance broker in Downey'],
+    ['/es', 'Seguros en Downey, en español'],
     ['/auto-insurance-downey-ca', 'Compare auto insurance in Downey, CA'],
     ['/business-insurance-downey', 'Small business insurance in Downey, CA'],
     ['/insurance/downey', 'Independent insurance broker in Downey, CA'],
@@ -62,27 +63,26 @@ try {
     ['/insurance/pico-rivera', 'Auto and renters insurance in Pico Rivera, CA'],
   ]) {
     const initialTags = outbound.length;
-    const source = path === '/' ? 'bing' : path === '/insurance/downey' ? 'linkedin' : 'never_forward';
-    await page.goto(output + path + '?private_test=never_forward&utm_source=' + source + '&utm_campaign=bing_places', {
-      waitUntil: 'domcontentloaded',
-    });
-    await page.waitForFunction(() =>
-      Array.from(document.scripts).some((script) =>
-        script.src.includes('googletagmanager.com/gtag/js'),
-      ),
+    const source =
+      path === '/' ? 'bing' : path === '/insurance/downey' ? 'linkedin' : 'never_forward';
+    await page.goto(
+      output +
+        path +
+        '?private_test=never_forward&utm_source=' +
+        source +
+        '&utm_campaign=bing_places',
+      {
+        waitUntil: 'domcontentloaded',
+      },
     );
-    await page
-      .waitForResponse((response) => response.url().includes('googletagmanager.com/gtag/js'), {
-        timeout: 2000,
-      })
-      .catch(() => {});
+    await page.waitForLoadState('load');
     assert.equal(
       outbound.length,
       initialTags + 1,
       'analytics script should be requested once per page',
     );
     assert.equal((await page.locator('main h1').innerText()).replace(/\s+/g, ' ').trim(), heading);
-    const primary = page.locator('main .actions .button').first();
+    const primary = page.locator('main .actions a[href^="tel:"]').first();
     assert.equal(await primary.getAttribute('href'), 'tel:+13105388666');
     assert.ok(await primary.isVisible());
     await primary.click();
@@ -127,7 +127,9 @@ try {
       assert.equal(redirect.headers.get('referrer-policy'), 'no-referrer');
     }
   }
-  console.log('Verified mobile phone links, anonymous call events, and Pico Rivera renters routing.');
+  console.log(
+    'Verified mobile phone links, anonymous call events, and Pico Rivera renters routing.',
+  );
 } finally {
   await browser.close();
 }

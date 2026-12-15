@@ -41,7 +41,7 @@
   "auto-review": {
     "slug": "renovacion-de-auto",
     "title": "Renovación del seguro de auto",
-    "alt": "Dos personas conversan en un auto estacionado",
+    "alt": "Una persona al volante de un auto",
     "intro": "Una mensualidad más baja puede corresponder a un plazo distinto. Ponga el aviso de renovación junto a la oferta nueva y compare las mismas fechas, vehículos y personas.",
     "description": "Compare su renovación de auto con una nueva oferta. Revise el costo del período completo y anote cualquier cambio en los límites o el deducible.",
     "ready": ["Aviso de renovación", "Hoja de coberturas vigente", "Cotización con el mismo plazo"],
@@ -124,7 +124,7 @@
   "property": {
     "slug": "seguro-segun-uso-de-vivienda",
     "title": "Seguro según el uso de la vivienda",
-    "alt": "Una mujer lleva una caja a su nueva casa",
+    "alt": "Muebles y pertenencias en un departamento iluminado por el sol",
     "intro": "¿La casa será su domicilio principal, una segunda residencia o una propiedad en renta? Si piensa remodelar antes de ocuparla, cuéntenos qué trabajo se hará y cuánto durará.",
     "description": "Al comprar una propiedad, revise con su agente quién la ocupará y cuándo. Tenga a la mano la fecha de cierre y los requisitos de su prestamista.",
     "ready": [
@@ -189,7 +189,7 @@
   "delivery": {
     "slug": "vehiculos-de-reparto",
     "title": "Seguro para vehículos de reparto",
-    "alt": "Una florista lleva flores al vehículo de reparto",
+    "alt": "Cajas listas para subir a una camioneta de reparto",
     "intro": "Una florería puede hacer entregas solo en días festivos o tener una ruta diaria. Díganos de quién es el vehículo, si reparte productos propios o de terceros y cómo recibe los pedidos.",
     "description": "Revise el uso de su auto para entregas. Pregunte por el trayecto hacia el pedido, el tiempo de espera y el regreso después del reparto.",
     "ready": [
@@ -315,7 +315,7 @@
   "certificates": {
     "slug": "certificado-de-seguro",
     "title": "Certificado de seguro comercial",
-    "alt": "Una empresaria habla por teléfono desde su escritorio",
+    "alt": "Una persona toma notas junto a su computadora portátil",
     "intro": "Si un cliente necesita un certificado antes de darle acceso a una obra, copie el nombre legal y la dirección tal como aparecen en el contrato. Avísenos si pide algún texto especial.",
     "description": "Solicite ayuda con un certificado de seguro comercial. Identifique al destinatario, la fecha límite y cualquier requisito de asegurado adicional.",
     "ready": [
@@ -415,7 +415,7 @@
   "riding-gear": {
     "slug": "equipo-de-motociclista",
     "title": "Equipo y accesorios de motocicleta",
-    "alt": "Detalle de una moto estacionada en el sur de California",
+    "alt": "Alforjas de cuero instaladas en una motocicleta",
     "intro": "Separe las piezas instaladas en la moto de los artículos que lleva puestos. Para cada grupo, anote lo que pagó y guarde las fotos o recibos que tenga.",
     "description": "Pregunte cómo se tratan el casco, la ropa protectora y las piezas personalizadas en su seguro de moto. Revise límites y comprobantes necesarios.",
     "ready": [
@@ -506,7 +506,7 @@
   "proof": {
     "slug": "comprobante-de-seguro",
     "title": "Comprobante de seguro",
-    "alt": "Una persona con una carpeta revisa la hora",
+    "alt": "Bolígrafo sobre un calendario abierto",
     "intro": "Antes de pedir una copia, revise qué documento necesita la persona que se lo solicita. Puede pedir datos de un vehículo específico o un período determinado de su póliza.",
     "description": "Solicite ayuda con su comprobante de seguro. Revise el nombre, el vehículo y la vigencia antes de entregar una copia al destinatario.",
     "ready": [

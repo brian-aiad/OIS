@@ -37,8 +37,9 @@ export const coverage = [
     short: 'For everyday driving.',
     description:
       'Compare liability, comprehensive, collision, and available discounts around the way you drive.',
-    image: 'ois-auto-coverage.webp',
-    alt: 'Navy crossover traveling along a palm-lined residential street',
+    image: 'auto-coverage-editorial-v4.png',
+    alt: 'Silver crossover on a tree-lined residential street',
+    altEs: 'Camioneta plateada en una calle residencial arbolada',
   },
   {
     key: 'home',
@@ -46,8 +47,9 @@ export const coverage = [
     path: '/home-insurance-downey-ca',
     short: 'For the place you live.',
     description: 'Review coverage for your home or rental, belongings, and personal liability.',
-    image: 'ois-home-coverage.webp',
-    alt: 'Single-story stucco home with a front lawn and palm trees',
+    image: 'home-coverage-editorial-v3.png',
+    alt: 'Single-story stucco house with a tiled entry and a drought-tolerant garden',
+    altEs: 'Casa de un piso con jardín de plantas de bajo consumo de agua',
   },
   {
     key: 'commercial',
@@ -56,8 +58,9 @@ export const coverage = [
     short: 'For vehicles used for work.',
     description:
       'Coverage for work trucks, vans, and business vehicles, based on how you use them.',
-    image: 'ois-commercial-coverage.webp',
-    alt: 'A business owner loading a white work van outside a warehouse',
+    image: 'commercial-coverage-editorial-v3.png',
+    alt: 'A cargo van and pickup outside a workshop',
+    altEs: 'Una camioneta de carga y una pickup frente a un taller',
   },
   {
     key: 'sr22',
@@ -65,8 +68,9 @@ export const coverage = [
     path: '/sr22-insurance-downey',
     short: 'A clearer next step.',
     description: 'Understand the policy, the insurer’s filing, and your DMV requirements.',
-    image: 'ois-sr22-coverage.webp',
-    alt: 'Driver reading a notice during a phone call',
+    image: 'downey-sr22.webp',
+    alt: 'A driver reviewing expenses with a calculator and notepad',
+    altEs: 'Una persona revisa gastos con una calculadora y una libreta',
   },
   {
     key: 'no-license',
@@ -75,8 +79,9 @@ export const coverage = [
     short: 'Let’s understand your situation.',
     description:
       'Carrier-specific options for foreign-license holders and non-driving vehicle owners.',
-    image: 'ois-no-license-coverage.webp',
-    alt: 'Vehicle keys on a folder with a car parked outside',
+    image: 'auto-coverage-editorial-v3.png',
+    alt: 'Blue sedan parked in front of a house',
+    altEs: 'Auto azul estacionado frente a una casa',
   },
 ];
 // The homepage and primary navigation share one ordered set of choices.
@@ -112,8 +117,9 @@ export const featuredCoverage = [
     short: 'For your shop, crew or contracts.',
     path: '/business-insurance-downey',
     icon: 'briefcase',
-    image: 'ois-business-coverage.webp',
-    alt: 'A baker holding a tray of conchas outside her shop',
+    image: 'downey-business.webp',
+    alt: 'A neighborhood café window with a drawing of a coffee cup',
+    altEs: 'Ventana de una cafetería con el dibujo de una taza de café',
     description:
       'Opening a shop, hiring your first employee or bidding on a job? Bring your lease or contract so we can review the insurance it calls for.',
     topics: ['Liability', 'Business property', 'Workers’ comp'],

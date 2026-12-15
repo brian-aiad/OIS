@@ -185,6 +185,27 @@ main .home-hero {
   outline-color: #f5d396;
   box-shadow: 0 0 0 4px #102942;
 }
+.downey-intro .hero-footnote {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.downey-intro .hero-footnote a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  color: var(--ois-highlight);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.downey-intro .home-hero-copy:lang(es) h1 {
+  font-size: clamp(36px, 4.35vw, 66px);
+  max-width: 100%;
+}
+.downey-intro .home-hero-copy h1 span {
+  display: block;
+}
 .downey-intro .home-hero-copy .hero-footnote {
   font-size: 14px;
   line-height: 1.6;
@@ -385,13 +406,11 @@ main .customer-stories .customer-stories-heading .eyebrow {
   gap: 10px 28px;
 }
 main .page-hero:not(.team-hero),
-main .guide-intro,
-main .spanish-intro {
+main .guide-intro {
   background: linear-gradient(115deg, #f5f9fc, #e8f0f7);
   border-bottom: 1px solid #d8e3ec;
 }
-main .page-hero .page-hero-copy h1,
-main .spanish-intro h1 {
+main .page-hero .page-hero-copy h1 {
   font-size: clamp(36px, 4vw, 60px);
   line-height: 1.085;
   letter-spacing: -0.045em;
@@ -572,6 +591,9 @@ main .city-service-links a {
     max-width: 15ch;
     margin: 14px 0 16px;
   }
+  .downey-intro .home-hero-copy:lang(es) h1 {
+    font-size: clamp(31px, 9.3vw, 52px);
+  }
   .downey-intro .home-hero-copy .eyebrow {
     font-size: 13px;
   }
@@ -688,14 +710,6 @@ main .city-service-links a {
   text-underline-offset: 3px;
   font-weight: 750;
   padding: 8px 2px;
-}
-.spanish-intro .es-contact a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--color-brand-blue);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 @media (min-width: 981px) and (max-width: 1170px) {
   .site-header .desktop-nav {

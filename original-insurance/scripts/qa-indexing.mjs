@@ -2,10 +2,19 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import sharp from 'sharp';
 
 const origin = 'https://originalinsurance.net';
 const read = (file) => readFileSync(join('dist', file), 'utf8');
-const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const entries = [...read('sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)];
+const urls = entries.map(([, entry]) => entry.match(/<loc>([^<]+)<\/loc>/)[1]);
+const leads = new Map();
+for (const [i, [, entry]] of entries.entries()) {
+  const matches = [...entry.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)];
+  assert.ok(matches.length <= 1, urls[i]);
+  if (matches.length) leads.set(urls[i], matches[0][1]);
+}
+const uniqueTopics = new Set();
 const excluded = ['admin/index.html', 'quote/index.html', '404.html'];
 const pages = new Map();
 for (const file of readdirSync('dist', { recursive: true })) {
@@ -46,9 +55,41 @@ for (const [url, html] of pages) {
     'Missing share image at ' + url,
   );
   assert.ok(head.includes('name="twitter:image" content="' + image + '"'), url);
+  const metadata = await sharp(join('dist', new URL(image).pathname)).metadata();
+  for (const [field, value] of Object.entries({
+    width: metadata.width,
+    height: metadata.height,
+    type: 'image/' + metadata.format,
+  })) {
+    assert.ok(
+      head.includes('property="og:image:' + field + '" content="' + value + '"'),
+      url + ' ' + field,
+    );
+  }
   const nodes = [
     ...head.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs),
   ].map((m) => JSON.parse(m[1]));
+  const primary = nodes.find((n) => n['@id'] === url + '#webpage')?.primaryImageOfPage?.url;
+  assert.equal(leads.get(url), primary, 'Sitemap and page disagree at ' + url);
+  const main = html.split('<main')[1].split('</main>')[0];
+  if (primary) {
+    const asset = new URL(primary);
+    assert.equal(asset.origin, origin);
+    assert.ok(existsSync(join('dist', asset.pathname)), url);
+    const expected =
+      pathname === '/' || pathname === '/es'
+        ? 'southern-california-auto-home-business-v3'
+        : asset.pathname;
+    assert.ok(main.match(/<img\b[^>]*>/)?.[0].includes(expected), 'Wrong lead at ' + url);
+  }
+  if (/^\/(?:services|blog|insurance)\//.test(pathname) || pathname.includes('-downey')) {
+    assert.ok(primary, 'Missing topical photograph at ' + url);
+    if (!pathname.startsWith('/es/')) {
+      const name = new URL(primary).pathname.split('/').pop().split('.')[0];
+      assert.ok(!uniqueTopics.has(name), 'Duplicate topical photograph at ' + url);
+      uniqueTopics.add(name);
+    }
+  }
   const lang = /^\/es(?:\/|$)/.test(pathname) ? 'es' : 'en';
   assert.ok(head.includes('<html lang="' + lang + '"'), url);
   assert.ok(
@@ -83,6 +124,11 @@ for (const [url, html] of pages) {
     );
     pairs.set(url, translations);
   }
+  assert.equal(
+    leads.get(translations.en),
+    leads.get(translations.es),
+    'Different language pair images at ' + url,
+  );
   const targets = new Set();
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
     const target = new URL(href, url);
@@ -109,5 +155,9 @@ console.log(
     pairs.size / 2 +
     ' language pairs and ' +
     excluded.length +
-    ' exclusions.',
+    ' exclusions. Verified ' +
+    leads.size +
+    ' lead images and ' +
+    uniqueTopics.size +
+    ' distinct topic photos.',
 );

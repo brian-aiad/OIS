@@ -1,17 +1,6 @@
 /* Spanish assistance page; shared typography, tokens and buttons remain global. */
-.spanish-intro {
-  background: var(--sand);
-}
-.spanish-intro .lede {
-  max-width: 750px;
-}
-.spanish-intro h1 {
-  max-width: 900px;
-}
-.spanish-intro .actions {
-  margin-bottom: 24px;
-}
 .spanish-context {
+  color: var(--ink);
   border-left: 3px solid var(--color-brand-blue);
   padding: 16px 20px;
   background: white;

@@ -1,6 +1,7 @@
 ---
 import SocialLinks from './SocialLinks.astro';
 import type { PageData } from '../data/content';
+import { cityPhoto } from '../data/photography';
 import communities from '../data/communities.json';
 import { catalog } from '../data/coverage-catalog';
 import { guidePath } from '../data/service-links';
@@ -18,7 +19,7 @@ const slug = page.path.split('/').pop()!;
 const city = communities.find((c) => c.slug === slug)!;
 const t = es ? city.es : city.en;
 const office = slug === 'downey';
-const photo = office ? 'ois-storefront-real.jpg' : 'place-' + slug + '.webp';
+const photo = cityPhoto(slug);
 const services = city.products.map((id) => catalog.find((x) => x.id === id)!);
 const directory = es ? '/es/ubicacion' : '/locations';
 const language = es ? 'es' : undefined;

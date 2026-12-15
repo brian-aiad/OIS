@@ -2,7 +2,7 @@
 import BlogPage from '../components/BlogPage.astro';
 import Base from '../layouts/Base.astro';
 import { pages, type PageData } from '../data/content';
-import { coverage } from '../data/site';
+import { coverage, coverageMenu } from '../data/site';
 import AboutPage from '../components/AboutPage.astro';
 import TeamPage from '../components/TeamPage.astro';
 import ContactPage from '../components/ContactPage.astro';
@@ -12,8 +12,7 @@ import FAQPage from '../components/FAQPage.astro';
 import LegalPage from '../components/LegalPage.astro';
 import ServicePage from '../components/ServicePage.astro';
 import SpanishPage from '../components/SpanishPage.astro';
-import { getImage } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import { cityPhoto } from '../data/photography';
 import { quoteHref } from '../intake/context';
 import communities from '../data/communities.json';
 import CityPage from '../components/CityPage.astro';
@@ -32,16 +31,30 @@ const path = page.path;
 const spanishDirectory = path === '/es/servicios';
 const es = path.startsWith('/es/');
 const city = communities.find((c) => path === (es ? '/es/seguros/' : '/insurance/') + c.slug);
-const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*', { eager: true });
-const photo = city
-  ? photos[
-      '../assets/photos/' +
-        (city.slug === 'downey' ? 'ois-storefront-real.jpg' : 'place-' + city.slug + '.webp')
-    ]?.default
-  : undefined;
-const card = photo
-  ? await getImage({ src: photo, width: 1200, height: 630, format: 'jpeg', fit: 'cover' })
-  : undefined;
+const originalPath = es ? page.alternate : path;
+const localCoverage = coverageMenu.find((item) => item.path === originalPath);
+const lead = city
+  ? { image: cityPhoto(city.slug), alt: city[es ? 'es' : 'en'].caption }
+  : localCoverage
+    ? {
+        image: localCoverage.image,
+        alt: es && 'altEs' in localCoverage ? localCoverage.altEs : localCoverage.alt,
+      }
+    : originalPath === '/locations'
+      ? {
+          image: 'ois-storefront-real.jpg',
+          alt: es
+            ? 'Entrada de la oficina de Original Insurance en Downey'
+            : 'Original Insurance office entrance in Downey',
+        }
+      : originalPath === '/about'
+        ? {
+            image: 'ois-office-interior-real.jpg',
+            alt: es
+              ? 'Interior de la oficina de Original Insurance en Downey'
+              : 'Inside the Original Insurance office in Downey',
+          }
+        : undefined;
 const cityQuote = city ? quoteHref(path, es ? 'es' : undefined) : undefined;
 const handoff = cityQuote ?? (es && page.alternate ? quoteHref(page.alternate, 'es') : undefined);
 const service = coverage.find((c) => c.path === path);
@@ -67,16 +80,10 @@ const label = city
 ) : (
   <Base
     lang={es ? 'es' : 'en'}
-    image={card?.src}
+    leadPhoto={lead?.image}
     productQuote={handoff}
     alternate={spanishDirectory ? '/services' : path === '/services' ? '/es/servicios' : undefined}
-    imageAlt={
-      city
-        ? city[es ? 'es' : 'en'].caption
-        : es
-          ? page.h1 || 'Seguros y atención en español en Downey'
-          : undefined
-    }
+    imageAlt={lead?.alt}
     title={page.title}
     description={page.description}
     path={path}
@@ -87,7 +94,9 @@ const label = city
   >
     {path === '/about' && <AboutPage />}
     {(path === '/team' || path === '/es/equipo') && <TeamPage />}
-    {es && !city && !spanishDirectory && path !== '/es/equipo' && <SpanishPage page={page} />}
+    {es && !city && !spanishDirectory && path !== '/es/equipo' && (
+      <SpanishPage page={page} lead={lead} />
+    )}
     {path === '/contact' && <ContactPage />}
     {(path === '/services' || spanishDirectory) && <ServicesPage spanish={spanishDirectory} />}
     {path === '/locations' && <LocationsPage />}

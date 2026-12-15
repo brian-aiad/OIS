@@ -8,7 +8,7 @@
       "title": "Can I use my own car for business deliveries?",
       "description": "Before you take a delivery order, see how vehicle ownership, drivers and routes shape the insurance questions to ask for a small business in Downey.",
       "topic": "Small business",
-      "alt": "A florist carrying an arrangement to a delivery vehicle",
+      "alt": "A florist loading a crate of flowers into a car",
       "heading": "Describe a real day behind the wheel",
       "body": "Start with your last busy Saturday. Who loaded the car, where did they go and what were they carrying? A trip to pick up supplies and a series of paid deliveries can look very different to an insurer. Before taking the first order, ask the insurer to confirm in writing how your policy treats each use.",
       "example": "Marisol runs a flower shop in Downey. She drives her own SUV to set up weddings. On weekends, a helper delivers bouquets in his own car. Marisol needs two answers. What does her policy cover when she drives, and what protection does the shop have if the helper causes a crash on a delivery?",
@@ -26,7 +26,7 @@
       "title": "¿Puedo hacer entregas con mi auto personal?",
       "description": "¿Reparte pedidos en Downey? Sepa qué preguntar sobre los conductores, las rutas y el uso del auto antes de aceptar una entrega para su negocio.",
       "topic": "Negocios",
-      "alt": "Florista con un arreglo junto al vehículo de reparto",
+      "alt": "Una florista acomoda una caja de flores en la cajuela de un auto",
       "heading": "Cuente cómo usa el auto en un día de trabajo",
       "body": "Piense en el último sábado con muchos pedidos. ¿Quién cargó el auto, adónde fue y qué llevaba? Para la aseguradora, ir por materiales puede ser distinto de hacer varias entregas pagadas. Antes de aceptar el primer pedido, pida que le confirmen por escrito cómo trata su póliza cada uso.",
       "example": "Marisol tiene una florería en Downey. Lleva arreglos a bodas en su camioneta. Los fines de semana, un ayudante reparte ramos en su propio auto. Marisol necesita dos respuestas. ¿Qué cubre su póliza cuando maneja ella? ¿Qué protección tiene el negocio si el ayudante causa un choque al hacer una entrega?",
@@ -41,7 +41,8 @@
     },
     "year": 2020,
     "archiveSource": "https://www.insurance.ca.gov/0400-news/0100-press-releases/2020/release037-2020.cfm",
-    "group": "work"
+    "group": "work",
+    "image": "ois-delivery-coverage.webp"
   },
   {
     "id": "life",
@@ -52,7 +53,7 @@
       "title": "How much life insurance would my family need?",
       "description": "Use a household budget and a childcare example to estimate which expenses a life insurance benefit might need to cover and for how many years.",
       "topic": "Life insurance",
-      "alt": "A father and daughter on the porch",
+      "alt": "An adult and a child holding hands on a tree-lined path",
       "heading": "Put a time frame next to each expense",
       "body": "Draw two columns. In the first, write down the monthly bills your family would still have if you died. In the second, write down how long each one would last. Include work someone would have to take over, such as school pickups or care for a parent. This gives you a starting point for comparing a term policy with longer-lasting options.",
       "example": "Daniel handles school pickups. If his family needed $600 a month for after-school care for five years, that one expense would come to $36,000 at today’s prices. It belongs on the list even if Daniel earns less than his partner. The calculation leaves out inflation and investment returns.",
@@ -70,7 +71,7 @@
       "title": "¿Cuánto seguro de vida necesitaría mi familia?",
       "description": "Use su presupuesto familiar y un ejemplo de cuidado infantil para calcular qué gastos tendría que cubrir un seguro de vida y por cuánto tiempo.",
       "topic": "Seguro de vida",
-      "alt": "Un padre y su hija en el porche",
+      "alt": "Una persona adulta y un niño caminan de la mano entre los árboles",
       "heading": "Anote cuánto tiempo duraría cada gasto",
       "body": "Haga dos columnas. En la primera, anote las cuentas mensuales que su familia tendría que pagar si usted falleciera. En la segunda, indique por cuánto tiempo. Incluya tareas que alguien tendría que asumir, como recoger a los niños de la escuela o cuidar a un familiar. Con esa lista podrá comparar un seguro a término con opciones de mayor duración.",
       "example": "Daniel recoge a sus hijos de la escuela. Si su familia gastara $600 al mes en cuidado infantil durante cinco años, ese gasto sumaría $36,000 a precios de hoy. Vale la pena incluirlo aunque Daniel gane menos que su pareja. El cálculo no incluye inflación ni rendimientos de inversiones.",
@@ -85,7 +86,8 @@
     },
     "year": 2022,
     "archiveSource": "https://content.naic.org/article/naic-life-insurance-policy-locator-helps-consumers-find-lost-life-insurance-benefits",
-    "group": "life"
+    "group": "life",
+    "image": "article-life.webp"
   },
   {
     "id": "auto-review",
@@ -97,7 +99,7 @@
       "title": "What does 30/60/15 mean on my California auto policy?",
       "description": "Read the three liability limits on a California auto renewal, see what changed in 2025 and learn where to look for coverage for damage to your own car.",
       "topic": "Auto insurance",
-      "alt": "Two drivers looking over their options in a parked car",
+      "alt": "Cars and trucks on a Los Angeles freeway",
       "heading": "Read the three numbers from left to right",
       "body": "On a standard California auto policy, 30/60/15 means up to $30,000 for injury or death to one person, $60,000 total for injuries or deaths in one accident and $15,000 for damage to other people’s property per accident. The first number still applies within the second. For damage to your own vehicle in a crash, look for collision coverage and its deductible.",
       "example": "Rosa sees $60,000 on her renewal and wonders whether the full amount could pay one injured person’s $38,000 bill. With a 30/60/15 limit, the most the bodily injury liability coverage could pay that person is $30,000, even if nobody else was hurt. The remaining $8,000 could become a personal expense.",
@@ -115,7 +117,7 @@
       "title": "¿Qué significa 30/60/15 en mi seguro de auto?",
       "description": "Entienda los límites de responsabilidad civil en California, qué cambió en 2025 y dónde buscar la cobertura de daños a su propio auto.",
       "topic": "Seguro de auto",
-      "alt": "Dos personas en un auto estacionado",
+      "alt": "Autos y camiones en una autopista de Los Ángeles",
       "heading": "Lea las tres cifras de izquierda a derecha",
       "body": "En una póliza estándar de California, 30/60/15 significa hasta $30,000 por lesiones o muerte de una persona, $60,000 en total por lesiones o muertes en un accidente y $15,000 por daños a bienes de terceros por accidente. El límite individual se mantiene dentro del total. Para daños a su propio auto en un choque, busque la cobertura de colisión y su deducible.",
       "example": "Rosa ve $60,000 en su renovación. ¿Alcanzaría para cubrir una cuenta de $38,000 de una sola persona lesionada? Con límites de 30/60/15, la cobertura de responsabilidad civil por lesiones pagaría como máximo $30,000 por esa persona, aunque nadie más se hubiera lesionado. Rosa podría tener que pagar los $8,000 restantes.",
@@ -128,7 +130,8 @@
       "update": "Desde el 1 de enero de 2025, California elevó los límites mínimos de 15/30/5 a 30/60/15 para pólizas estándar nuevas y renovaciones. El programa estatal de seguro de auto de bajo costo tiene otros límites.",
       "archive": "Nuevos límites de auto"
     },
-    "group": "auto"
+    "group": "auto",
+    "image": "article-auto-review.webp"
   },
   {
     "id": "home",
@@ -140,7 +143,7 @@
       "title": "Is it worth comparing home insurance again?",
       "description": "California home insurers filed new plans in 2026. See what that means for your address and what to compare before replacing an existing policy.",
       "topic": "Home insurance",
-      "alt": "A Southern California home with palms beside the lawn",
+      "alt": "House keys held beside an open front door",
       "heading": "Start with your address and renewal date",
       "body": "A statewide announcement cannot tell you whether a company will insure your home. Ask which carriers are currently considering your particular address, construction type and roof. If an inspection or repair is required, get the timing in writing. Leave room before renewal to resolve any conditions.",
       "example": "Helen replaced her roof last year. A lower quote arrives with an older roof date and a smaller dwelling limit than her current policy. She asks for a revised comparison using the roof invoice and the same rebuilding estimate. Now she can tell how much of the price difference came from the assumptions.",
@@ -158,7 +161,7 @@
       "title": "¿Conviene volver a comparar seguros de casa?",
       "description": "En 2026, varias aseguradoras de California presentaron nuevos planes. Vea qué revisar para su domicilio antes de cambiar de póliza de vivienda.",
       "topic": "Seguro de casa",
-      "alt": "Casa del sur de California con palmeras en el jardín",
+      "alt": "Llaves de una casa junto a la puerta de entrada abierta",
       "heading": "Empiece por su domicilio y la fecha de renovación",
       "body": "Un anuncio estatal no confirma que una compañía aceptará su casa. Pregunte qué aseguradoras están evaluando solicitudes para su dirección, tipo de construcción y techo. Si le piden una inspección o reparación, solicite los plazos por escrito. Deje tiempo antes de la renovación para cumplir los requisitos.",
       "example": "Elena cambió el techo el año pasado. Recibe una oferta más barata, pero la fecha del techo es incorrecta y el límite para la vivienda es menor. Pide que usen la factura del techo y la misma estimación de reconstrucción para volver a comparar. Así puede ver cómo influyeron esos datos en el precio.",
@@ -171,7 +174,8 @@
       "update": "En septiembre de 2026, California informó que dos aseguradoras importantes presentaron planes para emitir nuevas pólizas de vivienda. Cada casa se evalúa por separado.",
       "archive": "Seguros de vivienda"
     },
-    "group": "home"
+    "group": "home",
+    "image": "article-home.webp"
   },
   {
     "id": "earthquake",
@@ -183,7 +187,7 @@
       "title": "What would a 15% earthquake deductible cost?",
       "description": "Turn an earthquake deductible into dollars with a worked example. See which limit to use and what to ask about belongings and temporary housing.",
       "topic": "Earthquake insurance",
-      "alt": "Tile roof on a Southern California bungalow",
+      "alt": "Cracked plaster exposing the wall underneath",
       "heading": "Find the amount the percentage applies to",
       "body": "An earthquake offer may show a percentage beside the dwelling coverage. Look for the dollar limit on that same line. If the deductible is based on the insured dwelling limit, multiply that limit by the percentage. The price you paid for the property and the amount you owe on the mortgage are different figures.",
       "example": "Andrés has a $400,000 dwelling limit. His offer uses a deductible of 15% of that limit, or $60,000. A 10% option on the same base would mean $40,000. He asks how much extra he would pay each year to reduce the deductible by $20,000. Actual claim payments depend on policy terms and the damage.",
@@ -201,7 +205,7 @@
       "title": "¿Cuánto es un deducible de terremoto del 15%?",
       "description": "Convierta el porcentaje de un deducible en dólares y sepa qué preguntar sobre las pertenencias y el alojamiento temporal después de un terremoto.",
       "topic": "Seguro de terremoto",
-      "alt": "Techo de tejas de una casa en el sur de California",
+      "alt": "Grietas y desprendimientos en el recubrimiento de una pared",
       "heading": "Identifique a qué cantidad se aplica el porcentaje",
       "body": "Una oferta de seguro de terremoto puede mostrar un porcentaje junto a la cobertura de la vivienda. Busque el límite en dólares en esa misma línea. Si el deducible se basa en el límite asegurado de la vivienda, multiplique ese límite por el porcentaje. El precio de compra y el saldo de la hipoteca son cifras distintas.",
       "example": "Andrés tiene un límite de $400,000 para la vivienda. Su oferta indica un deducible del 15% de ese monto, es decir, $60,000. Con un 10% sobre la misma base, serían $40,000. Pregunta cuánto más pagaría al año por reducir el deducible en $20,000. Es un ejemplo de cálculo. El pago de un reclamo dependería de la póliza y los daños.",
@@ -214,7 +218,8 @@
       "update": "En abril de 2024, California actualizó su guía de seguro de terremoto para propietarios e inquilinos. Una póliza estándar de vivienda suele excluir los daños por movimientos sísmicos.",
       "archive": "Deducibles de terremoto"
     },
-    "group": "home"
+    "group": "home",
+    "image": "article-earthquake.webp"
   },
   {
     "id": "flood",
@@ -226,7 +231,7 @@
       "title": "Does flood insurance cover what’s inside my home?",
       "description": "Learn how to check building and contents coverage separately, what to ask about a flood policy’s start date and how to review a lender letter.",
       "topic": "Flood insurance",
-      "alt": "A home reflected in rainwater on the street",
+      "alt": "Floodwater reaching the front porch of a house",
       "heading": "Look for two separate limits",
       "body": "Find the lines for the building and for contents on a flood insurance quote. One concerns the structure. The other is where you would check for furniture, clothing and other belongings. If you rent, ask what you can buy for your own property. The building owner’s insurance may leave those belongings entirely up to you.",
       "example": "Luis rents a ground-floor apartment. He starts an inventory with just his sofa, bed, laptop and kitchen table. He photographs each piece and records the model or purchase price where he can. Then he asks what a flood policy would pay for older items and whether there is a separate deductible for contents.",
@@ -244,7 +249,7 @@
       "title": "¿El seguro de inundación cubre mis pertenencias?",
       "description": "Aprenda a distinguir entre el seguro del edificio y el de sus pertenencias, qué revisar en una carta del banco y cuándo podría comenzar la cobertura.",
       "topic": "Seguro de inundación",
-      "alt": "Una casa reflejada en la calle después de la lluvia",
+      "alt": "El agua de una inundación llega al porche de una casa",
       "heading": "Busque dos límites por separado",
       "body": "En la cotización de inundación busque las líneas del edificio y del contenido. La primera corresponde a la estructura. En la segunda puede revisar la protección para muebles, ropa y otras pertenencias. Si alquila su vivienda, pregunte qué puede comprar para sus cosas. El seguro del propietario podría cubrir únicamente el edificio.",
       "example": "Luis alquila un departamento en la planta baja. Empieza el inventario con el sofá, la cama, la computadora y la mesa. Toma fotos y anota el modelo o el precio de compra cuando puede. Luego pregunta cómo se valorarían los artículos usados y si hay un deducible aparte para el contenido.",
@@ -257,7 +262,8 @@
       "update": "Durante las tormentas de enero de 2023, California recordó que el seguro de inundación generalmente se compra aparte de las pólizas estándar de propietarios e inquilinos.",
       "archive": "Tormentas e inundaciones"
     },
-    "group": "home"
+    "group": "home",
+    "image": "article-flood.webp"
   },
   {
     "id": "renters",
@@ -268,7 +274,7 @@
       "title": "What should I ask before I pick up my apartment keys?",
       "description": "Moving into a Downey apartment? Check your lease, proof of renters insurance and the cost of replacing your belongings before you collect the keys.",
       "topic": "Renters insurance",
-      "alt": "Two people unpacking records in their new apartment",
+      "alt": "A renter packing boxes beside a living room shelf",
       "heading": "Read the insurance paragraph in the lease",
       "body": "Mark the required liability limit, the move-in date and who needs to receive proof. Copy the property manager’s requested name and address exactly. A lease requirement tells you what the manager wants to see. You still need to decide how much protection you want for your belongings.",
       "example": "Sofia and Priya are sharing an apartment. The lease lists both of them, but the insurance quote lists only Sofia. Before they split the bill, Priya asks whether her belongings and liability would be covered and whether she should get her own policy.",
@@ -286,7 +292,7 @@
       "title": "¿Qué debo revisar antes de recoger las llaves?",
       "description": "¿Se muda a un departamento en Downey? Revise el contrato, el comprobante de seguro de inquilinos y cuánto costaría reponer sus pertenencias.",
       "topic": "Seguro de inquilinos",
-      "alt": "Dos personas sacan discos de una caja en su nuevo departamento",
+      "alt": "Una mujer empaca sus cosas en cajas junto a un estante de la sala",
       "heading": "Lea la cláusula de seguro del contrato",
       "body": "Marque el límite de responsabilidad civil que le piden, la fecha de mudanza y quién debe recibir el comprobante. Copie el nombre y la dirección tal como los solicita la administración. El contrato explica qué necesita ver el administrador. A usted le toca decidir cuánta protección quiere para sus pertenencias.",
       "example": "Sofía y Priya van a compartir un departamento. Las dos aparecen en el contrato de alquiler, pero solo Sofía figura en la cotización. Antes de compartir el costo, Priya pregunta si el seguro cubriría sus pertenencias y su responsabilidad civil o si le conviene una póliza propia.",
@@ -301,7 +307,8 @@
     },
     "year": 2021,
     "archiveSource": "https://www.insurance.ca.gov/0400-news/0100-press-releases/2021/release085-2021.cfm",
-    "group": "home"
+    "group": "home",
+    "image": "article-renters.webp"
   },
   {
     "id": "term-life",
@@ -312,7 +319,7 @@
       "title": "Does FDIC insurance cover life insurance?",
       "description": "Learn which bank deposits the FDIC protects, how the $250,000 limit works across branches and why life insurance follows a separate contract.",
       "topic": "Term life insurance",
-      "alt": "A father holding his laughing son in the yard",
+      "alt": "Stone columns beneath the Bank of California sign",
       "heading": "A bank can offer both. Different protections apply.",
       "body": "If an FDIC-insured bank fails, deposit insurance protects eligible deposits such as checking accounts, savings accounts and bank CDs. The standard limit is $250,000 per depositor, per insured bank, per ownership category. Life insurance policies, annuities, stocks and mutual funds have no FDIC coverage, even when purchased at a bank. A term life policy is a contract with an insurer. It can pay a beneficiary if the insured dies during the term and the claim meets the policy conditions.",
       "example": "Ana has $60,000 in checking and a $200,000 CD at a different branch of the same insured bank. Both are single accounts in her name alone, with no beneficiaries. Assuming no other deposits or accrued interest, $250,000 of the combined $260,000 is insured and $10,000 exceeds the limit. Her separate term life policy does not use any of that limit.",
@@ -328,7 +335,7 @@
       "title": "¿La FDIC cubre el seguro de vida?",
       "description": "Conozca qué depósitos bancarios protege la FDIC, cómo se aplica el límite de $250,000 entre sucursales y qué entidad respalda su póliza de vida.",
       "topic": "Seguro de vida a término",
-      "alt": "Un padre carga a su hijo que se ríe en el patio",
+      "alt": "Columnas de piedra bajo el letrero del Bank of California",
       "heading": "Un banco puede ofrecer ambos productos. Cada uno funciona de manera distinta.",
       "body": "Si quiebra un banco asegurado por la FDIC, el seguro de depósitos protege depósitos elegibles como cuentas de cheques, cuentas de ahorros y certificados de depósito bancarios. El límite estándar es de $250,000 por depositante, por banco asegurado y por categoría de titularidad. La FDIC no cubre pólizas de vida, anualidades, acciones ni fondos mutuos, aunque se compren en un banco. Una póliza de vida a término puede pagar al beneficiario si la persona asegurada fallece durante el plazo y se cumplen las condiciones del contrato.",
       "example": "Ana tiene $60,000 en una cuenta de cheques y $200,000 en un certificado de depósito en otra sucursal del mismo banco asegurado. Ambas cuentas son individuales, solo a su nombre y sin beneficiarios. Si no hay otros depósitos ni intereses acumulados, de los $260,000 en total, $250,000 están asegurados y $10,000 superan el límite. Su póliza de vida a término no consume parte de ese límite.",
@@ -339,7 +346,8 @@
       ],
       "ask": "“¿Qué compañía pagaría el seguro de vida a mi familia y en qué fecha terminaría mi cobertura actual?”"
     },
-    "group": "life"
+    "group": "life",
+    "image": "article-term-life.webp"
   },
   {
     "id": "auto",
@@ -350,7 +358,7 @@
       "title": "How do I compare an auto renewal with a new quote?",
       "description": "Compare six months of premiums and fees, then see how a $60 difference in price measures up against a $500 change in your collision deductible.",
       "topic": "Auto insurance",
-      "alt": "A navy crossover on a residential street lined with palms",
+      "alt": "Cars on the road reflected in a side mirror at sunset",
       "heading": "Compare the same number of months",
       "body": "Put the declarations page from your renewal next to the new quote. Circle the policy dates, then look for the total premium and any installment fees. The first payment alone tells you very little. Check that both documents list the same drivers, vehicles, mileage and use before you compare prices.",
       "example": "Alex’s renewal costs $960 for six months. A second quote costs $150 a month for six equal payments with no fees, or $900. The difference is $60. But the collision deductible rises from $500 to $1,000. If Alex has a covered collision with $3,000 in eligible repairs, the larger deductible could leave him paying $500 more for that claim.",
@@ -366,7 +374,7 @@
       "title": "¿Cómo comparo mi renovación de auto con otra oferta?",
       "description": "Compare primas y cargos de seis meses y vea qué pasa si ahorra $60 en la prima pero el deducible por colisión aumenta $500.",
       "topic": "Seguro de auto",
-      "alt": "Un vehículo azul marino en una calle residencial con palmeras",
+      "alt": "Autos en la carretera reflejados en un espejo lateral al atardecer",
       "heading": "Compare el mismo número de meses",
       "body": "Ponga la página de declaraciones de su renovación junto a la nueva cotización. Marque las fechas de vigencia y busque la prima total y los cargos por pagar en cuotas. El primer pago por sí solo dice poco. Verifique que ambos documentos indiquen los mismos conductores, vehículos, millas y uso del auto.",
       "example": "La renovación de Alex cuesta $960 por seis meses. Otra oferta propone seis pagos de $150 sin cargos, o sea, $900. La diferencia es de $60. Pero el deducible por colisión sube de $500 a $1,000. Si una colisión cubierta causa $3,000 en reparaciones elegibles, Alex podría pagar $500 más de su bolsillo por ese reclamo.",
@@ -377,7 +385,8 @@
       ],
       "ask": "“¿Puede cotizar los mismos límites y deducibles de mi renovación y mostrarme el costo total de la vigencia con todos los cargos?”"
     },
-    "group": "auto"
+    "group": "auto",
+    "image": "article-auto.webp"
   },
   {
     "id": "business",
@@ -388,7 +397,7 @@
       "title": "What changed before your business insurance renewal?",
       "description": "Use a Downey bakery’s equipment purchases and weekend sales to review property values, off-site risks and new contract requirements.",
       "topic": "Small business insurance",
-      "alt": "A baker with a tray of conchas outside her shop",
+      "alt": "Pallets and inventory on warehouse shelving",
       "heading": "Start with what has changed since your last renewal",
       "body": "Walk through your business as if you were opening today. Which equipment would you need to replace? Where do you store inventory overnight? Do employees now deliver orders? Bring those answers, your current policy and any new lease or contract to a coverage review. If a change is already happening, ask your broker about it now.",
       "example": "A Downey bakery adds a $12,000 oven and a $3,000 mixer. Its old equipment list is now $15,000 short, before delivery and installation costs. The owner also starts selling at weekend markets. Updating the value of equipment at the shop leaves a separate question about property taken off site.",
@@ -404,7 +413,7 @@
       "title": "¿Qué cambió en su negocio antes de renovar el seguro?",
       "description": "Use el ejemplo de una panadería de Downey para revisar el costo del equipo, los bienes fuera del local y los requisitos de contratos nuevos.",
       "topic": "Seguro para pequeños negocios",
-      "alt": "Una panadera sostiene una bandeja de conchas frente a su negocio",
+      "alt": "Tarimas y mercancía en los estantes de una bodega",
       "heading": "Empiece con los cambios desde la última renovación",
       "body": "Recorra el negocio como si fuera a abrir hoy. ¿Qué equipo tendría que reemplazar? ¿Dónde guarda la mercancía por la noche? ¿Ahora sus empleados hacen entregas? Lleve las respuestas, la póliza actual y cualquier contrato nuevo a la revisión. Si un cambio ya está en marcha, consulte a su agente cuanto antes.",
       "example": "Una panadería de Downey compra un horno de $12,000 y una batidora de $3,000. A su lista de equipo le faltan $15,000, sin contar el envío y la instalación. La dueña también empieza a vender en mercados los fines de semana. Además de actualizar el valor del equipo del local, debe averiguar qué sucede con los bienes que lleva al mercado.",
@@ -415,7 +424,8 @@
       ],
       "ask": "“¿Qué bienes están cubiertos cuando salimos a vender al mercado y qué límites o exclusiones se aplican durante el traslado?”"
     },
-    "group": "work"
+    "group": "work",
+    "image": "article-business.webp"
   },
   {
     "id": "condo",
@@ -429,7 +439,7 @@
       "title": "What should I photograph before I move into a condo?",
       "description": "Use the empty rooms and your first few boxes to start a home inventory. Separate belongings from upgrades before you talk with the condo association.",
       "topic": "Condo insurance",
-      "alt": "Condominium balconies overlooking palm trees",
+      "alt": "Empty kitchen with built-in cabinets and wood flooring before move-in",
       "heading": "Take two sets of photos while the floors are clear",
       "body": "On the first walk-through, open the closets and photograph the empty rooms. Include flooring, cabinets, built-in appliances and any upgrades the seller pointed out. On the next pass, capture the things you brought with you. That gives you two useful lists when you read the association’s insurance summary.",
       "example": "Elena buys a Huntington Beach condo with a custom bookcase fixed to the wall. Her own desk and computer sit in front of it. A photo from move-in day shows the bookcase before the desk arrived. She keeps the photo with the documents for her unit and puts the computer receipt in her personal inventory.",
@@ -447,7 +457,7 @@
       "title": "¿Qué fotos tomo al mudarme a un condominio?",
       "description": "Aproveche las habitaciones vacías para iniciar su inventario. Separe las mejoras de la unidad de sus pertenencias antes de hablar con la asociación.",
       "topic": "Condominio",
-      "alt": "Balcones de condominios y palmeras",
+      "alt": "Cocina vacía con gabinetes y piso de madera antes de la mudanza",
       "heading": "Haga dos recorridos antes de terminar la mudanza",
       "body": "En el primero abra los clósets y fotografíe las habitaciones vacías. Incluya pisos, gabinetes, aparatos empotrados y mejoras que le mostró el vendedor. Después registre lo que llevó con usted. Así tendrá dos listas para revisar el resumen del seguro de la asociación.",
       "example": "Elena compra un condominio en Huntington Beach con un librero fijo en la pared. Delante pone su escritorio y su computadora. Una foto del primer día muestra el librero antes de que llegaran los muebles. Guarda la foto con los documentos de la unidad y el recibo de la computadora con su inventario personal.",
@@ -459,7 +469,8 @@
       "ask": "“¿Cómo se tratarían el librero empotrado y mi escritorio? ¿Cómo se calcularía el valor de cada uno?”",
       "update": "En 2018, el comisionado de seguros de California pidió facilitar el proceso de inventario para sobrevivientes de incendios. La solicitud se refería a pérdidas específicas. Confirme qué documentos pide su aseguradora.",
       "archive": "Inventario de pertenencias"
-    }
+    },
+    "image": "article-condo.webp"
   },
   {
     "id": "used-car",
@@ -473,7 +484,7 @@
       "title": "Would that used car quote change without the discount?",
       "description": "At the dealership, compare the price with and without a proposed discount. See which vehicle details to check before taking a used car home.",
       "topic": "Buying a car",
-      "alt": "Keys beside a silver hatchback",
+      "alt": "Rows of vehicles in a parking lot seen from above",
       "heading": "Ask to see the same car priced twice",
       "body": "A quote for a used car may include a discount that still needs proof. Ask which items have already been confirmed and which are estimates. If a discount is pending, request the total without it for the same policy term, drivers, limits and deductibles.",
       "example": "At the Cerritos Auto Square, Daniel compares two hatchbacks. One quote uses the mileage from his old commute. The other reflects his new work schedule. He asks for both quotes using the same annual mileage before deciding how much the change of car would actually cost.",
@@ -491,7 +502,7 @@
       "title": "¿Cuánto pagaría por asegurar mi auto usado sin el descuento?",
       "description": "Compare el mismo auto con y sin el descuento propuesto. Revise la versión del vehículo y los datos de la cotización antes de salir del lote.",
       "topic": "Compra de auto",
-      "alt": "Llaves junto a un auto plateado",
+      "alt": "Filas de autos en un estacionamiento visto desde arriba",
       "heading": "Pida dos precios para el mismo vehículo",
       "body": "Una cotización puede incluir un descuento pendiente de comprobación. Pregunte qué datos ya se confirmaron. Si falta algún documento, pida el precio sin ese descuento para el mismo plazo, conductores, límites y deducibles.",
       "example": "Daniel compara dos autos en Cerritos Auto Square. Una cotización usa las millas de su antiguo viaje al trabajo. La otra usa su horario nuevo. Antes de elegir, pide que se calculen las dos con el mismo millaje anual para saber cuánto cuesta el cambio de auto.",
@@ -503,6 +514,7 @@
       "ask": "“Si no me aprueban el descuento, ¿cuánto pagaré por todo el plazo, incluidos los cargos por pagar en cuotas?”",
       "update": "En 2019, el Departamento de Seguros de California examinó diferencias en el acceso a descuentos de grupo. Los programas pueden cambiar. Confirme los requisitos de su cotización actual.",
       "archive": "Descuentos de auto"
-    }
+    },
+    "image": "article-used-car.webp"
   }
 ]

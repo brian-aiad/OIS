@@ -42,7 +42,7 @@ export function articles(lang: Language) {
         title: page.title.split(' | ')[0],
         path: page.path,
         description: page.description,
-        image: product.image,
+        image: story.image,
         guide: guidePath(product.id, lang === 'es'),
         quote: productLink(product, lang === 'es')!,
       };

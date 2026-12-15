@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import { photoByName } from '../data/photography';
 interface Props {
   src: string;
   alt: string;
@@ -17,8 +17,7 @@ const {
   sizes = '(max-width: 700px) 92vw, 50vw',
   widths = [400, 700, 1000, 1400],
 } = Astro.props;
-const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*', { eager: true });
-const photo = photos[`../assets/photos/${src}`]?.default;
+const photo = photoByName(src);
 ---
 
 {photo ? (

@@ -82,8 +82,8 @@ export const catalog = [
   {
     id: 'auto-review',
     title: 'Auto Insurance Coverage Review',
-    image: 'ois-auto-review-coverage.webp',
-    alt: 'Two drivers talking in a parked car',
+    image: 'guide-auto-review.webp',
+    alt: 'A driver holding the steering wheel',
     description:
       'What do you mean by “full coverage”? Bring your current declarations page. We’ll review liability limits, collision, comprehensive and deductibles separately so you can see what you’re comparing.',
     intent: 'auto',
@@ -242,8 +242,8 @@ export const catalog = [
   {
     id: 'certificates',
     title: 'Certificates of Insurance',
-    image: 'ois-certificates-coverage.webp',
-    alt: 'Small business owner talking on the phone at a desk',
+    image: 'guide-certificates.webp',
+    alt: 'Using a laptop and a notebook to prepare a request',
     description:
       'Have the certificate holder’s full name, address, requested wording and deadline ready. We’ll review the request against your policy. A certificate does not change coverage.',
     intent: 'call',
@@ -252,8 +252,8 @@ export const catalog = [
   {
     id: 'property',
     title: 'Property Insurance',
-    image: 'ois-property-coverage.webp',
-    alt: 'A woman carrying a box into a new home',
+    image: 'guide-property.webp',
+    alt: 'Furniture and personal belongings in a sunlit apartment',
     description:
       'Moving to a new property or changing how you use it? Tell us who lives there and what you own. Our brokers can review the building, personal property and liability questions that apply to your situation.',
     intent: 'home',
@@ -302,8 +302,8 @@ export const catalog = [
   {
     id: 'riding-gear',
     title: 'Motorcycle Accessories Coverage Review',
-    image: 'ois-riding-gear-coverage.webp',
-    alt: 'Detail of a motorcycle parked in Southern California',
+    image: 'guide-riding-gear.webp',
+    alt: 'Leather saddlebags fitted to a motorcycle',
     description:
       'Added luggage, upgraded equipment or customized your bike? Gather receipts and a parts list. We can explain how to check for accessory limits and discuss available options with the insurer.',
     intent: 'motorcycle',
@@ -312,8 +312,8 @@ export const catalog = [
   {
     id: 'proof',
     title: 'Proof of Insurance and Start Dates',
-    image: 'ois-proof-coverage.webp',
-    alt: 'Customer checking the time while carrying a folder',
+    image: 'guide-proof.webp',
+    alt: 'A pen resting across an open calendar',
     description:
       'Need proof for a lender, dealer or property manager? Tell us who needs the document and by when. We can check what the insurer has issued and review the effective date shown.',
     intent: 'call',
@@ -392,8 +392,8 @@ export const catalog = [
   {
     id: 'delivery',
     title: 'Delivery Vehicle Insurance',
-    image: 'ois-delivery-coverage.webp',
-    alt: 'A florist carrying flowers to a delivery vehicle',
+    image: 'guide-delivery.webp',
+    alt: 'Boxes ready to load into a delivery van',
     description:
       'Do you deliver flowers, meals or supplies? Tell us who owns the vehicle, what you carry and whether you use a delivery app. We’ll review the driving you do and check which policies may fit.',
     intent: 'commercial',

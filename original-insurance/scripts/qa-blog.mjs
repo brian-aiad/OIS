@@ -349,6 +349,13 @@ try {
   for (const [path, [type, need, city]] of Object.entries(cases)) {
     await page.goto(base + '/es?from=' + encodeURIComponent(path));
     const a = await page.locator('[data-start-es]').evaluate((e) => e.href);
+    const shared = await page
+      .locator('.nav-quote, #mobile-nav [data-quote], footer [data-quote]')
+      .evaluateAll((links) => links.map((link) => link.href));
+    assert.ok(
+      shared.length >= 3 && shared.every((href) => href === a),
+      'Inconsistent Spanish entry at ' + path,
+    );
     const dest = new URL(a);
     checkUrl(a);
     const route = dest.searchParams;

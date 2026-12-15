@@ -1,6 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
@@ -32,19 +30,6 @@ const guide = es ? localized : productGuides[product.id];
 const summary = es ? localized : summaries[product.id];
 const office = group.id === 'office-services';
 const quote = productLink(product, es);
-const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*', {
-  eager: true,
-});
-const src = photos['../assets/photos/' + product.image].default;
-const social = await getImage({
-  src,
-  format: 'jpeg',
-  width: 1200,
-  height: 630,
-  fit: 'cover',
-  position: 'center',
-  quality: 85,
-});
 const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id === key)!);
 ---
 
@@ -55,7 +40,7 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
   description={summary.description}
   path={detail}
   label={name}
-  image={social.src}
+  leadPhoto={product.image}
   imageAlt={alt}
   serviceGuide
   productQuote={quote}

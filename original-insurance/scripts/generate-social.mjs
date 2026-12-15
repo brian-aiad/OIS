@@ -1,3 +1,5 @@
+import './generate-city-cards.mjs';
+import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const output = new URL('../public/images/social/', import.meta.url);
@@ -59,14 +61,14 @@ for (const [slug, line1, line2, sub, path] of pages) {
   writeFileSync(new URL(`${slug}.svg`, output), svg);
   await sharp(Buffer.from(svg))
     .jpeg({ quality: 88, mozjpeg: true })
-    .toFile(new URL(`${slug}.jpg`, output).pathname);
+    .toFile(fileURLToPath(new URL(`${slug}.jpg`, output)));
 }
 await sharp(
-  new URL('../src/assets/southern-california-auto-home-business-v3.png', import.meta.url).pathname,
+  fileURLToPath(new URL('../src/assets/southern-california-auto-home-business-v3.png', import.meta.url)),
 )
   .resize({ width: 1536, withoutEnlargement: true })
   .webp({ quality: 82 })
   .toFile(
-    new URL('../public/images/southern-california-insurance-v3.webp', import.meta.url).pathname,
+    fileURLToPath(new URL('../public/images/southern-california-insurance-v3.webp', import.meta.url)),
   );
-console.log('7 social images and optimized sitemap hero exported.');
+console.log('9 social images and optimized sitemap hero exported.');

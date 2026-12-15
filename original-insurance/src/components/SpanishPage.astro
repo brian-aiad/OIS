@@ -15,8 +15,9 @@ import AreaLinks from './AreaLinks.astro';
 import Icon from './Icon.astro';
 interface Props {
   page: PageData;
+  lead?: { image: string; alt: string };
 }
-const { page } = Astro.props;
+const { page, lead } = Astro.props;
 const path = page.alternate!;
 const product = catalog.find((p) => p.id === page.kind);
 const local = path === '/locations',
@@ -62,14 +63,8 @@ const links = about
   label={faq ? 'Preguntas frecuentes' : product ? translations[product.id].title : page.h1}
   title={page.h1}
   text={page.description}
-  image={local || about ? 'ois-storefront-real.jpg' : product && !faq ? product.image : undefined}
-  alt={
-    local || about
-      ? 'Oficina de Original Insurance Services en Downey'
-      : product
-        ? translations[product.id].alt
-        : ''
-  }
+  image={lead?.image}
+  alt={lead?.alt}
   imageCaption={
     local || about ? 'Oficina de Downey' : product ? translations[product.id].title : undefined
   }

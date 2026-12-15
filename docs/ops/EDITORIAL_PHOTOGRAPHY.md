@@ -1,0 +1,29 @@
+# Website photography
+
+December 15, 2026. These illustrative photographs come from the free collection under the [Unsplash License](https://unsplash.com/license). Each source page links to the photographer. The website serves local responsive copies from `original-insurance/src/assets/photos/`. These scenes do not identify agency staff, clients, insured properties or affiliated businesses.
+
+| Asset | Original |
+| --- | --- |
+| article-life.webp | [Photo Cc1RmGnf20E](https://unsplash.com/photos/person-holding-child-walking-on-pathway-Cc1RmGnf20E) |
+| article-auto-review.webp | [Photo Cr4PfYt3E_8](https://unsplash.com/photos/cars-on-road-during-daytime-Cr4PfYt3E_8) |
+| article-home.webp | [Photo bqUZEAeWuok](https://unsplash.com/photos/holding-house-keys-in-front-of-the-entrance-bqUZEAeWuok) |
+| article-earthquake.webp | [Photo NTaMwCblLT4](https://unsplash.com/photos/a-white-wall-with-a-crack-in-it-NTaMwCblLT4) |
+| article-flood.webp | [Photo NvzUyc9VifQ](https://unsplash.com/photos/a-flooded-house-with-a-house-NvzUyc9VifQ) |
+| article-renters.webp | [Photo wS40ELZROLE](https://unsplash.com/photos/a-woman-moving-boxes-in-a-living-room-wS40ELZROLE) |
+| article-term-life.webp | [Photo mtYs85dFFkI](https://unsplash.com/photos/the-bank-of-california-facade-with-columns-mtYs85dFFkI) |
+| article-auto.webp | [Photo Zrv97HdAN04](https://unsplash.com/photos/car-side-mirror-showing-car-on-road-during-daytime-Zrv97HdAN04) |
+| article-business.webp | [Photo jcav1COVvOc](https://unsplash.com/photos/warehouse-shelving-with-cardboard-boxes-jcav1COVvOc) |
+| article-condo.webp | [Photo t0tpZNlkaOU](https://unsplash.com/photos/an-empty-kitchen-with-white-cabinets-and-wood-floors-t0tpZNlkaOU) |
+| article-used-car.webp | [Photo vMneecAwo34](https://unsplash.com/photos/cars-parked-on-parking-lot-during-daytime-vMneecAwo34) |
+| guide-delivery.webp | [Photo SnQFBHazLK8](https://unsplash.com/photos/person-loading-boxes-into-blue-van-SnQFBHazLK8) |
+| guide-property.webp | [Photo eDKrWCFn8is](https://unsplash.com/photos/sunny-modern-apartment-living-room-with-balcony-and-kitchen-counter-eDKrWCFn8is) |
+| guide-auto-review.webp | [Photo 7MUrU_bYC0M](https://unsplash.com/photos/persons-hands-on-a-car-steering-wheel-7MUrU_bYC0M) |
+| guide-proof.webp | [Photo 7ja5zM7PBu8](https://unsplash.com/photos/an-open-planner-with-a-pen-on-a-wooden-desk-7ja5zM7PBu8) |
+| guide-riding-gear.webp | [Photo cEVHspHqH4I](https://unsplash.com/photos/leather-motorcycle-saddlebags-sit-on-a-bike-cEVHspHqH4I) |
+| guide-certificates.webp | [Photo 45u1mboQtQE](https://unsplash.com/photos/person-is-working-on-a-laptop-and-writing-in-a-notebook-45u1mboQtQE) |
+| downey-sr22.webp | [Photo LNnmSumlwO4](https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-calculator-and-a-notebook-LNnmSumlwO4) |
+| downey-business.webp | [Photo q5EilynfZuo](https://unsplash.com/photos/cafe-storefront-with-coffee-bread-baked-goods-sign-q5EilynfZuo) |
+
+The delivery article retains the brokerage site's existing florist photograph to match its example. The Downey vehicle and home pages reuse the existing editorial collection. The office and city images retain their separate sources and credits. See `src/data/communities.json` for the location photographs.
+
+The Commerce preview uses [Hikki Nagasaki’s photograph](https://commons.wikimedia.org/wiki/File:Facing_west_at_Commerce_station,_February_2022.jpg), resized into a sharing card under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Santa Fe Springs card uses [Northwalker’s photograph](https://commons.wikimedia.org/wiki/File:ATSF_Locomotive_in_Heritage_Park_SF_Springs_CA.jpg) under CC0. Recreate both cards from the app directory with `node scripts/generate-city-cards.mjs`.

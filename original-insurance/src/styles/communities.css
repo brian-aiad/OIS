@@ -101,7 +101,7 @@ main .city-hero .page-hero-copy h1 {
       transform: scale(1);
     }
   }
-  main :is(.page-hero-copy, .journal-feature, .spanish-intro h1, .hero-copy h1) {
+  main :is(.page-hero-copy, .journal-feature, .hero-copy h1) {
     animation: ois-arrive 0.44s var(--ease-out) both;
   }
   main .city-hero .page-hero-image.reveal-enter {

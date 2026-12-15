@@ -1,8 +1,7 @@
 ---
 import QuoteComparison from '../components/QuoteComparison.astro';
 import NetworkIcon from '../components/NetworkIcon.astro';
-import { Picture } from 'astro:assets';
-import art from '../assets/southern-california-auto-home-business-v3.png';
+import HomeIntro from '../components/HomeIntro.astro';
 import BlogPreview from '../components/BlogPreview.astro';
 import ServiceFinder from '../components/ServiceFinder.astro';
 import Base from '../layouts/Base.astro';
@@ -17,13 +16,6 @@ import FAQ from '../components/FAQ.astro';
 import CoverageExplorer from '../components/CoverageExplorer.astro';
 import CarrierMarkets from '../components/CarrierMarkets.astro';
 import { additional, contact, reviewMilestone } from '../data/site';
-import { quoteHref } from '../intake/context';
-const starts = [
-  ['Auto', 'car', '/auto-insurance-downey-ca'],
-  ['Home', 'home', '/home-insurance-downey-ca'],
-  ['Life', 'heart', '/services/life'],
-  ['Business', 'briefcase', '/business-insurance-downey'],
-] as const;
 ---
 
 <Base
@@ -33,74 +25,7 @@ const starts = [
   editorial
 >
   <section class="home-hero">
-    <div class="downey-intro">
-      <div class="container home-hero-grid">
-        <div class="home-hero-copy">
-          <p class="eyebrow">
-            <Icon name="pin" size={18} />
-            Independent since 1999
-          </p>
-          <h1>Your insurance broker in Downey</h1>
-          <p class="lede">
-            Compare prices, coverage and deductibles with a local broker. Start online or call us in
-            English, Spanish or Arabic.
-          </p>
-          <nav class="quote-start" aria-label="Start an insurance quote">
-            <strong>What would you like to insure?</strong>
-            <div>
-              {starts.map(([label, icon, href]) => (
-                <a href={quoteHref(href)} data-quote aria-label={label + ' insurance quote'}>
-                  <Icon name={icon} size={26} />
-                  {label}
-                </a>
-              ))}
-            </div>
-          </nav>
-          <div class="actions">
-            <a href="/quote" data-quote>
-              All quote options <Icon size={17} />
-            </a>
-            <a href={contact.phoneHref} class="hero-call">
-              <Icon name="phone" size={17} /> {contact.phone}
-            </a>
-          </div>
-          <p class="hero-footnote">
-            <a href="/es" lang="es" data-spanish>
-              Hablamos español <Icon size={16} />
-            </a>
-            <span>Mon–Fri, 10 a.m. to 5:30 p.m. Pacific</span>
-          </p>
-        </div>
-        <figure class="home-hero-art">
-          <Picture
-            src={art}
-            formats={['avif']}
-            fallbackFormat="webp"
-            widths={[480, 800, 1100, 1500, art.width].filter((w) => w <= art.width)}
-            sizes="(max-width: 760px) 100vw, 60vw"
-            alt="Conceptual illustration of a Southern California home, car, and small business"
-            loading="eager"
-            fetchpriority="high"
-          />
-          <nav class="street" aria-label="Explore coverage in the illustration">
-            {[
-              ['home', 'Home', '/home-insurance-downey-ca'],
-              ['auto', 'Auto', '/auto-insurance-downey-ca'],
-              ['business', 'Business', '/business-insurance-downey'],
-            ].map(([id, title, url]) => (
-              <a
-                href={url}
-                data-scene={id}
-                aria-label={'Show ' + title.toLowerCase() + ' insurance options'}
-              >
-                {title}
-                <Icon name="plus" size={14} />
-              </a>
-            ))}
-          </nav>
-        </figure>
-      </div>
-    </div>
+    <HomeIntro />
     <div class="container hero-proof">
       <div>
         <strong>Since 1999</strong>

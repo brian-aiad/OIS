@@ -146,6 +146,27 @@ try {
     }
     if (item.path === '/es') {
       assert.equal(await page.locator('[data-start-es]').getAttribute('href'), '/quote?lang=es');
+      assert.deepEqual(
+        await page
+          .locator('.quote-start [data-quote]')
+          .evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+        [
+          '/quote?type=auto&lang=es',
+          '/quote?type=home&lang=es',
+          '/quote?type=life&lang=es',
+          '/quote?type=other&need=business&lang=es',
+        ],
+      );
+      assert.deepEqual(
+        await page
+          .locator('[data-scene]')
+          .evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+        [
+          '/es/seguro-de-vivienda-downey',
+          '/es/seguro-de-auto-downey',
+          '/es/seguro-comercial-downey',
+        ],
+      );
     }
     if (item.path === '/' || item.path === '/contact') {
       assert.equal(await page.locator('main .team-link[href="/team"] img').count(), 3);
