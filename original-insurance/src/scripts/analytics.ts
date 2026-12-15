@@ -1,4 +1,5 @@
 import { citySlugs, intentRoutes } from '../intake/context';
+import { coveragePaths } from '../server/coverage-routing.js';
 const events = new Set([
   'contact_click',
   'quote_open',
@@ -27,6 +28,7 @@ const routes = new Set([
   '/es',
   '/insurance-markets',
   '/quote',
+  ...coveragePaths,
   ...Object.keys(intentRoutes),
   ...citySlugs.map((city) => '/insurance/' + city),
 ]);

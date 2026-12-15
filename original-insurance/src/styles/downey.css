@@ -73,7 +73,7 @@ main .home-hero {
 }
 .downey-intro .home-hero-grid {
   display: block;
-  padding: clamp(56px, 5.3vw, 98px) 0;
+  padding: clamp(42px, 4vw, 76px) 0;
   position: static;
 }
 .downey-intro .home-hero-copy {
@@ -113,11 +113,47 @@ main .home-hero {
 .downey-intro .eyebrow svg {
   flex: none;
 }
+.quote-start {
+  margin-top: 1.35rem;
+  max-width: 30rem;
+  color: #fff;
+  font-size: 1rem;
+}
+.quote-start > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(6px, 1vw, 12px);
+  margin-top: 10px;
+}
+.quote-start a {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  border: 1px solid #66849f;
+  border-radius: 10px;
+  padding: 12px 0;
+  background: #1a3853;
+  color: white;
+  text-decoration: none;
+  font-size: clamp(13px, 1.05vw, 16px);
+  font-weight: 650;
+}
+.quote-start a svg {
+  color: var(--ois-highlight);
+}
+.quote-start a:hover,
+.quote-start a:focus-visible {
+  background: white;
+  color: var(--ois-night);
+}
+.quote-start a:is(:hover, :focus-visible) svg {
+  color: inherit;
+}
 .downey-intro .home-hero-copy .actions {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin: 29px 0 0;
+  margin: 20px 0 0;
   flex-wrap: wrap;
 }
 .downey-intro .home-hero-copy .actions a {
@@ -130,7 +166,7 @@ main .home-hero {
   background: var(--ois-highlight);
   color: #102942;
   font-size: 16px;
-  padding: 0 23px;
+  padding: 0 clamp(12px, 1.35vw, 23px);
   font-weight: 730;
   border-radius: 7px;
   text-decoration: none;
@@ -629,7 +665,7 @@ main .city-service-links a {
     font-size: 13px;
     padding-inline: 10px;
   }
-  .downey-intro .hero-call svg {
+  .downey-intro .home-hero-copy .actions svg {
     display: none;
   }
   .home-hero .hero-proof :is(span, a) {

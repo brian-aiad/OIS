@@ -12,6 +12,12 @@ const cases = [
   ['?utm_source=google&utm_campaign=ois_coverage', 'ois_coverage'],
   ['?utm_source=bing&utm_campaign=bing_places', 'bing_places'],
   ['?utm_source=untrusted&utm_campaign=untrusted', undefined],
+  ['?utm_source=facebook&utm_medium=organic_social&utm_campaign=ois_profile', 'ois_profile'],
+  ['?utm_source=facebook&utm_medium=organic_social&utm_campaign=ois_downey_winter&utm_content=untrusted', 'ois_downey_winter'],
+  ['?utm_source=instagram&utm_medium=organic_social&utm_campaign=ois_profile', 'ois_profile'],
+  ['?utm_source=facebook&utm_medium=organic_social&utm_campaign=untrusted', undefined],
+  ['?utm_source=instagram&utm_medium=untrusted&utm_campaign=ois_profile', undefined],
+  ['?utm_source=untrusted&utm_medium=organic_social&utm_campaign=ois_profile', undefined],
   ['', undefined],
 ];
 for (const [query, campaign] of cases) {
@@ -36,10 +42,14 @@ for (const [query, campaign] of cases) {
   assert.ok(queue.every(x => Object.prototype.toString.call(x) === '[object Arguments]'));
   const config = queue[2][2];
   assert.equal(config.campaign_name, campaign);
+  if (campaign === 'ois_downey_winter' || campaign === 'ois_profile') {
+    assert.equal(config.campaign_source, new URLSearchParams(query).get('utm_source'));
+    assert.equal(config.campaign_medium, 'organic_social');
+  }
   assert.equal(config.page_location, pageLocation);
   assert.equal(config.page_referrer, 'https://example.org');
   assert.equal(config.allow_google_signals, false);
   assert.equal(config.allow_ad_personalization_signals, false);
   assert.ok(!JSON.stringify(queue).includes('untrusted'));
 }
-console.log('Six campaign and privacy cases passed for phone and directions events.');
+console.log(cases.length + ' campaign and privacy cases passed for phone and directions events.');

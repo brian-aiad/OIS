@@ -35,6 +35,16 @@ const pageLocation = origin + Astro.url.pathname;
       campaign_medium: 'social',
       campaign_name: campaignName === 'downey_office' ? 'downey_office' : 'linkedin_page',
     };
+  } else if (
+    (source === 'facebook' || source === 'instagram') &&
+    params.get('utm_medium') === 'organic_social' &&
+    (campaignName === 'ois_profile' || (source === 'facebook' && campaignName === 'ois_downey_winter'))
+  ) {
+    campaign = {
+      campaign_source: source,
+      campaign_medium: 'organic_social',
+      campaign_name: campaignName,
+    };
   } else if (source === 'google' && campaignName === 'ois_coverage') {
     campaign = { campaign_source: 'google', campaign_medium: 'organic', campaign_name: 'ois_coverage' };
   }

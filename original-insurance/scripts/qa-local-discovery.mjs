@@ -19,6 +19,8 @@ for (const link of links) {
   assert.equal(url.search + url.hash, '');
   assert.ok(sitemap.includes('<loc>' + link + '</loc>'), link + ' must be a public sitemap URL');
 }
+assert.equal(links.length, [...sitemap.matchAll(/<loc>/g)].length, 'Every public route needs a guide link');
+assert.match(guide, /9907 Paramount Blvd, Suite B, Downey, CA 90240/);
 const robots = publicFile('robots.txt');
 for (const expected of ['User-agent: *', 'Allow: /', 'Disallow: /admin', 'Disallow: /api/intake']) {
   assert.ok(robots.includes(expected), 'Preserve robots rule: ' + expected);
@@ -29,6 +31,18 @@ if (process.argv.includes('--dist')) {
   for (const link of links) {
     const path = new URL(link).pathname.slice(1);
     const html = dist(join(path, 'index.html'));
+    assert.ok(html.includes('9907 Paramount Blvd, Suite B'), 'Office suite missing on ' + link);
+    const card = html.match(/href="data:text\/vcard;charset=utf-8,([^"]+)"/);
+    assert.ok(card, 'Missing office card on ' + link);
+    assert.ok(decodeURIComponent(card[1]).includes('9907 Paramount Blvd\\, Suite B;Downey;CA;90240;USA'));
+    for (const profile of [
+      'facebook.com/profile.php?id=61597440817288',
+      'instagram.com/original.insurance/',
+      'linkedin.com/company/original-insurance-services/',
+      'yelp.com/biz/original-insurance-services-downey-2',
+    ]) {
+      assert.ok(html.includes('href="https://www.' + profile + '"'), 'Missing verified profile on ' + link);
+    }
     assert.ok(html.includes('rel="canonical" href="' + link + '"'), 'Canonical must match ' + link);
     assert.ok(html.includes('rel="describedby" href="' + origin + '/llms.txt"'), 'Missing guide link on ' + link);
   }

@@ -13,7 +13,7 @@ const card = [
   'ORG:Original Insurance Services',
   'TEL;TYPE=WORK,VOICE:' + contact.phoneHref.slice(4),
   'EMAIL;TYPE=WORK:' + contact.email,
-  'ADR;TYPE=WORK:;;' + contact.address.split(',')[0] + ';Downey;CA;90240;USA',
+  'ADR;TYPE=WORK:;;' + contact.street.replaceAll(',', '\\,') + ';Downey;CA;90240;USA',
   'URL:' + origin,
   spanish
     ? 'NOTE:Lunes a viernes 10 AM a 5:30 PM (hora del Pacífico)'
@@ -69,6 +69,12 @@ const companyLinks = [
           <a href="/quote?lang=es" data-quote>
             Cotizar en español
           </a>
+          <a href={contact.googleProfile} target="_blank" rel="noreferrer">
+            Reseñas en Google ↗
+          </a>
+          <a href={contact.yelpProfile} target="_blank" rel="noreferrer">
+            Yelp ↗
+          </a>
           {socialLinks.map((link) => (
             <a href={link.href} target="_blank" rel="noreferrer">
               {link.label}
@@ -115,7 +121,7 @@ const companyLinks = [
               Here for you since 1999.
             </p>
             <a href={contact.maps} target="_blank" rel="noreferrer">
-              9907-B Paramount Blvd
+              {contact.street}
               <br />
               Downey, CA 90240 <span aria-hidden="true">↗</span>
             </a>

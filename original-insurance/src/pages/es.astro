@@ -67,7 +67,10 @@ const options = [
           cuesta cada opción, qué cubre y qué deducible tendría que pagar.
         </p>
         <div class="actions">
-          <a class="button button-ink" href={contact.phoneHref}>
+          <a class="button button-ink" data-quote data-start-es href="/quote?lang=es">
+            Cotizar en español <Icon />
+          </a>
+          <a class="text-link" href={contact.phoneHref}>
             Llamar en español <Icon name="phone" />
           </a>
           <a class="text-link" href={contact.emailHref}>
@@ -178,13 +181,15 @@ const options = [
   </section>
 </Base>
 <script>
-  import { intentRoutes, citySlugs } from '../intake/context';
+  import { intentRoutes, citySlugs, quoteHref } from '../intake/context';
   const from = new URLSearchParams(location.search).get('from') || '';
   const intent = intentRoutes[from];
   const city = from.startsWith('/insurance/') ? from.split('/').at(-1) : undefined;
   const knownCity = !!city && citySlugs.includes(city);
-  if (intent || knownCity)
+  if (intent || knownCity) {
     document.querySelector<HTMLAnchorElement>('[data-return-english]')!.href = from;
+    document.querySelector<HTMLAnchorElement>('[data-start-es]')!.href = quoteHref(from, 'es');
+  }
   if (knownCity)
     document.querySelectorAll<HTMLAnchorElement>('a[data-quote]').forEach((link) => {
       const url = new URL(link.href);

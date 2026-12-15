@@ -16,6 +16,7 @@
     "seo-lint": "node scripts/seo-lint.mjs",
     "deploy:check": "npm run lint && npm run seo-lint && npm run build && npm run validate:schema",
     "test:site": "node scripts/qa-site.mjs",
+    "test:performance": "node scripts/qa-performance.mjs",
     "format": "prettier --write src astro.config.mjs eslint.config.js scripts/*.mjs",
     "format:check": "prettier --check src astro.config.mjs eslint.config.js scripts/*.mjs",
     "test:intake": "node scripts/qa-intake.mjs",

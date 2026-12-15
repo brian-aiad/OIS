@@ -190,7 +190,7 @@ try {
   await page.locator('#topic').selectOption('Proof of insurance or documents');
   await axe('Existing customer');
   await page.goto(base + '/locations');
-  assert.match(await page.locator('.visit-at-a-glance').innerText(), /9907-B/);
+  assert.match(await page.locator('.visit-at-a-glance').innerText(), /9907 Paramount Blvd, Suite B/);
   assert.match(await page.locator('.visit-at-a-glance a').first().getAttribute('href'), /9907/);
   assert.ok(
     (await page.locator('.visit-at-a-glance').boundingBox()).y <

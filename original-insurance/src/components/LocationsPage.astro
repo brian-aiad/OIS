@@ -11,7 +11,7 @@ import { agencyLicense, contact, officeVisit } from '../data/site';
   title="Visit our Downey office."
   text="Look for the red INSURANCE sign above Suite B on Paramount Boulevard. Stop by for a quote or call us to compare auto, home or business coverage."
   image="ois-storefront-real.jpg"
-  alt="Original Insurance Services entrance under the red awning at 9907-B Paramount Boulevard in Downey"
+  alt={`Original Insurance Services entrance under the red awning at ${contact.street} in Downey`}
   quote={false}
 >
   <div class="visit-at-a-glance">
@@ -44,11 +44,11 @@ import { agencyLicense, contact, officeVisit } from '../data/site';
         <div class="locations-map-fallback" aria-hidden="true">
           <Icon name="pin" size={35} />
           <span>Original Insurance Services</span>
-          <small>9907-B Paramount Blvd · Downey</small>
+          <small>{contact.street} · Downey</small>
         </div>
         <iframe
-          title="Map showing Original Insurance Services at 9907-B Paramount Boulevard, Downey"
-          src="https://www.google.com/maps?q=9907B+Paramount+Blvd+Downey+CA+90240&output=embed"
+          title={`Map showing Original Insurance Services at ${contact.address}`}
+          src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`}
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>

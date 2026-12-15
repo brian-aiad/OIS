@@ -36,7 +36,7 @@ const mime = {
 };
 const dist = resolve(app, 'dist');
 const server = createServer((req, res) => {
-  const url = new URL(req.url, 'http://localhost:3003');
+  const url = new URL(req.url, base);
   const redirect = config.redirects.find((r) => r.source === url.pathname);
   if (redirect) {
     res.writeHead(308, { Location: redirect.destination + url.search });
@@ -69,8 +69,8 @@ const server = createServer((req, res) => {
   res.writeHead(status, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' });
   res.end(readFileSync(file));
 });
-await new Promise((r) => server.listen(3003, '127.0.0.1', r));
-const base = 'http://127.0.0.1:3003';
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const base = 'http://127.0.0.1:' + server.address().port;
 const browser = await chromium.launch({ headless: true, channel: 'chrome' });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
 await context.route('**/*', (route) => {
@@ -125,6 +125,20 @@ try {
         await lookup.getAttribute('href'),
       );
       assert.equal(await page.getByRole('link', { name: /Downey\s*Our office city/i }).count(), 1);
+    }
+    if (item.path === '/') {
+      const urls = await page
+        .locator('.quote-start [data-quote]')
+        .evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+      assert.deepEqual(urls, [
+        '/quote?type=auto',
+        '/quote?type=home',
+        '/quote?type=life',
+        '/quote?type=other&need=business',
+      ]);
+    }
+    if (item.path === '/es') {
+      assert.equal(await page.locator('[data-start-es]').getAttribute('href'), '/quote?lang=es');
     }
     if (item.path === '/' || item.path === '/contact') {
       assert.equal(await page.locator('main .team-link[href="/team"] img').count(), 3);
@@ -384,6 +398,7 @@ try {
   }
   const vcard = decodeURIComponent(await page.locator('.office-save').getAttribute('href'));
   assert.ok(vcard.includes('TEL;TYPE=WORK,VOICE:+13105388666'));
+  assert.ok(vcard.includes('ADR;TYPE=WORK:;;9907 Paramount Blvd\\, Suite B;Downey;CA;90240;USA'));
   await page.goto(base + '/team');
   await page.locator('[data-dept="business"]').click();
   await page.locator('#business .department-manager summary').click();
