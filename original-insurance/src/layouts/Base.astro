@@ -5,6 +5,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import EditorialTrust from '../components/EditorialTrust.astro';
 import { intentRoutes } from '../intake/context';
+import { getPage } from '../data/content';
 import { agencyLicense, origin, contact, cities, coverage } from '../data/site';
 import '@fontsource-variable/dm-sans';
 import displayFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
@@ -44,7 +45,10 @@ const canonical = origin + (path === '/' ? '/' : path.replace(/\/$/, ''));
 const intent = intentRoutes[path];
 const socialKey = lang === 'es' ? 'es' : intent?.need || intent?.type || 'original-insurance';
 const imageUrl = origin + (image || `/images/social/${socialKey}.jpg`);
-const translation = alternate ?? (path === '/' ? '/es' : path === '/es' ? '/' : undefined);
+const translation =
+  alternate ??
+  getPage(path)?.alternate ??
+  (path === '/' ? '/es' : path === '/es' ? '/' : undefined);
 const blogHome = lang === 'es' ? '/es/blog' : '/blog';
 const blogPage = path === blogHome || path.startsWith(blogHome + '/');
 const helpHref =
@@ -55,6 +59,19 @@ const helpHref =
     : undefined;
 const agency =
   !blogPage &&
+  !(
+    lang === 'es' &&
+    [
+      '/about',
+      '/team',
+      '/locations',
+      '/privacy',
+      '/accessibility',
+      '/faq',
+      '/contact',
+      '/insurance-markets',
+    ].includes(translation ?? '')
+  ) &&
   ![
     '/faq',
     '/about',
@@ -179,11 +196,20 @@ if (agency && !noindex) {
     ],
   });
 }
-const service = serviceGuide
-  ? { name: label, description }
-  : path === '/business-insurance-downey'
-    ? { name: 'Small business insurance', description }
-    : coverage.find((c) => c.path === path);
+const community =
+  path.startsWith('/insurance/') || path.startsWith('/es/seguros/')
+    ? cities.find((c) => c.slug === path.split('/').at(-1))
+    : undefined;
+const service = community
+  ? { name: getPage(path)?.h1, description }
+  : serviceGuide ||
+      (lang === 'es' &&
+        !!translation &&
+        (intentRoutes[translation] || coverage.some((c) => c.path === translation)))
+    ? { name: label, description }
+    : path === '/business-insurance-downey'
+      ? { name: 'Small business insurance', description }
+      : coverage.find((c) => c.path === path);
 if (service)
   schemas.push({
     '@context': 'https://schema.org',
@@ -193,7 +219,9 @@ if (service)
     description: service.description,
     url: canonical,
     provider: { '@id': origin + '/#agency' },
-    areaServed: { '@type': 'State', name: 'California' },
+    areaServed: community
+      ? { '@type': 'City', name: community.name + ', CA' }
+      : { '@type': 'State', name: 'California' },
   });
 if (path === '/')
   schemas.push({
@@ -236,13 +264,13 @@ if (path !== '/' && !noindex)
               },
               { '@type': 'ListItem', position: 3, name: label, item: canonical },
             ]
-          : path.startsWith('/insurance/')
+          : path.startsWith('/insurance/') || path.startsWith('/es/seguros/')
             ? [
                 {
                   '@type': 'ListItem',
                   position: 2,
-                  name: 'Service areas',
-                  item: origin + '/locations',
+                  name: lang === 'es' ? 'Ciudades' : 'Service areas',
+                  item: origin + (lang === 'es' ? '/es/ubicacion' : '/locations'),
                 },
                 { '@type': 'ListItem', position: 3, name: label, item: canonical },
               ]
@@ -318,12 +346,12 @@ if (path !== '/' && !noindex)
     <Analytics />
   </head>
   <body>
-    <Navigation helpHref={helpHref} productQuote={productQuote} alternate={alternate} />
+    <Navigation helpHref={helpHref} productQuote={productQuote} alternate={translation} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     {editorial && <EditorialTrust />}
-    <Footer helpHref={helpHref} alternate={alternate} productQuote={productQuote} />
+    <Footer helpHref={helpHref} alternate={translation} productQuote={productQuote} />
     {!noindex && <MobileActions helpHref={helpHref} lang={lang} productQuote={productQuote} />}
 
     <script src="../scripts/site.ts"></script>

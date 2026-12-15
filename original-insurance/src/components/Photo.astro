@@ -26,7 +26,12 @@ const photo = photos[`../assets/photos/${src}`]?.default;
     src={photo}
     formats={['avif']}
     fallbackFormat="webp"
-    widths={widths.filter((w) => w <= photo.width)}
+    widths={[
+      ...new Set([
+        ...widths.filter((w) => w <= photo.width),
+        Math.min(photo.width, Math.max(...widths)),
+      ]),
+    ].sort((a, b) => a - b)}
     sizes={sizes}
     alt={alt}
     class={className}

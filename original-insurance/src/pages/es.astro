@@ -1,5 +1,7 @@
 ---
+import QuoteComparison from '../components/QuoteComparison.astro';
 import { catalog } from '../data/coverage-catalog';
+import AreaLinks from '../components/AreaLinks.astro';
 import OfficeMessage from '../components/OfficeMessage.astro';
 import BlogPreview from '../components/BlogPreview.astro';
 import VisitPlan from '../components/VisitPlan.astro';
@@ -13,6 +15,16 @@ const productQuotes = Object.fromEntries(
     .filter((p) => p.intent !== 'call')
     .map((p) => ['/services/' + p.id, '/quote?type=' + p.intent + '&lang=es']),
 );
+const details: Record<string, string> = {
+  auto: '/es/seguro-de-auto-downey',
+  home: '/es/seguro-de-vivienda-downey',
+  commercial: '/es/auto-comercial-downey',
+  business: '/es/seguro-comercial-downey',
+  sr22: '/es/sr22-downey',
+  license: '/es/seguro-sin-licencia-downey',
+  life: '/es/servicios/seguro-de-vida',
+  other: '/es/servicios',
+};
 const quoteLinks: Record<string, string> = {
   business: 'other&need=business',
   sr22: 'auto&need=sr22',
@@ -129,7 +141,12 @@ const options = [
                       : 'document'
               }
             />
-            <h3>{title}</h3>
+            <h3>
+              <a href={details[key]} class="es-topic">
+                {title}
+                <Icon size={17} />
+              </a>
+            </h3>
             <p>{text}</p>
             <a
               href={'/quote?type=' + (quoteLinks[key] ?? key) + '&lang=es'}
@@ -187,6 +204,8 @@ const options = [
       <OfficeMessage spanish />
     </div>
   </section>
+  <QuoteComparison spanish />
+  <AreaLinks spanish />
   <BlogPreview lang="es" />
   <section class="section spanish-next">
     <div class="container">

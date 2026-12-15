@@ -18,28 +18,32 @@
     "title": "Downey Insurance Office & Directions | Original Insurance",
     "description": "Visit Original Insurance Services at 9907 Paramount Blvd, Suite B, Downey, CA 90240. Open weekdays 10 a.m. to 5:30 p.m. Call (310) 538-8666.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/ubicacion"
   },
   {
     "path": "/about",
     "title": "About Original Insurance Services in Downey, CA",
     "description": "Meet the independent Downey insurance brokerage serving southeast Los Angeles County since 1999 in English, Spanish and Arabic.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/nosotros"
   },
   {
     "path": "/team",
     "title": "Meet Our Team | Original Insurance Services in Downey",
-    "description": "Meet Aiman and the Original Insurance Services team in Downey, CA. Get in touch for a quote, a policy change or help with a renewal.",
+    "description": "Meet Aiman Makrum, Yolanda Castillo and the Original Insurance Services team in Downey, CA. Get in touch for a quote, a policy change or help with a renewal.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/equipo"
   },
   {
     "path": "/contact",
     "title": "Contact Original Insurance Services in Downey, CA",
     "description": "Call (310) 538-8666, email us or visit our Downey insurance office. Open Monday through Friday, 10:00 a.m. to 5:30 p.m. English, Spanish and Arabic.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/contacto"
   },
   {
     "path": "/faq",
@@ -139,7 +143,8 @@
           }
         ]
       }
-    ]
+    ],
+    "alternate": "/es/preguntas"
   },
   {
     "path": "/privacy",
@@ -174,7 +179,7 @@
         "paragraphs": [
           "We use service providers for defined website functions. Their systems may process information under their own privacy terms.",
           "Our contact form sends your message to our agency workspace in Quotzal. Authorized staff can read it there. Resend handles the office notification, which links to the message without including your answers.",
-          "Our quote form collects contact information and the insurance details you choose to provide. Completed requests are sent to Original Insurance Services through our email delivery provider. We do not maintain a separate submission dashboard; your request is retained in our agency email and may be used to prepare your quote. When you choose Find vehicle, we send the VIN to the National Highway Traffic Safety Administration (NHTSA) to look up vehicle details. We do not send your name or contact information with that lookup. A quote request does not bind insurance coverage.",
+          "Our quote form sends your contact and coverage details to our agency workspace in Quotzal for follow-up. Office notifications are handled by our email delivery provider. If you choose Find vehicle, the VIN is sent to the National Highway Traffic Safety Administration (NHTSA) without your name or contact information. Requesting a quote does not start coverage.",
           "Google Analytics measures website visits and interactions. Vercel Analytics and Speed Insights collect technical and performance information to help us understand reliability and improve the site. These providers may process information under their own privacy terms.",
           "Information sent through your phone or email provider is also subject to that provider’s terms and security."
         ]
@@ -188,7 +193,8 @@
         ]
       }
     ],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/privacidad"
   },
   {
     "path": "/accessibility",
@@ -220,7 +226,8 @@
         ]
       }
     ],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/accesibilidad"
   },
   {
     "path": "/auto-insurance-downey-ca",
@@ -307,7 +314,8 @@
         "q": "Do you offer insurance for drivers without a California license?",
         "a": "Some insurers may consider a foreign-license holder or a non-driving vehicle owner with a licensed primary driver. Eligibility depends on the carrier, documentation, and accurate disclosure of all drivers. An ITIN does not replace a driver’s license, and insurance does not authorize anyone to drive without legal permission."
       }
-    ]
+    ],
+    "alternate": "/es/seguro-de-auto-downey"
   },
   {
     "path": "/sr22-insurance-downey",
@@ -369,7 +377,8 @@
         "q": "Do I need SR-22 if I don't own a car?",
         "a": "Vehicle ownership does not determine whether you need an SR-22 filing. If the DMV requires proof and you do not own a car, ask whether a non-owner policy fits your situation. Eligibility, covered use, and exclusions depend on the insurer and policy."
       }
-    ]
+    ],
+    "alternate": "/es/sr22-downey"
   },
   {
     "path": "/home-insurance-downey-ca",
@@ -447,7 +456,8 @@
         "q": "Do I need earthquake insurance in Downey, CA?",
         "a": "Standard homeowners policies generally exclude earthquake damage. Earthquake coverage may be available through the California Earthquake Authority or another insurer, depending on the qualifying home insurer and property. We can explain the available quote options."
       }
-    ]
+    ],
+    "alternate": "/es/seguro-de-vivienda-downey"
   },
   {
     "path": "/no-license-auto-insurance-downey",
@@ -507,7 +517,8 @@
         ]
       }
     ],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguro-sin-licencia-downey"
   },
   {
     "path": "/commercial-auto-insurance-downey",
@@ -554,98 +565,136 @@
         ]
       }
     ],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/auto-comercial-downey"
   },
   {
     "path": "/insurance/downey",
     "title": "Downey Insurance Agency | Auto, Home & Business Quotes",
-    "description": "Call Original Insurance Services at (310) 538-8666 for quotes or visit our Downey office at 9907 Paramount Blvd, Suite B. English, Spanish and Arabic.",
+    "description": "Bring your renewal to Suite B on Paramount Boulevard. We can put the old and new limits side by side, including what changed for each car.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguros/downey",
+    "h1": "Independent insurance broker in Downey, CA",
+    "intro": "Bring your renewal to Suite B on Paramount Boulevard. We can put the old and new limits side by side, including what changed for each car."
   },
   {
     "path": "/insurance/norwalk",
     "title": "Car Insurance Quotes in Norwalk, CA | Original Insurance",
-    "description": "Compare car insurance for Norwalk drivers with our independent Downey team. Review liability, deductibles and SR-22 options. Request a quote online or call.",
+    "description": "If you leave your car near the Norwalk transit station most weekdays, compare your actual annual mileage with the estimate on your renewal.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguros/norwalk",
+    "h1": "Car insurance quotes for Norwalk drivers",
+    "intro": "If you leave your car near the Norwalk transit station most weekdays, compare your actual annual mileage with the estimate on your renewal."
   },
   {
     "path": "/insurance/bellflower",
     "title": "Auto Insurance in Bellflower, CA | Original Insurance",
-    "description": "Compare auto, renters, home and SR-22 coverage for Bellflower with an independent broker at our nearby Downey office on Paramount Boulevard.",
+    "description": "Sharing a place near Bellflower Boulevard? Before the keys change hands, find out whose name goes on the policy and what proof the landlord needs.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguros/bellflower",
+    "h1": "Renters and home insurance in Bellflower",
+    "intro": "Sharing a place near Bellflower Boulevard? Before the keys change hands, find out whose name goes on the policy and what proof the landlord needs."
   },
   {
     "path": "/insurance/lynwood",
     "title": "Car Insurance in Lynwood, CA | Original Insurance",
-    "description": "Compare auto insurance quotes in Lynwood with an independent broker in Downey. Call for car insurance, SR-22 questions, or help in Spanish.",
+    "description": "Buying a used car in Lynwood? Get the vehicle details before pickup so you can ask when coverage could start and what proof the seller will accept.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguros/lynwood",
+    "h1": "Auto insurance in Lynwood, CA",
+    "intro": "Buying a used car in Lynwood? Get the vehicle details before pickup so you can ask when coverage could start and what proof the seller will accept."
   },
   {
     "path": "/insurance/cerritos",
     "title": "Auto & Household Coverage in Cerritos | Original",
-    "description": "Review household drivers, vehicles, and home or renters coverage with our independent Downey team. Call or request a quote from Cerritos.",
+    "description": "Choosing between two vehicles at the Cerritos Auto Square? Request a comparison for each car with the same drivers, limits and deductibles.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguros/cerritos",
+    "h1": "Buying or leasing a car in Cerritos",
+    "intro": "Choosing between two vehicles at the Cerritos Auto Square? Request a comparison for each car with the same drivers, limits and deductibles."
   },
   {
     "path": "/insurance/whittier",
     "title": "Insurance Options for Whittier Drivers | Original",
-    "description": "Review auto coverage and renewal changes with Original Insurance. Our Downey office serves Whittier by phone or online, with Spanish assistance.",
+    "description": "A shop on Greenleaf Avenue can sell at the counter, ship orders and deliver locally. Tell us where the merchandise travels after it leaves your door.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguros/whittier",
+    "h1": "Insurance for Whittier shops and deliveries",
+    "intro": "A shop on Greenleaf Avenue can sell at the counter, ship orders and deliver locally. Tell us where the merchandise travels after it leaves your door."
   },
   {
     "path": "/insurance/lakewood",
     "title": "Auto & Home Insurance in Lakewood, CA | Original",
-    "description": "Compare auto, home, renters and potential bundle options for Lakewood with an independent broker at our nearby Downey office.",
+    "description": "Turning a garage into living space in Lakewood? Ask how the work changes your home policy before construction begins and again before anyone moves in.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguros/lakewood",
+    "h1": "Lakewood homeowners insurance and remodeling",
+    "intro": "Turning a garage into living space in Lakewood? Ask how the work changes your home policy before construction begins and again before anyone moves in."
   },
   {
     "path": "/insurance/paramount",
     "title": "Auto Insurance in Paramount, CA | Original Insurance",
-    "description": "Compare auto, home, SR-22 and commercial coverage for Paramount with an independent broker on nearby Paramount Boulevard in Downey.",
+    "description": "If your day starts at a Paramount workshop and ends at a job site, make a separate list for the truck, the tools and the work you perform.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguros/paramount",
+    "h1": "Paramount contractors and work truck insurance",
+    "intro": "If your day starts at a Paramount workshop and ends at a job site, make a separate list for the truck, the tools and the work you perform."
   },
   {
     "path": "/insurance/south-gate",
     "title": "Auto Insurance Options in South Gate | Original",
-    "description": "Compare coverage limits and deductibles for South Gate drivers. Get personal help by phone or from our Downey office. Request an auto quote online.",
+    "description": "Taking your first catering order outside South Gate? Walk us through the trip from the kitchen to the event, including who drives and who serves.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguros/south-gate",
+    "h1": "South Gate insurance for food businesses",
+    "intro": "Taking your first catering order outside South Gate? Walk us through the trip from the kitchen to the event, including who drives and who serves."
   },
   {
     "path": "/insurance/pico-rivera",
     "title": "Auto & Renters Insurance in Pico Rivera, CA | Original",
-    "description": "Compare auto and renters insurance in Pico Rivera with a nearby independent broker. Call our Downey office or start the right quote online.",
+    "description": "Moving to Pico Rivera changes two details at once. Check where the car will stay overnight and when the landlord wants proof of renters insurance.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguros/pico-rivera",
+    "h1": "Auto and renters insurance in Pico Rivera, CA",
+    "intro": "Moving to Pico Rivera changes two details at once. Check where the car will stay overnight and when the landlord wants proof of renters insurance."
   },
   {
     "path": "/insurance/montebello",
     "title": "Car Insurance Quotes in Montebello | Original Insurance",
-    "description": "Compare Montebello car insurance quotes with the same limits and deductibles. Ask our Downey team about prices and available discounts.",
+    "description": "For a Montebello household supporting children and a parent, different expenses end at different times. Start with the monthly bills your income covers.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguros/montebello",
+    "h1": "Life insurance for Montebello families",
+    "intro": "For a Montebello household supporting children and a parent, different expenses end at different times. Start with the monthly bills your income covers."
   },
   {
     "path": "/insurance/commerce",
     "title": "Auto & Commercial Insurance in Commerce, CA | Original",
-    "description": "Compare personal auto, commercial auto, fleet and business insurance for the City of Commerce with an independent Downey-based broker.",
+    "description": "Do your drivers pick up freight in Commerce and deliver across the county? Build the quote around a typical week and the occasional longer run.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguros/commerce",
+    "h1": "Commercial vehicle insurance in Commerce",
+    "intro": "Do your drivers pick up freight in Commerce and deliver across the county? Build the quote around a typical week and the occasional longer run."
   },
   {
     "path": "/insurance-markets",
     "title": "Insurance Companies & Markets | Original Insurance, Downey",
     "description": "See the auto, property and commercial insurance markets Original Insurance works with. Get help comparing available options from our independent Downey team.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/aseguradoras"
   },
   {
     "path": "/es",
@@ -659,7 +708,8 @@
     "title": "Small-Business Insurance in Downey | Original Insurance Services",
     "description": "Compare small business insurance in Downey, CA. Discuss general liability, property and workers’ compensation with a broker. Call (310) 538-8666.",
     "sections": [],
-    "faq": []
+    "faq": [],
+    "alternate": "/es/seguro-comercial-downey"
   },
   {
     "path": "/blog",
@@ -841,6 +891,664 @@
     "path": "/es/servicios",
     "title": "Seguros y servicios en español en Downey | Original Insurance",
     "description": "Busque seguros de auto, vivienda, vida y negocio en Downey. Prepare su llamada con una guía en español o pida ayuda con una póliza vigente.",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/seguros/downey",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/downey",
+    "title": "Seguros en Downey con atención en persona | Original Insurance",
+    "description": "Traiga su renovación a la oficina de Paramount Boulevard, suite B. Podemos comparar los límites anteriores y nuevos de cada auto.",
+    "h1": "Seguros en Downey con atención en persona",
+    "intro": "Traiga su renovación a la oficina de Paramount Boulevard, suite B. Podemos comparar los límites anteriores y nuevos de cada auto."
+  },
+  {
+    "path": "/es/seguros/norwalk",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/norwalk",
+    "title": "Seguro de auto para conductores de Norwalk | Original Insurance",
+    "description": "Si deja el auto cerca de la estación de Norwalk entre semana, compare las millas que realmente recorre al año con la cifra de la renovación.",
+    "h1": "Seguro de auto para conductores de Norwalk",
+    "intro": "Si deja el auto cerca de la estación de Norwalk entre semana, compare las millas que realmente recorre al año con la cifra de la renovación."
+  },
+  {
+    "path": "/es/seguros/bellflower",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/bellflower",
+    "title": "Seguro de vivienda y de inquilinos en Bellflower | Original Insurance",
+    "description": "¿Comparte vivienda cerca de Bellflower Boulevard? Antes de recibir las llaves, pregunte quién debe figurar en la póliza y qué comprobante pide el dueño.",
+    "h1": "Seguro de vivienda y de inquilinos en Bellflower",
+    "intro": "¿Comparte vivienda cerca de Bellflower Boulevard? Antes de recibir las llaves, pregunte quién debe figurar en la póliza y qué comprobante pide el dueño."
+  },
+  {
+    "path": "/es/seguros/lynwood",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/lynwood",
+    "title": "Seguro de auto en Lynwood, California | Original Insurance",
+    "description": "¿Va a comprar un auto usado en Lynwood? Pida los datos antes de recogerlo para saber cuándo podría comenzar el seguro y qué comprobante acepta el vendedor.",
+    "h1": "Seguro de auto en Lynwood, California",
+    "intro": "¿Va a comprar un auto usado en Lynwood? Pida los datos antes de recogerlo para saber cuándo podría comenzar el seguro y qué comprobante acepta el vendedor."
+  },
+  {
+    "path": "/es/seguros/cerritos",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/cerritos",
+    "title": "Comprar o arrendar un auto en Cerritos | Original Insurance",
+    "description": "¿Está eligiendo entre dos vehículos en Cerritos Auto Square? Pida una comparación con los mismos conductores, límites y deducibles para ambos.",
+    "h1": "Comprar o arrendar un auto en Cerritos",
+    "intro": "¿Está eligiendo entre dos vehículos en Cerritos Auto Square? Pida una comparación con los mismos conductores, límites y deducibles para ambos."
+  },
+  {
+    "path": "/es/seguros/whittier",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/whittier",
+    "title": "Seguros para tiendas y repartos en Whittier | Original Insurance",
+    "description": "Una tienda en Greenleaf Avenue puede vender en el local, enviar pedidos y hacer entregas. Cuéntenos adónde va la mercancía al salir del negocio.",
+    "h1": "Seguros para tiendas y repartos en Whittier",
+    "intro": "Una tienda en Greenleaf Avenue puede vender en el local, enviar pedidos y hacer entregas. Cuéntenos adónde va la mercancía al salir del negocio."
+  },
+  {
+    "path": "/es/seguros/lakewood",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/lakewood",
+    "title": "Seguros para casas y remodelaciones en Lakewood | Original Insurance",
+    "description": "¿Convertirá el garaje de su casa en Lakewood en vivienda? Consulte cómo cambia la póliza antes de iniciar la obra y antes de la mudanza.",
+    "h1": "Seguros para casas y remodelaciones en Lakewood",
+    "intro": "¿Convertirá el garaje de su casa en Lakewood en vivienda? Consulte cómo cambia la póliza antes de iniciar la obra y antes de la mudanza."
+  },
+  {
+    "path": "/es/seguros/paramount",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/paramount",
+    "title": "Seguros para contratistas y camionetas en Paramount | Original Insurance",
+    "description": "Si sale de un taller en Paramount y termina en una obra, haga listas separadas para la camioneta, las herramientas y el trabajo que realiza.",
+    "h1": "Seguros para contratistas y camionetas en Paramount",
+    "intro": "Si sale de un taller en Paramount y termina en una obra, haga listas separadas para la camioneta, las herramientas y el trabajo que realiza."
+  },
+  {
+    "path": "/es/seguros/south-gate",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/south-gate",
+    "title": "Seguros para negocios de comida en South Gate | Original Insurance",
+    "description": "¿Aceptó su primer pedido para un evento fuera de South Gate? Cuéntenos cómo pasa la comida de la cocina al evento, quién conduce y quién la sirve.",
+    "h1": "Seguros para negocios de comida en South Gate",
+    "intro": "¿Aceptó su primer pedido para un evento fuera de South Gate? Cuéntenos cómo pasa la comida de la cocina al evento, quién conduce y quién la sirve."
+  },
+  {
+    "path": "/es/seguros/pico-rivera",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/pico-rivera",
+    "title": "Seguros de auto e inquilinos en Pico Rivera | Original Insurance",
+    "description": "Una mudanza a Pico Rivera cambia dos datos a la vez. Confirme dónde pasará la noche el auto y cuándo debe entregar el comprobante del seguro de inquilinos.",
+    "h1": "Seguros de auto e inquilinos en Pico Rivera",
+    "intro": "Una mudanza a Pico Rivera cambia dos datos a la vez. Confirme dónde pasará la noche el auto y cuándo debe entregar el comprobante del seguro de inquilinos."
+  },
+  {
+    "path": "/es/seguros/montebello",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/montebello",
+    "title": "Seguro de vida para familias de Montebello | Original Insurance",
+    "description": "Si su familia en Montebello sostiene a los hijos y a un padre o una madre, los gastos tienen plazos distintos. Empiece por las cuentas que paga con su ingreso.",
+    "h1": "Seguro de vida para familias de Montebello",
+    "intro": "Si su familia en Montebello sostiene a los hijos y a un padre o una madre, los gastos tienen plazos distintos. Empiece por las cuentas que paga con su ingreso."
+  },
+  {
+    "path": "/es/seguros/commerce",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/commerce",
+    "title": "Seguro de vehículos comerciales en Commerce | Original Insurance",
+    "description": "¿Sus conductores recogen carga en Commerce y reparten por el condado? Describa una semana típica y los viajes largos que hacen de vez en cuando.",
+    "h1": "Seguro de vehículos comerciales en Commerce",
+    "intro": "¿Sus conductores recogen carga en Commerce y reparten por el condado? Describa una semana típica y los viajes largos que hacen de vez en cuando."
+  },
+  {
+    "path": "/insurance/long-beach",
+    "sections": [],
+    "faq": [],
+    "alternate": "/es/seguros/long-beach",
+    "title": "Insurance for Long Beach boaters and residents | Original Insurance",
+    "description": "Moving a boat into a slip at Alamitos Bay? Bring the marina agreement. We can also help you compare condo or renters coverage for your home ashore.",
+    "h1": "Insurance for Long Beach boaters and residents",
+    "intro": "Moving a boat into a slip at Alamitos Bay? Bring the marina agreement. We can also help you compare condo or renters coverage for your home ashore."
+  },
+  {
+    "path": "/es/seguros/long-beach",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/long-beach",
+    "title": "Seguros para embarcaciones y hogares en Long Beach | Original Insurance",
+    "description": "¿Va a atracar su embarcación en Alamitos Bay? Tenga a mano el contrato de la marina. También puede comparar seguros para su condominio o vivienda alquilada.",
+    "h1": "Seguros para embarcaciones y hogares en Long Beach",
+    "intro": "¿Va a atracar su embarcación en Alamitos Bay? Tenga a mano el contrato de la marina. También puede comparar seguros para su condominio o vivienda alquilada."
+  },
+  {
+    "path": "/insurance/santa-fe-springs",
+    "sections": [],
+    "faq": [],
+    "alternate": "/es/seguros/santa-fe-springs",
+    "title": "Warehouse insurance in Santa Fe Springs | Original Insurance",
+    "description": "A new warehouse lease in Santa Fe Springs can change what you need to insure before the first shipment arrives. Start with the space, equipment and stock.",
+    "h1": "Warehouse insurance in Santa Fe Springs",
+    "intro": "A new warehouse lease in Santa Fe Springs can change what you need to insure before the first shipment arrives. Start with the space, equipment and stock."
+  },
+  {
+    "path": "/es/seguros/santa-fe-springs",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/santa-fe-springs",
+    "title": "Seguros para almacenes en Santa Fe Springs | Original Insurance",
+    "description": "Un almacén nuevo en Santa Fe Springs puede cambiar sus necesidades de seguro antes del primer envío. Empiece por el local, el equipo y la mercancía.",
+    "h1": "Seguros para almacenes en Santa Fe Springs",
+    "intro": "Un almacén nuevo en Santa Fe Springs puede cambiar sus necesidades de seguro antes del primer envío. Empiece por el local, el equipo y la mercancía."
+  },
+  {
+    "path": "/insurance/la-mirada",
+    "sections": [],
+    "faq": [],
+    "alternate": "/es/seguros/la-mirada",
+    "title": "Insurance for La Mirada homes and rentals | Original Insurance",
+    "description": "Keeping your La Mirada house after a move? Ask what changes when you move out, especially if repairs come before a tenant moves in.",
+    "h1": "Insurance for La Mirada homes and rentals",
+    "intro": "Keeping your La Mirada house after a move? Ask what changes when you move out, especially if repairs come before a tenant moves in."
+  },
+  {
+    "path": "/es/seguros/la-mirada",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/la-mirada",
+    "title": "Seguros para casas y alquileres en La Mirada | Original Insurance",
+    "description": "¿Conservará su casa en La Mirada después de mudarse? Consulte qué cambia cuando deja la vivienda, sobre todo si hará reparaciones antes de alquilarla.",
+    "h1": "Seguros para casas y alquileres en La Mirada",
+    "intro": "¿Conservará su casa en La Mirada después de mudarse? Consulte qué cambia cuando deja la vivienda, sobre todo si hará reparaciones antes de alquilarla."
+  },
+  {
+    "path": "/insurance/garden-grove",
+    "sections": [],
+    "faq": [],
+    "alternate": "/es/seguros/garden-grove",
+    "title": "Business insurance for Garden Grove vendors | Original Insurance",
+    "description": "Taking your Garden Grove business to a street fair? A booth application may ask for more than a copy of your usual insurance certificate.",
+    "h1": "Business insurance for Garden Grove vendors",
+    "intro": "Taking your Garden Grove business to a street fair? A booth application may ask for more than a copy of your usual insurance certificate."
+  },
+  {
+    "path": "/es/seguros/garden-grove",
+    "sections": [],
+    "faq": [],
+    "alternate": "/insurance/garden-grove",
+    "title": "Seguros para comerciantes de Garden Grove | Original Insurance",
+    "description": "¿Llevará su negocio de Garden Grove a una feria? La solicitud del puesto puede pedir algo más que una copia del certificado de seguro habitual.",
+    "h1": "Seguros para comerciantes de Garden Grove",
+    "intro": "¿Llevará su negocio de Garden Grove a una feria? La solicitud del puesto puede pedir algo más que una copia del certificado de seguro habitual."
+  },
+  {
+    "path": "/es/nosotros",
+    "alternate": "/about",
+    "title": "Nuestra agencia de seguros en Downey | Original Insurance",
+    "description": "Conozca a Original Insurance Services. Desde 1999 ayudamos a comparar seguros y a resolver dudas de pólizas en español, inglés y árabe.",
+    "h1": "Nuestra agencia de seguros en Downey",
+    "kind": "team",
+    "sections": [
+      {
+        "title": "¿Qué hace un agente independiente?",
+        "paragraphs": [
+          "Cuéntenos qué cambió desde su última renovación. Podemos consultar a distintas aseguradoras, explicar las diferencias entre propuestas y ayudarle a decidir qué preguntas quedan abiertas."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "¿A quién llamo después de contratar?",
+        "paragraphs": [
+          "Guarde el teléfono de la oficina. Si cambia de vehículo, se muda o necesita un documento, nuestro equipo le indicará cómo pedir el cambio y cuándo confirmar que está vigente."
+        ],
+        "subheads": []
+      }
+    ],
+    "faq": []
+  },
+  {
+    "path": "/es/equipo",
+    "alternate": "/team",
+    "title": "El equipo de Original Insurance en Downey",
+    "description": "Conozca a Aiman Makrum, Yolanda Castillo y al equipo que atiende cotizaciones, renovaciones, documentos y preguntas sobre sus pólizas en español.",
+    "h1": "El equipo de Original Insurance en Downey",
+    "kind": "team",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/contacto",
+    "alternate": "/contact",
+    "title": "Contacto y ayuda con su seguro en Downey | Original Insurance",
+    "description": "Llame al (310) 538-8666 o escriba a la oficina de Downey en español para consultar una renovación, pedir un comprobante o aclarar un cobro.",
+    "h1": "Contacto y ayuda con su seguro en Downey",
+    "kind": "office",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/ubicacion",
+    "alternate": "/locations",
+    "title": "Oficina de Downey y ciudades cercanas | Original Insurance",
+    "description": "Consulte el horario, la dirección y las indicaciones para llegar a nuestra única oficina. Explore las guías de seguros de 16 ciudades de California.",
+    "h1": "Oficina de Downey y ciudades cercanas",
+    "kind": "office",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/preguntas",
+    "alternate": "/faq",
+    "title": "Preguntas frecuentes sobre seguros en California | Original Insurance",
+    "description": "Resuelva dudas en español sobre el costo, los deducibles, cambios de auto, renovación, comprobantes de seguro y cómo comunicarse con su aseguradora.",
+    "h1": "Preguntas frecuentes sobre seguros en California",
+    "kind": "auto",
+    "sections": [
+      {
+        "title": "¿Qué necesito para comparar precios?",
+        "paragraphs": [
+          "Tenga a mano la página de declaraciones y la fecha de renovación. Compare el costo total del mismo plazo, con los mismos conductores, límites y deducibles. Revise los cargos por pagar en cuotas."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "¿Qué significa deducible?",
+        "paragraphs": [
+          "Es la parte de una pérdida cubierta que le corresponde pagar según su póliza. Puede variar por cobertura. Pregunte si se expresa como cantidad fija o porcentaje y sobre qué valor se calcula."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "¿Puedo manejar en cuanto pida una cotización?",
+        "paragraphs": [
+          "Una solicitud no activa la cobertura. Antes de manejar, confirme la fecha y la hora de inicio con su aseguradora y pida el comprobante correspondiente."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "¿Puedo agregar a otro conductor por mensaje?",
+        "paragraphs": [
+          "El mensaje inicia una consulta. Llame para verificar qué datos hacen falta y espere la confirmación del cambio antes de confiar en la nueva cobertura."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "¿Quién recibe un reclamo?",
+        "paragraphs": [
+          "Busque el teléfono de reclamos de su aseguradora en la tarjeta o la póliza. Podemos ayudarle a encontrarlo. Para una emergencia llame al 911."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "¿Qué hago si recibí un aviso de cancelación?",
+        "paragraphs": [
+          "Lea la fecha y el motivo. Comuníquese de inmediato con la aseguradora o con nuestra oficina. Enviar un mensaje no suspende un plazo ni garantiza la restitución."
+        ],
+        "subheads": []
+      }
+    ],
+    "faq": []
+  },
+  {
+    "path": "/es/privacidad",
+    "alternate": "/privacy",
+    "title": "Aviso de privacidad de Original Insurance",
+    "description": "Sepa qué información recibe la agencia, cómo se envían sus preguntas y cotizaciones, qué proveedores intervienen y cómo solicitar una corrección.",
+    "h1": "Aviso de privacidad de Original Insurance",
+    "kind": "privacy",
+    "sections": [
+      {
+        "title": "Datos que recibimos",
+        "paragraphs": [
+          "El formulario de contacto solicita su nombre, información de contacto, tema y mensaje. La cotización recoge aparte los datos que usted decida proporcionar. Usamos la información para responder, preparar o atender su seguro y cumplir los requisitos aplicables de conservación de registros."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "Qué debe evitar",
+        "paragraphs": [
+          "No envíe números de Seguro Social, tarjetas de pago, contraseñas ni fotos completas de su licencia por correo, mensaje de texto o el formulario general. Llame para saber cómo entregar documentos de identidad o de la póliza."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "Quién procesa la información",
+        "paragraphs": [
+          "El personal autorizado accede a las solicitudes en Quotzal. Resend gestiona el aviso de contacto para la oficina con un enlace al mensaje. Los proveedores de correo y telefonía aplican sus propias condiciones. Si usa la búsqueda de vehículos, el número de identificación se consulta con la NHTSA sin su nombre ni sus datos de contacto. Una solicitud no activa el seguro."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "Medición del sitio",
+        "paragraphs": [
+          "Google Analytics mide visitas e interacciones. Vercel Analytics y Speed Insights recogen datos técnicos y de rendimiento para detectar fallas. Cada proveedor puede tratar los datos según su propio aviso de privacidad."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "Acceso y correcciones",
+        "paragraphs": [
+          "Contáctenos para preguntar por sus datos o solicitar una corrección. Es posible que debamos verificar su identidad antes de hablar de su póliza o información personal."
+        ],
+        "subheads": []
+      }
+    ],
+    "faq": []
+  },
+  {
+    "path": "/es/accesibilidad",
+    "alternate": "/accessibility",
+    "title": "Accesibilidad y atención en español | Original Insurance",
+    "description": "Solicite ayuda para leer una guía, usar el formulario o navegar con teclado. Nuestro equipo en Downey atiende por teléfono, por correo y en persona.",
+    "h1": "Accesibilidad y atención en español",
+    "kind": "privacy",
+    "sections": [
+      {
+        "title": "Cómo navegar",
+        "paragraphs": [
+          "Use la tecla Tab para recorrer los enlaces y controles. El primer enlace le permite saltar al contenido. Puede ampliar el texto y activar la opción de reducir movimiento en su dispositivo."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "Si algo no funciona",
+        "paragraphs": [
+          "Indique la página, el navegador, el dispositivo y la tarea que intentaba completar. Díganos en qué formato desea recibir la información. No incluya datos privados de la póliza."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "Otras formas de atención",
+        "paragraphs": [
+          "Puede llamar, escribir o visitar la oficina para recibir ayuda en español, inglés o árabe. Si un formulario le resulta difícil, le ayudaremos a revisar las opciones por teléfono."
+        ],
+        "subheads": []
+      }
+    ],
+    "faq": []
+  },
+  {
+    "path": "/es/aseguradoras",
+    "alternate": "/insurance-markets",
+    "title": "Aseguradoras y opciones de cobertura en California | Original Insurance",
+    "description": "Explore las compañías con las que trabajamos en seguros de auto, propiedad y negocios. La disponibilidad depende de su caso y de cada aseguradora.",
+    "h1": "Aseguradoras y opciones de cobertura en California",
+    "kind": "markets",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/seguro-de-auto-downey",
+    "alternate": "/auto-insurance-downey-ca",
+    "title": "Seguro de auto en Downey, California | Original Insurance",
+    "description": "Compare responsabilidad civil, daños a su auto, deducibles y pagos a plazos con ayuda en español de una agencia independiente en Downey.",
+    "h1": "Seguro de auto en Downey, California",
+    "kind": "auto",
+    "sections": [
+      {
+        "title": "¿Cómo comparo dos ofertas?",
+        "paragraphs": [
+          "Pida que ambas usen los mismos conductores, autos, domicilio y plazo. Si una cuota parece menor, pregunte cuánto pagaría en total, incluido el primer pago y los cargos."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "Si su auto está financiado",
+        "paragraphs": [
+          "Consulte los requisitos del prestamista para daños por choque, otros daños y deducibles. Pida que aparezcan por escrito en la propuesta."
+        ],
+        "subheads": []
+      }
+    ],
+    "faq": []
+  },
+  {
+    "path": "/es/seguro-de-vivienda-downey",
+    "alternate": "/home-insurance-downey-ca",
+    "title": "Seguros para vivienda e inquilinos en Downey | Original Insurance",
+    "description": "Compare opciones para su casa, condominio o departamento en Downey. Revise el costo de reconstrucción, sus pertenencias y la responsabilidad civil.",
+    "h1": "Seguros para vivienda e inquilinos en Downey",
+    "kind": "home",
+    "sections": [
+      {
+        "title": "¿Qué cambia según el tipo de vivienda?",
+        "paragraphs": [
+          "En una casa, revise la estimación de reconstrucción y las mejoras recientes. Para un condominio, compare las reglas y la póliza de la asociación con la cobertura de su unidad."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "Si alquila su vivienda",
+        "paragraphs": [
+          "Lea el requisito de responsabilidad civil en el contrato. Calcule cuánto costaría reemplazar sus pertenencias y confirme quién figura en la póliza."
+        ],
+        "subheads": []
+      }
+    ],
+    "faq": []
+  },
+  {
+    "path": "/es/auto-comercial-downey",
+    "alternate": "/commercial-auto-insurance-downey",
+    "title": "Seguro de auto comercial en Downey | Original Insurance",
+    "description": "Prepare una cotización en español para camionetas, furgonetas y vehículos de reparto. Incluya conductores, rutas y el uso real del vehículo.",
+    "h1": "Seguro de auto comercial en Downey",
+    "kind": "commercial",
+    "sections": [
+      {
+        "title": "Describa un día de trabajo",
+        "paragraphs": [
+          "Cuéntenos dónde duerme cada vehículo, quién conduce, cuántas paradas hace y qué transporta. Si usa el mismo auto en casa, incluya los viajes personales."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "¿Qué lleva en la camioneta?",
+        "paragraphs": [
+          "Pregunte por separado por las herramientas, la mercancía y los vehículos alquilados o de empleados. Pida que se aclare cuáles están incluidos."
+        ],
+        "subheads": []
+      }
+    ],
+    "faq": []
+  },
+  {
+    "path": "/es/seguro-comercial-downey",
+    "alternate": "/business-insurance-downey",
+    "title": "Seguros para negocios de Downey | Original Insurance",
+    "description": "Revise el contrato del local, el trabajo que realiza y los requisitos de sus clientes antes de comparar seguros comerciales en Downey.",
+    "h1": "Seguros para negocios de Downey",
+    "kind": "business",
+    "sections": [
+      {
+        "title": "Lo que le pide el contrato",
+        "paragraphs": [
+          "Marque los límites, plazos y nombres legales indicados por el arrendador o cliente. Un certificado refleja cobertura existente. Consulte si hace falta un cambio antes de firmar."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "Lo que necesita el negocio",
+        "paragraphs": [
+          "Anote el valor de equipos e inventario, el número de empleados y los vehículos que usa. Pregunte qué quedaría fuera si tuviera que cerrar varios días."
+        ],
+        "subheads": []
+      }
+    ],
+    "faq": []
+  },
+  {
+    "path": "/es/sr22-downey",
+    "alternate": "/sr22-insurance-downey",
+    "title": "Trámite de SR-22 en Downey, California | Original Insurance",
+    "description": "Le ayudamos a revisar qué solicita el DMV, quién presenta el comprobante SR-22 y qué preguntar si no tiene vehículo propio en California.",
+    "h1": "Trámite de SR-22 en Downey, California",
+    "kind": "sr22",
+    "sections": [
+      {
+        "title": "Lea primero el aviso",
+        "paragraphs": [
+          "El SR-22 es un comprobante que presenta la aseguradora. Identifique el nombre exacto del trámite y la fecha indicada en su aviso. No envíe fotos de su licencia por este formulario."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "Antes de volver a manejar",
+        "paragraphs": [
+          "Confirme con la aseguradora la presentación y verifique con el DMV el estado de su licencia. Pregunte por las opciones para personas sin auto si ese es su caso."
+        ],
+        "subheads": []
+      }
+    ],
+    "faq": []
+  },
+  {
+    "path": "/es/seguro-sin-licencia-downey",
+    "alternate": "/no-license-auto-insurance-downey",
+    "title": "Seguro para dueños de auto sin licencia en Downey | Original Insurance",
+    "description": "Si otra persona maneja su vehículo o tiene licencia extranjera, conozca las preguntas que revisamos con las aseguradoras en California.",
+    "h1": "Seguro para dueños de auto sin licencia en Downey",
+    "kind": "no-license",
+    "sections": [
+      {
+        "title": "¿Quién maneja el vehículo?",
+        "paragraphs": [
+          "Indique quién figura en el registro, quién conduce normalmente y si hay otros conductores en casa. Algunas aseguradoras piden documentación adicional."
+        ],
+        "subheads": []
+      },
+      {
+        "title": "Si tiene una licencia de otro país",
+        "paragraphs": [
+          "Explique dónde se emitió y si tiene vigencia. La elegibilidad depende de cada compañía. Una póliza de seguro no autoriza a conducir."
+        ],
+        "subheads": []
+      }
+    ],
+    "faq": []
+  },
+  {
+    "path": "/insurance/anaheim",
+    "alternate": "/es/seguros/anaheim",
+    "title": "Restaurant and small business insurance in Anaheim | Original Insurance",
+    "description": "Opening a counter near the Packing District? Check the lease for who insures the cooking equipment, then walk through what happens when an order leaves the kitchen.",
+    "h1": "Restaurant and small business insurance in Anaheim",
+    "intro": "Opening a counter near the Packing District? Check the lease for who insures the cooking equipment, then walk through what happens when an order leaves the kitchen.",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/seguros/anaheim",
+    "alternate": "/insurance/anaheim",
+    "title": "Seguros para restaurantes y negocios en Anaheim | Original Insurance",
+    "description": "¿Abrirá un puesto cerca del Packing District? Revise quién asegura el equipo y explique qué pasa cuando un pedido sale de la cocina.",
+    "h1": "Seguros para restaurantes y negocios en Anaheim",
+    "intro": "¿Abrirá un puesto cerca del Packing District? Revise quién asegura el equipo y explique qué pasa cuando un pedido sale de la cocina.",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/insurance/fullerton",
+    "alternate": "/es/seguros/fullerton",
+    "title": "Renters and auto insurance in Fullerton | Original Insurance",
+    "description": "Sharing an apartment near campus and taking the train from downtown Fullerton? A new lease can change both the address on your policy and how often you drive.",
+    "h1": "Renters and auto insurance in Fullerton",
+    "intro": "Sharing an apartment near campus and taking the train from downtown Fullerton? A new lease can change both the address on your policy and how often you drive.",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/seguros/fullerton",
+    "alternate": "/insurance/fullerton",
+    "title": "Seguro de auto y de inquilinos en Fullerton | Original Insurance",
+    "description": "¿Comparte apartamento cerca de la universidad y toma el tren en el centro de Fullerton? Al mudarse pueden cambiar su dirección y las millas que maneja.",
+    "h1": "Seguro de auto y de inquilinos en Fullerton",
+    "intro": "¿Comparte apartamento cerca de la universidad y toma el tren en el centro de Fullerton? Al mudarse pueden cambiar su dirección y las millas que maneja.",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/insurance/huntington-beach",
+    "alternate": "/es/seguros/huntington-beach",
+    "title": "Condo insurance in Huntington Beach | Original Insurance",
+    "description": "Before closing on a condo near Pacific Coast Highway, get the association’s insurance summary. Put the unit description next to the list of finishes in your new place.",
+    "h1": "Condo insurance in Huntington Beach",
+    "intro": "Before closing on a condo near Pacific Coast Highway, get the association’s insurance summary. Put the unit description next to the list of finishes in your new place.",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/seguros/huntington-beach",
+    "alternate": "/insurance/huntington-beach",
+    "title": "Seguro de condominio en Huntington Beach | Original Insurance",
+    "description": "Antes de cerrar la compra de un condominio cerca de Pacific Coast Highway, compare el resumen del seguro de la asociación con los acabados de la unidad.",
+    "h1": "Seguro de condominio en Huntington Beach",
+    "intro": "Antes de cerrar la compra de un condominio cerca de Pacific Coast Highway, compare el resumen del seguro de la asociación con los acabados de la unidad.",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/insurance/santa-ana",
+    "alternate": "/es/seguros/santa-ana",
+    "title": "Business insurance for Santa Ana professionals | Original Insurance",
+    "description": "Signing a first office lease in downtown Santa Ana? The landlord’s insurance request can be very different from the one in a client’s contract. Bring both.",
+    "h1": "Business insurance for Santa Ana professionals",
+    "intro": "Signing a first office lease in downtown Santa Ana? The landlord’s insurance request can be very different from the one in a client’s contract. Bring both.",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/seguros/santa-ana",
+    "alternate": "/insurance/santa-ana",
+    "title": "Seguros para profesionales en Santa Ana | Original Insurance",
+    "description": "¿Va a alquilar una oficina en el centro de Santa Ana? Las condiciones de seguro del propietario pueden ser muy distintas a las de sus clientes. Traiga ambos contratos.",
+    "h1": "Seguros para profesionales en Santa Ana",
+    "intro": "¿Va a alquilar una oficina en el centro de Santa Ana? Las condiciones de seguro del propietario pueden ser muy distintas a las de sus clientes. Traiga ambos contratos.",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/blog/condo-inventory-before-moving",
+    "title": "What should I photograph before I move into a condo? | Original Insurance",
+    "description": "Use the empty rooms and your first few boxes to start a home inventory. Separate belongings from upgrades before you talk with the condo association.",
+    "article": "condo",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog/inventario-al-mudarse-a-un-condominio",
+    "title": "¿Qué fotos tomo al mudarme a un condominio? | Original Insurance",
+    "description": "Aproveche las habitaciones vacías para iniciar su inventario. Separe las mejoras de la unidad de sus pertenencias antes de hablar con la asociación.",
+    "article": "condo",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/blog/used-car-quote-discounts",
+    "title": "Would that used car quote change without the discount? | Original Insurance",
+    "description": "At the dealership, compare the price with and without a proposed discount. See which vehicle details to check before taking a used car home.",
+    "article": "used-car",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog/descuentos-al-comprar-auto-usado",
+    "title": "¿Cuánto pagaría por asegurar mi auto usado sin el descuento? | Original Insurance",
+    "description": "Compare el mismo auto con y sin el descuento propuesto. Revise la versión del vehículo y los datos de la cotización antes de salir del lote.",
+    "article": "used-car",
     "sections": [],
     "faq": []
   }

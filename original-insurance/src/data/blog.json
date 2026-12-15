@@ -416,5 +416,93 @@
       "ask": "“¿Qué bienes están cubiertos cuando salimos a vender al mercado y qué límites o exclusiones se aplican durante el traslado?”"
     },
     "group": "work"
+  },
+  {
+    "id": "condo",
+    "year": 2018,
+    "group": "home",
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/03-res/home-inv.cfm",
+    "archiveSource": "https://www.insurance.ca.gov/0400-news/0100-press-releases/2018/release125-18.cfm",
+    "published": "2026-12-14",
+    "en": {
+      "slug": "condo-inventory-before-moving",
+      "title": "What should I photograph before I move into a condo?",
+      "description": "Use the empty rooms and your first few boxes to start a home inventory. Separate belongings from upgrades before you talk with the condo association.",
+      "topic": "Condo insurance",
+      "alt": "Condominium balconies overlooking palm trees",
+      "heading": "Take two sets of photos while the floors are clear",
+      "body": "On the first walk-through, open the closets and photograph the empty rooms. Include flooring, cabinets, built-in appliances and any upgrades the seller pointed out. On the next pass, capture the things you brought with you. That gives you two useful lists when you read the association’s insurance summary.",
+      "example": "Elena buys a Huntington Beach condo with a custom bookcase fixed to the wall. Her own desk and computer sit in front of it. A photo from move-in day shows the bookcase before the desk arrived. She keeps the photo with the documents for her unit and puts the computer receipt in her personal inventory.",
+      "items": [
+        "Start with one room. Take a wide photo, then capture the model labels on expensive items.",
+        "Record the approximate purchase date and price, along with receipts you still have.",
+        "Keep a second copy somewhere you can reach if you cannot get into the condo."
+      ],
+      "ask": "“How would the policy treat the built-in bookcase compared with my desk, and how would each be valued?”",
+      "update": "In 2018, California’s insurance commissioner asked insurers to ease the burden of itemizing possessions for wildfire survivors. That request concerned specific losses. Ask your own insurer what documentation it needs.",
+      "archive": "Documenting belongings"
+    },
+    "es": {
+      "slug": "inventario-al-mudarse-a-un-condominio",
+      "title": "¿Qué fotos tomo al mudarme a un condominio?",
+      "description": "Aproveche las habitaciones vacías para iniciar su inventario. Separe las mejoras de la unidad de sus pertenencias antes de hablar con la asociación.",
+      "topic": "Condominio",
+      "alt": "Balcones de condominios y palmeras",
+      "heading": "Haga dos recorridos antes de terminar la mudanza",
+      "body": "En el primero abra los clósets y fotografíe las habitaciones vacías. Incluya pisos, gabinetes, aparatos empotrados y mejoras que le mostró el vendedor. Después registre lo que llevó con usted. Así tendrá dos listas para revisar el resumen del seguro de la asociación.",
+      "example": "Elena compra un condominio en Huntington Beach con un librero fijo en la pared. Delante pone su escritorio y su computadora. Una foto del primer día muestra el librero antes de que llegaran los muebles. Guarda la foto con los documentos de la unidad y el recibo de la computadora con su inventario personal.",
+      "items": [
+        "Empiece por un cuarto. Tome una foto general y luego fotografíe los números de modelo de los artículos de mayor valor.",
+        "Anote cuánto pagó y la fecha aproximada de compra. Conserve los recibos que tenga.",
+        "Guarde otra copia en un lugar al que pueda acceder aunque no pueda entrar al condominio."
+      ],
+      "ask": "“¿Cómo se tratarían el librero empotrado y mi escritorio? ¿Cómo se calcularía el valor de cada uno?”",
+      "update": "En 2018, el comisionado de seguros de California pidió facilitar el proceso de inventario para sobrevivientes de incendios. La solicitud se refería a pérdidas específicas. Confirme qué documentos pide su aseguradora.",
+      "archive": "Inventario de pertenencias"
+    }
+  },
+  {
+    "id": "used-car",
+    "year": 2019,
+    "group": "auto",
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/auto101.cfm",
+    "archiveSource": "https://www.insurance.ca.gov/0400-news/0100-press-releases/2019/release071-19.cfm",
+    "published": "2026-12-14",
+    "en": {
+      "slug": "used-car-quote-discounts",
+      "title": "Would that used car quote change without the discount?",
+      "description": "At the dealership, compare the price with and without a proposed discount. See which vehicle details to check before taking a used car home.",
+      "topic": "Buying a car",
+      "alt": "Keys beside a silver hatchback",
+      "heading": "Ask to see the same car priced twice",
+      "body": "A quote for a used car may include a discount that still needs proof. Ask which items have already been confirmed and which are estimates. If a discount is pending, request the total without it for the same policy term, drivers, limits and deductibles.",
+      "example": "At the Cerritos Auto Square, Daniel compares two hatchbacks. One quote uses the mileage from his old commute. The other reflects his new work schedule. He asks for both quotes using the same annual mileage before deciding how much the change of car would actually cost.",
+      "items": [
+        "Match the vehicle identification number and trim to the car on the lot.",
+        "Ask what proof is needed for each discount and when it is due.",
+        "Confirm the effective date and time directly with the insurer before driving away."
+      ],
+      "ask": "“What is the full cost for this term if the pending discount is unavailable, including any installment fees?”",
+      "update": "California’s insurance department examined disparities in group discounts in 2019. A past program may have changed. Check the terms for your own quote today.",
+      "archive": "Auto discount eligibility"
+    },
+    "es": {
+      "slug": "descuentos-al-comprar-auto-usado",
+      "title": "¿Cuánto pagaría por asegurar mi auto usado sin el descuento?",
+      "description": "Compare el mismo auto con y sin el descuento propuesto. Revise la versión del vehículo y los datos de la cotización antes de salir del lote.",
+      "topic": "Compra de auto",
+      "alt": "Llaves junto a un auto plateado",
+      "heading": "Pida dos precios para el mismo vehículo",
+      "body": "Una cotización puede incluir un descuento pendiente de comprobación. Pregunte qué datos ya se confirmaron. Si falta algún documento, pida el precio sin ese descuento para el mismo plazo, conductores, límites y deducibles.",
+      "example": "Daniel compara dos autos en Cerritos Auto Square. Una cotización usa las millas de su antiguo viaje al trabajo. La otra usa su horario nuevo. Antes de elegir, pide que se calculen las dos con el mismo millaje anual para saber cuánto cuesta el cambio de auto.",
+      "items": [
+        "Compare el número de identificación y la versión del vehículo con el auto que va a comprar.",
+        "Pregunte qué comprobantes necesita para cada descuento y para cuándo.",
+        "Confirme la fecha y la hora de inicio con la aseguradora antes de salir manejando."
+      ],
+      "ask": "“Si no me aprueban el descuento, ¿cuánto pagaré por todo el plazo, incluidos los cargos por pagar en cuotas?”",
+      "update": "En 2019, el Departamento de Seguros de California examinó diferencias en el acceso a descuentos de grupo. Los programas pueden cambiar. Confirme los requisitos de su cotización actual.",
+      "archive": "Descuentos de auto"
+    }
   }
 ]

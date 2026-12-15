@@ -1,0 +1,65 @@
+---
+import NetworkIcon from './NetworkIcon.astro';
+import { contact } from '../data/site';
+interface Props {
+  spanish?: boolean;
+}
+const es = Astro.props.spanish;
+const networks = [
+  ['Google', contact.googleProfile, es ? 'Reseñas en Google' : 'Google reviews'],
+  ['Yelp', contact.yelpProfile, 'Yelp'],
+  ['Facebook', contact.facebookProfile, 'Facebook'],
+  ['Instagram', contact.instagramProfile, 'Instagram'],
+  ['LinkedIn', 'https://www.linkedin.com/company/original-insurance-services/', 'LinkedIn'],
+  ['X', contact.xProfile, 'X'],
+] as const;
+---
+
+<nav class="networks" aria-label={es ? 'Reseñas y redes sociales' : 'Reviews and social media'}>
+  <strong>{es ? 'Conéctese con OIS' : 'Connect with OIS'}</strong>
+  <div>
+    {networks.map(([name, href, label]) => (
+      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+        <NetworkIcon name={name} />
+      </a>
+    ))}
+  </div>
+</nav>
+<style>
+  :global(.site-footer) .networks {
+    display: flex;
+    align-items: center;
+    gap: 16px 32px;
+    justify-content: space-between;
+    flex-flow: row wrap;
+    padding: 24px 0;
+    color: #fff;
+  }
+  .networks div {
+    display: flex;
+    gap: clamp(4px, 1vw, 12px);
+    flex-wrap: wrap;
+  }
+  :global(.site-footer) .networks a {
+    display: grid;
+    place-items: center;
+    background: white;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+  }
+  .networks a:is(:hover, :focus-visible) {
+    outline: 3px solid #e8b656;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .networks a {
+      transition: transform 0.22s ease;
+    }
+    .networks a:is(:hover, :focus-visible) {
+      transform: translateY(-4px);
+    }
+  }
+</style>

@@ -23,6 +23,7 @@ for (const root of ['/blog', '/es/blog']) {
 }
 const expected = [
   ...blogPaths,
+  ...pages.filter((p) => p.path.startsWith('/es/') && p.alternate).map((p) => p.path),
   '/',
   '/services',
   '/es/servicios',
@@ -54,6 +55,14 @@ const expected = [
     'pico-rivera',
     'montebello',
     'commerce',
+    'long-beach',
+    'santa-fe-springs',
+    'garden-grove',
+    'la-mirada',
+    'anaheim',
+    'fullerton',
+    'santa-ana',
+    'huntington-beach',
   ].map((c) => '/insurance/' + c),
 ];
 assert.deepEqual(new Set(pages.map((p) => p.path)), new Set(expected), 'Route inventory changed');
@@ -110,6 +119,10 @@ assert.equal(
   'Duplicate descriptions',
 );
 for (const page of pages) {
+  if (!page.article && !['/', '/es', '/services', '/es/servicios'].includes(page.path)) {
+    const pair = pages.find((p) => p.path === page.alternate);
+    assert.equal(pair?.alternate, page.path, 'Broken translation for ' + page.path);
+  }
   assert.ok(page.title && page.description, 'Missing metadata: ' + page.path);
   assert.ok(page.path === '/' || !page.path.endsWith('/'), 'Trailing slash canonical');
   if (page.path !== '/')

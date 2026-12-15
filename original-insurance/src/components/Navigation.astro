@@ -19,10 +19,10 @@ const englishHref = Astro.props.alternate ?? '/';
 const links = spanish
   ? [
       ['/es/servicios', 'Coberturas'],
-      ['/es#ayuda', 'Su póliza'],
-      ['/es#oficina', 'Ubicación'],
+      ['/es/equipo', 'Equipo'],
+      ['/es/ubicacion', 'Ciudades'],
+      ['/es/contacto', 'Contacto'],
       ['/es/blog', 'Blog'],
-      [englishHref, 'English'],
     ]
   : [
       ['/about', 'Our story'],
@@ -186,6 +186,11 @@ const links = spanish
     ))}
   </nav>
   <div class="mobile-menu-bottom">
+    {spanish && (
+      <a href={englishHref} lang="en">
+        Read in English <Icon />
+      </a>
+    )}
     {!spanish && (
       <a href={spanishHref} lang="es" data-spanish>
         {Astro.props.alternate ? 'Leer en español' : 'Atención en español'} <Icon />

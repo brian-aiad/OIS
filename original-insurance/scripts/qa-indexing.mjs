@@ -72,11 +72,7 @@ for (const [url, html] of pages) {
       m[2],
     ]),
   );
-  if (
-    guide ||
-    ['/', '/es', '/services', '/es/servicios'].includes(pathname) ||
-    /^\/(?:es\/)?blog(?:\/|$)/.test(pathname)
-  ) {
+  {
     assert.equal(translations[lang], url, url);
     assert.equal(translations['x-default'], translations.en, url);
     assert.ok(
@@ -86,7 +82,7 @@ for (const [url, html] of pages) {
       url,
     );
     pairs.set(url, translations);
-  } else assert.deepEqual(translations, {}, url);
+  }
   const targets = new Set();
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
     const target = new URL(href, url);

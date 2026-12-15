@@ -4,27 +4,33 @@ import Icon from './Icon.astro';
 import ServiceAreaMap from './ServiceAreaMap.astro';
 interface Props {
   current?: string;
+  spanish?: boolean;
 }
-const { current } = Astro.props;
+const { current, spanish: es = false } = Astro.props;
 ---
 
-<section id="service-areas" class="section local-area" aria-label="Our office and service areas">
+<section
+  id="service-areas"
+  class="section local-area"
+  aria-label={es ? 'Oficina y ciudades que atendemos' : 'Our office and service areas'}
+>
   <div class="container local-area-grid">
     <div class="local-area-copy">
-      <p class="eyebrow">Downey & Southeast Los Angeles</p>
-      <h2>Serving Downey and nearby cities</h2>
+      <p class="eyebrow">{es ? 'Los Ángeles y Orange' : 'Los Angeles & Orange counties'}</p>
+      <h2>{es ? 'Desde Downey hasta la costa' : 'From Downey to the coast'}</h2>
       <p>
-        Choose your city on the map or in the list. You can handle most questions by phone or visit
-        our office on Paramount Boulevard.
+        {es
+          ? 'Elija su ciudad para ver ejemplos locales. Podemos atenderle por teléfono o en nuestra oficina de Paramount Boulevard.'
+          : 'Choose a city for local examples. We can help by phone or at our office on Paramount Boulevard.'}
       </p>
-      <a href="/locations" class="text-link">
-        Office hours & directions <Icon />
+      <a href={es ? '/es/ubicacion' : '/locations'} class="text-link">
+        {es ? 'Horario y cómo llegar' : 'Office hours & directions'} <Icon />
       </a>
-      <nav class="area-city-links" aria-label="Explore a service area">
+      <nav class="area-city-links" aria-label={es ? 'Buscar por ciudad' : 'Explore a service area'}>
         {cities.map((city) => (
           <a
             data-city={city.slug}
-            href={`/insurance/${city.slug}`}
+            href={(es ? '/es/seguros/' : '/insurance/') + city.slug}
             aria-current={current === city.slug ? 'page' : undefined}
           >
             {city.name}
@@ -32,16 +38,19 @@ const { current } = Astro.props;
           </a>
         ))}
       </nav>
-      <p class="local-area-language">
-        Prefer Spanish?{' '}
-        <a href="/es" lang="es" data-spanish>
-          Hable con nuestro equipo.
-        </a>
-      </p>
+      {!es && (
+        <p class="local-area-language">
+          Prefer Spanish?{' '}
+          <a href="/es" lang="es" data-spanish>
+            Hable con nuestro equipo.
+          </a>
+        </p>
+      )}
       <a href={contact.phoneHref} class="text-link">
-        Call our Downey office <Icon name="phone" size={17} />
+        {es ? 'Llamar a la oficina de Downey' : 'Call our Downey office'}{' '}
+        <Icon name="phone" size={17} />
       </a>
     </div>
-    <ServiceAreaMap current={current} />
+    <ServiceAreaMap spanish={es} current={current} />
   </div>
 </section>

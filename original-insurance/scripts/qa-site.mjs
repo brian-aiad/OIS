@@ -215,7 +215,7 @@ try {
       );
       assert.equal(await profiles.filter({ hasText: 'Head of Marketing' }).count(), 1);
       for (const [section, name, role] of [
-        ['.team-owner', 'Aiman', 'Owner & Principal Broker'],
+        ['.team-owner', 'Aiman Makrum', 'Owner & Principal Broker'],
         ['#operations li', 'Amira', 'Head of Marketing'],
         ['#operations li', 'Brian Aiad', 'Head of IT'],
       ]) {
@@ -229,7 +229,7 @@ try {
       for (const [id, person, title] of [
         ['sales', 'Gabriel Moreno', 'Personal Lines Manager'],
         ['business', 'Marcus Sullivan', 'Commercial Lines Manager'],
-        ['service', 'Yolanda', 'Client Services Manager'],
+        ['service', 'Yolanda Castillo', 'Client Service Manager'],
         ['operations', 'Denise Walker', 'Agency Operations Manager'],
       ]) {
         const lead = page.locator('#' + id + ' .department-manager');

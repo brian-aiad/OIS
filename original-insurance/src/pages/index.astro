@@ -1,4 +1,6 @@
 ---
+import QuoteComparison from '../components/QuoteComparison.astro';
+import NetworkIcon from '../components/NetworkIcon.astro';
 import { Picture } from 'astro:assets';
 import art from '../assets/southern-california-auto-home-business-v3.png';
 import BlogPreview from '../components/BlogPreview.astro';
@@ -109,7 +111,7 @@ const starts = [
       <div>
         <strong>{reviewMilestone} Google reviews</strong>
         <a href="#reviews">
-          Read reviews <Icon size={15} />
+          <NetworkIcon name="Google" /> Read reviews <Icon size={15} />
         </a>
       </div>
       <div>
@@ -215,6 +217,7 @@ const starts = [
   </section>
   <CarrierMarkets explain />
   <Reviews />
+  <QuoteComparison />
   <BlogPreview />
   <AreaLinks />
   <section class="section">

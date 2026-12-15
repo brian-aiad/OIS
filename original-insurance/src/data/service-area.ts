@@ -98,4 +98,27 @@ export const serviceArea = [
     x: 660,
     y: 253,
   },
+  // Additional approximate city centers for orientation.
+  {
+    name: 'Santa Fe Springs',
+    slug: 'santa-fe-springs',
+    lat: 33.947,
+    lon: -118.085,
+    x: 478,
+    y: 318,
+  },
+  { name: 'La Mirada', slug: 'la-mirada', lat: 33.917, lon: -118.012, x: 683, y: 420 },
+  { name: 'Long Beach', slug: 'long-beach', lat: 33.77, lon: -118.19, x: 184, y: 913 },
+  { name: 'Garden Grove', slug: 'garden-grove', lat: 33.775, lon: -117.94, x: 830, y: 897 },
+  { name: 'Anaheim', slug: 'anaheim', lat: 33.836, lon: -117.914, x: 958, y: 689 },
+  { name: 'Fullerton', slug: 'fullerton', lat: 33.87, lon: -117.925, x: 927, y: 577 },
+  { name: 'Santa Ana', slug: 'santa-ana', lat: 33.745, lon: -117.868, x: 1086, y: 998 },
+  {
+    name: 'Huntington Beach',
+    slug: 'huntington-beach',
+    lat: 33.66,
+    lon: -117.999,
+    x: 718,
+    y: 1278,
+  },
 ];

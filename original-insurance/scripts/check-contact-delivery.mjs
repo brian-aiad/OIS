@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 // A release must not disable the existing channel before the new inbox is available.
 const endpoint = 'https://quotzal.com/api/forms/original-insurance/contact';
-for (const path of ['contact', 'es']) {
+for (const path of ['contact', 'es', 'es/contacto']) {
   const html = readFileSync(new URL('../dist/' + path + '/index.html', import.meta.url), 'utf8');
   const form = html.match(/<form\b[^>]*\bid="contact-form"[^>]*>[\s\S]*?<\/form>/)?.[0];
   if (
@@ -34,5 +34,5 @@ for (const origin of ['https://originalinsurance.net', 'https://www.originalinsu
     );
 }
 console.log(
-  'Both contact forms target the published OIS inbox with staff notifications configured.',
+  'All three contact forms target the published OIS inbox with staff notifications configured.',
 );

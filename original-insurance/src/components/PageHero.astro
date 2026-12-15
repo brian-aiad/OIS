@@ -3,7 +3,8 @@ import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { contact } from '../data/site';
 import { quoteHref, quoteLabel } from '../intake/context';
-const quoteUrl = quoteHref(Astro.url.pathname);
+const es = Astro.url.pathname.startsWith('/es/');
+const quoteUrl = Astro.props.quoteTo ?? quoteHref(Astro.url.pathname, es ? 'es' : undefined);
 interface Props {
   label: string;
   title: string;
@@ -15,6 +16,7 @@ interface Props {
   quote?: boolean;
   callFirst?: boolean;
   quoteText?: string;
+  quoteTo?: string;
 }
 const {
   label,
@@ -26,7 +28,7 @@ const {
   variant = '',
   quote = true,
   callFirst = false,
-  quoteText = quoteLabel(Astro.url.pathname),
+  quoteText = es ? 'Pedir cotización' : quoteLabel(Astro.url.pathname),
 } = Astro.props;
 ---
 
@@ -38,13 +40,14 @@ const {
   ]}
 >
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a>
+    <nav class="breadcrumbs" aria-label={es ? 'Ruta de navegación' : 'Breadcrumb'}>
+      <a href={es ? '/es' : '/'}>{es ? 'Inicio' : 'Home'}</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{label}</span>
     </nav>
     <div class="page-hero-grid">
       <div class="page-hero-copy">
+        <slot name="overline" />
         <h1>{title}</h1>
         <p class="lede">{text}</p>
         {quote && (
@@ -52,7 +55,7 @@ const {
             {callFirst ? (
               <>
                 <a href={contact.phoneHref} class="button button-ink">
-                  <Icon name="phone" size={18} /> Call {contact.phone}
+                  <Icon name="phone" size={18} /> {es ? 'Llame al' : 'Call'} {contact.phone}
                 </a>
                 <a href={quoteUrl} data-quote class="text-link">
                   {quoteText} <Icon />
@@ -64,7 +67,7 @@ const {
                   {quoteText} <Icon />
                 </a>
                 <a href={contact.phoneHref} class="text-link">
-                  Call our team <Icon name="phone" size={17} />
+                  {es ? 'Llámenos' : 'Call our team'} <Icon name="phone" size={17} />
                 </a>
               </>
             )}

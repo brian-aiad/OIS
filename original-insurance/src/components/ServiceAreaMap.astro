@@ -3,24 +3,34 @@ import { contact } from '../data/site';
 import { serviceArea } from '../data/service-area';
 interface Props {
   current?: string;
+  spanish?: boolean;
 }
-const { current } = Astro.props;
+const { current, spanish: es = false } = Astro.props;
 const downey = serviceArea.find((city) => city.slug === 'downey')!;
 ---
 
 <figure class="service-area-map" data-reveal>
-  <div class="map-canvas" role="region" aria-label="Interactive service-area map" tabindex="0">
+  <div
+    class="map-canvas"
+    role="region"
+    aria-label={es ? 'Mapa interactivo de ciudades' : 'Interactive service-area map'}
+    tabindex="0"
+  >
     <svg
-      viewBox="0 0 760 720"
+      viewBox="0 0 1270 1350"
       role="group"
-      aria-label="Service-area diagram: Downey is our office city, with surrounding communities shown in their geographic positions."
+      aria-label={
+        es
+          ? 'Mapa de las ciudades cercanas a nuestra oficina de Downey'
+          : 'Cities we serve around our office in Downey'
+      }
     >
       <defs>
         <pattern id="area-grid" width="40" height="40" patternUnits="userSpaceOnUse">
           <path d="M40 0H0V40" fill="none" stroke="currentColor" opacity=".06" />
         </pattern>
       </defs>
-      <rect width="760" height="720" fill="url(#area-grid)" />
+      <rect width="1270" height="1350" fill="url(#area-grid)" />
       <g class="area-connections" fill="none" stroke="currentColor" opacity=".23">
         {serviceArea
           .filter((city) => city.slug !== 'downey')
@@ -32,7 +42,7 @@ const downey = serviceArea.find((city) => city.slug === 'downey')!;
             />
           ))}
       </g>
-      <g transform="translate(680 38)" aria-hidden="true">
+      <g transform="translate(1185 72)" aria-hidden="true">
         <path d="M0 40V0m-6 8 6-8 6 8" fill="none" stroke="currentColor" />
         <text x="0" y="-10" text-anchor="middle">
           N
@@ -41,26 +51,30 @@ const downey = serviceArea.find((city) => city.slug === 'downey')!;
       {serviceArea.map((city) => (
         <a
           data-city={city.slug}
-          href={`/insurance/${city.slug}`}
-          aria-label={city.slug === 'downey' ? undefined : `${city.name}, service area`}
+          href={(es ? '/es/seguros/' : '/insurance/') + city.slug}
+          aria-label={
+            city.slug === 'downey'
+              ? undefined
+              : city.name + (es ? ', zona de servicio' : ', service area')
+          }
           class:list={[
             'area-point',
             { 'area-office': city.slug === 'downey', 'area-current': city.slug === current },
           ]}
         >
           <circle cx={city.x} cy={city.y} r={city.slug === 'downey' ? 13 : 6} />
-          <text x={city.x + 17} y={city.y + 5}>
+          <text x={city.x + 17} y={city.y + (city.slug === 'south-gate' ? -6 : 5)}>
             {city.name}
           </text>
           {city.slug === 'downey' && (
             <text class="area-office-label" x={city.x + 17} y={city.y + 27}>
-              Our office city
+              {es ? 'Oficina' : 'Our office city'}
             </text>
           )}
           <rect
             x={city.x - 15}
             y={city.y - 20}
-            width={city.name.length * 10 + 50}
+            width={city.name.length * 14 + 50}
             height="48"
             fill="transparent"
             stroke="none"
@@ -69,9 +83,15 @@ const downey = serviceArea.find((city) => city.slug === 'downey')!;
       ))}
     </svg>
   </div>
-  <p class="map-swipe-hint">Choose a city from the list for coverage and contact options.</p>
+  <p class="map-swipe-hint">
+    {es
+      ? 'Elija una ciudad en la lista para ver opciones.'
+      : 'Choose a city from the list for coverage and contact options.'}
+  </p>
   <figcaption>
-    City positions shown for orientation. Connections are not driving routes. Our only office is at
-    {contact.street} in Downey.
+    {es
+      ? 'Mapa de referencia. Las líneas no son rutas. Nuestra única oficina se encuentra en '
+      : 'Cities shown for orientation. Lines do not show driving routes. Our only office is at '}
+    {contact.street}, Downey.
   </figcaption>
 </figure>

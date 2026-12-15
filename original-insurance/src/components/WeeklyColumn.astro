@@ -1,0 +1,165 @@
+---
+import { guidePath } from '../data/service-links';
+import Icon from './Icon.astro';
+interface Props {
+  spanish: boolean;
+}
+const es = Astro.props.spanish;
+const notes = [
+  [
+    '2026-12-14',
+    'auto-review',
+    'Which car did the increase come from?',
+    'A renewal can go up even as one car gets cheaper. Put the old and new premium for each vehicle on its own line. Circle the biggest change, then compare the drivers, mileage and coverage on that car first.',
+    '¿Qué auto subió de precio?',
+    'La renovación puede subir aunque baje el precio de un auto. Anote el costo anterior y el nuevo de cada vehículo. Empiece por el que más cambió y revise conductores, millas y coberturas.',
+  ],
+  [
+    '2026-12-21',
+    'delivery',
+    'A holiday order outside your usual route',
+    'A customer asks for delivery instead of pickup. Before agreeing, check who would drive and whose vehicle they would use. Ask about the trip and the goods separately, even if you only offer delivery in December.',
+    'Un pedido fuera de la ruta habitual',
+    'Un cliente quiere entrega a domicilio en vez de recoger su pedido. Antes de aceptar, defina quién manejará y de quién es el vehículo. Consulte por separado sobre el viaje y la mercancía, aunque solo haga entregas en diciembre.',
+  ],
+  [
+    '2026-12-28',
+    'renters',
+    'Before you recycle the box',
+    'Unpacking a new laptop? Take a photo of the model and serial number while the packaging is handy. Save it with your receipt, then ask about limits for electronics you also use for work.',
+    'Antes de tirar la caja',
+    '¿Estrena computadora? Fotografíe el modelo y el número de serie antes de tirar la caja. Guarde la foto con el recibo. Pregunte si hay límites para los equipos que también usa para trabajar.',
+  ],
+  [
+    '2027-01-04',
+    'life',
+    'Who would handle the school run?',
+    'When estimating family expenses, include unpaid work. Write down one normal school day and put a cost next to after-school care, transportation and meals that someone else would have to arrange.',
+    '¿Quién llevaría a los niños a la escuela?',
+    'Incluya el trabajo sin sueldo en el presupuesto familiar. Repase un día de clases y calcule cuánto costarían el transporte, el cuidado de los niños y las comidas si alguien más tuviera que organizarlos.',
+  ],
+  [
+    '2027-01-11',
+    'business-renewal',
+    'The contract that quietly changed',
+    'If you renewed a client contract this month, compare the insurance paragraph to last year’s version. Highlight new names, limits and deadlines. Review those lines before asking for another certificate.',
+    'Un cambio en el contrato',
+    'Si renovó el contrato de un cliente, compare la cláusula de seguro con la del año pasado. Marque los nombres, límites y plazos que cambiaron. Revise esas líneas antes de pedir otro certificado.',
+  ],
+  [
+    '2027-01-18',
+    'commercial',
+    'A van that goes home at night',
+    'Do two employees take turns bringing a van home? List the usual overnight locations and how often the van changes hands. Ask the broker how to describe that routine on the application.',
+    'La camioneta que se lleva a casa',
+    '¿Dos empleados se turnan para llevar la camioneta a casa? Anote dónde pasa la noche y con qué frecuencia cambia de conductor. Pregunte cómo explicar esa rutina en la solicitud.',
+  ],
+  [
+    '2027-01-25',
+    'boat',
+    'A new slip for spring',
+    'Before moving your boat, send the marina’s insurance requirements through the channel your broker recommends. Check the exact slip start date and whether the trailer stays somewhere else.',
+    'Un nuevo amarre para la primavera',
+    'Antes de cambiar su embarcación de lugar, comparta los requisitos de la marina por el medio que indique su agente. Revise desde qué día usará el amarre y dónde guardará el remolque.',
+  ],
+  [
+    '2027-02-01',
+    'condo',
+    'The deductible in the other policy',
+    'Your condo paperwork may include two different deductibles. Find the one in your policy and the one in the association summary. Ask under what circumstances a share of the second could be billed to you.',
+    'El deducible de la otra póliza',
+    'Busque el deducible de su póliza y el de la asociación de condominios. Pregunte en qué circunstancias le podrían cobrar una parte del segundo.',
+  ],
+] as const;
+---
+
+<section class="field-note" data-column hidden>
+  <p class="eyebrow">{es ? 'Desde la oficina de Downey' : 'From the Downey desk'}</p>
+  {notes.map(([when, id, title, body, titulo, texto]) => (
+    <template data-publish={when}>
+      <article>
+        <time datetime={when}>
+          {new Intl.DateTimeFormat(es ? 'es-US' : 'en-US', {
+            dateStyle: 'long',
+            timeZone: 'UTC',
+          }).format(new Date(when))}
+        </time>
+        <h2>{es ? titulo : title}</h2>
+        <p>{es ? texto : body}</p>
+        <a class="text-link" href={guidePath(id, es)}>
+          {es ? 'Preparar mi llamada' : 'Plan my call'} <Icon size={16} />
+        </a>
+      </article>
+    </template>
+  ))}
+  <div data-featured></div>
+  <details>
+    <summary>{es ? 'Notas anteriores' : 'Previous notes'}</summary>
+    <div data-past></div>
+  </details>
+</section>
+<script>
+  const column = document.querySelector<HTMLElement>('[data-column]');
+  if (column) {
+    const showNotes = () => {
+      const date = new Intl.DateTimeFormat('sv-SE', {
+        timeZone: 'America/Los_Angeles',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format();
+      const ready = Array.from(
+        column.querySelectorAll<HTMLTemplateElement>('template[data-publish]'),
+      )
+        .filter((t) => t.dataset.publish! <= date)
+        .reverse();
+      if (column.dataset.last === ready[0]?.dataset.publish) return;
+      column.dataset.last = ready[0]?.dataset.publish ?? '';
+      column
+        .querySelector('[data-featured]')!
+        .replaceChildren(...ready.slice(0, 1).map((t) => t.content.cloneNode(true)));
+      column
+        .querySelector('[data-past]')!
+        .replaceChildren(...ready.slice(1).map((t) => t.content.cloneNode(true)));
+      column.querySelector('details')!.hidden = ready.length < 2;
+      column.hidden = !ready.length;
+    };
+    showNotes();
+    window.addEventListener('pageshow', showNotes);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) showNotes();
+    });
+  }
+</script>
+<style>
+  .field-note {
+    padding: clamp(18px, 3vw, 32px);
+    margin-block: 22px 36px;
+    background: #eff5fa;
+    border-left: 4px solid #d5a33e;
+  }
+  .field-note time {
+    font-size: 14px;
+    color: #41576b;
+  }
+  .field-note h2 {
+    font-size: clamp(23px, 2.3vw, 31px);
+    margin: 12px 0;
+  }
+  .field-note p {
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .field-note summary {
+    cursor: pointer;
+    font-weight: 650;
+    padding-block: 14px;
+  }
+  .field-note article {
+    padding-bottom: 12px;
+  }
+  .field-note details article {
+    padding-top: 16px;
+    border-top: 1px solid #bacbdb;
+  }
+</style>

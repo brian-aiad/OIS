@@ -1,4 +1,5 @@
 ---
+import SocialLinks from './SocialLinks.astro';
 import { contact, coverageMenu, origin } from '../data/site';
 import Icon from './Icon.astro';
 import AgencyLicense from './AgencyLicense.astro';
@@ -27,12 +28,6 @@ const card = [
   '',
 ].join('\r\n');
 const downloadCard = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(card);
-const socialLinks = [
-  { href: contact.instagramProfile, label: 'Instagram ↗' },
-  { href: contact.facebookProfile, label: 'Facebook ↗' },
-  { href: contact.xProfile, label: 'X ↗' },
-  { href: 'https://www.linkedin.com/company/original-insurance-services/', label: 'LinkedIn ↗' },
-];
 const companyLinks = [
   { href: '/insurance-markets', label: 'Insurance companies & markets' },
   { href: '/es', label: 'Atención en español' },
@@ -70,7 +65,12 @@ const companyLinks = [
           <a href="/es/blog">Blog de seguros</a>
           <a href="/es/servicios">Seguros y servicios</a>
           <a href="/es#ayuda">Ayuda con su póliza</a>
-          <a href="/team">Conozca al equipo (en inglés)</a>
+          <a href="/es/equipo">Conozca al equipo</a>
+          <a href="/es/nosotros">Nuestra historia</a>
+          <a href="/es/ubicacion#service-areas">Ciudades que atendemos</a>
+          <a href="/es/contacto">Contacto</a>
+          <a href="/es/aseguradoras">Aseguradoras</a>
+          <a href="/es/preguntas">Preguntas frecuentes</a>
           <a href={contact.maps} target="_blank" rel="noreferrer">
             Cómo llegar a la oficina
           </a>
@@ -80,24 +80,14 @@ const companyLinks = [
           >
             {Astro.props.helpHref ? 'Escribir a la oficina' : 'Cotizar en español'}
           </a>
-          <a href={contact.googleProfile} target="_blank" rel="noreferrer">
-            Reseñas en Google ↗
-          </a>
-          <a href={contact.yelpProfile} target="_blank" rel="noreferrer">
-            Yelp ↗
-          </a>
-          {socialLinks.map((link) => (
-            <a href={link.href} target="_blank" rel="noreferrer">
-              {link.label}
-            </a>
-          ))}
         </nav>
       </div>
+      <SocialLinks spanish />
       <div class="footer-legal">
         <span>© {new Date().getFullYear()} Original Insurance Services</span>
         <div>
-          <a href="/privacy">Privacidad (en inglés)</a>
-          <a href="/accessibility">Accesibilidad (en inglés)</a>
+          <a href="/es/privacidad">Privacidad</a>
+          <a href="/es/accesibilidad">Accesibilidad</a>
           <a href={Astro.props.alternate ?? '/'} lang="en">
             English website
           </a>
@@ -169,7 +159,7 @@ const companyLinks = [
           </nav>
         </div>
         <nav class="footer-areas" aria-label="Service areas">
-          <span>Serving Southeast LA from Downey</span>
+          <span>Serving Los Angeles and Orange counties from Downey</span>
           <div>
             <a href="/locations#service-areas">All service areas</a>
             <a href="/insurance/downey">Insurance in Downey</a>
@@ -192,12 +182,7 @@ const companyLinks = [
               Company & help <span aria-hidden="true">+</span>
             </summary>
             <div>
-              {[
-                ...companyLinks,
-                { href: contact.googleProfile, label: 'Google reviews ↗' },
-                { href: contact.yelpProfile, label: 'Yelp ↗' },
-                ...socialLinks,
-              ].map((link) => (
+              {companyLinks.map((link) => (
                 <a
                   href={
                     link.href === '/es' && Astro.props.alternate ? Astro.props.alternate : link.href
@@ -222,19 +207,7 @@ const companyLinks = [
             </div>
           </details>
         </nav>
-        <nav class="footer-social" aria-label="Reviews and social media">
-          <a href={contact.googleProfile} target="_blank" rel="noreferrer">
-            Google reviews ↗
-          </a>
-          <a href={contact.yelpProfile} target="_blank" rel="noreferrer">
-            Yelp ↗
-          </a>
-          {socialLinks.map((link) => (
-            <a href={link.href} target="_blank" rel="noreferrer">
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <SocialLinks />
         <div class="footer-legal">
           <span>© {new Date().getFullYear()} Original Insurance Services</span>
           <div>

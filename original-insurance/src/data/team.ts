@@ -17,7 +17,7 @@ import denise from '../assets/team/denise-walker.webp';
 import amira from '../assets/team/amira.webp';
 import brian from '../assets/team/brian-aiad.webp';
 
-export const owner = { photo: aiman, name: 'Aiman', role: 'Owner & Principal Broker' };
+export const owner = { photo: aiman, name: 'Aiman Makrum', role: 'Owner & Principal Broker' };
 
 export const departments = [
   {
@@ -122,8 +122,8 @@ export const departments = [
     members: [
       {
         photo: yolanda,
-        name: 'Yolanda',
-        role: 'Client Services Manager',
+        name: 'Yolanda Castillo',
+        role: 'Client Service Manager',
         focus: 'Existing policy reviews',
         question: 'What should I have ready if my renewal price has changed?',
         path: '/services/policy-review',

@@ -34,6 +34,14 @@ const routes = new Set([
   ...coveragePaths,
   ...Object.keys(intentRoutes),
   ...citySlugs.map((city) => '/insurance/' + city),
+  ...citySlugs.map((city) => '/es/seguros/' + city),
+  '/es/contacto',
+  '/es/nosotros',
+  '/es/equipo',
+  '/es/ubicacion',
+  '/es/servicios',
+  '/es/preguntas',
+  '/es/aseguradoras',
 ]);
 /** An allowlist, never a generic event payload. No answers, names, VINs, URLs or query strings. */
 export function trackAction(name: string, raw: Record<string, string | number> = {}) {
@@ -46,6 +54,8 @@ export function trackAction(name: string, raw: Record<string, string | number> =
     article &&
     [
       'delivery',
+      'condo',
+      'used-car',
       'auto-review',
       'life',
       'home',

@@ -27,7 +27,8 @@ const action =
             : 'Get a quote';
 import { contact } from '../data/site';
 import { quoteHref } from '../intake/context';
-const quoteUrl = quoteHref(Astro.url.pathname);
+const es = Astro.url.pathname.startsWith('/es/');
+const quoteUrl = quoteHref(Astro.url.pathname, es ? 'es' : undefined);
 interface Props {
   title?: string;
   text?: string;
@@ -47,10 +48,10 @@ const {
     </div>
     <div class="cta-actions">
       <a href={quoteUrl} data-quote class="button button-ink">
-        {action} <Icon />
+        {es ? 'Pedir cotización' : action} <Icon />
       </a>
       <a href={contact.phoneHref} class="text-link">
-        Or call {contact.phone}
+        {es ? 'O llame al' : 'Or call'} {contact.phone}
       </a>
     </div>
   </div>

@@ -1,44 +1,186 @@
 ---
 import { contact } from '../data/site';
-import { departments, owner } from '../data/team';
+import { departments as team, owner } from '../data/team';
 import { quoteHref } from '../intake/context';
 import CTA from './CTA.astro';
 import Icon from './Icon.astro';
 import PageHero from './PageHero.astro';
 
-const quoteUrl = quoteHref(Astro.url.pathname);
+import { getPage } from '../data/content';
+import { guidePath } from '../data/service-links';
+const es = Astro.url.pathname.startsWith('/es/');
+const quoteUrl = quoteHref(Astro.url.pathname, es ? 'es' : undefined);
+const message = es ? '/es/contacto#office-message' : '/contact#contact-form';
+const directory: Record<string, string[]> = {
+  sales: [
+    'Seguros personales',
+    'Para su familia',
+    'Si compra un auto, cambia de casa o quiere proteger los ingresos de su familia, empiece aquí.',
+  ],
+  business: [
+    'Seguros comerciales',
+    'Para su negocio',
+    'Tenga a mano la cláusula de seguro de su contrato. Podemos revisar vehículos, empleados y certificados.',
+  ],
+  service: [
+    'Atención al cliente',
+    'Ayuda con su póliza',
+    'Pida una tarjeta, revise un cobro o pregunte con quién hablar en la aseguradora sobre un reclamo.',
+  ],
+  operations: [
+    'Operaciones',
+    'Oficina y soporte',
+    'Coordine una visita, comparta información sobre un evento local o pida ayuda con la página web.',
+  ],
+};
+const people: Record<string, string[]> = {
+  'Gabriel Moreno': [
+    'Gerente de seguros personales',
+    'Pólizas familiares',
+    '¿Cómo comparo cotizaciones si en casa manejamos varios autos?',
+    'Comparar seguros de auto',
+  ],
+  'Alyssa Kim': [
+    'Especialista en vivienda',
+    'Casa y alquiler',
+    '¿Qué reviso antes de firmar el contrato de alquiler?',
+    'Ver opciones de vivienda',
+  ],
+  'Javier Beltran': [
+    'Especialista en autos',
+    'Vehículos y conductores',
+    '¿Qué necesito para agregar a otro conductor o cambiar de auto?',
+    'Ver la lista de datos',
+  ],
+  'Vanessa Castillo': [
+    'Especialista en seguros de vida',
+    'Seguro de vida',
+    '¿Por cuántos años necesitaría apoyo mi familia?',
+    'Explorar seguros de vida',
+  ],
+  'Marcus Sullivan': [
+    'Gerente de seguros comerciales',
+    'Contratos y renovaciones',
+    'Un cliente me envió sus requisitos de seguro. ¿Qué documentos llevo?',
+    'Preparar una renovación',
+  ],
+  'Omar Nasser': [
+    'Especialista en autos comerciales',
+    'Camiones y camionetas',
+    '¿Qué vehículos debo incluir si mis empleados van de una obra a otra?',
+    'Revisar vehículos de trabajo',
+  ],
+  'Elena Sandoval': [
+    'Especialista en cuentas comerciales',
+    'Certificados de seguro',
+    '¿Qué datos necesitan de la empresa que pide el certificado?',
+    'Pedir un certificado',
+  ],
+  'Brandon Nguyen': [
+    'Especialista en compensación laboral',
+    'Empleados',
+    '¿Cómo describo las tareas de mi primer empleado?',
+    'Ver datos de nómina',
+  ],
+  'Yolanda Castillo': [
+    'Gerente de atención al cliente',
+    'Revisión de pólizas',
+    'Cambió el precio de mi renovación. ¿Qué debo tener a mano?',
+    'Preparar la revisión',
+  ],
+  'Rosa Cabrera': [
+    'Coordinadora de pólizas',
+    'Documentos del seguro',
+    '¿Cómo consigo otra tarjeta antes de recoger mi auto?',
+    'Pedir un comprobante',
+  ],
+  'Isabel Navarro': [
+    'Coordinadora de pagos y renovaciones',
+    'Pagos',
+    '¿Cómo confirmo la fecha de mi próximo pago o consulto las cuotas?',
+    'Ver preguntas sobre pagos',
+  ],
+  'Luis Cardenas': [
+    'Coordinador de apoyo en reclamos',
+    'Seguimiento de reclamos',
+    '¿A quién llamo en mi aseguradora si ya tengo un reclamo?',
+    'Ver formas de contacto',
+  ],
+  'Denise Walker': [
+    'Gerente de operaciones',
+    'Visitas a la oficina',
+    '¿Qué debo llevar a la oficina de Downey?',
+    'Planear mi visita',
+  ],
+  Amira: [
+    'Directora de mercadotecnia',
+    'Eventos locales',
+    '¿Con quién puedo hablar de un evento de la comunidad?',
+    'Escribir a la oficina',
+  ],
+  'Brian Aiad': [
+    'Director de tecnología',
+    'Soporte del sitio',
+    '¿Cómo aviso si tengo problemas con el formulario de cotización?',
+    'Pedir ayuda',
+  ],
+};
+const departments = es
+  ? team.map((dept) => {
+      const [name, link, description] = directory[dept.id];
+      return {
+        ...dept,
+        name,
+        link,
+        description,
+        members: dept.members.map((person) => {
+          const [role, focus, question, action] = people[person.name];
+          const path = person.path.startsWith('/services/')
+            ? guidePath(person.path.slice(10) as Parameters<typeof guidePath>[0], true)
+            : (getPage(person.path)?.alternate ?? '/es/contacto');
+          return { ...person, role, focus, question, action, path };
+        }),
+      };
+    })
+  : team;
 ---
 
 <PageHero
   variant="team-hero"
-  label="Our team"
-  title="Meet our Downey team"
-  text="From your first quote to your next renewal, call one number. Find the team that handles your question below."
+  label={es ? 'Nuestro equipo' : 'Our team'}
+  title={es ? 'Conozca al equipo de Downey' : 'Meet our Downey team'}
+  text={
+    es
+      ? 'Un solo número para cotizar, renovar o resolver una duda. Elija el equipo que necesita.'
+      : 'From your first quote to your next renewal, call one number. Find the team that handles your question below.'
+  }
   quote={false}
 >
   <div class="actions">
     <a class="button button-ink" href={contact.phoneHref}>
-      <Icon name="phone" size={18} /> Call {contact.phone}
+      <Icon name="phone" size={18} /> {es ? 'Llamar' : 'Call'} {contact.phone}
     </a>
-    <a class="text-link" href="/contact#contact-form">
-      Send a message <Icon size={17} />
+    <a class="text-link" href={message}>
+      {es ? 'Enviar mensaje' : 'Send a message'} <Icon size={17} />
     </a>
   </div>
   <div class="team-owner" slot="visual">
     <img src={owner.photo.src} width="224" height="224" alt="" />
     <div>
       <h2>{owner.name}</h2>
-      <p class="role">{owner.role}</p>
+      <p class="role">{es ? 'Dirección y corretaje de seguros' : owner.role}</p>
       <p class="owner-focus">
-        Aiman leads the brokerage and works directly with our insurance companies.
+        {es
+          ? 'Aiman dirige la agencia y trabaja directamente con las aseguradoras.'
+          : 'Aiman leads the brokerage and works directly with our insurance companies.'}
       </p>
     </div>
   </div>
 </PageHero>
 
 <div class="container directory">
-  <nav class="department-route" aria-label="Find a department">
-    <span>Who can help?</span>
+  <nav class="department-route" aria-label={es ? 'Elegir departamento' : 'Find a department'}>
+    <span>{es ? '¿Quién puede ayudarle?' : 'Who can help?'}</span>
     <svg viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true">
       {departments.map(({ id }, i) => (
         <path
@@ -53,7 +195,9 @@ const quoteUrl = quoteHref(Astro.url.pathname);
         <Icon name={icon} size={21} />
         <span>
           {link}
-          <small>Led by {members[0].name}</small>
+          <small>
+            {es ? 'A cargo de' : 'Led by'} {members[0].name}
+          </small>
         </span>
         <Icon class="down" size={16} />
       </a>
@@ -66,22 +210,25 @@ const quoteUrl = quoteHref(Astro.url.pathname);
         <p>{description}</p>
         {id === 'sales' && (
           <a href={quoteUrl} data-quote class="text-link">
-            Get a quote <Icon size={16} />
+            {es ? 'Cotizar' : 'Get a quote'} <Icon size={16} />
           </a>
         )}
         {id === 'business' && (
-          <a href="/business-insurance-downey" class="text-link">
-            Business coverage <Icon size={16} />
+          <a
+            href={es ? '/es/seguro-comercial-downey' : '/business-insurance-downey'}
+            class="text-link"
+          >
+            {es ? 'Seguros comerciales' : 'Business coverage'} <Icon size={16} />
           </a>
         )}
         {id === 'service' && (
-          <a href="/contact#contact-form" class="text-link">
-            Ask about your policy <Icon size={16} />
+          <a href={message} class="text-link">
+            {es ? 'Consultar mi póliza' : 'Ask about your policy'} <Icon size={16} />
           </a>
         )}
         {id === 'operations' && (
-          <a href="/about" class="text-link">
-            About our agency <Icon size={16} />
+          <a href={es ? '/es/nosotros' : '/about'} class="text-link">
+            {es ? 'Nuestra agencia' : 'About our agency'} <Icon size={16} />
           </a>
         )}
       </div>
@@ -120,8 +267,12 @@ const quoteUrl = quoteHref(Astro.url.pathname);
   ))}
 </div>
 <CTA
-  title="Call our Downey office"
-  text="Ask for the department you need. We can help in English, Spanish or Arabic, Monday through Friday from 10 a.m. to 5:30 p.m. Pacific."
+  title={es ? 'Llámenos en Downey' : 'Call our Downey office'}
+  text={
+    es
+      ? 'Pida el departamento que necesita. Atendemos en español, inglés y árabe de lunes a viernes, de 10 a. m. a 5:30 p. m., hora del Pacífico.'
+      : 'Ask for the department you need. We can help in English, Spanish or Arabic, Monday through Friday from 10 a.m. to 5:30 p.m. Pacific.'
+  }
 />
 <style>
   :global(.page-hero.team-hero .page-hero-grid) {

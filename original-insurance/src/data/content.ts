@@ -10,6 +10,8 @@ export interface Chapter {
 }
 export interface PageData {
   article?: string;
+  kind?: string;
+  alternate?: string;
   path: string;
   title: string;
   description: string;

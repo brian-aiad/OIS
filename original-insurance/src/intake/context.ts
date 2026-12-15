@@ -12,6 +12,14 @@ export const citySlugs = [
   'pico-rivera',
   'montebello',
   'commerce',
+  'anaheim',
+  'fullerton',
+  'santa-ana',
+  'huntington-beach',
+  'long-beach',
+  'santa-fe-springs',
+  'la-mirada',
+  'garden-grove',
 ];
 export const intentRoutes: Record<string, { type: string; need?: string }> = {
   '/auto-insurance-downey-ca': { type: 'auto' },
@@ -34,12 +42,37 @@ export function cleanContext(raw: unknown): QuoteContext {
 }
 export function quoteHref(path: string, language?: string) {
   const intent = intentRoutes[path];
-  const city = path.startsWith('/insurance/') ? path.split('/').at(-1) : undefined;
+  const city =
+    path.startsWith('/insurance/') || path.startsWith('/es/seguros/')
+      ? path.split('/').at(-1)
+      : undefined;
   const q = new URLSearchParams();
   if (intent) {
     q.set('type', intent.type);
     if (intent.need) q.set('need', intent.need);
-  } else if (city && citySlugs.includes(city)) q.set('type', 'auto');
+  } else if (city && citySlugs.includes(city)) {
+    const defaults: Record<string, string> = {
+      anaheim: 'other',
+      fullerton: 'home',
+      'santa-ana': 'other',
+      'huntington-beach': 'home',
+      'long-beach': 'boat',
+      montebello: 'life',
+      commerce: 'commercial',
+      lakewood: 'home',
+      'la-mirada': 'home',
+      bellflower: 'home',
+      whittier: 'other',
+      paramount: 'other',
+      'garden-grove': 'other',
+      'santa-fe-springs': 'other',
+    };
+    const type = defaults[city] ?? 'auto';
+    q.set('type', type);
+    if (type === 'other') q.set('need', 'business');
+    if (city === 'huntington-beach') q.set('need', 'condo');
+    if (city === 'bellflower' || city === 'fullerton') q.set('need', 'renters');
+  }
   if (city && citySlugs.includes(city)) q.set('city', city);
   if (language === 'es') q.set('lang', 'es');
   return '/quote' + (q.size ? '?' + q.toString() : '');
@@ -51,8 +84,11 @@ export function navigationContext(path: string, search = ''): QuoteContext {
   const from = path === '/es' ? query.get('from') || '' : '';
   const fromCity = from.startsWith('/insurance/') ? from.split('/').at(-1) : undefined;
   return cleanContext({
-    city: path.startsWith('/insurance/') ? path.split('/').at(-1) : query.get('city') || fromCity,
-    language: path === '/es' ? 'es' : query.get('lang'),
+    city:
+      path.startsWith('/insurance/') || path.startsWith('/es/seguros/')
+        ? path.split('/').at(-1)
+        : query.get('city') || fromCity,
+    language: path === '/es' || path.startsWith('/es/') ? 'es' : query.get('lang'),
   });
 }
 
@@ -63,11 +99,12 @@ export function contextHref(href: string, context: QuoteContext): string {
     url.pathname === '/quote' ||
     intentRoutes[url.pathname] ||
     url.pathname.startsWith('/services/') ||
+    url.pathname.startsWith('/es/servicios/') ||
     ['/services', '/insurance-markets', '/es'].includes(url.pathname)
   ) {
     const safe = cleanContext(context);
     if (safe.city) url.searchParams.set('city', safe.city);
-    if (safe.language) url.searchParams.set('lang', safe.language);
+    if (safe.language && url.pathname === '/quote') url.searchParams.set('lang', safe.language);
   }
   return url.pathname + url.search + url.hash;
 }

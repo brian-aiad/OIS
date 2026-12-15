@@ -1,262 +1,405 @@
 ---
-import VisitPlan from './VisitPlan.astro';
 import type { PageData } from '../data/content';
-import { cities, contact, coverage } from '../data/site';
-import { quoteHref, contextHref } from '../intake/context';
-const quoteUrl = quoteHref(Astro.url.pathname);
+import communities from '../data/communities.json';
+import { catalog } from '../data/coverage-catalog';
+import { guidePath } from '../data/service-links';
+import translations from '../data/guides-es.json';
+import { contact } from '../data/site';
+import { contextHref, quoteHref } from '../intake/context';
 import PageHero from './PageHero.astro';
 import Icon from './Icon.astro';
-import CTA from './CTA.astro';
-import LineAccent from './LineAccent.astro';
 interface Props {
   page: PageData;
 }
 const { page } = Astro.props;
+const es = page.path.startsWith('/es/');
 const slug = page.path.split('/').pop()!;
-const city = cities.find((c) => c.slug === slug)!;
-const local = slug === 'downey';
-const leadPage = slug === 'lynwood' || slug === 'pico-rivera';
-const leadContent =
-  slug === 'lynwood'
-    ? {
-        title: 'Auto insurance in Lynwood, CA',
-        overview:
-          'Compare auto quotes with an independent broker serving Lynwood from Downey. Call to review your current policy, ask about SR-22 filing, or get help in Spanish.',
-        heading: 'What to have ready for a Lynwood auto quote',
-        details:
-          'Have your renewal notice or current declarations page handy. Tell us which drivers use the car, where it is kept overnight, and what limits and deductibles you want to compare. If you need an SR-22, tell us up front so we can discuss available options.',
-      }
-    : {
-        title: 'Auto and renters insurance in Pico Rivera, CA',
-        overview:
-          'Compare car insurance or get help with a renters policy for your Pico Rivera home. Our Downey office can explain the options by phone in English, Spanish, or Arabic.',
-        heading: 'Compare car and renters coverage',
-        details:
-          'For auto, start with your current limits and deductibles so you can compare the same coverage. For renters, have your move-in date and any landlord requirements handy. Ask us to compare separate policies with any available bundle before choosing.',
-      };
-const rentersQuote = contextHref('/quote?type=home&need=renters', { city: slug });
-const focus =
-  slug === 'commerce'
-    ? 'business owners and drivers'
-    : slug === 'lakewood'
-      ? 'homeowners, renters, and drivers'
-      : 'drivers, households, and businesses';
-const unique: Record<string, string> = {
-  norwalk:
-    'If you commute, share a household vehicle, or have a student driver, tell us who uses each car and where it is kept. The actual driver and garaging details belong in the quote.',
-  bellflower:
-    'Bring the same limits and deductibles to every comparison. Your current declarations page is a useful starting point for reviewing auto, renters, and home options.',
-  lynwood:
-    'Ask for the language you prefer when you contact us. Our English-, Spanish-, and Arabic-speaking team can walk through coverage and documentation questions.',
-  cerritos:
-    'Review all the drivers and vehicles in your household together. Ask how available multi-car and home-and-auto options compare with separate policies.',
-  whittier:
-    'A renewal is a useful time to review mileage, drivers, and coverage choices. Share what has changed since your current policy was written.',
-  lakewood:
-    'If you want to compare home and auto together, have both declarations pages ready. A bundle is worth comparing, but it is not automatically the best combined value.',
-  paramount:
-    'If your car or truck is used for work, deliveries, or a business, disclose that use before the quote. The right policy depends on the actual operation.',
-  'south-gate':
-    'Your budget matters, and so do the limits behind the price. Compare matching coverage and deductibles before deciding which quote is a better fit.',
-  'pico-rivera':
-    'If you rent, review your belongings and any landlord requirements alongside your auto policy. The building owner’s insurance and your coverage serve different needs.',
-  montebello:
-    'Looking for a lower car insurance price? Start by comparing the same coverage, then review eligible discounts. Lower limits or a higher deductible change what you are buying.',
-  commerce:
-    'For a work vehicle, prepare driver information, VINs, operating radius, and any contract or certificate requirements. Personal and business use need a careful review.',
-  downey:
-    'Our only office is in Downey. Walk in Monday through Friday from 10 a.m. to 5:30 p.m. Pacific. If you are comparing a renewal, bring the page showing your current limits, deductibles and premium.',
+const city = communities.find((c) => c.slug === slug)!;
+const t = es ? city.es : city.en;
+const office = slug === 'downey';
+const photo = office ? 'ois-storefront-real.jpg' : 'place-' + slug + '.webp';
+const services = city.products.map((id) => catalog.find((x) => x.id === id)!);
+const directory = es ? '/es/ubicacion' : '/locations';
+const language = es ? 'es' : undefined;
+const quote = quoteHref(page.path, language);
+// An ad can feature one service on the canonical city page, e.g. ?coverage=auto.
+const focuses = [
+  ['auto', 'auto', 'Auto', 'Auto'],
+  ['home', 'home', 'Home', 'Vivienda'],
+  ['renters', 'home&need=renters', 'Renters', 'Inquilinos'],
+  ['business', 'other&need=business', 'Business', 'Negocios'],
+  ['commercial', 'commercial', 'Commercial auto', 'Auto comercial'],
+  ['life', 'life', 'Life', 'Vida'],
+  ['boat', 'boat', 'Boat', 'Embarcaciones'],
+  ['condo', 'home&need=condo', 'Condo', 'Condominio'],
+  ['motorcycle', 'motorcycle', 'Motorcycle', 'Moto'],
+  ['sr22', 'auto&need=sr22', 'SR-22', 'SR-22'],
+];
+const quoteParams = new URL(quote, 'https://originalinsurance.net').searchParams;
+const category = quoteParams.get('need') ?? quoteParams.get('type');
+const quoteName = focuses.find(([key]) => key === category);
+const credit =
+  'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(city.source.replaceAll(' ', '_'));
+const license =
+  city.license === 'CC0'
+    ? 'https://creativecommons.org/publicdomain/zero/1.0/'
+    : 'https://creativecommons.org/licenses/' +
+      (city.license.includes('SA') ? 'by-sa/' : 'by/') +
+      city.license.split(' ').at(-1) +
+      '/';
+const nearby: Record<string, string[]> = {
+  anaheim: ['fullerton', 'garden-grove', 'santa-ana'],
+  fullerton: ['anaheim', 'la-mirada', 'whittier'],
+  'huntington-beach': ['garden-grove', 'santa-ana', 'long-beach'],
+  'santa-ana': ['anaheim', 'garden-grove', 'huntington-beach'],
+  downey: ['bellflower', 'paramount', 'norwalk'],
+  norwalk: ['santa-fe-springs', 'cerritos', 'la-mirada'],
+  bellflower: ['lakewood', 'paramount', 'downey'],
+  lynwood: ['south-gate', 'paramount', 'downey'],
+  cerritos: ['norwalk', 'lakewood', 'la-mirada'],
+  whittier: ['pico-rivera', 'la-mirada', 'santa-fe-springs'],
+  lakewood: ['long-beach', 'bellflower', 'cerritos'],
+  paramount: ['lynwood', 'bellflower', 'south-gate'],
+  'south-gate': ['lynwood', 'downey', 'commerce'],
+  'pico-rivera': ['montebello', 'whittier', 'downey'],
+  montebello: ['commerce', 'whittier', 'pico-rivera'],
+  commerce: ['montebello', 'downey', 'south-gate'],
+  'long-beach': ['lakewood', 'bellflower', 'garden-grove'],
+  'la-mirada': ['norwalk', 'fullerton', 'santa-fe-springs'],
+  'garden-grove': ['anaheim', 'santa-ana', 'huntington-beach'],
+  'santa-fe-springs': ['pico-rivera', 'norwalk', 'whittier'],
 };
 ---
 
 <PageHero
-  label={`${city.name}, California`}
-  title={
-    local
-      ? 'Independent insurance broker in Downey, CA'
-      : slug === 'norwalk'
-        ? 'Car insurance quotes for Norwalk drivers'
-        : leadPage
-          ? leadContent.title
-          : `Insurance in ${city.name}, California.`
-  }
-  callFirst={leadPage || local || slug === 'norwalk'}
-  quoteText={leadPage ? 'Get an auto quote' : undefined}
-  text={
-    leadPage
-      ? leadContent.overview
-      : local
-        ? 'Call Original Insurance Services or visit Suite B at 9907 Paramount Blvd. Compare auto, home and business coverage in English, Spanish or Arabic.'
-        : `Personal help for ${city.name} ${focus}, from our nearby Downey office. Compare available carriers with a team that explains your options.`
-  }
-  image="ois-storefront-real.jpg"
-  imageCaption={local ? 'Our Downey office' : `Serving ${city.name} from Downey`}
-  alt="The real Original Insurance Services office on Paramount Boulevard in Downey"
+  label={city.name + ', California'}
+  title={t.title}
+  text={t.intro}
+  image={photo}
+  imageCaption={t.caption}
+  alt={t.caption}
   variant="city-hero"
-/>
+  callFirst
+  quoteTo={quote}
+  quoteText={
+    quoteName
+      ? (es
+          ? 'Cotizar · ' + quoteName[3]
+          : 'Get a ' + quoteName[2].toLowerCase() + ' quote'
+        ).replace('a auto', 'an auto')
+      : es
+        ? 'Pedir una cotización'
+        : 'Get a quote'
+  }
+>
+  <p slot="overline" class="place-name" data-place={city.name}>
+    OIS <span aria-hidden="true">/</span> {city.name} · CA
+  </p>
+</PageHero>
 <div class="city-ribbon">
   <div class="container">
     <p>
-      {local ? 'Visit our Downey office' : 'Serving ' + city.name + ' from our Downey office'} ·
-      English, Spanish & Arabic
+      <Icon name="pin" size={17} />{' '}
+      {office
+        ? es
+          ? 'Oficina de Downey'
+          : 'Downey office'
+        : es
+          ? 'Atendemos a ' + city.name + ' desde Downey'
+          : 'Serving ' + city.name + ' from our Downey office'}
     </p>
-    <a href={contact.phoneHref}>Call {contact.phone} ↗</a>
+    <a href={directory}>
+      {es ? 'Horario y cómo llegar' : 'Hours & directions'} <Icon size={16} />
+    </a>
   </div>
 </div>
-<section class="section" style="background:white">
-  <div class="container city-intro">
-    <div>
-      <p class="eyebrow">A useful place to begin</p>
-      <h2>
-        {leadPage
-          ? leadContent.heading
-          : local
-            ? 'Insurance help from our Downey office.'
-            : `Compare coverage in ${city.name}.`}
-      </h2>
-      <p>{leadPage ? leadContent.details : unique[slug]}</p>
-      <p>
-        We compare the actual driver, vehicle, garaging address, use, limits, and deductibles. A
-        generic citywide price cannot tell you what your individual policy will cost.
-      </p>
-      <div class="actions">
-        <a href={quoteUrl} data-quote class="button button-ink">
-          {leadPage ? 'Get an auto quote' : 'Compare my options'} <Icon />
-        </a>
-        {local && (
-          <a href="/locations" class="text-link">
-            Get directions to Suite B <Icon />
-          </a>
-        )}
-        {slug === 'pico-rivera' && (
-          <a href={rentersQuote} data-quote class="text-link">
-            Get a renters quote <Icon />
-          </a>
-        )}
+<section class="container community">
+  <div>
+    <p class="eyebrow">
+      {es ? 'Un ejemplo en ' : 'An example in '}
+      {city.name}
+    </p>
+    <h2>{t.subject}</h2>
+    <p>{t.example}</p>
+    <div class="takealong">
+      <Icon name="file" size={24} />
+      <div>
+        <strong>{es ? 'Para su llamada' : 'For your call'}</strong>
+        <p>{t.tip}</p>
       </div>
     </div>
-    <aside class="city-note">
-      <h3>Visit, call, or start online.</h3>
-      <p>
-        {local
-          ? 'Visit our Paramount Boulevard office or reach us by phone and online.'
-          : `Visit our Downey office or work with us by phone and online from ${city.name}.`}
-      </p>
-      <ul class="checklist">
-        <li>
-          <Icon name="phone" size={18} />
-          <a href={contact.phoneHref}>{contact.phone}</a>
-        </li>
-        <li>
-          <Icon name="pin" size={18} />
-          <span>
-            {contact.street}
-            <br />
-            Downey, CA 90240
-          </span>
-        </li>
-        <li>
-          <Icon name="check" size={18} />
-          <span>
-            Monday–Friday
-            <br />
-            10:00 AM–5:30 PM Pacific
-          </span>
-        </li>
-      </ul>
-      <VisitPlan />
-      <div class="city-note-footer">
-        <a href="/locations" class="text-link">
-          Plan your visit <Icon size={18} />
-        </a>
-        <div class="city-note-art">
-          <LineAccent
-            kind={
-              slug === 'commerce' || slug === 'paramount'
-                ? 'business'
-                : slug === 'lakewood' || slug === 'cerritos' || slug === 'pico-rivera'
-                  ? 'home'
-                  : 'renewal'
-            }
-          />
-        </div>
-      </div>
-    </aside>
-  </div>
-  <div class="container city-service-links">
-    {[coverage[0], coverage[1], coverage[2]].map((c, i) => (
-      <a href={contextHref(c.path, { city: slug })}>
-        <Icon name={i === 0 ? 'car' : i === 1 ? 'home' : 'file'} size={27} />
-        <h3>{c.name}</h3>
-        <p>{c.description}</p>
-        <span class="text-link">
-          Explore coverage <Icon size={17} />
-        </span>
+    <p class="local-ref">
+      <a href={city.resource.url}>
+        {es ? city.resource.es : city.resource.en} <Icon name="diagonal" size={14} />
       </a>
-    ))}
-  </div>
-</section>
-<section class="section city-practical-help">
-  <div class="container">
-    <h2>Need a different kind of help?</h2>
-    <nav class="city-help-links" aria-label="Special coverage and local help">
-      {local && (
-        <a href="/business-insurance-downey">
-          Small business coverage <Icon />
+      {es && <small> (en inglés)</small>}
+    </p>
+    <div class="actions">
+      <a
+        class="button button-ink"
+        href={es ? '/es/contacto#office-message' : '/contact#contact-form'}
+      >
+        {es ? 'Escribir a la oficina' : 'Message the office'} <Icon size={17} />
+      </a>
+      {slug === 'pico-rivera' && (
+        <a
+          class="text-link"
+          data-quote
+          href={contextHref('/quote?type=home&need=renters', { city: slug, language })}
+        >
+          {es ? 'Cotizar para inquilinos' : 'Get a renters quote'} <Icon />
         </a>
       )}
-      <a href={contextHref('/sr22-insurance-downey', { city: slug })}>
-        SR-22 filing questions <Icon />
-      </a>
-      <a href={contextHref('/no-license-auto-insurance-downey', { city: slug })}>
-        License-related insurance questions <Icon />
-      </a>
-      <a href={`/es?city=${slug}`} lang="es">
-        Atención en español <Icon />
-      </a>
-      <a href="/contact">
-        Questions about an existing policy <Icon />
-      </a>
-    </nav>
-    <p>
-      Our only office is in Downey.{' '}
-      <a href="/locations#service-areas">View our office and all service areas.</a>
-    </p>
+    </div>
   </div>
+  <aside>
+    <h2>{es ? 'Guías para ' + city.name : 'Guides for ' + city.name}</h2>
+    {services.map((product) => (
+      <a class="place-guide" href={contextHref(guidePath(product.id, es), { city: slug })}>
+        <span>{es ? translations[product.id].title : product.title}</span>
+        <Icon size={20} />
+      </a>
+    ))}
+    <a class="text-link" href={es ? '/es/servicios' : '/services'}>
+      {es ? 'Todos los servicios' : 'Browse all services'} <Icon size={17} />
+    </a>
+  </aside>
 </section>
-
-<CTA
-  title={`Compare insurance in ${city.name}.`}
-  text="Share your coverage needs with our Downey team. We’ll explain the available choices and what to have ready."
-/>
+<div class="container">
+  <details class="more-local">
+    <summary>
+      {es ? 'Más opciones para cotizar en ' : 'More quote options in '}
+      {city.name}
+      <Icon name="plus" size={20} />
+    </summary>
+    <div>
+      {focuses.map(([key, params, en, spanish]) => (
+        <a
+          class="place-guide"
+          data-focus={key}
+          data-quote
+          href={contextHref('/quote?type=' + params, { city: slug, language })}
+        >
+          <span>{es ? spanish : en}</span>
+          <Icon size={16} />
+        </a>
+      ))}
+    </div>
+  </details>
+  <nav class="neighbor" aria-label={es ? 'Ciudades cercanas' : 'Nearby areas'}>
+    <a href={directory + '#service-areas'}>
+      <Icon name="pin" size={19} />
+      {es ? 'Todas las ciudades' : 'All service areas'}
+    </a>
+    {nearby[slug].map((id) => (
+      <a href={(es ? '/es/seguros/' : '/insurance/') + id}>
+        {communities.find((c) => c.slug === id)!.name} <Icon size={15} />
+      </a>
+    ))}
+  </nav>
+  {!office && (
+    <small class="place-credit">
+      {es ? 'Foto' : 'Photo'} · <a href={credit}>{city.author}</a> ·{' '}
+      <a href={license}>{city.license}</a> ·{' '}
+      {es ? 'Tamaño y encuadre adaptados' : 'Resized and cropped'}
+      {city.license.includes('SA')
+        ? ' · ' + (es ? 'Imagen bajo la misma licencia' : 'Image under the same license')
+        : ''}
+    </small>
+  )}
+  <p class="local-office">
+    {contact.address} · <a href={contact.phoneHref}>{contact.phone}</a>
+  </p>
+</div>
+<script>
+  const key = new URLSearchParams(location.search).get('coverage');
+  const choice = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-focus]')).find(
+    (a) => a.dataset.focus === key,
+  );
+  if (choice) {
+    const es = document.documentElement.lang === 'es';
+    const place = document.querySelector<HTMLElement>('[data-place]')!.dataset.place;
+    const title = document.querySelector<HTMLElement>('.city-hero h1')!;
+    const name = choice.textContent!.trim();
+    const cta = document.querySelector<HTMLElement>('.city-hero [data-quote]');
+    if (cta?.firstChild?.nodeType === Node.TEXT_NODE)
+      cta.firstChild.textContent = es ? 'Cotizar · ' + name + ' ' : 'Get a quote ';
+    title.textContent = es ? 'Seguros en ' + place + ' · ' + name : name + ' insurance in ' + place;
+    document.querySelector('.city-hero .lede')!.textContent = es
+      ? 'Pida una cotización en español o llame a la oficina de Downey para comparar opciones en ' +
+        place +
+        '.'
+      : 'Request a quote for ' +
+        place +
+        ' or call the Downey team to compare options. We can review your current limits and when you need coverage to start.';
+    document
+      .querySelectorAll<HTMLAnchorElement>('a[data-quote]:not([data-focus]):not(.community a)')
+      .forEach((a) => {
+        a.href = choice.href;
+      });
+    document
+      .querySelectorAll<HTMLAnchorElement>(
+        'a[lang]:is([href^="/insurance/"],[href^="/es/seguros/"])',
+      )
+      .forEach((a) => {
+        const url = new URL(a.href);
+        url.searchParams.set('coverage', choice.dataset.focus!);
+        a.href = url.href;
+      });
+  }
+</script>
 <style>
-  .city-note-footer {
+  .local-ref {
+    margin: -8px 0 26px;
+  }
+  .local-ref a {
+    font-weight: 650;
+    color: #165487;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .place-name {
+    font-weight: 750;
+    font-size: 0.8rem;
+    letter-spacing: 0.115em;
+    text-transform: uppercase;
+    color: #175286;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-top: 12px;
+    gap: 10px;
+    margin: 0 0 16px;
   }
-  .city-note-art {
-    width: 110px;
+  .place-name span {
+    color: #8a6308;
+  }
+  .more-local {
+    border-top: 1px solid #b8cada;
+  }
+  .more-local summary {
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    min-height: 66px;
+    gap: 14px;
+  }
+  .more-local summary::-webkit-details-marker {
+    display: none;
+  }
+  .more-local[open] summary :global(svg) {
+    transform: rotate(45deg);
+  }
+  .more-local div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 0 32px;
+    padding: 0 0 22px;
+  }
+
+  .city-ribbon :is(p, a),
+  .neighbor,
+  .neighbor a,
+  .place-guide,
+  .takealong {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .community {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: clamp(32px, 7vw, 110px);
+    padding-block: clamp(42px, 6vw, 88px);
+    align-items: start;
+  }
+  .community h2 {
+    font-size: clamp(30px, 3vw, 44px);
+    margin: 12px 0 18px;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .community p:not(.eyebrow) {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .takealong {
+    align-items: start;
+    padding: 20px 0;
+    margin: 18px 0;
+    border-top: 1px solid #c5d4e1;
+  }
+  .takealong :global(svg) {
+    color: #18568b;
     flex-shrink: 0;
   }
-  .city-note-footer .text-link {
+  .community aside {
+    background: #eff5fa;
+    padding: clamp(21px, 3vw, 38px);
+    border-radius: 8px 8px 36px 8px;
+  }
+  .community aside h2 {
+    font-size: 26px;
+    margin-top: 0;
+  }
+  .place-guide {
+    font-size: 17px;
+    min-height: 56px;
+    font-weight: 650;
+    justify-content: space-between;
+    border-top: 1px solid #bdcddb;
+    padding: 14px 0;
+  }
+  .place-guide :global(svg) {
+    flex-shrink: 0;
+  }
+  .community aside .text-link {
+    margin-top: 20px;
+  }
+  .neighbor {
+    border-top: 1px solid #b8cada;
+    padding: 22px 0;
+    flex-wrap: wrap;
+    gap: 4px 32px;
+  }
+  .neighbor a {
+    min-height: 44px;
+    font-weight: 650;
+  }
+  .place-credit,
+  .local-office {
     font-size: 14px;
-    gap: 9px;
+    color: #40566d;
+    display: block;
+    line-height: 1.7;
   }
-  .city-note h3 {
-    max-width: 350px;
+  .local-office {
+    margin: 10px 0 42px;
   }
-  @media (max-width: 980px) {
-    .city-note-art {
-      width: 80px;
+  .place-credit a,
+  .local-office a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 800px) {
+    .community {
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
-    .city-note-footer {
-      gap: 10px;
+    .neighbor {
+      align-items: start;
+      flex-direction: column;
     }
-    .city-note-footer .text-link {
-      font-size: 13px;
+    .city-ribbon p {
+      font-size: 14px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .place-guide :global(svg) {
+      transition: transform 0.22s ease;
+    }
+    .place-guide:is(:hover, :focus-visible) :global(svg) {
+      transform: translateX(5px);
     }
   }
 </style>

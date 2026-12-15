@@ -294,6 +294,236 @@
       "source": "/es/blog/renovacion-seguro-negocio/",
       "destination": "/es/blog/renovacion-seguro-negocio",
       "permanent": true
+    },
+    {
+      "source": "/es/seguros/downey/",
+      "destination": "/es/seguros/downey",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/norwalk/",
+      "destination": "/es/seguros/norwalk",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/bellflower/",
+      "destination": "/es/seguros/bellflower",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/lynwood/",
+      "destination": "/es/seguros/lynwood",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/cerritos/",
+      "destination": "/es/seguros/cerritos",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/whittier/",
+      "destination": "/es/seguros/whittier",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/lakewood/",
+      "destination": "/es/seguros/lakewood",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/paramount/",
+      "destination": "/es/seguros/paramount",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/south-gate/",
+      "destination": "/es/seguros/south-gate",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/pico-rivera/",
+      "destination": "/es/seguros/pico-rivera",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/montebello/",
+      "destination": "/es/seguros/montebello",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/commerce/",
+      "destination": "/es/seguros/commerce",
+      "permanent": true
+    },
+    {
+      "source": "/insurance/long-beach/",
+      "destination": "/insurance/long-beach",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/long-beach/",
+      "destination": "/es/seguros/long-beach",
+      "permanent": true
+    },
+    {
+      "source": "/insurance/santa-fe-springs/",
+      "destination": "/insurance/santa-fe-springs",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/santa-fe-springs/",
+      "destination": "/es/seguros/santa-fe-springs",
+      "permanent": true
+    },
+    {
+      "source": "/insurance/la-mirada/",
+      "destination": "/insurance/la-mirada",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/la-mirada/",
+      "destination": "/es/seguros/la-mirada",
+      "permanent": true
+    },
+    {
+      "source": "/insurance/garden-grove/",
+      "destination": "/insurance/garden-grove",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/garden-grove/",
+      "destination": "/es/seguros/garden-grove",
+      "permanent": true
+    },
+    {
+      "source": "/es/nosotros/",
+      "destination": "/es/nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/es/equipo/",
+      "destination": "/es/equipo",
+      "permanent": true
+    },
+    {
+      "source": "/es/contacto/",
+      "destination": "/es/contacto",
+      "permanent": true
+    },
+    {
+      "source": "/es/ubicacion/",
+      "destination": "/es/ubicacion",
+      "permanent": true
+    },
+    {
+      "source": "/es/preguntas/",
+      "destination": "/es/preguntas",
+      "permanent": true
+    },
+    {
+      "source": "/es/privacidad/",
+      "destination": "/es/privacidad",
+      "permanent": true
+    },
+    {
+      "source": "/es/accesibilidad/",
+      "destination": "/es/accesibilidad",
+      "permanent": true
+    },
+    {
+      "source": "/es/aseguradoras/",
+      "destination": "/es/aseguradoras",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguro-de-auto-downey/",
+      "destination": "/es/seguro-de-auto-downey",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguro-de-vivienda-downey/",
+      "destination": "/es/seguro-de-vivienda-downey",
+      "permanent": true
+    },
+    {
+      "source": "/es/auto-comercial-downey/",
+      "destination": "/es/auto-comercial-downey",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguro-comercial-downey/",
+      "destination": "/es/seguro-comercial-downey",
+      "permanent": true
+    },
+    {
+      "source": "/es/sr22-downey/",
+      "destination": "/es/sr22-downey",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguro-sin-licencia-downey/",
+      "destination": "/es/seguro-sin-licencia-downey",
+      "permanent": true
+    },
+    {
+      "source": "/insurance/anaheim/",
+      "destination": "/insurance/anaheim",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/anaheim/",
+      "destination": "/es/seguros/anaheim",
+      "permanent": true
+    },
+    {
+      "source": "/insurance/fullerton/",
+      "destination": "/insurance/fullerton",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/fullerton/",
+      "destination": "/es/seguros/fullerton",
+      "permanent": true
+    },
+    {
+      "source": "/insurance/huntington-beach/",
+      "destination": "/insurance/huntington-beach",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/huntington-beach/",
+      "destination": "/es/seguros/huntington-beach",
+      "permanent": true
+    },
+    {
+      "source": "/insurance/santa-ana/",
+      "destination": "/insurance/santa-ana",
+      "permanent": true
+    },
+    {
+      "source": "/es/seguros/santa-ana/",
+      "destination": "/es/seguros/santa-ana",
+      "permanent": true
+    },
+    {
+      "source": "/blog/condo-inventory-before-moving/",
+      "destination": "/blog/condo-inventory-before-moving",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/inventario-al-mudarse-a-un-condominio/",
+      "destination": "/es/blog/inventario-al-mudarse-a-un-condominio",
+      "permanent": true
+    },
+    {
+      "source": "/blog/used-car-quote-discounts/",
+      "destination": "/blog/used-car-quote-discounts",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/descuentos-al-comprar-auto-usado/",
+      "destination": "/es/blog/descuentos-al-comprar-auto-usado",
+      "permanent": true
     }
   ],
   "rewrites": [

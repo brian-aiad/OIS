@@ -1,4 +1,5 @@
 ---
+import NetworkIcon from './NetworkIcon.astro';
 import Icon from './Icon.astro';
 import { reviewMilestone, contact } from '../data/site';
 
@@ -35,7 +36,7 @@ const reviews = [
       </div>
       <div class="customer-stories-actions">
         <a href={contact.googleProfile} target="_blank" rel="noreferrer" class="text-link">
-          Read our Google reviews <Icon name="diagonal" size={17} />
+          <NetworkIcon name="Google" /> Read our Google reviews <Icon name="diagonal" size={17} />
         </a>
         <div class="review-controls" hidden>
           <div class="review-path" aria-hidden="true">

@@ -636,8 +636,7 @@
     animation: open-note 0.22s ease;
   }
   @supports (animation-timeline: scroll()) {
-    body:has(.product, .guide-nav, .information-topics, .directory, .directory-group)
-      .site-header:after {
+    body:has(#main-content) .site-header:after {
       content: '';
       position: absolute;
       bottom: 0;

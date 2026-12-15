@@ -1,3 +1,4 @@
+import communities from './communities.json';
 // A conservative floor, verified Dec 14, 2026 against the public Downey listing and agency profile.
 // Recheck before raising it. Keep ratings and counts out of structured data.
 export const reviewMilestone = '100+';
@@ -25,20 +26,7 @@ export const contact = {
   address,
   maps: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(address),
 };
-export const cities = [
-  { slug: 'downey', name: 'Downey' },
-  { slug: 'norwalk', name: 'Norwalk' },
-  { slug: 'bellflower', name: 'Bellflower' },
-  { slug: 'lynwood', name: 'Lynwood' },
-  { slug: 'cerritos', name: 'Cerritos' },
-  { slug: 'whittier', name: 'Whittier' },
-  { slug: 'lakewood', name: 'Lakewood' },
-  { slug: 'paramount', name: 'Paramount' },
-  { slug: 'south-gate', name: 'South Gate' },
-  { slug: 'pico-rivera', name: 'Pico Rivera' },
-  { slug: 'montebello', name: 'Montebello' },
-  { slug: 'commerce', name: 'Commerce' },
-];
+export const cities = communities.map(({ slug, name }) => ({ slug, name }));
 export const coverage = [
   {
     key: 'auto',

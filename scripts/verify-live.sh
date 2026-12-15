@@ -38,17 +38,18 @@ mapfile -t canonical_urls < <(
     | sed -E 's#</?loc>##g'
 )
 
-if [[ ${#canonical_urls[@]} -eq 142 ]] && [[ "$sitemap" == *"<loc>$PROD/es/servicios/seguro-de-vida</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/services/life</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/es/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/team</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/business-insurance-downey</loc>"* ]]; then
-  ok "142 canonical URLs found, including service guides and both blog languages"
+if [[ ${#canonical_urls[@]} -eq 188 ]] && [[ "$sitemap" == *"<loc>$PROD/es/seguros/long-beach</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/es/servicios/seguro-de-vida</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/services/life</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/es/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/team</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/business-insurance-downey</loc>"* ]]; then
+  ok "188 canonical URLs found, including service guides and both blog languages"
 else
-  fail "Expected 142 canonical URLs including /services/life, /team, /business-insurance-downey, /blog and /es/blog, found ${#canonical_urls[@]}"
+  fail "Expected 188 canonical URLs including /services/life, /team, /business-insurance-downey, /blog and /es/blog, found ${#canonical_urls[@]}"
 fi
 
 city_count=$(printf '%s\n' "${canonical_urls[@]}" | grep -c '^https://originalinsurance\.net/insurance/' || true)
-if [[ "$city_count" -eq 12 ]]; then
-  ok "12 city pages found"
+es_city_count=$(printf '%s\n' "${canonical_urls[@]}" | grep -c '^https://originalinsurance\.net/es/seguros/' || true)
+if [[ "$city_count" -eq 20 && "$es_city_count" -eq 20 ]]; then
+  ok "20 city pages in each language"
 else
-  fail "Expected 12 city pages, found $city_count"
+  fail "Expected 20 cities in both languages, found $city_count English and $es_city_count Spanish"
 fi
 
 echo ""
@@ -200,7 +201,7 @@ if [[ "$root_security_code" == "308" && "$root_security_location" == "/.well-kno
 echo ""
 echo "Office message forms:"
 endpoint="https://quotzal.com/api/forms/original-insurance/contact"
-for path in /contact /es; do
+for path in /contact /es /es/contacto; do
   contact_html=$(curl -fsS "$PROD$path" || true)
   if [[ "$contact_html" == *'id="contact-form"'* && "$contact_html" == *"action=\"$endpoint\""* && "$contact_html" == *'name="consent"'* && "$contact_html" != *'name="access_key"'* ]]; then
     ok "$path has an OIS office message form"
@@ -258,10 +259,11 @@ quote_config="$(curl -fsS 'https://quotzal.com/api/forms/original-insurance?acti
 if [[ "$quote_config" == *'"synthetic":false'* && "$quote_config" == *'"slug":"original-insurance"'* ]]; then ok "Public Quotzal config is live, not practice"; else fail "Public Quotzal configuration is unavailable or not live"; fi
 
 echo ""
-echo "Homepage city links (expected all 12):"
+echo "Homepage city links (expected 20 in each language):"
+es_html="$(curl -fsS "$PROD/es" || true)"
 for city in downey bellflower cerritos commerce lakewood lynwood \
-            montebello norwalk paramount pico-rivera south-gate whittier; do
-  if [[ "$home_html" == *"/insurance/$city"* ]]; then
+            montebello norwalk paramount pico-rivera south-gate whittier long-beach santa-fe-springs garden-grove la-mirada anaheim fullerton santa-ana huntington-beach; do
+  if [[ "$home_html" == *"/insurance/$city"* && "$es_html" == *"/es/seguros/$city"* ]]; then
     ok "$city"
   else
     fail "$city link missing from homepage"

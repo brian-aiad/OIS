@@ -75,8 +75,18 @@ try {
   for (const path of ['/blog', '/es/blog']) {
     await page.goto(base + path);
     const years = await page.locator('.journal-year strong').allTextContents();
-    assert.deepEqual(years, ['2026', '2025', '2024', '2023', '2022', '2021', '2020']);
-    for (const [topic, total] of Object.entries({ life: 2, work: 2, home: 4, auto: 2, all: 10 })) {
+    assert.deepEqual(years, [
+      '2026',
+      '2025',
+      '2024',
+      '2023',
+      '2022',
+      '2021',
+      '2020',
+      '2019',
+      '2018',
+    ]);
+    for (const [topic, total] of Object.entries({ life: 2, work: 2, home: 5, auto: 3, all: 12 })) {
       const control = page.locator('[data-filter="' + topic + '"]');
       await control.click();
       assert.equal(await control.getAttribute('aria-pressed'), 'true');
@@ -95,6 +105,53 @@ try {
       );
     }
   }
+  for (const path of ['/', '/es']) {
+    await page.goto(base + path);
+    const inputs = page.locator('.compare-fields input');
+    await inputs.first().fill('780');
+    assert.match(await page.locator('.difference').innerText(), /equal|mismo/);
+    await inputs.nth(1).fill('1680');
+    assert.match(await page.locator('.difference').innerText(), /10[.,]00/);
+    assert.equal(await page.locator('footer .networks a svg').count(), 6);
+  }
+  const local = pages.filter(
+    (p) => p.path.startsWith('/insurance/') || p.path.startsWith('/es/seguros/'),
+  );
+  assert.equal(local.length, 40);
+  for (const { path, alternate } of local) {
+    await page.goto(base + path + '?coverage=life&email=test123');
+    const es = path.startsWith('/es/');
+    const city = path.split('/').pop();
+    const photo = await page.locator('.city-hero img').getAttribute('src');
+    assert.ok(photo.includes(city === 'downey' ? 'ois-storefront-real' : 'place-' + city), path);
+    assert.match(await page.locator('h1').innerText(), es ? /Vida/ : /Life/);
+    assert.equal(
+      new URL(await page.locator('.language-switch').evaluate((a) => a.href)).pathname,
+      alternate,
+    );
+    assert.equal(
+      new URL(await page.locator('.language-switch').evaluate((a) => a.href)).search,
+      '?coverage=life',
+    );
+    const links = await page
+      .locator('a[data-quote][data-focus], .city-hero [data-quote]')
+      .evaluateAll((nodes) => nodes.map((a) => a.href));
+    assert.equal(links.length, 11);
+    for (const [index, href] of links.entries()) {
+      checkUrl(href);
+      const q = new URL(href).searchParams;
+      assert.equal(q.get('city'), city);
+      assert.equal(q.get('lang'), es ? 'es' : null);
+      if (index === 0) assert.equal(q.get('type'), 'life');
+      assert.ok(!href.includes('test123'));
+    }
+    const guides = await page
+      .locator('.community aside .place-guide')
+      .evaluateAll((nodes) => nodes.map((a) => a.href));
+    assert.equal(guides.length, 3);
+    assert.ok(guides.every((url) => new URL(url).searchParams.get('city') === city));
+  }
+  console.log('City photos, language switches and 440 local campaign and quote paths verified.');
   const articles = pages.filter((p) => p.article && p.article !== 'index');
   for (const item of articles) {
     await page.goto(base + item.path + '?private=test123');
@@ -239,8 +296,35 @@ try {
     '/sr22-insurance-downey': ['auto', 'sr22'],
     '/no-license-auto-insurance-downey': ['auto', 'license'],
   };
-  for (const route of pages.filter((p) => p.path.startsWith('/insurance/')))
-    cases[route.path] = ['auto', null, route.path.split('/')[2]];
+  for (const route of pages.filter((p) => p.path.startsWith('/insurance/'))) {
+    const city = route.path.split('/')[2];
+    const home = ['la-mirada', 'lakewood', 'fullerton', 'bellflower', 'huntington-beach'];
+    const business = [
+      'whittier',
+      'paramount',
+      'anaheim',
+      'garden-grove',
+      'santa-fe-springs',
+      'santa-ana',
+    ];
+    cases[route.path] = business.includes(city)
+      ? ['other', 'business', city]
+      : home.includes(city)
+        ? [
+            'home',
+            city === 'huntington-beach'
+              ? 'condo'
+              : ['fullerton', 'bellflower'].includes(city)
+                ? 'renters'
+                : null,
+            city,
+          ]
+        : [
+            { 'long-beach': 'boat', montebello: 'life', commerce: 'commercial' }[city] ?? 'auto',
+            null,
+            city,
+          ];
+  }
   for (const [path, [type, need, city]] of Object.entries(cases)) {
     await page.goto(base + '/es?from=' + encodeURIComponent(path));
     const a = await page.locator('[data-start-es]').evaluate((e) => e.href);
@@ -255,6 +339,19 @@ try {
   console.log(
     'All ' + Object.keys(cases).length + ' Spanish city and coverage transitions passed.',
   );
+  for (const [date, count] of [
+    ['2026-12-21T07:59:59Z', 1],
+    ['2026-12-21T08:00:00Z', 2],
+    ['2027-02-01T09:00:00Z', 8],
+  ]) {
+    await page.clock.setFixedTime(new Date(date));
+    for (const path of ['/blog', '/es/blog']) {
+      await page.goto(base + path);
+      assert.equal(await page.locator('.field-note article').count(), count);
+      assert.equal(await page.locator('.field-note [data-featured] article').count(), 1);
+    }
+  }
+  console.log('Scheduled columns verified across the midnight Pacific boundary.');
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

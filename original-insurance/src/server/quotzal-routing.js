@@ -26,7 +26,7 @@ export function quotzalPublicQuoteRedirect(req) {
     const allowed = {
       type: ['auto','home','commercial','motorcycle','rv','boat','life','other'],
       need: ['sr22','license','homeowners','renters','condo','business','general-liability','workers-comp','business-package'],
-      city: ['downey','norwalk','bellflower','lynwood','cerritos','whittier','lakewood','paramount','south-gate','pico-rivera','montebello','commerce'],
+      city: ['downey','norwalk','bellflower','lynwood','cerritos','whittier','lakewood','paramount','south-gate','pico-rivera','montebello','commerce','long-beach','santa-fe-springs','garden-grove','la-mirada','anaheim','fullerton','santa-ana','huntington-beach'],
       lang: ['es'],
       article: ['sr22-checklist-downey','weekend-work-truck-bellflower','home-renewal-bell-gardens'],
     };
