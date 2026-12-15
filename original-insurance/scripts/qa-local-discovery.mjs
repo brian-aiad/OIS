@@ -21,6 +21,7 @@ for (const link of links) {
 }
 assert.equal(links.length, [...sitemap.matchAll(/<loc>/g)].length, 'Every public route needs a guide link');
 assert.match(guide, /9907 Paramount Blvd, Suite B, Downey, CA 90240/);
+assert.ok(guide.includes('contact@originalinsurance.net'));
 const robots = publicFile('robots.txt');
 for (const expected of ['User-agent: *', 'Allow: /', 'Disallow: /admin', 'Disallow: /api/intake']) {
   assert.ok(robots.includes(expected), 'Preserve robots rule: ' + expected);
@@ -31,10 +32,20 @@ if (process.argv.includes('--dist')) {
   for (const link of links) {
     const path = new URL(link).pathname.slice(1);
     const html = dist(join(path, 'index.html'));
+    assert.doesNotMatch(html, /href="sms:|3109701200|1420 W Redondo|1332 W Rosecrans/i);
+    const phones = [...html.matchAll(/href="tel:([^"]+)"/g)];
+    assert.ok(phones.length > 0 && phones.every(([, phone]) => phone === '+13105388666'), link);
+    assert.ok(html.includes('href="mailto:contact@originalinsurance.net"'), 'Missing office email on ' + link);
+    assert.ok(html.includes('href="https://x.com/originalins"'), 'Missing agency X on ' + link);
+    for (const block of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))
+      assert.doesNotMatch(block[1], /Gardena|Hawthorne/);
     assert.ok(html.includes('9907 Paramount Blvd, Suite B'), 'Office suite missing on ' + link);
     const card = html.match(/href="data:text\/vcard;charset=utf-8,([^"]+)"/);
     assert.ok(card, 'Missing office card on ' + link);
-    assert.ok(decodeURIComponent(card[1]).includes('9907 Paramount Blvd\\, Suite B;Downey;CA;90240;USA'));
+    const contactCard = decodeURIComponent(card[1]);
+    assert.ok(contactCard.includes('TEL;TYPE=WORK,VOICE:+13105388666'), link);
+    assert.ok(contactCard.includes('EMAIL;TYPE=WORK:contact@originalinsurance.net'), link);
+    assert.ok(contactCard.includes('9907 Paramount Blvd\\, Suite B;Downey;CA;90240;USA'));
     for (const profile of [
       'facebook.com/profile.php?id=61597440817288',
       'instagram.com/original.insurance/',
@@ -52,14 +63,6 @@ if (process.argv.includes('--dist')) {
     assert.match(page, /Gardena/);
     assert.match(page, /Hawthorne/);
     assert.match(page, slug === 'es' ? /cerraron definitivamente/ : /permanently closed/);
-  }
-  for (const route of JSON.parse(readFileSync('src/data/pages.json','utf8'))) {
-    const html = dist(join(route.path.slice(1), 'index.html'));
-    assert.doesNotMatch(html, /href="sms:|3109701200|1420 W Redondo|1332 W Rosecrans/i);
-    const phones = [...html.matchAll(/href="tel:([^"]+)"/g)];
-    assert.ok(phones.length > 0 && phones.every(([_, phone]) => phone === '+13105388666'), route.path);
-    for (const block of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))
-      assert.doesNotMatch(block[1], /Gardena|Hawthorne/);
   }
 }
 console.log('Local discovery guide: ' + links.length + ' public links and crawler rules verified.');
