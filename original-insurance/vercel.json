@@ -6,6 +6,86 @@
   "ignoreCommand": "exit 0",
   "redirects": [
     {
+      "source": "/blog/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/personal-car-business-deliveries/",
+      "destination": "/blog/personal-car-business-deliveries",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-insurance-family-budget/",
+      "destination": "/blog/life-insurance-family-budget",
+      "permanent": true
+    },
+    {
+      "source": "/blog/california-auto-limits-30-60-15/",
+      "destination": "/blog/california-auto-limits-30-60-15",
+      "permanent": true
+    },
+    {
+      "source": "/blog/california-home-insurance-renewal/",
+      "destination": "/blog/california-home-insurance-renewal",
+      "permanent": true
+    },
+    {
+      "source": "/blog/earthquake-deductible-in-dollars/",
+      "destination": "/blog/earthquake-deductible-in-dollars",
+      "permanent": true
+    },
+    {
+      "source": "/blog/flood-insurance-buildings-belongings/",
+      "destination": "/blog/flood-insurance-buildings-belongings",
+      "permanent": true
+    },
+    {
+      "source": "/blog/renters-insurance-before-move-in/",
+      "destination": "/blog/renters-insurance-before-move-in",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/",
+      "destination": "/es/blog",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/auto-personal-para-repartos/",
+      "destination": "/es/blog/auto-personal-para-repartos",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/seguro-de-vida-presupuesto-familiar/",
+      "destination": "/es/blog/seguro-de-vida-presupuesto-familiar",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/limites-de-auto-30-60-15-california/",
+      "destination": "/es/blog/limites-de-auto-30-60-15-california",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/renovar-seguro-de-casa-california/",
+      "destination": "/es/blog/renovar-seguro-de-casa-california",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/deducible-de-terremoto-en-dolares/",
+      "destination": "/es/blog/deducible-de-terremoto-en-dolares",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/inundacion-vivienda-y-pertenencias/",
+      "destination": "/es/blog/inundacion-vivienda-y-pertenencias",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/seguro-de-inquilinos-antes-de-mudarse/",
+      "destination": "/es/blog/seguro-de-inquilinos-antes-de-mudarse",
+      "permanent": true
+    },
+    {
       "source": "/services/:product/",
       "destination": "/services/:product",
       "permanent": true

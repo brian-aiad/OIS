@@ -148,7 +148,22 @@ for (const { path: htmlPath, route } of files) {
   const hasInsuranceAgency = types.some(
     (t) => t === 'InsuranceAgency' || t === 'LocalBusiness' || t === 'FinancialService',
   );
-  if (NO_INSURANCE_AGENCY.has(routeKey)) {
+  const blog = /^\/(?:es\/)?blog(?:\/|$)/.test(routeKey);
+  if (blog) {
+    const kind = routeKey.endsWith('/blog') ? 'Blog' : 'BlogPosting';
+    const entry = blocks.find((block) => block['@type'] === kind);
+    check(routeKey, entry?.url === PROD_ORIGIN + routeKey, 'Missing blog schema or incorrect URL');
+    if (kind === 'BlogPosting') {
+      check(
+        routeKey,
+        entry?.author?.name === 'Original Insurance Services' &&
+          entry.dateModified >= entry.datePublished &&
+          html.includes('datetime="' + entry.datePublished + '"'),
+        'Article credit or date mismatch',
+      );
+    }
+  }
+  if (blog || NO_INSURANCE_AGENCY.has(routeKey)) {
     check(
       routeKey,
       !hasInsuranceAgency,
@@ -185,7 +200,9 @@ for (const { path: htmlPath, route } of files) {
           profiles.includes('https://www.yelp.com/biz/original-insurance-services-downey-2') &&
           !profiles.some((url) => url.includes('original-insurance-services-gardena')) &&
           profiles.includes('https://www.linkedin.com/company/original-insurance-services/') &&
-          !profiles.some((url) => /g\.page\/original-insurance|facebook\.com\/157258154314691/.test(url)),
+          !profiles.some((url) =>
+            /g\.page\/original-insurance|facebook\.com\/157258154314691/.test(url),
+          ),
         'InsuranceAgency must link to the verified Downey map, Yelp and LinkedIn profiles',
       );
       if (agencyBlock && agencyBlock.url && agencyBlock.url !== HOMEPAGE_URL) {

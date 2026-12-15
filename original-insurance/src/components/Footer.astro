@@ -3,7 +3,11 @@ import { contact, coverageMenu, origin } from '../data/site';
 import Icon from './Icon.astro';
 import AgencyLicense from './AgencyLicense.astro';
 import '../styles/footer.css';
-const spanish = Astro.url.pathname === '/es';
+interface Props {
+  alternate?: string;
+  productQuote?: string;
+}
+const spanish = Astro.url.pathname === '/es' || Astro.url.pathname.startsWith('/es/');
 // Generate the office card from the same public contact details displayed on the page.
 const card = [
   'BEGIN:VCARD',
@@ -33,6 +37,7 @@ const companyLinks = [
   { href: '/about', label: 'Our story' },
   { href: '/team', label: 'Our team' },
   { href: '/locations', label: 'Our Downey office' },
+  { href: '/blog', label: 'Insurance blog' },
   { href: '/faq', label: 'Common questions' },
   { href: '/contact', label: 'Contact & support' },
 ];
@@ -60,13 +65,14 @@ const companyLinks = [
           <AgencyLicense spanish />
         </div>
         <nav aria-label="Ayuda y contacto">
+          <a href="/es/blog">Blog de seguros</a>
           <a href="/es#opciones">Opciones de seguro</a>
           <a href="/es#ayuda">Ayuda con su póliza</a>
           <a href="/team">Conozca al equipo (en inglés)</a>
           <a href={contact.maps} target="_blank" rel="noreferrer">
             Cómo llegar a la oficina
           </a>
-          <a href="/quote?lang=es" data-quote>
+          <a href={Astro.props.productQuote ?? '/quote?lang=es'} data-quote>
             Cotizar en español
           </a>
           {socialLinks.map((link) => (
@@ -81,7 +87,7 @@ const companyLinks = [
         <div>
           <a href="/privacy">Privacidad (en inglés)</a>
           <a href="/accessibility">Accesibilidad (en inglés)</a>
-          <a href="/" lang="en">
+          <a href={Astro.props.alternate ?? '/'} lang="en">
             English website
           </a>
         </div>
@@ -138,7 +144,9 @@ const companyLinks = [
             <h2>Company & help</h2>
             {companyLinks.map((link) => (
               <a
-                href={link.href}
+                href={
+                  link.href === '/es' && Astro.props.alternate ? Astro.props.alternate : link.href
+                }
                 lang={link.href === '/es' ? 'es' : undefined}
                 data-spanish={link.href === '/es' ? true : undefined}
                 target={link.href.startsWith('https:') ? '_blank' : undefined}
@@ -180,7 +188,9 @@ const companyLinks = [
                 ...socialLinks,
               ].map((link) => (
                 <a
-                  href={link.href}
+                  href={
+                    link.href === '/es' && Astro.props.alternate ? Astro.props.alternate : link.href
+                  }
                   lang={link.href === '/es' ? 'es' : undefined}
                   data-spanish={link.href === '/es' ? true : undefined}
                   target={link.href.startsWith('https:') ? '_blank' : undefined}

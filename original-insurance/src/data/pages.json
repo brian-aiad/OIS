@@ -660,5 +660,133 @@
     "description": "Compare small business insurance in Downey, CA. Discuss general liability, property and workers’ compensation with a broker. Call (310) 538-8666.",
     "sections": [],
     "faq": []
+  },
+  {
+    "path": "/blog",
+    "title": "California Insurance Blog | Original Insurance Services",
+    "description": "Find California insurance updates, family budgeting examples and practical checklists for drivers, renters and small businesses from our Downey office.",
+    "article": "index",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/blog/personal-car-business-deliveries",
+    "title": "Can I use my own car for business deliveries? | Original Insurance",
+    "description": "Before you take a delivery order, see how vehicle ownership, drivers and routes shape the insurance questions to ask for a small business in Downey.",
+    "article": "delivery",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/blog/life-insurance-family-budget",
+    "title": "How much life insurance would my family need? | Original Insurance",
+    "description": "Use a household budget and a childcare example to estimate which expenses a life insurance benefit might need to cover and for how many years.",
+    "article": "life",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/blog/california-auto-limits-30-60-15",
+    "title": "What does 30/60/15 mean on my California auto policy? | Original Insurance",
+    "description": "Read the three liability limits on a California auto renewal, see what changed in 2025 and learn where to look for coverage for damage to your own car.",
+    "article": "auto-review",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/blog/california-home-insurance-renewal",
+    "title": "Is it worth comparing home insurance again? | Original Insurance",
+    "description": "California home insurers filed new plans in 2026. See what that means for your address and what to compare before replacing an existing policy.",
+    "article": "home",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/blog/earthquake-deductible-in-dollars",
+    "title": "What would a 15% earthquake deductible cost? | Original Insurance",
+    "description": "Turn an earthquake deductible into dollars with a worked example. See which limit to use and what to ask about belongings and temporary housing.",
+    "article": "earthquake",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/blog/flood-insurance-buildings-belongings",
+    "title": "Does flood insurance cover what’s inside my home? | Original Insurance",
+    "description": "Learn how to check building and contents coverage separately, what to ask about a flood policy’s start date and how to review a lender letter.",
+    "article": "flood",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/blog/renters-insurance-before-move-in",
+    "title": "What should I ask before I pick up my apartment keys? | Original Insurance",
+    "description": "Moving into a Downey apartment? Check your lease, proof of renters insurance and the cost of replacing your belongings before you collect the keys.",
+    "article": "renters",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog",
+    "title": "Blog de seguros en California | Original Insurance Services",
+    "description": "Lea en español las novedades de seguros en California y prepare sus preguntas sobre auto, vivienda, negocio o vida con ejemplos de nuestra oficina en Downey.",
+    "article": "index",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog/auto-personal-para-repartos",
+    "title": "¿Puedo hacer entregas con mi auto personal? | Original Insurance",
+    "description": "¿Reparte pedidos en Downey? Sepa qué preguntar sobre los conductores, las rutas y el uso del auto antes de aceptar una entrega para su negocio.",
+    "article": "delivery",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog/seguro-de-vida-presupuesto-familiar",
+    "title": "¿Cuánto seguro de vida necesitaría mi familia? | Original Insurance",
+    "description": "Use su presupuesto familiar y un ejemplo de cuidado infantil para calcular qué gastos tendría que cubrir un seguro de vida y por cuánto tiempo.",
+    "article": "life",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog/limites-de-auto-30-60-15-california",
+    "title": "¿Qué significa 30/60/15 en mi seguro de auto? | Original Insurance",
+    "description": "Entienda los límites de responsabilidad civil en California, qué cambió en 2025 y dónde buscar la cobertura de daños a su propio auto.",
+    "article": "auto-review",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog/renovar-seguro-de-casa-california",
+    "title": "¿Conviene volver a comparar seguros de casa? | Original Insurance",
+    "description": "En 2026, varias aseguradoras de California presentaron nuevos planes. Vea qué revisar para su domicilio antes de cambiar de póliza de vivienda.",
+    "article": "home",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog/deducible-de-terremoto-en-dolares",
+    "title": "¿Cuánto es un deducible de terremoto del 15%? | Original Insurance",
+    "description": "Convierta el porcentaje de un deducible en dólares y sepa qué preguntar sobre las pertenencias y el alojamiento temporal después de un terremoto.",
+    "article": "earthquake",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog/inundacion-vivienda-y-pertenencias",
+    "title": "¿El seguro de inundación cubre mis pertenencias? | Original Insurance",
+    "description": "Aprenda a distinguir entre el seguro del edificio y el de sus pertenencias, qué revisar en una carta del banco y cuándo podría comenzar la cobertura.",
+    "article": "flood",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog/seguro-de-inquilinos-antes-de-mudarse",
+    "title": "¿Qué debo revisar antes de recoger las llaves? | Original Insurance",
+    "description": "¿Se muda a un departamento en Downey? Revise el contrato, el comprobante de seguro de inquilinos y cuánto costaría reponer sus pertenencias.",
+    "article": "renters",
+    "sections": [],
+    "faq": []
   }
 ]

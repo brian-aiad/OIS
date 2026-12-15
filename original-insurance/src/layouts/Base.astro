@@ -9,7 +9,10 @@ import { agencyLicense, origin, contact, cities, coverage } from '../data/site';
 import '@fontsource-variable/dm-sans';
 import displayFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 import '../styles/index.css';
+import type { Article } from '../data/blog';
 interface Props {
+  alternate?: string;
+  story?: Article;
   lang?: 'en' | 'es';
   title: string;
   description: string;
@@ -23,6 +26,8 @@ interface Props {
   image?: string;
 }
 const {
+  alternate,
+  story,
   lang = 'en',
   title,
   description,
@@ -39,19 +44,22 @@ const canonical = origin + (path === '/' ? '/' : path.replace(/\/$/, ''));
 const intent = intentRoutes[path];
 const socialKey = lang === 'es' ? 'es' : intent?.need || intent?.type || 'original-insurance';
 const imageUrl = origin + (image || `/images/social/${socialKey}.jpg`);
-const agency = ![
-  '/faq',
-  '/about',
-  '/team',
-  '/contact',
-  '/services',
-  '/privacy',
-  '/accessibility',
-  '/404',
-  '/quote',
-  '/es',
-  '/insurance-markets',
-].includes(path);
+const blogHome = lang === 'es' ? '/es/blog' : '/blog';
+const agency =
+  !alternate &&
+  ![
+    '/faq',
+    '/about',
+    '/team',
+    '/contact',
+    '/services',
+    '/privacy',
+    '/accessibility',
+    '/404',
+    '/quote',
+    '/es',
+    '/insurance-markets',
+  ].includes(path);
 const schemas: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
@@ -79,6 +87,35 @@ const schemas: Record<string, unknown>[] = [
       : {}),
   },
 ];
+if (alternate) {
+  const agencyRef = {
+    '@type': 'Organization',
+    '@id': origin + '/#agency',
+    name: 'Original Insurance Services',
+    url: origin + '/team',
+  };
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': story ? 'BlogPosting' : 'Blog',
+    '@id': canonical + (story ? '#article' : '#blog'),
+    url: canonical,
+    inLanguage: lang,
+    name: story?.title ?? label,
+    description,
+    image: imageUrl,
+    mainEntityOfPage: { '@id': canonical + '#webpage' },
+    publisher: { '@id': origin + '/#agency' },
+    ...(story && {
+      headline: story.title,
+      author: agencyRef,
+      articleSection: story.topic,
+      datePublished: story.published,
+      dateModified: story.modified ?? story.published,
+      isPartOf: { '@id': origin + blogHome + '#blog' },
+      citation: story.source,
+    }),
+  });
+}
 if (agency && !noindex) {
   const telephone = contact.phoneHref.replace(/^tel:/, '');
   const mapsProfile = contact.googleProfile;
@@ -162,28 +199,43 @@ if (path !== '/' && !noindex)
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
-      ...(campaignPage
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: lang === 'es' ? 'Inicio' : 'Home',
+        item: origin + (lang === 'es' && path !== '/es' ? '/es' : '/'),
+      },
+      ...(story
         ? [
             {
               '@type': 'ListItem',
               position: 2,
-              name: 'Coverage and services',
-              item: origin + '/services',
+              name: lang === 'es' ? 'Blog de seguros' : 'Insurance blog',
+              item: origin + blogHome,
             },
             { '@type': 'ListItem', position: 3, name: label, item: canonical },
           ]
-        : path.startsWith('/insurance/')
+        : campaignPage
           ? [
               {
                 '@type': 'ListItem',
                 position: 2,
-                name: 'Service areas',
-                item: origin + '/locations',
+                name: 'Coverage and services',
+                item: origin + '/services',
               },
               { '@type': 'ListItem', position: 3, name: label, item: canonical },
             ]
-          : [{ '@type': 'ListItem', position: 2, name: label || title, item: canonical }]),
+          : path.startsWith('/insurance/')
+            ? [
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: 'Service areas',
+                  item: origin + '/locations',
+                },
+                { '@type': 'ListItem', position: 3, name: label, item: canonical },
+              ]
+            : [{ '@type': 'ListItem', position: 2, name: label || title, item: canonical }]),
     ],
   });
 ---
@@ -198,6 +250,17 @@ if (path !== '/' && !noindex)
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternate && (
+      <>
+        <link rel="alternate" hreflang="en" href={lang === 'en' ? canonical : origin + alternate} />
+        <link rel="alternate" hreflang="es" href={lang === 'es' ? canonical : origin + alternate} />
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={lang === 'en' ? canonical : origin + alternate}
+        />
+      </>
+    )}
     {!noindex && <link rel="describedby" href={origin + '/llms.txt'} />}
     <meta
       name="robots"
@@ -208,7 +271,7 @@ if (path !== '/' && !noindex)
       }
     />
     <meta name="theme-color" content="#142b44" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={story ? 'article' : 'website'} />
     <meta property="og:site_name" content="Original Insurance Services" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -234,12 +297,12 @@ if (path !== '/' && !noindex)
     <Analytics />
   </head>
   <body>
-    <Navigation productQuote={productQuote} />
+    <Navigation productQuote={productQuote} alternate={alternate} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     {editorial && <EditorialTrust />}
-    <Footer />
+    <Footer alternate={alternate} productQuote={productQuote} />
     {!noindex && <MobileActions lang={lang} productQuote={productQuote} />}
 
     <script src="../scripts/site.ts"></script>

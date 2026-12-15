@@ -13,6 +13,7 @@ const events = new Set([
   'carrier_section_interaction',
   'spanish_switch',
   'coverage_view',
+  'article_share',
 ]);
 const types = new Set(['auto', 'home', 'commercial', 'motorcycle', 'rv', 'boat', 'life', 'other']);
 const routes = new Set([
@@ -25,6 +26,8 @@ const routes = new Set([
   '/contact',
   '/faq',
   '/es',
+  '/blog',
+  '/es/blog',
   '/insurance-markets',
   '/quote',
   ...Object.keys(intentRoutes),
@@ -36,6 +39,14 @@ export function trackAction(name: string, raw: Record<string, string | number> =
   const parameters: Record<string, string | number> = {
     source_page: routes.has(location.pathname) ? location.pathname : 'other',
   };
+  const article = document.querySelector<HTMLElement>('.journal[data-article]')?.dataset.article;
+  if (
+    article &&
+    ['delivery', 'auto-review', 'life', 'home', 'renters', 'earthquake', 'flood'].includes(article)
+  ) {
+    parameters.source_page = document.documentElement.lang === 'es' ? '/es/blog' : '/blog';
+    parameters.article_id = article;
+  }
   if (typeof raw.coverage === 'string' && types.has(raw.coverage))
     parameters.coverage = raw.coverage;
   if (Number.isInteger(raw.step) && +raw.step >= 0 && +raw.step <= 30) parameters.step = +raw.step;

@@ -1,0 +1,231 @@
+[
+  {
+    "id": "delivery",
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/09-comm/commercialguide.cfm",
+    "published": "2026-12-14",
+    "en": {
+      "topic": "Small business",
+      "alt": "A florist carrying an arrangement to a delivery vehicle",
+      "heading": "Describe a real day behind the wheel",
+      "body": "Start with your last busy Saturday. Who loaded the car, where did they go and what were they carrying? A trip to pick up supplies and a series of paid deliveries can look very different to an insurer. Before taking the first order, ask the insurer to confirm in writing how your policy treats each use.",
+      "example": "Marisol runs a flower shop in Downey. She drives her own SUV to set up weddings. On weekends, a helper delivers bouquets in his own car. Marisol needs two answers. What does her policy cover when she drives, and what protection does the shop have if the helper causes a crash on a delivery?",
+      "items": [
+        "List each vehicle, its registered owner and everyone who drives it for work.",
+        "Note the farthest stop, typical weekly mileage and whether orders come through an app.",
+        "Ask separately about damage to the car, liability to others and damage to the goods inside."
+      ],
+      "ask": "“We use both personal and employee cars. Can you show me where each trip is covered and whether the business needs hired or non-owned auto liability?”"
+    },
+    "es": {
+      "topic": "Negocios",
+      "alt": "Florista con un arreglo junto al vehículo de reparto",
+      "heading": "Cuente cómo usa el auto en un día de trabajo",
+      "body": "Piense en el último sábado con muchos pedidos. ¿Quién cargó el auto, adónde fue y qué llevaba? Para la aseguradora, ir por materiales puede ser distinto de hacer varias entregas pagadas. Antes de aceptar el primer pedido, pida que le confirmen por escrito cómo trata su póliza cada uso.",
+      "example": "Marisol tiene una florería en Downey. Lleva arreglos a bodas en su camioneta. Los fines de semana, un ayudante reparte ramos en su propio auto. Marisol necesita dos respuestas. ¿Qué cubre su póliza cuando maneja ella? ¿Qué protección tiene el negocio si el ayudante causa un choque al hacer una entrega?",
+      "items": [
+        "Anote a nombre de quién está cada auto y quién lo maneja para el negocio.",
+        "Indique la entrega más lejana, las millas semanales y si recibe pedidos por una aplicación.",
+        "Pregunte por separado por los daños al auto, la responsabilidad ante terceros y los daños a la mercancía."
+      ],
+      "ask": "“Usamos mi auto y el de un empleado. ¿Dónde se cubre cada viaje? ¿Necesita el negocio cobertura de responsabilidad civil para autos alquilados o ajenos?”"
+    }
+  },
+  {
+    "id": "life",
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/07-life/life-ins-guide.cfm",
+    "published": "2026-12-14",
+    "en": {
+      "topic": "Life insurance",
+      "alt": "A father and daughter on the porch",
+      "heading": "Put a time frame next to each expense",
+      "body": "Draw two columns. In the first, write down the monthly bills your family would still have if you died. In the second, write down how long each one would last. Include work someone would have to take over, such as school pickups or care for a parent. This gives you a starting point for comparing a term policy with longer-lasting options.",
+      "example": "Daniel handles school pickups. If his family needed $600 a month for after-school care for five years, that one expense would come to $36,000 at today’s prices. It belongs on the list even if Daniel earns less than his partner. The calculation leaves out inflation and investment returns.",
+      "items": [
+        "Separate one-time expenses from recurring bills so you count each debt once.",
+        "List accessible savings and existing policies. Check which benefits would continue after a job change.",
+        "Compare the same benefit and term, then ask which premiums are guaranteed and when they could rise."
+      ],
+      "ask": "“If I paid this premium for the next ten years, what would be guaranteed, what could change and what options would I have after that?”"
+    },
+    "es": {
+      "topic": "Seguro de vida",
+      "alt": "Un padre y su hija en el porche",
+      "heading": "Anote cuánto tiempo duraría cada gasto",
+      "body": "Haga dos columnas. En la primera, anote las cuentas mensuales que su familia tendría que pagar si usted falleciera. En la segunda, indique por cuánto tiempo. Incluya tareas que alguien tendría que asumir, como recoger a los niños de la escuela o cuidar a un familiar. Con esa lista podrá comparar un seguro a término con opciones de mayor duración.",
+      "example": "Daniel recoge a sus hijos de la escuela. Si su familia gastara $600 al mes en cuidado infantil durante cinco años, ese gasto sumaría $36,000 a precios de hoy. Vale la pena incluirlo aunque Daniel gane menos que su pareja. El cálculo no incluye inflación ni rendimientos de inversiones.",
+      "items": [
+        "Separe los gastos únicos de los pagos periódicos para evitar contar una deuda dos veces.",
+        "Anote los ahorros disponibles y las pólizas vigentes. Averigüe qué beneficios conservaría si cambia de empleo.",
+        "Compare el mismo monto y plazo. Pregunte qué primas están garantizadas y cuándo podrían subir."
+      ],
+      "ask": "“Si pago esta prima durante diez años, ¿qué se garantiza, qué podría cambiar y qué opciones tendría después?”"
+    }
+  },
+  {
+    "id": "auto-review",
+    "source": "https://www.insurance.ca.gov/0400-news/0102-alerts/2025/New-Year-Means-New-Changes-for-Insurance.cfm",
+    "published": "2026-12-14",
+    "year": 2025,
+    "en": {
+      "topic": "Auto insurance",
+      "alt": "Two drivers looking over their options in a parked car",
+      "heading": "Read the three numbers from left to right",
+      "body": "On a standard California auto policy, 30/60/15 means up to $30,000 for injury or death to one person, $60,000 total for injuries or deaths in one accident and $15,000 for damage to other people’s property per accident. The first number still applies within the second. For damage to your own vehicle in a crash, look for collision coverage and its deductible.",
+      "example": "Rosa sees $60,000 on her renewal and wonders whether the full amount could pay one injured person’s $38,000 bill. With a 30/60/15 limit, the most the bodily injury liability coverage could pay that person is $30,000, even if nobody else was hurt. The remaining $8,000 could become a personal expense.",
+      "items": [
+        "Find the liability limits on your declarations page, the summary near the front of your policy.",
+        "Compare quotes for the same drivers, cars, term and deductibles.",
+        "Ask for the total premium at a second set of liability limits, then compare the difference over the full term."
+      ],
+      "ask": "“Can you show me the cost difference if I raise liability limits and leave everything else the same?”",
+      "update": "California raised standard auto minimums from 15/30/5 to 30/60/15 for new and renewing policies starting January 1, 2025. California’s Low Cost Auto program has different limits."
+    },
+    "es": {
+      "topic": "Seguro de auto",
+      "alt": "Dos personas en un auto estacionado",
+      "heading": "Lea las tres cifras de izquierda a derecha",
+      "body": "En una póliza estándar de California, 30/60/15 significa hasta $30,000 por lesiones o muerte de una persona, $60,000 en total por lesiones o muertes en un accidente y $15,000 por daños a bienes de terceros por accidente. El límite individual se mantiene dentro del total. Para daños a su propio auto en un choque, busque la cobertura de colisión y su deducible.",
+      "example": "Rosa ve $60,000 en su renovación. ¿Alcanzaría para cubrir una cuenta de $38,000 de una sola persona lesionada? Con límites de 30/60/15, la cobertura de responsabilidad civil por lesiones pagaría como máximo $30,000 por esa persona, aunque nadie más se hubiera lesionado. Rosa podría tener que pagar los $8,000 restantes.",
+      "items": [
+        "Busque los límites en la página de declaraciones, el resumen al inicio de su póliza.",
+        "Compare cotizaciones con los mismos conductores, autos, plazos y deducibles.",
+        "Pida otra cotización con límites más altos y compare la diferencia de precio por todo el plazo."
+      ],
+      "ask": "“¿Cuánto cambiaría el precio si subo los límites de responsabilidad civil y dejo lo demás igual?”",
+      "update": "Desde el 1 de enero de 2025, California elevó los límites mínimos de 15/30/5 a 30/60/15 para pólizas estándar nuevas y renovaciones. El programa estatal de seguro de auto de bajo costo tiene otros límites."
+    }
+  },
+  {
+    "id": "home",
+    "source": "https://www.insurance.ca.gov/0400-news/0102-alerts/2026/Major-California-home-insurers-move-to-r.cfm",
+    "published": "2026-12-14",
+    "year": 2026,
+    "en": {
+      "topic": "Home insurance",
+      "alt": "A Southern California home with palms beside the lawn",
+      "heading": "Start with your address and renewal date",
+      "body": "A statewide announcement cannot tell you whether a company will insure your home. Ask which carriers are currently considering your particular address, construction type and roof. If an inspection or repair is required, get the timing in writing. Leave room before renewal to resolve any conditions.",
+      "example": "Helen replaced her roof last year. A lower quote arrives with an older roof date and a smaller dwelling limit than her current policy. She asks for a revised comparison using the roof invoice and the same rebuilding estimate. Now she can tell how much of the price difference came from the assumptions.",
+      "items": [
+        "Gather your renewal, the declarations page and dates of major repairs.",
+        "Compare rebuilding limits, deductibles, exclusions and temporary housing coverage side by side.",
+        "Before canceling existing coverage, obtain written confirmation that the new coverage is in effect and check any lender requirements."
+      ],
+      "ask": "“Which details still need to be verified before this quote can become an active policy?”",
+      "update": "In September 2026, California reported that two major insurers had filed plans to write new residential policies. A filing alone says nothing about approval for an individual home."
+    },
+    "es": {
+      "topic": "Seguro de casa",
+      "alt": "Casa del sur de California con palmeras en el jardín",
+      "heading": "Empiece por su domicilio y la fecha de renovación",
+      "body": "Un anuncio estatal no confirma que una compañía aceptará su casa. Pregunte qué aseguradoras están evaluando solicitudes para su dirección, tipo de construcción y techo. Si le piden una inspección o reparación, solicite los plazos por escrito. Deje tiempo antes de la renovación para cumplir los requisitos.",
+      "example": "Elena cambió el techo el año pasado. Recibe una oferta más barata, pero la fecha del techo es incorrecta y el límite para la vivienda es menor. Pide que usen la factura del techo y la misma estimación de reconstrucción para volver a comparar. Así puede ver cómo influyeron esos datos en el precio.",
+      "items": [
+        "Reúna el aviso de renovación, la página de declaraciones y las fechas de las reparaciones importantes.",
+        "Compare los límites de reconstrucción, deducibles, exclusiones y cobertura de alojamiento temporal.",
+        "Antes de cancelar su póliza actual, confirme por escrito que la nueva ya está vigente y revise los requisitos de su prestamista."
+      ],
+      "ask": "“¿Qué datos quedan por verificar para que esta cotización se convierta en una póliza vigente?”",
+      "update": "En septiembre de 2026, California informó que dos aseguradoras importantes presentaron planes para emitir nuevas pólizas de vivienda. Cada casa se evalúa por separado."
+    }
+  },
+  {
+    "id": "earthquake",
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/03-res/eq-ins.cfm",
+    "published": "2026-12-14",
+    "year": 2024,
+    "en": {
+      "topic": "Earthquake insurance",
+      "alt": "Tile roof on a Southern California bungalow",
+      "heading": "Find the amount the percentage applies to",
+      "body": "An earthquake offer may show a percentage beside the dwelling coverage. Look for the dollar limit on that same line. If the deductible is based on the insured dwelling limit, multiply that limit by the percentage. The price you paid for the property and the amount you owe on the mortgage are different figures.",
+      "example": "Andrés has a $400,000 dwelling limit. His offer uses a deductible of 15% of that limit, or $60,000. A 10% option on the same base would mean $40,000. He asks how much extra he would pay each year to reduce the deductible by $20,000. Actual claim payments depend on policy terms and the damage.",
+      "items": [
+        "Check which limit the insurer uses to calculate the deductible.",
+        "Find the separate amounts for personal property and additional living expenses.",
+        "Ask how the deductible would apply if you had damage to both the building and your belongings."
+      ],
+      "ask": "“Can you write the deductible in dollars beside each option and show how temporary housing would work?”",
+      "update": "California’s April 2024 earthquake guide explains why homeowners and renters should check separately for earthquake protection. A standard home policy generally excludes damage from shaking."
+    },
+    "es": {
+      "topic": "Seguro de terremoto",
+      "alt": "Techo de tejas de una casa en el sur de California",
+      "heading": "Identifique a qué cantidad se aplica el porcentaje",
+      "body": "Una oferta de seguro de terremoto puede mostrar un porcentaje junto a la cobertura de la vivienda. Busque el límite en dólares en esa misma línea. Si el deducible se basa en el límite asegurado de la vivienda, multiplique ese límite por el porcentaje. El precio de compra y el saldo de la hipoteca son cifras distintas.",
+      "example": "Andrés tiene un límite de $400,000 para la vivienda. Su oferta indica un deducible del 15% de ese monto, es decir, $60,000. Con un 10% sobre la misma base, serían $40,000. Pregunta cuánto más pagaría al año por reducir el deducible en $20,000. Es un ejemplo de cálculo. El pago de un reclamo dependería de la póliza y los daños.",
+      "items": [
+        "Confirme qué límite usa la aseguradora para calcular el deducible.",
+        "Busque los montos para pertenencias y gastos adicionales de vivienda.",
+        "Pregunte cómo se aplicaría el deducible si se dañan tanto la casa como sus pertenencias."
+      ],
+      "ask": "“¿Podría anotar el deducible en dólares junto a cada opción y explicarme cómo funcionaría el alojamiento temporal?”",
+      "update": "En abril de 2024, California actualizó su guía de seguro de terremoto para propietarios e inquilinos. Una póliza estándar de vivienda suele excluir los daños por movimientos sísmicos."
+    }
+  },
+  {
+    "id": "flood",
+    "source": "https://www.insurance.ca.gov/0400-news/0102-alerts/2023/Consumer-Alert-for-Winter-Weather.cfm",
+    "published": "2026-12-14",
+    "year": 2023,
+    "en": {
+      "topic": "Flood insurance",
+      "alt": "A home reflected in rainwater on the street",
+      "heading": "Look for two separate limits",
+      "body": "Find the lines for the building and for contents on a flood insurance quote. One concerns the structure. The other is where you would check for furniture, clothing and other belongings. If you rent, ask what you can buy for your own property. The building owner’s insurance may leave those belongings entirely up to you.",
+      "example": "Luis rents a ground-floor apartment. He starts an inventory with just his sofa, bed, laptop and kitchen table. He photographs each piece and records the model or purchase price where he can. Then he asks what a flood policy would pay for older items and whether there is a separate deductible for contents.",
+      "items": [
+        "Bring the insurance section of your lease or the flood letter from your lender.",
+        "Make a short inventory and store a copy away from the property.",
+        "Ask when coverage could begin, whether a waiting period applies and which items or storage areas are excluded."
+      ],
+      "ask": "“If water from the street entered my home, which policy would respond and how would the value of my belongings be determined?”",
+      "update": "During California’s January 2023 storms, the state reminded residents that flood insurance is generally separate from standard homeowners and renters coverage."
+    },
+    "es": {
+      "topic": "Seguro de inundación",
+      "alt": "Una casa reflejada en la calle después de la lluvia",
+      "heading": "Busque dos límites por separado",
+      "body": "En la cotización de inundación busque las líneas del edificio y del contenido. La primera corresponde a la estructura. En la segunda puede revisar la protección para muebles, ropa y otras pertenencias. Si alquila su vivienda, pregunte qué puede comprar para sus cosas. El seguro del propietario podría cubrir únicamente el edificio.",
+      "example": "Luis alquila un departamento en la planta baja. Empieza el inventario con el sofá, la cama, la computadora y la mesa. Toma fotos y anota el modelo o el precio de compra cuando puede. Luego pregunta cómo se valorarían los artículos usados y si hay un deducible aparte para el contenido.",
+      "items": [
+        "Tenga a mano la sección de seguros de su contrato de alquiler o la carta del banco sobre inundaciones.",
+        "Prepare un inventario breve y guarde una copia fuera de la vivienda.",
+        "Pregunte cuándo empezaría la cobertura, si hay un período de espera y qué artículos o espacios están excluidos."
+      ],
+      "ask": "“Si entrara agua de la calle a mi casa, ¿qué póliza podría cubrir los daños y cómo se calcularía el valor de mis pertenencias?”",
+      "update": "Durante las tormentas de enero de 2023, California recordó que el seguro de inundación generalmente se compra aparte de las pólizas estándar de propietarios e inquilinos."
+    }
+  },
+  {
+    "id": "renters",
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/03-res/res-ins-guide.cfm",
+    "published": "2026-12-14",
+    "en": {
+      "topic": "Renters insurance",
+      "alt": "Two people unpacking records in their new apartment",
+      "heading": "Read the insurance paragraph in the lease",
+      "body": "Mark the required liability limit, the move-in date and who needs to receive proof. Copy the property manager’s requested name and address exactly. A lease requirement tells you what the manager wants to see. You still need to decide how much protection you want for your belongings.",
+      "example": "Sofia and Priya are sharing an apartment. The lease lists both of them, but the insurance quote lists only Sofia. Before they split the bill, Priya asks whether her belongings and liability would be covered and whether she should get her own policy.",
+      "items": [
+        "Confirm the apartment number, start date and names on the quote.",
+        "Price the contents of one room, then repeat for each room, including shared spaces.",
+        "Ask about replacement cost versus actual cash value, which may take depreciation into account."
+      ],
+      "ask": "“Can you show me who is insured, what proof the manager will get and what I would pay out of pocket if my laptop were stolen?”"
+    },
+    "es": {
+      "topic": "Seguro de inquilinos",
+      "alt": "Dos personas sacan discos de una caja en su nuevo departamento",
+      "heading": "Lea la cláusula de seguro del contrato",
+      "body": "Marque el límite de responsabilidad civil que le piden, la fecha de mudanza y quién debe recibir el comprobante. Copie el nombre y la dirección tal como los solicita la administración. El contrato explica qué necesita ver el administrador. A usted le toca decidir cuánta protección quiere para sus pertenencias.",
+      "example": "Sofía y Priya van a compartir un departamento. Las dos aparecen en el contrato de alquiler, pero solo Sofía figura en la cotización. Antes de compartir el costo, Priya pregunta si el seguro cubriría sus pertenencias y su responsabilidad civil o si le conviene una póliza propia.",
+      "items": [
+        "Confirme el número de departamento, la fecha de inicio y los nombres en la cotización.",
+        "Calcule cuánto costaría reponer las cosas de cada habitación, incluidas las áreas comunes.",
+        "Pregunte por la diferencia entre el costo de reemplazo y el valor real en efectivo, que puede descontar la depreciación."
+      ],
+      "ask": "“¿Quién figura como asegurado, qué comprobante recibirá la administración y cuánto tendría que pagar yo si me roban la computadora?”"
+    }
+  }
+]
