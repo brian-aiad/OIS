@@ -1,5 +1,3 @@
-import { citySlugs, intentRoutes } from '../intake/context';
-import { coveragePaths } from '../server/coverage-routing.js';
 const events = new Set([
   'contact_click',
   'quote_open',
@@ -17,37 +15,20 @@ const events = new Set([
   'article_share',
 ]);
 const types = new Set(['auto', 'home', 'commercial', 'motorcycle', 'rv', 'boat', 'life', 'other']);
-const routes = new Set([
-  '/',
-  '/services',
-  '/business-insurance-downey',
-  '/team',
-  '/locations',
-  '/about',
-  '/contact',
-  '/faq',
-  '/es',
-  '/blog',
-  '/es/blog',
-  '/insurance-markets',
-  '/quote',
-  ...coveragePaths,
-  ...Object.keys(intentRoutes),
-  ...citySlugs.map((city) => '/insurance/' + city),
-  ...citySlugs.map((city) => '/es/seguros/' + city),
-  '/es/contacto',
-  '/es/nosotros',
-  '/es/equipo',
-  '/es/ubicacion',
-  '/es/servicios',
-  '/es/preguntas',
-  '/es/aseguradoras',
-]);
+// Astro writes the canonical path into each static public page at build time.
+// Never forward an arbitrary request path, query string or form value.
+const publicPath = document.documentElement.dataset.publicPath;
+const source =
+  publicPath && publicPath === location.pathname
+    ? publicPath
+    : location.pathname === '/quote'
+      ? '/quote'
+      : 'other';
 /** An allowlist, never a generic event payload. No answers, names, VINs, URLs or query strings. */
 export function trackAction(name: string, raw: Record<string, string | number> = {}) {
   if (!events.has(name)) return;
   const parameters: Record<string, string | number> = {
-    source_page: routes.has(location.pathname) ? location.pathname : 'other',
+    source_page: source,
   };
   const article = document.querySelector<HTMLElement>('.journal[data-article]')?.dataset.article;
   if (
@@ -67,7 +48,6 @@ export function trackAction(name: string, raw: Record<string, string | number> =
       'business',
     ].includes(article)
   ) {
-    parameters.source_page = document.documentElement.lang === 'es' ? '/es/blog' : '/blog';
     parameters.article_id = article;
   }
   if (typeof raw.coverage === 'string' && types.has(raw.coverage))

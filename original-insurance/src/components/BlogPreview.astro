@@ -8,8 +8,11 @@ interface Props {
 }
 const { lang = 'en', exclude } = Astro.props;
 const es = lang === 'es';
-const picks = articles(lang)
+const posts = articles(lang);
+const topic = posts.find((p) => p.id === exclude)?.group;
+const picks = posts
   .filter((p) => p.id !== exclude)
+  .sort((a, b) => Number(b.group === topic) - Number(a.group === topic))
   .slice(0, 3);
 ---
 

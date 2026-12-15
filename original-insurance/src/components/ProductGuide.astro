@@ -11,7 +11,7 @@ import { productGuides } from '../data/product-guides';
 import { contact } from '../data/site';
 
 import translations from '../data/guides-es.json';
-import { groupNames, guidePath, productLink } from '../data/service-links';
+import { groupNames, guidePath, productLink, relatedGuides } from '../data/service-links';
 
 interface Props {
   product: (typeof catalog)[number];
@@ -45,10 +45,7 @@ const social = await getImage({
   position: 'center',
   quality: 85,
 });
-const related = group.items
-  .filter((key) => key !== product.id)
-  .slice(0, 3)
-  .map((key) => catalog.find((a) => a.id === key)!);
+const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id === key)!);
 ---
 
 <Base
@@ -188,10 +185,7 @@ const related = group.items
       </aside>
     )}
     <div class="related">
-      <h2>
-        {es ? 'Más sobre' : 'Also in'}{' '}
-        {es ? category.toLocaleLowerCase('es').replace('sr-22', 'SR-22') : category}
-      </h2>
+      <h2>{es ? 'Guías relacionadas' : 'Related guides'}</h2>
       <div class="actions">
         {related.map((a) => (
           <a class="text-link" href={guidePath(a.id, es)}>

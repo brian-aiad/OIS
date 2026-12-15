@@ -30,7 +30,7 @@ const topics = [
       )}
     </p>
     {!es && (
-      <a href="/es#office-message" lang="es" data-spanish>
+      <a href="/es/contacto#office-message" lang="es" data-spanish>
         Escribir en español
       </a>
     )}
@@ -109,7 +109,10 @@ const topics = [
         'Leave out policy numbers, identification, medical and payment details. Policy changes require confirmation from the agency or insurer.',
         'Omita números de póliza, identificación, datos médicos y de pago. Los cambios de póliza requieren confirmación de la agencia o la aseguradora.',
       )}
-      <a href="/privacy">{copy('Privacy notice', 'Aviso de privacidad (en inglés)')}</a>
+      <a href={copy('/privacy', '/es/privacidad')} target="_blank" rel="noopener">
+        {copy('Privacy notice', 'Aviso de privacidad')} <Icon name="diagonal" size={14} />
+        <span class="sr-only">{copy(' (opens in a new tab)', ' (se abre en otra pestaña)')}</span>
+      </a>
     </p>
     <label class="contact-consent">
       <input type="checkbox" name="consent" required />

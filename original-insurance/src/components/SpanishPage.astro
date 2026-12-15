@@ -21,6 +21,13 @@ const local = path === '/locations',
   support = path === '/contact',
   faq = path === '/faq',
   about = path === '/about';
+const driverHelp = [
+  ['/es/seguro-de-auto-downey', 'Comparar seguros de auto'],
+  ['/es/sr22-downey', '¿Le pidió el DMV un SR-22?'],
+  ['/es/seguro-sin-licencia-downey', 'Si el dueño del auto no maneja'],
+  [guidePath('lapse', true), 'Si se interrumpió su cobertura'],
+];
+const driverPage = faq || ['auto', 'sr22', 'no-license'].includes(page.kind ?? '');
 const options = product
   ? [
       product,
@@ -41,6 +48,7 @@ const links = about
       ['/es/ubicacion', 'Visite la oficina'],
     ]
   : [
+      ...(driverPage ? driverHelp : []),
       ['/es/servicios', 'Seguros y servicios'],
       ['/es/preguntas', 'Preguntas frecuentes'],
       ['/es/equipo', 'Conozca al equipo'],
@@ -49,7 +57,7 @@ const links = about
 ---
 
 <PageHero
-  label={page.h1}
+  label={faq ? 'Preguntas frecuentes' : product ? translations[product.id].title : page.h1}
   title={page.h1}
   text={page.description}
   image={local || about ? 'ois-storefront-real.jpg' : product && !faq ? product.image : undefined}
@@ -182,7 +190,7 @@ const links = about
           </a>
         ))}
       {links
-        .filter(([url]) => url !== page.path)
+        .filter(([url]) => url !== page.path && !options.some((p) => guidePath(p.id, true) === url))
         .map(([url, label]) => (
           <a href={url}>
             {label}

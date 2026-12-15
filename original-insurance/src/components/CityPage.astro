@@ -38,6 +38,17 @@ const focuses = [
 const quoteParams = new URL(quote, 'https://originalinsurance.net').searchParams;
 const category = quoteParams.get('need') ?? quoteParams.get('type');
 const quoteName = focuses.find(([key]) => key === category);
+// Offer the other use case directly without creating a second city URL.
+const secondary: Record<string, string> = {
+  lakewood: 'auto',
+  paramount: 'renters',
+  'south-gate': 'auto',
+  montebello: 'auto',
+  bellflower: 'auto',
+  whittier: 'auto',
+  'pico-rivera': 'renters',
+};
+const other = focuses.find(([key]) => key === secondary[slug]);
 const credit =
   'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(city.source.replaceAll(' ', '_'));
 const license =
@@ -95,6 +106,23 @@ const nearby: Record<string, string[]> = {
   <p slot="overline" class="place-name" data-place={city.name}>
     OIS <span aria-hidden="true">/</span> {city.name} · CA
   </p>
+  {other && (
+    <a
+      class="text-link secondary-quote"
+      data-quote
+      data-secondary={other[0]}
+      href={contextHref('/quote?type=' + other[1], { city: slug, language })}
+    >
+      {other[0] === 'renters'
+        ? es
+          ? 'Cotizar para inquilinos'
+          : 'Get a renters quote'
+        : es
+          ? 'Cotizar seguro de auto'
+          : 'Get an auto quote'}{' '}
+      <Icon size={17} />
+    </a>
+  )}
 </PageHero>
 <div class="city-ribbon">
   <div class="container">
@@ -141,15 +169,6 @@ const nearby: Record<string, string[]> = {
       >
         {es ? 'Escribir a la oficina' : 'Message the office'} <Icon size={17} />
       </a>
-      {slug === 'pico-rivera' && (
-        <a
-          class="text-link"
-          data-quote
-          href={contextHref('/quote?type=home&need=renters', { city: slug, language })}
-        >
-          {es ? 'Cotizar para inquilinos' : 'Get a renters quote'} <Icon />
-        </a>
-      )}
     </div>
   </div>
   <aside>
@@ -219,6 +238,8 @@ const nearby: Record<string, string[]> = {
   if (choice) {
     const es = document.documentElement.lang === 'es';
     const place = document.querySelector<HTMLElement>('[data-place]')!.dataset.place;
+    const secondary = document.querySelector<HTMLElement>('[data-secondary]');
+    if (secondary && secondary.dataset.secondary === choice.dataset.focus) secondary.hidden = true;
     const title = document.querySelector<HTMLElement>('.city-hero h1')!;
     const name = choice.textContent!.trim();
     const cta = document.querySelector<HTMLElement>('.city-hero [data-quote]');
@@ -233,7 +254,7 @@ const nearby: Record<string, string[]> = {
         place +
         ' or call the Downey team to compare options. We can review your current limits and when you need coverage to start.';
     document
-      .querySelectorAll<HTMLAnchorElement>('a[data-quote]:not([data-focus]):not(.community a)')
+      .querySelectorAll<HTMLAnchorElement>('a[data-quote]:not([data-focus],[data-secondary])')
       .forEach((a) => {
         a.href = choice.href;
       });
@@ -249,6 +270,19 @@ const nearby: Record<string, string[]> = {
   }
 </script>
 <style>
+  .secondary-quote:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 8px;
+    color: #165487;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .secondary-quote[hidden] {
+    display: none;
+  }
   .local-ref {
     margin: -8px 0 26px;
   }

@@ -56,7 +56,63 @@ try {
       }),
     );
     const docs = new Map(entries);
+    const targets = new Map();
+    for (const [from, { doc }] of docs) {
+      for (const a of doc.querySelectorAll('a[href]')) {
+        const url = new URL(a.getAttribute('href'), 'https://originalinsurance.net' + from);
+        if (
+          url.origin !== 'https://originalinsurance.net' ||
+          url.pathname === from ||
+          !docs.has(url.pathname)
+        )
+          continue;
+        if (!targets.has(url.pathname)) targets.set(url.pathname, new Set());
+        targets.get(url.pathname).add(from);
+      }
+    }
     return entries.map(([route, { item, status, doc }]) => {
+      const spanish = doc.documentElement.lang === 'es';
+      const pair = doc
+        .querySelector('link[hreflang="' + (spanish ? 'en' : 'es') + '"]')
+        ?.getAttribute('href');
+      const alternate = pair ? new URL(pair).pathname : null;
+      const quotes = [...doc.querySelectorAll('a[href^="/quote"]')];
+      const wrongLang =
+        spanish &&
+        quotes.some(
+          (a) => new URL(a.getAttribute('href'), location.origin).searchParams.get('lang') !== 'es',
+        );
+      const guideLinks = [...doc.querySelectorAll('.related a[href]')].map((a) =>
+        a.getAttribute('href'),
+      );
+      const guide = /^\/(services|es\/servicios)\//.test(route);
+      const form = doc.querySelector('#office-message form');
+      const privacy = form?.querySelector('a[href$="privacidad"],a[href$="privacy"]');
+      const templateProblems = [
+        doc.documentElement.dataset.publicPath !== route ? 'analytics page path' : '',
+        !doc.querySelector('main') || !doc.querySelector('header') || !doc.querySelector('footer')
+          ? 'page landmarks'
+          : '',
+        !targets.has(route) ? 'no incoming link' : '',
+        !alternate ||
+        !docs.has(alternate) ||
+        ![...doc.querySelectorAll('a[lang]')].some((a) => a.getAttribute('href') === alternate)
+          ? 'language switch'
+          : '',
+        wrongLang ? 'Spanish quote language' : '',
+        guide &&
+        (new Set(guideLinks).size !== 3 ||
+          guideLinks.includes(route) ||
+          guideLinks.some((href) => !href.startsWith(spanish ? '/es/servicios/' : '/services/')))
+          ? 'related guides'
+          : '',
+        form && privacy?.getAttribute('href') !== (spanish ? '/es/privacidad' : '/privacy')
+          ? 'privacy language'
+          : '',
+        !quotes.length && !doc.querySelector('a[href$="#office-message"],a[href$="#contact-form"]')
+          ? 'no action'
+          : '',
+      ].filter(Boolean);
       const broken = [];
       for (const a of doc.querySelectorAll('a[href^="/"]')) {
         const url = new URL(a.getAttribute('href'), location.origin);
@@ -73,6 +129,11 @@ try {
         route,
         status,
         title: doc.title,
+        description: doc.querySelector('meta[name=description]')?.content,
+        alternate,
+        linkingPages: targets.get(route)?.size ?? 0,
+        action: form || !quotes.length ? 'Office' : 'Quote',
+        templateProblems,
         titleMatches: item.title === doc.title,
         descriptionMatches:
           doc.querySelector('meta[name=description]')?.content === item.description,
@@ -99,6 +160,7 @@ try {
       !r.descriptionMatches ||
       r.h1.length !== 1 ||
       r.brokenLinks.length ||
+      r.templateProblems.length ||
       r.headingJumps.length ||
       r.missingAlt,
   );
@@ -113,6 +175,12 @@ try {
   }
   assert.equal(audit.find((p) => p.route === '/es').lang, 'es');
   assert.equal(new Set(audit.map((p) => p.title)).size, pages.length);
+  assert.equal(
+    new Set(audit.map((p) => p.description)).size,
+    pages.length,
+    'Duplicate description',
+  );
+  assert.equal(new Set(audit.map((p) => p.h1[0])).size, pages.length, 'Duplicate H1');
   console.log(
     `PASS: ${audit.length} production pages; exact metadata, unique titles, one H1, heading order, internal paths and anchors, alt attributes, Spanish language and schema inventory.`,
   );

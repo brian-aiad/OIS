@@ -118,6 +118,7 @@ try {
     (p) => p.path.startsWith('/insurance/') || p.path.startsWith('/es/seguros/'),
   );
   assert.equal(local.length, 40);
+  let secondaryLinks = 0;
   for (const { path, alternate } of local) {
     await page.goto(base + path + '?coverage=life&email=test123');
     const es = path.startsWith('/es/');
@@ -134,7 +135,7 @@ try {
       '?coverage=life',
     );
     const links = await page
-      .locator('a[data-quote][data-focus], .city-hero [data-quote]')
+      .locator('a[data-quote][data-focus], .city-hero .actions [data-quote]')
       .evaluateAll((nodes) => nodes.map((a) => a.href));
     assert.equal(links.length, 11);
     for (const [index, href] of links.entries()) {
@@ -145,13 +146,32 @@ try {
       if (index === 0) assert.equal(q.get('type'), 'life');
       assert.ok(!href.includes('test123'));
     }
+    await page.locator('.city-hero .actions [data-quote]').click();
+    const clicks = await page.evaluate(() => window.events.filter((e) => e.name === 'quote_open'));
+    assert.equal(clicks.length, 1);
+    assert.equal(clicks[0].parameters.source_page, path);
+    assert.equal(clicks[0].parameters.coverage, 'life');
+    assert.ok(!JSON.stringify(clicks).includes('test123'));
+    const second = page.locator('[data-secondary]');
+    if (await second.count()) {
+      secondaryLinks++;
+      const href = await second.getAttribute('href');
+      checkUrl(href);
+      const q = new URL(href, base).searchParams;
+      assert.equal(q.get('city'), city);
+      assert.equal(q.get('lang'), es ? 'es' : null);
+      assert.equal(q.get('need') || q.get('type'), await second.getAttribute('data-secondary'));
+    }
     const guides = await page
       .locator('.community aside .place-guide')
       .evaluateAll((nodes) => nodes.map((a) => a.href));
     assert.equal(guides.length, 3);
     assert.ok(guides.every((url) => new URL(url).searchParams.get('city') === city));
   }
-  console.log('City photos, language switches and 440 local campaign and quote paths verified.');
+  assert.equal(secondaryLinks, 14);
+  console.log(
+    'City photos, language switches, 440 campaign paths and 14 alternate quote links verified.',
+  );
   const articles = pages.filter((p) => p.article && p.article !== 'index');
   for (const item of articles) {
     await page.goto(base + item.path + '?private=test123');
@@ -175,6 +195,7 @@ try {
       const group = events.filter((e) => e.name === name);
       assert.equal(group.length, 1);
       assert.equal(group[0].parameters.article_id, item.article);
+      assert.equal(group[0].parameters.source_page, item.path);
     }
     assert.ok(!JSON.stringify(events).includes('test123'));
     const quotes = await page

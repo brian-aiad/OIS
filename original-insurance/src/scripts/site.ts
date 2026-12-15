@@ -32,7 +32,8 @@ document.addEventListener('click', (event) => {
             ? 'hero'
             : location.pathname === '/es'
               ? 'spanish'
-              : location.pathname.startsWith('/insurance/')
+              : location.pathname.startsWith('/insurance/') ||
+                  location.pathname.startsWith('/es/seguros/')
                 ? 'city'
                 : 'content';
     if (scheme === 'tel') trackAction('phone_click', { placement });
@@ -67,30 +68,32 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// Preserve anonymous quote-open analytics while keeping normal link navigation.
-document.querySelectorAll('[data-quote]').forEach((link) =>
-  link.addEventListener('click', () =>
-    trackAction('quote_open', {
-      placement: link.closest('header')
-        ? 'header'
-        : link.closest('footer')
-          ? 'footer'
-          : link.closest('.mobile-actions')
-            ? 'mobile'
-            : link.closest('[data-coverage-explorer]')
-              ? 'explorer'
-              : link.closest('[data-markets]')
-                ? 'markets'
-                : location.pathname === '/es'
-                  ? 'spanish'
-                  : location.pathname.startsWith('/insurance/')
-                    ? 'city'
-                    : link.closest('.home-hero,.page-hero')
-                      ? 'hero'
-                      : 'content',
-    }),
-  ),
-);
+// Campaign pages can change the target after load. Read the final link on click.
+document.addEventListener('click', (event) => {
+  const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
+  if (!link || link.origin !== location.origin || link.pathname !== '/quote') return;
+  trackAction('quote_open', {
+    coverage: new URL(link.href).searchParams.get('type') || '',
+    placement: link.closest('header')
+      ? 'header'
+      : link.closest('footer')
+        ? 'footer'
+        : link.closest('.mobile-actions')
+          ? 'mobile'
+          : link.closest('[data-coverage-explorer]')
+            ? 'explorer'
+            : link.closest('[data-markets]')
+              ? 'markets'
+              : location.pathname === '/es'
+                ? 'spanish'
+                : location.pathname.startsWith('/insurance/') ||
+                    location.pathname.startsWith('/es/seguros/')
+                  ? 'city'
+                  : link.closest('.home-hero,.page-hero')
+                    ? 'hero'
+                    : 'content',
+  });
+});
 window.addEventListener('openQuoteModal', () => {
   location.assign('/quote');
 });

@@ -69,25 +69,25 @@
     "slug": "bellflower",
     "name": "Bellflower",
     "products": [
+      "auto",
       "renters",
-      "home",
-      "umbrella"
+      "home"
     ],
     "source": "Bellflower, CA City Hall.jpg",
     "author": "YonderStone",
     "license": "CC BY-SA 4.0",
     "en": {
       "caption": "Bellflower City Hall",
-      "title": "Renters and home insurance in Bellflower",
-      "intro": "Sharing a place near Bellflower Boulevard? Before the keys change hands, find out whose name goes on the policy and what proof the landlord needs.",
+      "title": "Auto and renters insurance in Bellflower",
+      "intro": "Moving into a shared apartment near Bellflower Boulevard? Update the overnight address for your car and ask whose name needs to be on the renters policy.",
       "subject": "One lease, two roommates",
       "example": "One roommate bought the living room furniture. The other owns a camera and computer. List what belongs to each person and ask whether they need separate policies before sending proof to the landlord.",
       "tip": "Have the insurance paragraph of the lease ready."
     },
     "es": {
       "caption": "Ayuntamiento de Bellflower",
-      "title": "Seguro de vivienda y de inquilinos en Bellflower",
-      "intro": "¿Comparte vivienda cerca de Bellflower Boulevard? Antes de recibir las llaves, pregunte quién debe figurar en la póliza y qué comprobante pide el dueño.",
+      "title": "Seguros de auto e inquilinos en Bellflower",
+      "intro": "¿Va a compartir un departamento cerca de Bellflower Boulevard? Actualice la dirección donde deja el auto de noche y revise qué nombres deben figurar en la póliza de inquilinos.",
       "subject": "Un contrato y dos compañeros",
       "example": "Una persona compró los muebles de la sala y la otra tiene una cámara y una computadora. Anoten de quién es cada cosa y pregunten si necesitan pólizas separadas antes de entregar el comprobante.",
       "tip": "Tenga a mano la cláusula de seguro del contrato."
@@ -168,8 +168,8 @@
     "slug": "whittier",
     "name": "Whittier",
     "products": [
+      "auto",
       "retail",
-      "business-package",
       "delivery"
     ],
     "source": "Downtown Whittier California Greenleaf ave.jpg",
@@ -177,16 +177,16 @@
     "license": "CC0",
     "en": {
       "caption": "Greenleaf Avenue in Uptown Whittier",
-      "title": "Insurance for Whittier shops and deliveries",
-      "intro": "A shop on Greenleaf Avenue can sell at the counter, ship orders and deliver locally. Tell us where the merchandise travels after it leaves your door.",
+      "title": "Auto and small business insurance in Whittier",
+      "intro": "When does a personal trip turn into a delivery? If you drive to your shop on Greenleaf Avenue and take orders to customers on your way home, describe both trips.",
       "subject": "When a pop-up becomes a regular stop",
       "example": "A retailer takes stock to a weekend market. Ask how the policy treats a display at the event, inventory in the van overnight and goods kept back at the store. The answers may differ.",
       "tip": "Estimate the largest load you take to a single event."
     },
     "es": {
       "caption": "Greenleaf Avenue en Uptown Whittier",
-      "title": "Seguros para tiendas y repartos en Whittier",
-      "intro": "Una tienda en Greenleaf Avenue puede vender en el local, enviar pedidos y hacer entregas. Cuéntenos adónde va la mercancía al salir del negocio.",
+      "title": "Seguros de auto y negocios en Whittier",
+      "intro": "Si maneja a su tienda en Greenleaf Avenue y entrega pedidos al volver a casa, describa ambos trayectos. Pregunte qué uso permite su póliza de auto.",
       "subject": "Cuando la feria se vuelve habitual",
       "example": "Una comerciante lleva productos a una feria. Pregunte por el exhibidor en el evento, la mercancía que queda en la camioneta por la noche y los artículos en la tienda. Las respuestas pueden ser distintas.",
       "tip": "Calcule el valor máximo de lo que lleva a un evento."
@@ -201,25 +201,25 @@
     "slug": "lakewood",
     "name": "Lakewood",
     "products": [
+      "auto",
       "home",
-      "property",
-      "earthquake"
+      "property"
     ],
     "source": "Neighborhood in Lakewood California.jpg",
     "author": "Puddles eyes",
     "license": "CC BY-SA 4.0",
     "en": {
       "caption": "A residential street in Lakewood",
-      "title": "Lakewood homeowners insurance and remodeling",
-      "intro": "Turning a garage into living space in Lakewood? Ask how the work changes your home policy before construction begins and again before anyone moves in.",
+      "title": "Auto and home insurance in Lakewood",
+      "intro": "Compare auto quotes using the miles you drive and where you park overnight. If you’re converting a garage, ask about the new parking arrangement and the remodel together.",
       "subject": "A garage gains a kitchen",
       "example": "A homeowner plans a separate entrance and a small kitchen for a parent. Explain whether the space will be rented out and who will live there. Ask how the work affects the rebuild estimate.",
       "tip": "Note the new square footage and expected completion date."
     },
     "es": {
       "caption": "Una calle residencial de Lakewood",
-      "title": "Seguros para casas y remodelaciones en Lakewood",
-      "intro": "¿Convertirá el garaje de su casa en Lakewood en vivienda? Consulte cómo cambia la póliza antes de iniciar la obra y antes de la mudanza.",
+      "title": "Seguros de auto y vivienda en Lakewood",
+      "intro": "Para comparar cotizaciones de auto, indique cuántas millas maneja y dónde se estaciona de noche. Si va a convertir el garaje en vivienda, revise también los cambios en su póliza de casa.",
       "subject": "Una cocina en el antiguo garaje",
       "example": "Una familia planea una entrada independiente y una cocina para un familiar. Explique quién vivirá allí y si se cobrará renta. Pregunte cómo afecta la obra al costo estimado de reconstrucción.",
       "tip": "Anote la superficie añadida y la fecha de terminación prevista."
@@ -234,25 +234,25 @@
     "slug": "paramount",
     "name": "Paramount",
     "products": [
+      "renters",
       "contractors",
-      "commercial",
-      "general-liability"
+      "commercial"
     ],
     "source": "Paramount, CA, USA - panoramio.jpg",
     "author": "peter boy12qq12",
     "license": "CC BY 3.0",
     "en": {
       "caption": "Evening on a street in Paramount",
-      "title": "Paramount contractors and work truck insurance",
-      "intro": "If your day starts at a Paramount workshop and ends at a job site, make a separate list for the truck, the tools and the work you perform.",
+      "title": "Renters and business insurance in Paramount",
+      "intro": "Does your lease require proof of renters insurance? Bring the required limit and move-in date. If you keep work tools at home or in a truck, list them separately.",
       "subject": "Tools left in a work truck",
       "example": "A crew parks a loaded truck overnight. Ask which policy would respond if the vehicle were damaged and which would address missing tools. Include rented equipment in the conversation.",
       "tip": "Separate owned tools from borrowed or rented equipment."
     },
     "es": {
       "caption": "Una calle de Paramount al anochecer",
-      "title": "Seguros para contratistas y camionetas en Paramount",
-      "intro": "Si sale de un taller en Paramount y termina en una obra, haga listas separadas para la camioneta, las herramientas y el trabajo que realiza.",
+      "title": "Seguros para inquilinos y negocios en Paramount",
+      "intro": "¿Le piden un comprobante de seguro para rentar? Tenga a mano el límite que pide el contrato y la fecha de mudanza. Anote por separado las herramientas de trabajo que guarda en casa o en su camioneta.",
       "subject": "Herramientas dentro de la camioneta",
       "example": "Un equipo deja la camioneta cargada por la noche. Pregunte qué póliza respondería por daños al vehículo y cuál por el robo de herramientas. Incluya el equipo alquilado en la conversación.",
       "tip": "Separe las herramientas propias del equipo prestado o alquilado."
@@ -267,8 +267,8 @@
     "slug": "south-gate",
     "name": "South Gate",
     "products": [
+      "auto",
       "delivery",
-      "restaurant",
       "commercial"
     ],
     "source": "South Gate, California City Hall Nov 2026.jpg",
@@ -276,16 +276,16 @@
     "license": "CC0",
     "en": {
       "caption": "South Gate City Hall",
-      "title": "South Gate insurance for food businesses",
-      "intro": "Taking your first catering order outside South Gate? Walk us through the trip from the kitchen to the event, including who drives and who serves.",
+      "title": "Car insurance for South Gate drivers",
+      "intro": "Use the same limits to compare quotes for your daily commute. If you also deliver food, tell us who owns the car and how often you make paid trips.",
       "subject": "An order for 80 people",
       "example": "A restaurant uses the owner’s SUV for a wedding and rents warming trays. The venue asks for proof before setup. Send the venue’s wording early so the broker can check the request against the policy.",
       "tip": "List the venue, date, delivery vehicle and rented items."
     },
     "es": {
       "caption": "Ayuntamiento de South Gate",
-      "title": "Seguros para negocios de comida en South Gate",
-      "intro": "¿Aceptó su primer pedido para un evento fuera de South Gate? Cuéntenos cómo pasa la comida de la cocina al evento, quién conduce y quién la sirve.",
+      "title": "Seguro de auto en South Gate",
+      "intro": "Compare cotizaciones con los mismos límites para sus viajes diarios. Si también reparte comida, indique de quién es el auto y cuántas entregas hace por semana.",
       "subject": "Un pedido para 80 personas",
       "example": "Un restaurante usa la camioneta de la dueña para una boda y alquila bandejas térmicas. El salón pide un comprobante antes del montaje. Consulte sus requisitos con tiempo para compararlos con la póliza.",
       "tip": "Anote el lugar, la fecha, el vehículo de reparto y el equipo alquilado."
@@ -302,7 +302,7 @@
     "products": [
       "auto",
       "renters",
-      "proof"
+      "sr22"
     ],
     "source": "ElRanchoHS.JPG",
     "author": "Trackinfo",
@@ -310,7 +310,7 @@
     "en": {
       "caption": "El Rancho High School in Pico Rivera",
       "title": "Auto and renters insurance in Pico Rivera, CA",
-      "intro": "Moving to Pico Rivera changes two details at once. Check where the car will stay overnight and when the landlord wants proof of renters insurance.",
+      "intro": "Moving to Pico Rivera? Bring the liability limit from your lease, your move-in date and the address where you’ll park. We can compare renters and auto quotes for the same start date.",
       "subject": "Two addresses in the same week",
       "example": "A tenant gets the keys on Monday but moves the last boxes on Saturday. Ask about belongings at both addresses during the overlap. Confirm the correct apartment number before sharing a certificate.",
       "tip": "Write down the key pickup and move-out dates."
@@ -318,7 +318,7 @@
     "es": {
       "caption": "Escuela El Rancho en Pico Rivera",
       "title": "Seguros de auto e inquilinos en Pico Rivera",
-      "intro": "Una mudanza a Pico Rivera cambia dos datos a la vez. Confirme dónde pasará la noche el auto y cuándo debe entregar el comprobante del seguro de inquilinos.",
+      "intro": "¿Se muda a Pico Rivera? Anote el límite de responsabilidad que exige el contrato, la fecha de mudanza y dónde va a estacionar el auto. Podemos comparar ambas cotizaciones para la misma fecha.",
       "subject": "Dos domicilios en una semana",
       "example": "Una inquilina recibe las llaves el lunes y termina la mudanza el sábado. Pregunte por sus pertenencias en ambos domicilios durante esos días. Confirme el número de apartamento antes de entregar el comprobante.",
       "tip": "Anote cuándo recibe las llaves y cuándo deja la vivienda anterior."
@@ -333,25 +333,25 @@
     "slug": "montebello",
     "name": "Montebello",
     "products": [
+      "auto",
       "life",
-      "term-life",
-      "whole-life"
+      "term-life"
     ],
     "source": "Garfield Avenue, Montebello, California (14331192868).jpg",
     "author": "Ken Lund",
     "license": "CC BY-SA 2.0",
     "en": {
       "caption": "Garfield Avenue in Montebello",
-      "title": "Life insurance for Montebello families",
-      "intro": "For a Montebello household supporting children and a parent, different expenses end at different times. Start with the monthly bills your income covers.",
+      "title": "Car and life insurance in Montebello",
+      "intro": "Comparing quotes for the family car? List everyone who drives it, including a parent who shares school pickups. We can also help you plan for the income your family depends on.",
       "subject": "One family, two timelines",
       "example": "Child care might end in three years while a mortgage continues for twenty. Compare what the same death benefit costs over two terms. Ask separately what happens to the premium at the end of each term.",
       "tip": "Estimate the years remaining on each major expense."
     },
     "es": {
       "caption": "Garfield Avenue en Montebello",
-      "title": "Seguro de vida para familias de Montebello",
-      "intro": "Si su familia en Montebello sostiene a los hijos y a un padre o una madre, los gastos tienen plazos distintos. Empiece por las cuentas que paga con su ingreso.",
+      "title": "Seguros de auto y vida en Montebello",
+      "intro": "¿Comparte el auto con un familiar para llevar a los niños a la escuela? Anote quién lo maneja para comparar cotizaciones. También podemos revisar los ingresos que su familia necesitaría reemplazar.",
       "subject": "Una familia con dos plazos",
       "example": "El cuidado infantil puede terminar en tres años y la hipoteca continuar por veinte. Compare el costo del mismo beneficio por fallecimiento a dos plazos. Pregunte qué pasa con la prima al final de cada uno.",
       "tip": "Calcule los años que le quedan a cada gasto importante."
