@@ -17,6 +17,8 @@ export const contact = {
   yelpProfile: 'https://www.yelp.com/biz/original-insurance-services-downey-2',
   instagramProfile: 'https://www.instagram.com/original.insurance/',
   facebookProfile: 'https://www.facebook.com/profile.php?id=61597440817288',
+  linkedinProfile: 'https://www.linkedin.com/company/original-insurance-services/',
+  pinterestProfile: 'https://www.pinterest.com/originalinsurance/',
   xProfile: 'https://x.com/originalins',
   googleProfile:
     'https://www.google.com/maps/place/Original+Insurance+Services/data=!4m2!3m1!1s0x0:0x9813f5f469ddd619',

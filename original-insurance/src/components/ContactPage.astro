@@ -1,4 +1,5 @@
 ---
+import SocialLinks from './SocialLinks.astro';
 import OfficeMessage from './OfficeMessage.astro';
 import PageHero from './PageHero.astro';
 import Photo from './Photo.astro';
@@ -87,6 +88,7 @@ const quoteUrl = quoteHref(Astro.url.pathname);
         />
         <figcaption>Our consultation room in Downey</figcaption>
       </figure>
+      <SocialLinks variant="profiles" />
     </div>
     <OfficeMessage />
   </div>

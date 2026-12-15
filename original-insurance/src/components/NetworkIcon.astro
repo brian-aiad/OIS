@@ -1,11 +1,14 @@
 ---
 interface Props {
-  name: 'Google' | 'Facebook' | 'Instagram' | 'LinkedIn' | 'Yelp' | 'X';
+  name: 'Google' | 'Facebook' | 'Instagram' | 'LinkedIn' | 'Yelp' | 'X' | 'Pinterest' | 'Maps';
+  scope?: 'footer' | 'office';
+  size?: number;
 }
-const { name } = Astro.props;
+const { name, scope = 'footer', size = 22 } = Astro.props;
+const gradient = 'ig-stroke-' + scope;
 ---
 
-<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24">
+<svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24">
   {name === 'Google' && (
     <>
       <path
@@ -35,13 +38,13 @@ const { name } = Astro.props;
   {name === 'Instagram' && (
     <>
       <defs>
-        <linearGradient id="ig-stroke" x1="10%" y1="100%" x2="85%" y2="0%">
+        <linearGradient id={gradient} x1="10%" y1="100%" x2="85%" y2="0%">
           <stop stop-color="#ff8a00" />
           <stop offset=".49" stop-color="#e32464" />
           <stop offset="1" stop-color="#743ad5" />
         </linearGradient>
       </defs>
-      <g stroke="url(#ig-stroke)" stroke-width="2.3" fill="none">
+      <g stroke={'url(#' + gradient + ')'} stroke-width="2.3" fill="none">
         <rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6" />
         <circle cx="12" cy="12" r="4.9" />
       </g>
@@ -69,5 +72,26 @@ const { name } = Astro.props;
       fill-rule="evenodd"
       d="M1 1.5h6.6l5.55 7.41 6.4-7.41h2.2l-7.56 8.76 9.1 12.24h-6.66l-6.13-8.2-7.1 8.2H1.2l8.25-9.56ZM4.4 3.2l13.1 17.6h2.37L6.76 3.2Z"
     />
+  )}
+  {name === 'Pinterest' && (
+    <>
+      <circle cx="12" cy="12" r="12" fill="#bd081c" />
+      <path
+        fill="white"
+        d="M9 22c.95-1.3 1.53-3.14 1.99-5.32.68 1.04 2.02 1.53 3.33 1.53 4.04 0 6.15-3.87 6.15-7.58C20.47 6.6 17.22 3.6 12.6 3.6c-5.5 0-8.48 3.7-8.48 7.32 0 2.05.85 3.8 2.36 4.52.32.15.52.09.6-.23l.36-1.48c.04-.18.02-.3-.12-.48-.49-.59-.86-1.43-.86-2.57 0-2.96 2.3-5.12 5.68-5.12 3.18 0 5.31 1.99 5.31 4.95 0 3.08-1.55 5.61-3.74 5.61-1.22 0-2.13-.98-1.84-2.19.34-1.44 1.02-2.99 1.02-4.01 0-.94-.51-1.72-1.55-1.72-1.23 0-2.2 1.26-2.2 2.95 0 1.08.37 1.81.37 1.81l-1.43 6.06c-.2.85-.2 1.78-.14 2.6Z"
+      />
+    </>
+  )}
+  {name === 'Maps' && (
+    <>
+      <path
+        fill="#34a853"
+        d="M12 1a8 8 0 0 1 8 8c0 5.6-5.1 8.9-7.3 13.4a.78.78 0 0 1-1.4 0L7.5 16.5 12 12a3 3 0 0 0 0-6Z"
+      />
+      <path fill="#fbbc04" d="M4 9c0 3 1.9 5.7 3.5 7.5L12 12a3 3 0 0 1-3-3Z" />
+      <path fill="#4285f4" d="M4 9a8 8 0 0 1 2.5-5.8L10 6.8A3 3 0 0 0 9 9Z" />
+      <path fill="#ea4335" d="M6.5 3.2A8 8 0 0 1 12 1v5a3 3 0 0 0-2 .8Z" />
+      <circle cx="12" cy="9" r="3.1" fill="white" />
+    </>
   )}
 </svg>

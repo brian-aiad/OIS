@@ -88,7 +88,23 @@ try {
       const guide = /^\/(services|es\/servicios)\//.test(route);
       const form = doc.querySelector('#office-message form');
       const privacy = form?.querySelector('a[href$="privacidad"],a[href$="privacy"]');
+      const profiles = [...doc.querySelectorAll('footer .networks a[data-profile]')];
       const templateProblems = [
+        profiles.length !== 7 ||
+        new Set(profiles.map((a) => a.href)).size !== 7 ||
+        profiles.some(
+          (a) =>
+            !a.querySelector('svg') ||
+            !a.getAttribute('aria-label') ||
+            a.protocol !== 'https:' ||
+            !a.relList.contains('noopener'),
+        )
+          ? 'footer profiles'
+          : '',
+        new Set([...doc.querySelectorAll('[id]')].map((el) => el.id)).size !==
+        doc.querySelectorAll('[id]').length
+          ? 'duplicate ID'
+          : '',
         doc.documentElement.dataset.publicPath !== route ? 'analytics page path' : '',
         !doc.querySelector('main') || !doc.querySelector('header') || !doc.querySelector('footer')
           ? 'page landmarks'

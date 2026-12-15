@@ -219,9 +219,11 @@ const serviceTeam = ['business', 'delivery'].includes(lead.id) ? 'business' : 's
           </div>
           <div class="journal-tools" hidden>
             <button type="button" data-copy>
+              <Icon name="copy" size={17} />
               {es ? 'Copiar enlace' : 'Copy link'}
             </button>
             <button type="button" data-print>
+              <Icon name="print" size={17} />
               {es ? 'Imprimir artículo' : 'Print article'}
             </button>
             <p role="status"></p>
@@ -289,6 +291,12 @@ const serviceTeam = ['business', 'delivery'].includes(lead.id) ? 'business' : 's
   </div>
   {story && <BlogPreview lang={lang} exclude={id} />}
 </Base>
+<style>
+  .journal-tools button :global(svg) {
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+</style>
 <script>
   import { trackAction } from '../scripts/analytics';
   const filters = document.querySelector<HTMLElement>('.journal-filter');

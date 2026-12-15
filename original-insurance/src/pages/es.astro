@@ -1,4 +1,6 @@
 ---
+import NetworkIcon from '../components/NetworkIcon.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import QuoteComparison from '../components/QuoteComparison.astro';
 import { catalog } from '../data/coverage-catalog';
 import AreaLinks from '../components/AreaLinks.astro';
@@ -193,9 +195,10 @@ const options = [
         </p>
         <VisitPlan spanish />
         <a class="button button-ink" href={contact.maps} target="_blank" rel="noreferrer">
-          Cómo llegar <Icon name="pin" />
+          <NetworkIcon name="Maps" /> Cómo llegar
         </a>
         <p>El horario puede cambiar en días festivos. Llame antes de su visita.</p>
+        <SocialLinks spanish variant="reviews" />
       </div>
     </div>
   </section>

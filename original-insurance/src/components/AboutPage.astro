@@ -1,4 +1,5 @@
 ---
+import NetworkIcon from './NetworkIcon.astro';
 import VisitPlan from './VisitPlan.astro';
 import PageHero from './PageHero.astro';
 import Photo from './Photo.astro';
@@ -101,7 +102,7 @@ import { agencyLicense, contact, reviewMilestone } from '../data/site';
           <h3>{reviewMilestone} Google reviews</h3>
           <p>
             <a href={contact.googleProfile} target="_blank" rel="noreferrer">
-              Read customer reviews on Google
+              <NetworkIcon name="Google" size={17} /> Read customer reviews on Google
             </a>{' '}
             or speak to our Downey team in English, Spanish or Arabic.
           </p>

@@ -112,7 +112,7 @@ try {
     assert.match(await page.locator('.difference').innerText(), /equal|mismo/);
     await inputs.nth(1).fill('1680');
     assert.match(await page.locator('.difference').innerText(), /10[.,]00/);
-    assert.equal(await page.locator('footer .networks a svg').count(), 6);
+    assert.equal(await page.locator('footer .networks a svg').count(), 7);
   }
   const local = pages.filter(
     (p) => p.path.startsWith('/insurance/') || p.path.startsWith('/es/seguros/'),

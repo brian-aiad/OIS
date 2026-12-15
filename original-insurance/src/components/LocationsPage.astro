@@ -1,4 +1,6 @@
 ---
+import NetworkIcon from './NetworkIcon.astro';
+import SocialLinks from './SocialLinks.astro';
 import VisitPlan from './VisitPlan.astro';
 import PageHero from './PageHero.astro';
 import AreaLinks from './AreaLinks.astro';
@@ -57,8 +59,9 @@ import { agencyLicense, contact, officeVisit } from '../data/site';
         <Icon name="pin" size={17} /> Original Insurance Services · Downey, California
       </p>
       <a class="locations-map-external" href={contact.maps} target="_blank" rel="noreferrer">
-        Open the map in Google Maps <Icon name="diagonal" size={15} />
+        <NetworkIcon name="Maps" size={21} /> Open in Google Maps <Icon name="diagonal" size={15} />
       </a>
+      <SocialLinks variant="reviews" />
       <div class="locations-prepare">
         <Icon name="file" size={25} />
         <div>

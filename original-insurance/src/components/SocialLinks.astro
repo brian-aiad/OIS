@@ -1,65 +1,203 @@
 ---
 import NetworkIcon from './NetworkIcon.astro';
 import { contact } from '../data/site';
+
 interface Props {
   spanish?: boolean;
+  variant?: 'footer' | 'reviews' | 'profiles';
 }
-const es = Astro.props.spanish;
-const networks = [
+const { spanish: es = false, variant = 'footer' } = Astro.props;
+const footer = variant === 'footer';
+const reviews = [
   ['Google', contact.googleProfile, es ? 'Reseñas en Google' : 'Google reviews'],
-  ['Yelp', contact.yelpProfile, 'Yelp'],
-  ['Facebook', contact.facebookProfile, 'Facebook'],
-  ['Instagram', contact.instagramProfile, 'Instagram'],
-  ['LinkedIn', 'https://www.linkedin.com/company/original-insurance-services/', 'LinkedIn'],
-  ['X', contact.xProfile, 'X'],
+  ['Yelp', contact.yelpProfile, es ? 'Reseñas en Yelp' : 'Yelp reviews'],
 ] as const;
+const accounts = [
+  ['Instagram', contact.instagramProfile],
+  ['Facebook', contact.facebookProfile],
+  ['LinkedIn', contact.linkedinProfile],
+  ['Pinterest', contact.pinterestProfile],
+  ['X', contact.xProfile],
+] as const;
+const scope = footer ? 'footer' : 'office';
 ---
 
-<nav class="networks" aria-label={es ? 'Reseñas y redes sociales' : 'Reviews and social media'}>
-  <strong>{es ? 'Conéctese con OIS' : 'Connect with OIS'}</strong>
-  <div>
-    {networks.map(([name, href, label]) => (
-      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
-        <NetworkIcon name={name} />
-      </a>
-    ))}
-  </div>
+<nav
+  class:list={['networks', 'networks-' + variant]}
+  aria-label={
+    footer
+      ? es
+        ? 'Reseñas y redes sociales'
+        : 'Reviews and social media'
+      : variant === 'profiles'
+        ? es
+          ? 'Perfiles de OIS en redes sociales'
+          : 'OIS social profiles'
+        : es
+          ? 'Reseñas de clientes de OIS'
+          : 'OIS customer reviews'
+  }
+>
+  {variant !== 'profiles' && (
+    <div class="ratings">
+      {reviews.map(([name, href, label]) => (
+        <a
+          class="rating"
+          data-profile={name}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+          title={label}
+        >
+          <NetworkIcon name={name} /> <span>{label}</span>
+        </a>
+      ))}
+    </div>
+  )}
+  {variant !== 'reviews' && (
+    <div class="follow">
+      <strong>{es ? 'Siga a OIS' : 'Follow OIS'}</strong>
+      <div class="accounts">
+        {accounts.map(([name, href]) => (
+          <a
+            data-profile={name}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={name}
+            title={name}
+          >
+            <NetworkIcon name={name} scope={scope} />
+            {!footer && <span>{name}</span>}
+          </a>
+        ))}
+      </div>
+    </div>
+  )}
 </nav>
 <style>
-  :global(.site-footer) .networks {
+  .networks,
+  .ratings,
+  .follow,
+  .accounts {
     display: flex;
-    align-items: center;
-    gap: 16px 32px;
-    justify-content: space-between;
-    flex-flow: row wrap;
-    padding: 24px 0;
-    color: #fff;
-  }
-  .networks div {
-    display: flex;
-    gap: clamp(4px, 1vw, 12px);
     flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
   }
-  :global(.site-footer) .networks a {
-    display: grid;
-    place-items: center;
-    background: white;
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    padding: 0;
+  .networks-footer {
+    border-top: 1px solid #ffffff38;
+    justify-content: space-between;
+    gap: 20px 32px;
+    padding: 26px 0;
+    color: white;
+  }
+  .follow {
+    gap: 12px 22px;
+  }
+  .follow strong {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .networks .ratings a,
+  .networks .accounts a {
+    background: #fff;
+    color: #142b44;
+    border: 1px solid #cddce6;
+    border-radius: 999px;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px;
+    gap: 9px;
     margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    line-height: 1.25;
   }
-  .networks a:is(:hover, :focus-visible) {
-    outline: 3px solid #e8b656;
+  .networks a :global(svg) {
+    flex: none;
+    display: block;
+  }
+  .networks-footer .accounts a {
+    padding: 0;
+    border-color: transparent;
+  }
+  .networks-profiles {
+    margin-block: 24px 0;
+    padding-top: 20px;
+    border-top: 1px solid #bdcddb;
+  }
+  .networks-profiles .follow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .networks-profiles .accounts a {
+    border: 0;
+    padding: 6px 9px;
+    background: #eff5fa;
+    border-radius: 9px;
+  }
+  .networks .ratings a:is(:hover, :focus-visible),
+  .networks .accounts a:is(:hover, :focus-visible) {
+    background: #fff;
+    color: #143b65;
+    outline: 2px solid #be8021;
     outline-offset: 2px;
+    box-shadow: 0 5px 15px #03193315;
+  }
+  .networks-footer .accounts a:focus-visible,
+  .networks-footer .ratings a:focus-visible {
+    outline-color: #ffcd75;
+  }
+  @media (max-width: 760px) {
+    .networks-footer,
+    .networks-footer .follow {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .accounts {
+      gap: 8px;
+    }
+    .networks .ratings a {
+      font-size: 13px;
+      padding: 8px 12px;
+      gap: 7px;
+    }
+    .networks .ratings a :global(svg) {
+      width: 19px;
+      height: 19px;
+    }
+  }
+  @media (max-width: 480px) {
+    .networks-footer .ratings {
+      width: 100%;
+    }
+    .networks-footer .ratings a {
+      flex: 1 1 122px;
+    }
+    .networks-profiles .accounts a {
+      font-size: 13px;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .networks a {
-      transition: transform 0.22s ease;
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
     }
     .networks a:is(:hover, :focus-visible) {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
+    }
+  }
+  @media print {
+    .networks {
+      display: none;
     }
   }
 </style>

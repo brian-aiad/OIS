@@ -1,7 +1,8 @@
 ---
 import NetworkIcon from './NetworkIcon.astro';
 import Icon from './Icon.astro';
-import { reviewMilestone, contact } from '../data/site';
+import SocialLinks from './SocialLinks.astro';
+import { reviewMilestone } from '../data/site';
 
 const reviews = [
   {
@@ -35,9 +36,7 @@ const reviews = [
         <h2>What customers say about OIS</h2>
       </div>
       <div class="customer-stories-actions">
-        <a href={contact.googleProfile} target="_blank" rel="noreferrer" class="text-link">
-          <NetworkIcon name="Google" /> Read our Google reviews <Icon name="diagonal" size={17} />
-        </a>
+        <SocialLinks variant="reviews" />
         <div class="review-controls" hidden>
           <div class="review-path" aria-hidden="true">
             {reviews.map(() => (
@@ -65,7 +64,9 @@ const reviews = [
               <figcaption>
                 <span>
                   <strong>{r.name}</strong>
-                  <small>Customer review · Google</small>
+                  <small class="review-origin">
+                    <NetworkIcon name="Google" size={15} /> Google review
+                  </small>
                 </span>
               </figcaption>
             </div>
@@ -78,7 +79,9 @@ const reviews = [
             <blockquote>{r.quote}</blockquote>
             <figcaption>
               <strong>{r.name}</strong>
-              <small>Customer review · Google</small>
+              <small class="review-origin">
+                <NetworkIcon name="Google" size={15} /> Google review
+              </small>
             </figcaption>
           </figure>
         ))}
@@ -86,3 +89,23 @@ const reviews = [
     </div>
   </div>
 </section>
+<style>
+  .customer-stories figcaption .review-origin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #435c74;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  @media (max-width: 920px) {
+    .customer-stories .customer-stories-heading {
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .customer-stories .customer-stories-actions {
+      max-width: 100%;
+      min-width: 0;
+    }
+  }
+</style>

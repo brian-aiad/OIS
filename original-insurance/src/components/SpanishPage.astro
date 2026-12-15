@@ -1,4 +1,6 @@
 ---
+import NetworkIcon from './NetworkIcon.astro';
+import SocialLinks from './SocialLinks.astro';
 import type { PageData } from '../data/content';
 import { contact } from '../data/site';
 import { markets } from '../data/carriers';
@@ -106,7 +108,7 @@ const links = about
           domingos.
         </p>
         <a class="text-link" href={contact.maps}>
-          Abrir en Google Maps <Icon name="diagonal" size={17} />
+          <NetworkIcon name="Maps" /> Abrir en Google Maps <Icon name="diagonal" size={17} />
         </a>
         <h2>{local ? 'Antes de salir de casa' : 'Si tiene una fecha límite'}</h2>
         <p>
@@ -115,8 +117,13 @@ const links = about
             : 'Para un cambio urgente o un aviso de cancelación, llame directamente a la aseguradora. Enviar un mensaje no cambia su póliza ni extiende el plazo.'}
         </p>
         <a href={contact.emailHref} class="text-link">
-          {contact.email}
+          <Icon name="mail" size={18} /> {contact.email}
         </a>
+        {support ? (
+          <SocialLinks spanish variant="profiles" />
+        ) : (
+          <SocialLinks spanish variant="reviews" />
+        )}
       </section>
     )}
     {page.kind === 'markets' &&

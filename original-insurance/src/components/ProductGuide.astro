@@ -147,12 +147,14 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
         <div class="ready-meter" hidden>
           <span aria-hidden="true"></span>
           <button type="button" data-reset-list>
+            <Icon name="reset" size={16} />
             {es ? 'Reiniciar' : 'Reset'}
           </button>
         </div>
         <div class="guide-actions" hidden>
           <span role="status" aria-live="polite"></span>
           <button type="button" class="print-list">
+            <Icon name="print" size={17} />
             {es ? 'Imprimir guía' : 'Print this guide'}
           </button>
         </div>
@@ -209,6 +211,11 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
 </Base>
 
 <style>
+  .print-list :global(svg),
+  [data-reset-list] :global(svg) {
+    vertical-align: middle;
+    margin-right: 4px;
+  }
   .language,
   .reading {
     display: flex;

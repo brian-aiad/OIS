@@ -1,4 +1,5 @@
 ---
+import SocialLinks from './SocialLinks.astro';
 import type { PageData } from '../data/content';
 import communities from '../data/communities.json';
 import { catalog } from '../data/coverage-catalog';
@@ -182,6 +183,9 @@ const nearby: Record<string, string[]> = {
     <a class="text-link" href={es ? '/es/servicios' : '/services'}>
       {es ? 'Todos los servicios' : 'Browse all services'} <Icon size={17} />
     </a>
+    <div class="local-feedback">
+      <SocialLinks spanish={es} variant="reviews" />
+    </div>
   </aside>
 </section>
 <div class="container">
@@ -371,6 +375,11 @@ const nearby: Record<string, string[]> = {
     background: #eff5fa;
     padding: clamp(21px, 3vw, 38px);
     border-radius: 8px 8px 36px 8px;
+  }
+  .local-feedback {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #bdcddb;
   }
   .community aside h2 {
     font-size: 26px;
