@@ -446,6 +446,36 @@ try {
     assert.equal(new URL(r.url).pathname, '/faq');
     assert.equal(new URL(r.url).search, '');
   }
+  // The contact bar must leave the interactive home illustration usable on phones.
+  for (const home of ['/', '/es']) {
+    await page.goto(base + home);
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [
+      [320, 568],
+      [375, 667],
+      [390, 844],
+      [430, 932],
+    ]) {
+      await page.setViewportSize({ width, height });
+      const visible = await page.locator('[data-scene]').evaluateAll((links) => {
+        const bar = document.querySelector('.mobile-actions')?.getBoundingClientRect();
+        const bottom = bar?.height ? bar.top : innerHeight;
+        return (
+          links.every((a) => {
+            const r = a.getBoundingClientRect();
+            return (
+              r.width > 0 &&
+              r.height > 0 &&
+              r.left >= 0 &&
+              r.right <= innerWidth &&
+              r.bottom <= bottom
+            );
+          }) && links.length === 3
+        );
+      });
+      assert.ok(visible, home + ' coverage markers obscured at ' + width + 'px');
+    }
+  }
   // Follow a customer task from each interactive surface, without submitting any data.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base);

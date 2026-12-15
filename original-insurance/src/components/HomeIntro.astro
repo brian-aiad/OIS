@@ -44,6 +44,45 @@ const places = [
           ? 'Compare precios, coberturas y deducibles con un agente local. Cotice en línea o llámenos en español.'
           : 'Compare prices, coverage and deductibles with a local broker. Start online or call us in English, Spanish or Arabic.'}
       </p>
+    </div>
+    <figure class="home-hero-art">
+      <Picture
+        src={art}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={[480, 800, 1100, 1500, art.width].filter((w) => w <= art.width)}
+        sizes="(max-width: 760px) 100vw, 60vw"
+        alt={
+          es
+            ? 'Ilustración de una casa, un auto y un negocio en el sur de California'
+            : 'Conceptual illustration of a Southern California home, car, and small business'
+        }
+        loading="eager"
+        fetchpriority="high"
+      />
+      <nav
+        class="street"
+        aria-label={
+          es ? 'Explorar los seguros de la ilustración' : 'Explore coverage in the illustration'
+        }
+      >
+        {places.map(([id, title, nombre, url, destino]) => (
+          <a
+            href={es ? destino : url}
+            data-scene={id}
+            aria-label={
+              es
+                ? 'Ver opciones de seguro de ' + nombre.toLowerCase()
+                : 'Show ' + title.toLowerCase() + ' insurance options'
+            }
+          >
+            {es ? nombre : title}
+            <Icon name="plus" size={14} />
+          </a>
+        ))}
+      </nav>
+    </figure>
+    <div class="home-hero-copy home-hero-start">
       <nav class="quote-start" aria-label={es ? 'Cotizar un seguro' : 'Start an insurance quote'}>
         <strong>{es ? '¿Qué quiere asegurar?' : 'What would you like to insure?'}</strong>
         <div>
@@ -97,42 +136,5 @@ const places = [
       </p>
       {es && <p class="spanish-context" role="status" hidden></p>}
     </div>
-    <figure class="home-hero-art">
-      <Picture
-        src={art}
-        formats={['avif']}
-        fallbackFormat="webp"
-        widths={[480, 800, 1100, 1500, art.width].filter((w) => w <= art.width)}
-        sizes="(max-width: 760px) 100vw, 60vw"
-        alt={
-          es
-            ? 'Ilustración de una casa, un auto y un negocio en el sur de California'
-            : 'Conceptual illustration of a Southern California home, car, and small business'
-        }
-        loading="eager"
-        fetchpriority="high"
-      />
-      <nav
-        class="street"
-        aria-label={
-          es ? 'Explorar los seguros de la ilustración' : 'Explore coverage in the illustration'
-        }
-      >
-        {places.map(([id, title, nombre, url, destino]) => (
-          <a
-            href={es ? destino : url}
-            data-scene={id}
-            aria-label={
-              es
-                ? 'Ver opciones de seguro de ' + nombre.toLowerCase()
-                : 'Show ' + title.toLowerCase() + ' insurance options'
-            }
-          >
-            {es ? nombre : title}
-            <Icon name="plus" size={14} />
-          </a>
-        ))}
-      </nav>
-    </figure>
   </div>
 </div>

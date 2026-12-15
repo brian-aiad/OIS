@@ -32,6 +32,42 @@ const guide = es ? localized : productGuides[product.id];
 const summary = es ? localized : summaries[product.id];
 const office = group.id === 'office-services';
 const quote = productLink(product, es);
+// Keep faces and vehicles inside the wider phone crop. Both translations share one photo.
+const mobileFocus: Partial<Record<(typeof catalog)[number]['id'], number>> = {
+  auto: 57,
+  registration: 57,
+  motorcycle: 57,
+  boat: 54,
+  rv: 50,
+  commercial: 44,
+  delivery: 60,
+  earthquake: 43,
+  'auto-payments': 4,
+  lapse: 4,
+  renters: 0,
+  umbrella: 4,
+  'business-package': 4,
+  'general-liability': 6,
+  'workers-comp': 4,
+  professional: 7,
+  'commercial-insurance': 4,
+  restaurant: 14,
+  retail: 8,
+  contractors: 4,
+  'business-quotes': 4,
+  'business-renewal': 6,
+  life: 4,
+  'term-life': 7,
+  'whole-life': 6,
+  'final-expense': 7,
+  sr22: 4,
+  'foreign-license': 0,
+  'policy-review': 0,
+  paperwork: 0,
+  translation: 4,
+  notary: 58,
+  'no-license': 54,
+};
 const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id === key)!);
 ---
 
@@ -61,7 +97,7 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
         <div class="actions">
           <a class="button button-ink" href={contact.phoneHref}>
             <Icon name="phone" size={18} />
-            {es ? 'Llame al' : 'Call'} {contact.phone}
+            <span class="phone-label">{es ? 'Llame al' : 'Call'}</span> {contact.phone}
           </a>
           {quote ? (
             <a class="text-link" data-quote href={quote}>
@@ -108,7 +144,7 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
             ))}
         </div>
       </div>
-      <div class="photo">
+      <div class="photo" style={{ '--phone-focus': (mobileFocus[product.id] ?? 31) + '%' }}>
         <Photo
           src={product.image}
           alt={alt}
@@ -459,14 +495,63 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
     border-block: 1px solid var(--color-border);
     padding-block: 28px;
   }
-  @media (max-width: 800px) {
+  @media screen and (max-width: 520px) {
+    .phone-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media screen and (max-width: 800px) {
     .opening,
     .preparation {
       grid-template-columns: minmax(0, 1fr);
     }
+    .opening {
+      gap: 18px;
+    }
+    .photo {
+      grid-row: 1;
+      border-bottom: 0;
+      border-radius: 10px;
+    }
     .photo :global(img) {
-      aspect-ratio: 1.65;
-      object-position: 50% 26%;
+      aspect-ratio: 2.1;
+      object-position: 50% var(--phone-focus);
+    }
+    .opening h1 {
+      margin: 9px 0 13px;
+      line-height: 1.08;
+    }
+    .opening .intro {
+      margin-bottom: 18px;
+      line-height: 1.52;
+    }
+    .opening .actions {
+      gap: 8px 15px;
+    }
+    .opening .actions a {
+      font-size: 14px;
+      min-height: 46px;
+    }
+    .opening .actions .button {
+      padding-inline: 14px;
+      gap: 7px;
+    }
+    .opening .actions .text-link {
+      min-height: 44px;
+    }
+    .opening .language {
+      font-size: 14px;
+      gap: 0 16px;
+      margin-top: 9px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+    .crumb {
+      margin-bottom: 16px;
     }
     .actions {
       gap: 18px;

@@ -30,10 +30,50 @@
     bottom: auto;
   }
 }
-@media (max-width: 760px) {
-  .downey-intro .home-hero-art {
-    height: clamp(226px, 63vw, 380px);
+@media screen and (max-width: 760px) {
+  .downey-intro .home-hero-grid {
+    padding: 24px 0 18px;
   }
+  .downey-intro .home-hero-copy h1 {
+    margin: 10px 0 12px;
+  }
+  .downey-intro .home-hero-copy .lede {
+    line-height: 1.42;
+  }
+  .downey-intro .home-hero-art {
+    margin-top: 8px;
+    height: clamp(211px, 60vw, 325px);
+  }
+  .downey-intro .home-hero-art picture {
+    mask-image: linear-gradient(180deg, transparent, #000 28%, #000 80%, transparent);
+  }
+  .downey-intro .quote-start {
+    margin-top: 12px;
+    max-width: none;
+  }
+  .downey-intro .quote-start a {
+    padding-block: 9px;
+    gap: 4px;
+  }
+  .downey-intro .home-hero-copy .actions {
+    margin-top: 16px;
+  }
+  .downey-intro .home-hero-copy .hero-footnote {
+    margin-top: 12px;
+  }
+}
+@media screen and (max-width: 360px) {
+  .downey-intro .home-hero-copy h1 {
+    font-size: clamp(30px, 9.9vw, 36px);
+  }
+  .downey-intro .home-hero-copy:lang(es) h1 {
+    font-size: clamp(28px, 9.1vw, 32px);
+  }
+  .downey-intro .home-hero-art {
+    height: 198px;
+  }
+}
+@media (max-width: 760px) {
   .street a[data-scene] {
     --tail: clamp(15px, 7cqh, 35px);
   }
@@ -258,5 +298,32 @@
   }
   .home-hero .hero-proof > div > span a {
     display: inline;
+  }
+}
+@media screen and (max-width: 360px) {
+  .site-header .nav-quote {
+    white-space: nowrap;
+    padding-inline: 8px;
+  }
+  .site-header .nav-inner {
+    gap: 4px;
+  }
+  .site-header .brand {
+    gap: 6px;
+  }
+}
+@media screen and (max-width: 360px) and (max-height: 620px) {
+  .downey-intro .home-hero-grid {
+    padding-top: 14px;
+  }
+  .downey-intro .home-hero-copy h1 {
+    margin: 8px 0;
+  }
+  .downey-intro .home-hero-art {
+    height: 176px;
+    margin-top: 4px;
+  }
+  .street a[data-scene='auto'] {
+    --tail: 15px;
   }
 }

@@ -1,10 +1,10 @@
 import fs from 'node:fs';
+import { dirname } from 'node:path';
 import { chromium } from 'playwright';
 import { createHash } from 'node:crypto';
 
 // After scripts/deploy.sh: compare the live release to the static build from that deployment.
 // Never submit forms or follow quote redirects. Only fetch same-site resources.
-import { dirname } from 'node:path';
 
 const origin = 'https://originalinsurance.net';
 const out = process.argv[2] || '../output/live-audit.json';
@@ -69,6 +69,8 @@ try {
       return {
         canonical: attr('link[rel=canonical]', 'href'),
         lang: doc.documentElement.lang,
+        languageSwitch: attr('footer a.footer-switch', 'href'),
+        description: attr('meta[name=description]', 'content'),
         robots: attr('meta[name=robots]', 'content'),
         title: doc.title,
         h1: doc.querySelectorAll('h1').length,
@@ -154,6 +156,16 @@ for (const [path, p] of Object.entries(pages)) {
     failures.push([path, 'reciprocity']);
   p.incoming = 0;
 }
+const descriptions = new Set();
+for (const [path, p] of Object.entries(pages)) {
+  const other = p.lang === 'en' ? 'es' : 'en';
+  if (!p.languageSwitch || new URL(p.languageSwitch, origin + path).href !== p[other])
+    failures.push([path, 'footer language switch']);
+  if (!p.description || descriptions.has(p.description))
+    failures.push([path, 'missing or repeated page description']);
+  descriptions.add(p.description);
+}
+const adjacency = new Map();
 const visits = {};
 for (const [address, sources] of links) {
   const u = new URL(address, origin),
@@ -165,13 +177,44 @@ for (const [address, sources] of links) {
   if (u.hash && !p.ids.includes(decodeURIComponent(u.hash.slice(1))))
     failures.push([address, 'fragment', [...sources][0]]);
   const set = (visits[u.pathname] ??= new Set());
-  for (const s of sources) if (s !== u.pathname) set.add(s);
+  for (const s of sources) {
+    if (s === u.pathname) continue;
+    set.add(s);
+    if (pages[s]?.lang !== p.lang) continue;
+    if (!adjacency.has(s)) adjacency.set(s, new Set());
+    adjacency.get(s).add(u.pathname);
+  }
   p.incoming = set.size;
 }
 for (const [path, p] of Object.entries(pages)) {
+  if (p.lang !== 'es' && p.lang !== 'en') failures.push([path, 'unsupported language']);
   if (!p.match) failures.push([path, 'Release differs from dist']);
   if (!p.incoming) failures.push([path, 'orphan']);
   delete p.ids;
+}
+// A pair of orphaned pages could link to one another. Start a fresh walk at each homepage.
+const depths = {};
+for (const [lang, root] of [
+  ['en', '/'],
+  ['es', '/es'],
+]) {
+  if (pages[root]?.lang !== lang) {
+    failures.push([root, 'missing language home']);
+    continue;
+  }
+  const queue = [root];
+  pages[root].depth = 0;
+  for (const path of queue) {
+    for (const dest of adjacency.get(path) ?? []) {
+      if (pages[dest].depth !== undefined) continue;
+      pages[dest].depth = pages[path].depth + 1;
+      queue.push(dest);
+    }
+  }
+  depths[lang] = { pages: queue.length, maximum: Math.max(...queue.map((p) => pages[p].depth)) };
+}
+for (const [path, p] of Object.entries(pages)) {
+  if (p.depth === undefined) failures.push([path, 'unreachable in its own language']);
 }
 const check = async (url) => {
   let r = await get(url);
@@ -210,6 +253,7 @@ const summary = {
   count: Object.keys(pages).length,
   exact: Object.values(pages).filter((p) => p.match).length,
   links: links.size,
+  depths,
   assets: assets.size,
   quotes: quotes.size,
   hosts,

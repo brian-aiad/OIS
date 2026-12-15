@@ -12,6 +12,8 @@ node scripts/qa-production-links.mjs ../output/live-audit.json
 
 The script compares the deployed sitemap and public HTML with the build, tests the paired language links and index directives, checks internal paths and fragments, flags orphan pages, and checks the office details, card, social profile, assets and quote redirects. Quote checks stop at the redirect. No lead is submitted. Run with Chrome available and a connection to the public site.
 
+The report records the shortest number of links from each language's homepage. The check walks the English and Spanish sites separately and rejects disconnected clusters. Each visible footer language switch must point to the matching page. It also checks for missing or duplicate descriptions.
+
 The adjacent `.links` inventory contains outbound URLs for separate review. Some third-party sites limit automated requests. Record those results separately. A live page, a crawler submission and a search engine's indexing decision are distinct. Use current URL Inspection evidence for the last one.
 
 ## Market names and artwork
