@@ -7,20 +7,30 @@ interface Props {
   page: PageData;
 }
 const { page } = Astro.props;
-const privacy = page.path === '/privacy';
+const es = page.path.startsWith('/es/');
+const privacy = page.path === '/privacy' || page.path === '/es/privacidad';
+const title = es ? 'Comuníquese con la oficina' : 'Contact our office';
 ---
 
 <PageHero
-  label={privacy ? 'Privacy & data handling' : 'Accessibility'}
-  title={privacy ? 'Privacy notice' : 'Accessibility & assistance'}
-  text={page.intro}
+  label={
+    es
+      ? privacy
+        ? 'Privacidad'
+        : 'Accesibilidad'
+      : privacy
+        ? 'Privacy & data handling'
+        : 'Accessibility'
+  }
+  title={es ? page.h1 : privacy ? 'Privacy notice' : 'Accessibility & assistance'}
+  text={page.intro || page.description}
   quote={false}
 />
 <section class="information-section information-legal">
   <div class="container information-layout">
     <aside class="information-sidebar">
-      <nav class="information-topics" aria-label="On this page">
-        <p class="eyebrow">In this notice</p>
+      <nav class="information-topics" aria-label={es ? 'En esta página' : 'On this page'}>
+        <p class="eyebrow">{es ? 'En este aviso' : 'In this notice'}</p>
         {page.sections.map((s, i) => (
           <a href={`#information-${i + 1}`}>
             <span class="information-topic-number">0{i + 1}</span>
@@ -30,16 +40,27 @@ const privacy = page.path === '/privacy';
         ))}
         <a href="#information-contact">
           <span class="information-topic-number">0{page.sections.length + 1}</span>
-          <span>Contact our office</span>
+          <span>{title}</span>
           <Icon size={15} />
         </a>
       </nav>
       <div class="information-help">
-        <p class="eyebrow">{privacy ? 'Privacy questions' : 'Need assistance?'}</p>
-        <h2>{privacy ? 'Talk to our office.' : 'A person can help.'}</h2>
+        <p class="eyebrow">
+          {es
+            ? privacy
+              ? 'Preguntas sobre privacidad'
+              : '¿Necesita ayuda?'
+            : privacy
+              ? 'Privacy questions'
+              : 'Need assistance?'}
+        </p>
+        <h2>
+          {es ? 'Hable con nuestro equipo' : privacy ? 'Talk to our office.' : 'A person can help.'}
+        </h2>
         <p>
-          You can reach our team by phone, by email, or in person in English, Spanish, and
-          Arabic.
+          {es
+            ? 'Podemos atenderle por teléfono, por correo electrónico o en persona, en español, inglés o árabe.'
+            : 'You can reach our team by phone, by email, or in person in English, Spanish, and Arabic.'}
         </p>
         <a href={contact.phoneHref} class="text-link">
           <Icon name="phone" size={16} />
@@ -69,7 +90,7 @@ const privacy = page.path === '/privacy';
       <section id="information-contact">
         <header class="information-group-heading">
           <span aria-hidden="true">0{page.sections.length + 1}</span>
-          <h2>Contact our office</h2>
+          <h2>{title}</h2>
         </header>
         <p>
           <a href={contact.emailHref}>{contact.email}</a>
@@ -78,7 +99,13 @@ const privacy = page.path === '/privacy';
           <br />
           {contact.address}
         </p>
-        {privacy ? (
+        {es ? (
+          <p>
+            {privacy
+              ? 'Para enviar documentos de su póliza o datos de identidad, llámenos primero y le explicaremos cómo hacerlo.'
+              : 'Díganos qué página o trámite le causó dificultades y qué dispositivo o tecnología de apoyo utilizó. Podemos darle la información por otro medio.'}
+          </p>
+        ) : privacy ? (
           <p>
             For policy documents or identity information, call first so we can direct you to an
             appropriate submission method.

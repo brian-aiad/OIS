@@ -157,8 +157,9 @@
   transform: translateX(3px);
 }
 .carrier-line {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  --logo-width: 25%;
   align-content: start;
   align-self: start;
   background: var(--color-surface);
@@ -167,6 +168,8 @@
   overflow: hidden;
 }
 .carrier-logo {
+  flex: 1 0 var(--logo-width);
+  min-width: 0;
   min-height: 90px;
   padding: var(--space-4);
   display: flex;
@@ -227,9 +230,9 @@
 .reading-width {
   max-width: var(--container-reading);
 }
-@media (min-width: 761px) {
+@media (min-width: 1200px) {
   [data-market-group='property'] .carrier-line {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --logo-width: 20%;
   }
 }
 @media (max-width: 1024px) {
@@ -243,7 +246,7 @@
     gap: var(--space-6);
   }
   .carrier-line {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --logo-width: calc(100% / 3);
   }
 }
 @media (max-width: 760px) {
@@ -317,7 +320,7 @@
     justify-self: start;
   }
   .carrier-line {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --logo-width: 50%;
   }
   .carrier-logo {
     min-height: 76px;

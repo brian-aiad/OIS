@@ -1,4 +1,5 @@
 ---
+import CoverageDiagram from '../components/CoverageDiagram.astro';
 import Photo from '../components/Photo.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
@@ -49,32 +50,37 @@ const options = [
   />
   <section class="section service-overview">
     <div class="container">
-      <p class="eyebrow">Contracts and leases</p>
-      <h2>What does your landlord or customer require?</h2>
-      <p>
-        Start with the insurance section of the lease or contract. A bakery opening a storefront
-        might need to discuss its ovens, inventory and customer traffic. A contractor bidding on a
-        job may need to review the requested liability limits, subcontractors and work vehicles.
-        Tell us who needs proof of insurance and when it is due.
-      </p>
-      <p>
-        Have your current declarations page handy when you call. We can compare the requirements
-        with your existing coverage and explain what to ask about before you sign. For an in-person
-        review, <a href="/locations">visit our office at {contact.address}</a> Monday through
-        Friday, 10 a.m. to 5:30 p.m. Pacific.
-      </p>
-      <p>
-        A quote or certificate request does not bind coverage. Confirm coverage, endorsements and
-        effective dates with the broker and insurer before relying on them.
-      </p>
-      <nav class="business-jumps" aria-label="Choose a business need">
-        {['I work at client sites', 'I’m opening a shop', 'I’m hiring'].map((topic, i) => (
-          <a href={'#' + options[i].id}>
-            {topic}
-            <Icon size={16} />
-          </a>
-        ))}
-      </nav>
+      <div class="overview-grid">
+        <div class="overview-copy">
+          <p class="eyebrow">Contracts and leases</p>
+          <h2>What does your landlord or customer require?</h2>
+          <p>
+            Start with the insurance section of the lease or contract. A bakery opening a storefront
+            might need to discuss its ovens, inventory and customer traffic. A contractor bidding on
+            a job may need to review the requested liability limits, subcontractors and work
+            vehicles. Tell us who needs proof of insurance and when it is due.
+          </p>
+          <p>
+            Have your current declarations page handy when you call. We can compare the requirements
+            with your existing coverage and explain what to ask about before you sign. For an
+            in-person review, <a href="/locations">visit our office at {contact.address}</a> Monday
+            through Friday, 10 a.m. to 5:30 p.m. Pacific.
+          </p>
+          <p>
+            A quote or certificate request does not bind coverage. Confirm coverage, endorsements
+            and effective dates with the broker and insurer before relying on them.
+          </p>
+          <nav class="business-jumps" aria-label="Choose a business need">
+            {['I work at client sites', 'I’m opening a shop', 'I’m hiring'].map((topic, i) => (
+              <a href={'#' + options[i].id}>
+                {topic}
+                <Icon size={16} />
+              </a>
+            ))}
+          </nav>
+        </div>
+        <CoverageDiagram type="business" />
+      </div>
       <div class="coverage-rows">
         {options.map((option) => (
           <article class="coverage-row" id={option.id}>

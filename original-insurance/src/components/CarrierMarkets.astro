@@ -5,49 +5,81 @@ import Icon from './Icon.astro';
 import BrokerConnection from './BrokerConnection.astro';
 import { quoteHref, quoteLabel } from '../intake/context';
 interface Props {
+  spanish?: boolean;
   category?: MarketCategory;
   full?: boolean;
   explain?: boolean;
 }
-const { category, full = false, explain = false } = Astro.props;
+const { spanish: es = false, category, full = false, explain = false } = Astro.props;
 const groups = category ? markets.filter((group) => group.id === category) : markets;
+const copy = {
+  auto: [
+    'Auto',
+    'Cuéntenos quién maneja el auto, cómo lo usa y dónde lo estaciona.',
+    '/es/seguro-de-auto-downey',
+  ],
+  property: [
+    'Vivienda',
+    'Revise las opciones para su casa, sus pertenencias y su responsabilidad civil.',
+    '/es/seguro-de-vivienda-downey',
+  ],
+  commercial: [
+    'Negocios',
+    'Díganos a qué se dedica su negocio y qué le pide su contrato.',
+    '/es/seguro-comercial-downey',
+  ],
+};
 ---
 
 <section
   class:list={['market-section', 'section', { 'market-compact': !!category }]}
-  aria-label="Insurance companies and markets"
+  aria-label={es ? 'Aseguradoras y mercados' : 'Insurance companies and markets'}
 >
   <div class="container" data-markets data-market-default={full || category ? 'all' : 'auto'}>
     <div class="market-heading">
       <div>
-        <p class="eyebrow">Independent insurance markets</p>
-        <h2>{full ? 'Our insurance companies and markets' : <>Compare insurance companies</>}</h2>
+        <p class="eyebrow">{es ? 'Agencia independiente' : 'Independent insurance markets'}</p>
+        <h2>
+          {es ? (
+            'Compare aseguradoras'
+          ) : full ? (
+            'Our insurance companies and markets'
+          ) : (
+            <>Compare insurance companies</>
+          )}
+        </h2>
       </div>
       <p>
-        Have a company in mind? Ask us which options fit your address, the coverage you need and how
-        you’ll use it.
+        {es
+          ? '¿Tiene alguna compañía en mente? Pregúntenos qué opciones hay para su dirección y el tipo de seguro que busca.'
+          : 'Ask us which companies offer the coverage you need for your address, vehicle or business.'}
       </p>
     </div>
-    {explain && <BrokerConnection />}
+    {explain && <BrokerConnection spanish={es} />}
     {!category && (
-      <div class="market-filters" aria-label="Filter insurance markets" hidden>
+      <div
+        class="market-filters"
+        aria-label={es ? 'Filtrar por tipo de seguro' : 'Filter insurance markets'}
+        hidden
+      >
         <button type="button" data-market="all" aria-pressed="true">
-          All markets
+          {es ? 'Todas' : 'All markets'}
         </button>
         {groups.map((group) => (
           <button type="button" data-market={group.id} aria-pressed="false">
-            {group.label} <span aria-hidden="true">{group.carriers.length}</span>
+            {es ? copy[group.id][0] : group.label}{' '}
+            <span aria-hidden="true">{group.carriers.length}</span>
           </button>
         ))}
       </div>
     )}
     {full && (
       <div class="company-lookup" hidden>
-        <label for="market-name">Find a company</label>
+        <label for="market-name">{es ? 'Buscar una compañía' : 'Find a company'}</label>
         <input
           type="search"
           id="market-name"
-          placeholder="Enter a company name"
+          placeholder={es ? 'Nombre de la compañía' : 'Enter a company name'}
           autocomplete="off"
         />
         <span role="status"></span>
@@ -58,21 +90,29 @@ const groups = category ? markets.filter((group) => group.id === category) : mar
         <div class="market-group" data-market-group={group.id} data-reveal>
           <div class="market-group-heading">
             <h3>
-              {group.label} <span class="market-count">{group.carriers.length} relationships</span>
+              {es ? copy[group.id][0] : group.label}{' '}
+              <span class="market-count">
+                {group.carriers.length} {es ? 'opciones' : 'markets'}
+              </span>
             </h3>
-            <p>{group.description}</p>
-            <a href={group.link}>
-              See {group.label.toLowerCase()} coverage <Icon size={17} />
+            <p>{es ? copy[group.id][1] : group.description}</p>
+            <a href={es ? copy[group.id][2] : group.link}>
+              {es ? 'Ver coberturas' : 'See ' + group.label.toLowerCase() + ' coverage'}{' '}
+              <Icon size={17} />
             </a>
             <a
               class="market-quote"
               href={
                 group.id === 'commercial'
-                  ? '/quote?type=other&need=business'
-                  : quoteHref(group.link)
+                  ? '/quote?type=other&need=business' + (es ? '&lang=es' : '')
+                  : quoteHref(group.link, es ? 'es' : undefined)
               }
             >
-              {group.id === 'commercial' ? 'Ask about business coverage' : quoteLabel(group.link)}{' '}
+              {es
+                ? 'Pedir cotización'
+                : group.id === 'commercial'
+                  ? 'Ask about business coverage'
+                  : quoteLabel(group.link)}{' '}
               <Icon size={17} />
             </a>
           </div>
@@ -86,20 +126,21 @@ const groups = category ? markets.filter((group) => group.id === category) : mar
     </div>
     <div class="market-footnote">
       <p>
-        Availability depends on the product, location, and underwriting requirements. A listed
-        market may not offer every type of coverage or accept every applicant.
+        {es
+          ? 'Las opciones dependen del producto, la ubicación y los requisitos de cada compañía. Cada solicitud se evalúa por separado.'
+          : 'Availability depends on the product, location and underwriting. A listed market may not offer every type of coverage or accept every applicant.'}
       </p>
       {!full && (
-        <a class="text-link" href="/insurance-markets">
-          View our insurance markets <Icon />
+        <a class="text-link" href={es ? '/es/aseguradoras' : '/insurance-markets'}>
+          {es ? 'Ver todas las aseguradoras' : 'View our insurance markets'} <Icon />
         </a>
       )}
     </div>
     {full && (
       <p class="trademark-note">
-        Company names and logos belong to their respective owners. The Chubb logo and name are
-        registered trademarks of Chubb. Listings describe our insurance market access and do not
-        imply endorsement.
+        {es
+          ? 'Los nombres y logotipos pertenecen a sus respectivos titulares. El nombre y el logotipo de Chubb son marcas registradas de Chubb. Su inclusión no implica un aval.'
+          : 'Company names and logos belong to their respective owners. The Chubb logo and name are registered trademarks of Chubb. Listings do not imply endorsement.'}
       </p>
     )}
   </div>

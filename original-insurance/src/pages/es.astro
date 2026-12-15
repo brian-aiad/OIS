@@ -1,4 +1,12 @@
 ---
+import Reviews from '../components/Reviews.astro';
+import AgencyLicense from '../components/AgencyLicense.astro';
+import ServiceFinder from '../components/ServiceFinder.astro';
+import CoverageExplorer from '../components/CoverageExplorer.astro';
+import CarrierMarkets from '../components/CarrierMarkets.astro';
+import CTA from '../components/CTA.astro';
+import FAQ from '../components/FAQ.astro';
+import { getPage } from '../data/content';
 import HomeIntro from '../components/HomeIntro.astro';
 import NetworkIcon from '../components/NetworkIcon.astro';
 import SocialLinks from '../components/SocialLinks.astro';
@@ -12,70 +20,23 @@ import VisitPlan from '../components/VisitPlan.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
-import LineMotif from '../components/LineMotif.astro';
-import { contact } from '../data/site';
+import { guidePath } from '../data/service-links';
+import translations from '../data/guides-es.json';
+import { contact, reviewMilestone } from '../data/site';
 const productQuotes = Object.fromEntries(
   catalog
     .filter((p) => p.intent !== 'call')
     .map((p) => ['/services/' + p.id, productLink(p, true)!]),
 );
-const details: Record<string, string> = {
-  auto: '/es/seguro-de-auto-downey',
-  home: '/es/seguro-de-vivienda-downey',
-  commercial: '/es/auto-comercial-downey',
-  business: '/es/seguro-comercial-downey',
-  sr22: '/es/sr22-downey',
-  license: '/es/seguro-sin-licencia-downey',
-  life: '/es/servicios/seguro-de-vida',
-  other: '/es/servicios',
-};
-const quoteLinks: Record<string, string> = {
-  business: 'other&need=business',
-  sr22: 'auto&need=sr22',
-  license: 'auto&need=license',
-};
 const options = [
-  ['auto', 'Seguro de auto', 'Para su vehículo personal. Díganos quién lo maneja y cómo lo usa.'],
-  [
-    'home',
-    'Casa o departamento',
-    'Opciones para propietarios e inquilinos, según la propiedad y sus necesidades.',
-  ],
-  [
-    'life',
-    'Seguro de vida',
-    'Compare el seguro de vida a término y el permanente según su presupuesto y las necesidades de su familia.',
-  ],
-  [
-    'business',
-    'Seguro para negocios',
-    '¿Va a firmar un contrato o abrir un local? Revisemos los requisitos de seguro para su negocio.',
-  ],
-  [
-    'commercial',
-    'Vehículos de trabajo',
-    'Cuéntenos cómo usa sus camionetas, autos o vehículos en el negocio.',
-  ],
-  [
-    'sr22',
-    'Trámite de SR-22',
-    'Le ayudamos a entender el seguro y la constancia que puede requerir el DMV.',
-  ],
-  [
-    'license',
-    'Preguntas sobre su licencia',
-    'Consulte opciones si tiene licencia extranjera o es dueño de un vehículo que no maneja. Tener seguro no autoriza a conducir sin una licencia válida.',
-  ],
-  [
-    'other',
-    'Otro seguro o servicio',
-    'Pregunte por seguros de motocicleta, casas rodantes o embarcaciones.',
-  ],
+  ['/es/sr22-downey', 'Trámite de SR-22'],
+  ['/es/seguro-sin-licencia-downey', 'Sin licencia o con licencia extranjera'],
 ];
 ---
 
 <Base
   lang="es"
+  editorial
   title="Seguros en Downey: atención en español | Original Insurance"
   description="Hable en español con Original Insurance Services en Downey. Consulte opciones de seguro de auto, casa o negocio, trámite de SR-22 y ayuda con su póliza."
   path="/es"
@@ -83,53 +44,95 @@ const options = [
 >
   <section class="home-hero">
     <HomeIntro spanish productQuotes={productQuotes} />
-  </section>
-  <section class="section spanish-options" id="opciones">
-    <div class="container">
-      <h2>¿En qué podemos ayudarle?</h2>
-      <p>
-        Elija un seguro para ver qué datos necesita o empiece su cotización en español. Si ya tiene
-        una póliza,{' '}
-        <a class="text-link" href="#ayuda">
-          pida ayuda a la oficina
+    <div class="container hero-proof">
+      <div>
+        <strong>Desde 1999</strong>
+        <a href="/es/nosotros">
+          Nuestra historia <Icon size={15} />
         </a>
-        .
-      </p>
-      <a class="text-link" href="/es/servicios">
-        Ver todas las guías y servicios <Icon />
-      </a>
-      <div class="assistance-options">
-        {options.map(([key, title, text]) => (
-          <div id={'seguro-' + key}>
-            <LineMotif
-              kind={
-                key === 'auto'
-                  ? 'auto'
-                  : key === 'home'
-                    ? 'home'
-                    : key === 'commercial' || key === 'business'
-                      ? 'business'
-                      : 'document'
-              }
-            />
-            <h3>
-              <a href={details[key]} class="es-topic">
-                {title}
-                <Icon size={17} />
-              </a>
-            </h3>
-            <p>{text}</p>
-            <a
-              href={'/quote?type=' + (quoteLinks[key] ?? key) + '&lang=es'}
-              data-quote
-              aria-label={'Cotizar en español · ' + title}
-            >
-              Cotizar en español
-              <Icon size={18} />
-            </a>
-          </div>
-        ))}
       </div>
+      <div>
+        <strong>{reviewMilestone} reseñas en Google</strong>
+        <a href="#reviews">
+          <NetworkIcon name="Google" /> Leer reseñas <Icon size={15} />
+        </a>
+      </div>
+      <div>
+        <strong>Tres idiomas</strong>
+        <span>
+          Español ·{' '}
+          <a href="/" lang="en" data-return-english>
+            English
+          </a>{' '}
+          · <bdi lang="ar">العربية</bdi>
+        </span>
+      </div>
+      <div>
+        <strong>Agencia independiente</strong>
+        <AgencyLicense spanish compact />
+      </div>
+    </div>
+  </section>
+  <section class="section coverage-section" id="coverage">
+    <div class="container" id="opciones">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">Seguros y servicios</p>
+          <h2>¿Qué quiere proteger?</h2>
+          <a class="text-link" href="/es/servicios">
+            Ver todos los seguros y servicios <Icon />
+          </a>
+        </div>
+        <ServiceFinder spanish />
+      </div>
+      <CoverageExplorer spanish />
+      <nav class="coverage-directory" aria-label="Más servicios">
+        <div>
+          <h3>Licencias y SR-22</h3>
+          {options.map(([href, title], i) => (
+            <a id={i === 0 ? 'seguro-sr22' : 'seguro-license'} href={href}>
+              {title}
+              <Icon size={16} />
+            </a>
+          ))}
+          <a data-quote href="/quote?type=auto&need=sr22&lang=es">
+            Cotizar con SR-22 <Icon size={16} />
+          </a>
+          <a data-quote href="/quote?type=auto&need=license&lang=es">
+            Consultar opciones según mi licencia <Icon size={16} />
+          </a>
+        </div>
+        <div>
+          <h3>Más opciones</h3>
+          {catalog
+            .filter((p) =>
+              ['term-life', 'general-liability', 'motorcycle', 'riding-gear'].includes(p.id),
+            )
+            .map((p) => (
+              <a href={guidePath(p.id, true)}>
+                {translations[p.id].title}
+                <Icon size={16} />
+              </a>
+            ))}
+          <a data-quote id="seguro-other" href="/quote?type=other&lang=es">
+            Cotizar otro seguro <Icon size={16} />
+          </a>
+        </div>
+        <div>
+          <h3>Servicios de la oficina</h3>
+          {catalog
+            .filter((p) => p.intent === 'call')
+            .map((p) => (
+              <a href={guidePath(p.id, true)}>
+                {translations[p.id].title}
+                <Icon size={16} />
+              </a>
+            ))}
+          <a href="#ayuda">
+            Ayuda con su póliza <Icon size={16} />
+          </a>
+        </div>
+      </nav>
     </div>
   </section>
   <section class="section">
@@ -150,6 +153,7 @@ const options = [
           No envíe números de Seguro Social, datos de pago ni documentos de identidad por correo
           electrónico.
         </p>
+        <OfficeMessage spanish />
       </div>
       <div id="oficina">
         <h2>Visítenos en Downey.</h2>
@@ -181,31 +185,28 @@ const options = [
       </div>
     </div>
   </section>
-  <section class="section contact-workspace" aria-label="Mensaje a la oficina">
-    <div class="container es-message">
-      <OfficeMessage spanish />
-    </div>
-  </section>
+  <CarrierMarkets spanish explain />
+  <Reviews spanish />
   <QuoteComparison spanish />
-  <AreaLinks spanish />
   <BlogPreview lang="es" />
-  <section class="section spanish-next">
-    <div class="container">
-      <h2>¿Qué pasa después?</h2>
-      <ol>
-        <li>Cuéntenos qué necesita asegurar.</li>
-        <li>Revisamos los datos y las opciones disponibles.</li>
-        <li>Le explicamos la cobertura y los siguientes pasos.</li>
-      </ol>
-      <p>
-        La disponibilidad y el precio dependen de la aseguradora, el tipo de seguro y los requisitos
-        de la solicitud. Pedir una cotización no activa una póliza.
-      </p>
-      <a href="/" lang="en" class="text-link" data-return-english>
-        Continue to the English website <Icon />
-      </a>
+  <AreaLinks spanish />
+  <section class="section">
+    <div class="container faq-grid">
+      <div>
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2>Antes de cotizar</h2>
+        <a href="/es/preguntas" class="text-link">
+          Ver todas las preguntas <Icon />
+        </a>
+      </div>
+      <FAQ
+        items={getPage('/es/preguntas')
+          .sections.slice(0, 5)
+          .map((s) => ({ q: s.title, a: s.paragraphs.join(' ') }))}
+      />
     </div>
   </section>
+  <CTA />
 </Base>
 <script>
   import { intentRoutes, citySlugs, quoteHref } from '../intake/context';
@@ -231,12 +232,7 @@ const options = [
       url.searchParams.set('city', city!);
       link.href = url.pathname + url.search;
     });
-  const option =
-    (knownCity ? quoteHref(from, 'es') : product) ??
-    (intent &&
-      document.querySelector<HTMLAnchorElement>(
-        '#seguro-' + (intent.need || intent.type) + ' a[data-quote]',
-      )?.href);
+  const option = (knownCity ? quoteHref(from, 'es') : product) ?? (intent && quoteHref(from, 'es'));
   if (option) {
     const url = new URL(option, location.origin);
     const selectedCity = new URLSearchParams(location.search).get('city');
@@ -244,7 +240,7 @@ const options = [
       url.searchParams.set('city', selectedCity);
     document
       .querySelectorAll<HTMLAnchorElement>(
-        '[data-product-quotes], .nav-quote, #mobile-nav [data-quote], footer [data-quote]',
+        '[data-product-quotes], .nav-quote, #mobile-nav [data-quote], footer [data-quote], .conversion-cta [data-quote]',
       )
       .forEach((link) => {
         link.href = url.href;

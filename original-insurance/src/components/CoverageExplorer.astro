@@ -1,13 +1,78 @@
 ---
+interface Props {
+  spanish?: boolean;
+}
+const { spanish: es = false } = Astro.props;
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { featuredCoverage } from '../data/site';
 import { quoteHref, quoteLabel } from '../intake/context';
+const local = {
+  auto: {
+    name: 'Seguro de auto',
+    short: 'Para sus viajes diarios.',
+    path: '/es/seguro-de-auto-downey',
+    alt: 'Camioneta en una calle residencial',
+    description:
+      '¿Quién maneja su auto y con qué frecuencia? Compare los límites de responsabilidad civil y el deducible por daños a su vehículo.',
+    topics: ['Conductores', 'Uso del auto', 'Deducible'],
+    link: 'Ver seguro de auto',
+  },
+  home: {
+    name: 'Vivienda e inquilinos',
+    short: 'Para el lugar donde vive.',
+    path: '/es/seguro-de-vivienda-downey',
+    alt: 'Casa de un piso con jardín y techo de tejas',
+    description:
+      'Díganos si es propietario o inquilino. Le explicaremos cómo comparar la protección de su vivienda y de sus pertenencias.',
+    topics: ['Vivienda', 'Pertenencias', 'Responsabilidad civil'],
+    link: 'Ver seguros de vivienda',
+  },
+  life: {
+    name: 'Seguro de vida',
+    short: 'Para quienes dependen de usted.',
+    path: '/es/servicios/seguro-de-vida',
+    alt: 'Un padre y su hija adulta en el porche',
+    description:
+      '¿Quién depende de sus ingresos y por cuánto tiempo? Compare los costos de un seguro de vida temporal y uno permanente.',
+    topics: ['Monto', 'Plazo', 'Presupuesto'],
+    link: 'Ver seguro de vida',
+  },
+  business: {
+    name: 'Seguro para negocios',
+    short: 'Para su local y su equipo.',
+    path: '/es/seguro-comercial-downey',
+    alt: 'Ventana de una cafetería de barrio',
+    description:
+      'Si va a abrir un local o firmar un contrato, tenga a la mano los requisitos de seguro. Le ayudaremos a revisar los límites que le piden.',
+    topics: ['Responsabilidad civil', 'Bienes', 'Empleados'],
+    link: 'Ver seguros para negocios',
+  },
+  commercial: {
+    name: 'Auto comercial',
+    short: 'Para vehículos de trabajo.',
+    path: '/es/auto-comercial-downey',
+    alt: 'Una camioneta y una furgoneta junto a un taller',
+    description:
+      'Cuéntenos qué transporta, dónde trabaja y quién maneja cada vehículo para revisar las opciones de su negocio.',
+    topics: ['Vehículos', 'Uso comercial', 'Conductores'],
+    link: 'Ver seguro de auto comercial',
+  },
+};
+const choices = featuredCoverage.map((item) => ({
+  ...item,
+  source: item.path,
+  ...(es ? local[item.key as keyof typeof local] : {}),
+}));
 ---
 
 <div class="coverage-explorer" data-coverage-explorer>
-  <div class="explorer-tabs" aria-label="Explore insurance coverage" hidden>
-    {featuredCoverage.map((item, i) => (
+  <div
+    class="explorer-tabs"
+    aria-label={es ? 'Explorar coberturas' : 'Explore insurance coverage'}
+    hidden
+  >
+    {choices.map((item, i) => (
       <button
         type="button"
         id={`coverage-tab-${item.key}`}
@@ -24,28 +89,32 @@ import { quoteHref, quoteLabel } from '../intake/context';
     ))}
   </div>
   <div class="explorer-panels">
-    {featuredCoverage.map((item, i) => (
+    {choices.map((item, i) => (
       <div id={`coverage-panel-${item.key}`} data-coverage-panel={i}>
         <a
           class="explorer-image"
           href={item.path}
-          aria-label={`Explore ${item.name.toLowerCase()}`}
+          aria-label={`${es ? 'Ver' : 'Explore'} ${item.name.toLowerCase()}`}
         >
           <Photo src={item.image} alt={item.alt} sizes="(max-width: 760px) 92vw, 58vw" />
         </a>
-        <div class="explorer-detail">
+        <div class="explorer-detail" id={es ? 'seguro-' + item.key : undefined}>
           <div>
             <h3>{item.name}</h3>
             <p>{item.description}</p>
-            <ul aria-label="Topics to compare">
+            <ul aria-label={es ? 'Puntos para comparar' : 'Topics to compare'}>
               {item.topics.map((detail) => (
                 <li>{detail}</li>
               ))}
             </ul>
           </div>
           <div class="explorer-actions">
-            <a href={quoteHref(item.path)} data-quote class="button button-ink">
-              {quoteLabel(item.path)} <Icon />
+            <a
+              href={quoteHref(item.source, es ? 'es' : undefined)}
+              data-quote
+              class="button button-ink"
+            >
+              {es ? 'Cotizar en español' : quoteLabel(item.path)} <Icon />
             </a>
             <a href={item.path} class="text-link">
               {item.link} <Icon />

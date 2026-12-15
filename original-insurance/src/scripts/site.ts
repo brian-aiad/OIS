@@ -57,17 +57,6 @@ menu?.addEventListener('close', () => {
 });
 menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.close()));
 
-const dropdown = document.querySelector<HTMLDetailsElement>('.coverage-menu');
-document.addEventListener('click', (event) => {
-  if (dropdown?.open && !dropdown.contains(event.target as Node)) dropdown.open = false;
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && dropdown?.open) {
-    dropdown.open = false;
-    dropdown.querySelector('summary')?.focus();
-  }
-});
-
 // Campaign pages can change the target after load. Read the final link on click.
 document.addEventListener('click', (event) => {
   const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
@@ -336,7 +325,17 @@ document.querySelectorAll<HTMLElement>('[data-coverage-explorer]').forEach((expl
       tabs[next].focus();
     });
   });
+  const followTopic = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    const index = panels.findIndex((panel) => !!target && panel.contains(target));
+    if (index >= 0) {
+      select(index);
+      explorer.scrollIntoView({ block: 'start' });
+    }
+  };
   select(0);
+  if (location.hash) followTopic();
+  window.addEventListener('hashchange', followTopic);
 });
 
 // All market groups remain visible and indexable without JavaScript.
@@ -390,12 +389,19 @@ const faqSearch = document.querySelector<HTMLInputElement>('#faq-search');
 if (faqSearch) {
   faqSearch.closest<HTMLElement>('.faq-search')!.hidden = false;
   faqSearch.addEventListener('input', () => {
-    const term = faqSearch.value.trim().toLocaleLowerCase();
+    const normalize = (s: string) =>
+      s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/sr[ -]?22/g, 'sr22');
+    const term = normalize(faqSearch.value.trim());
     let count = 0;
     document.querySelectorAll<HTMLElement>('.information-group').forEach((group) => {
       let visible = 0;
+      const matchesTopic = normalize(group.querySelector('h2')?.textContent ?? '').includes(term);
       group.querySelectorAll<HTMLDetailsElement>('.faq-list > details').forEach((answer) => {
-        const match = !term || answer.textContent!.toLocaleLowerCase().includes(term);
+        const match = matchesTopic || normalize(answer.textContent!).includes(term);
         answer.hidden = !match;
         if (match) {
           visible++;
@@ -403,11 +409,21 @@ if (faqSearch) {
         }
       });
       group.hidden = !visible;
+      const link = document.querySelector<HTMLElement>(
+        '.information-topics a[href="#' + group.id + '"]',
+      );
+      if (link) link.hidden = !visible;
     });
-    document.querySelector('#faq-search-status')!.textContent = term
-      ? count
-        ? `${count} matching answers. Choose a question to read more.`
-        : 'No matching answers. Try a different word or call our team.'
-      : '';
+    document.querySelector('#faq-search-status')!.textContent =
+      document.documentElement.lang === 'es' && term
+        ? count
+          ? (count === 1 ? 'Una respuesta.' : count + ' respuestas.') +
+            ' Elija una pregunta para leer más.'
+          : 'No hay resultados. Pruebe otra palabra o llámenos.'
+        : term
+          ? count
+            ? `${count} matching answers. Choose a question to read more.`
+            : 'No matching answers. Try a different word or call our team.'
+          : '';
   });
 }

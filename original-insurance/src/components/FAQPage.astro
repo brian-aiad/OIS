@@ -1,4 +1,9 @@
 ---
+import { spanishQuestions } from '../data/faq-es';
+interface Props {
+  spanish?: boolean;
+}
+const { spanish: es = false } = Astro.props;
 import { faqGroups } from '../data/content';
 import PageHero from './PageHero.astro';
 import FAQ from './FAQ.astro';
@@ -6,20 +11,25 @@ import CTA from './CTA.astro';
 import LineMotif from './LineMotif.astro';
 import Icon from './Icon.astro';
 import { contact } from '../data/site';
+const groups = es ? spanishQuestions : faqGroups;
 ---
 
 <PageHero
-  label="Questions & answers"
-  title="Insurance questions and answers"
-  text="Search for a topic or browse by category. For a question about your own coverage, call our Downey office."
+  label={es ? 'Preguntas frecuentes' : 'Questions & answers'}
+  title={es ? 'Preguntas sobre seguros' : 'Insurance questions and answers'}
+  text={
+    es
+      ? 'Busque una palabra o elija un tema. Para consultas sobre su propia póliza, llame a nuestra oficina de Downey.'
+      : 'Search for a topic or browse by category. For a question about your own coverage, call our Downey office.'
+  }
   quote={false}
 >
   <div class="faq-search" hidden>
-    <label for="faq-search">Find an answer</label>
+    <label for="faq-search">{es ? 'Buscar una respuesta' : 'Find an answer'}</label>
     <input
       id="faq-search"
       type="search"
-      placeholder="Try SR-22, payment, Spanish…"
+      placeholder={es ? 'Pruebe con SR-22, pago o licencia' : 'Try SR-22, payment, Spanish…'}
       autocomplete="off"
     />
     <p role="status" id="faq-search-status"></p>
@@ -28,9 +38,9 @@ import { contact } from '../data/site';
 <section class="information-section information-faq">
   <div class="container information-layout">
     <aside class="information-sidebar">
-      <nav class="information-topics" aria-label="Question topics">
-        <p class="eyebrow">Find your question</p>
-        {faqGroups.map((g, i) => (
+      <nav class="information-topics" aria-label={es ? 'Temas' : 'Question topics'}>
+        <p class="eyebrow">{es ? 'Elija un tema' : 'Find your question'}</p>
+        {groups.map((g, i) => (
           <a href={`#${g.id}`}>
             <span class="information-topic-number">0{i + 1}</span>
             <span>{g.heading}</span>
@@ -40,9 +50,13 @@ import { contact } from '../data/site';
       </nav>
       <div class="information-help">
         <LineMotif kind="document" />
-        <p class="eyebrow">Have your policy handy?</p>
-        <h2>Let’s look at it together.</h2>
-        <p>Call with your coverage question. Our team can help you understand the details.</p>
+        <p class="eyebrow">{es ? '¿Tiene su póliza a la mano?' : 'Have your policy handy?'}</p>
+        <h2>{es ? 'Revisémosla juntos.' : 'Let’s look at it together.'}</h2>
+        <p>
+          {es
+            ? 'Llámenos para revisar sus coberturas y aclarar sus dudas.'
+            : 'Call with your coverage question. Our team can help you understand the details.'}
+        </p>
         <a href={contact.phoneHref} class="text-link">
           <Icon name="phone" size={16} />
           {contact.phone}
@@ -51,23 +65,27 @@ import { contact } from '../data/site';
     </aside>
     <div class="information-answers">
       <button hidden class="expand-answers" type="button">
-        Expand all answers
+        {es ? 'Mostrar todas las respuestas' : 'Expand all answers'}
       </button>
-      {faqGroups.map((g, i) => (
+      {groups.map((g, i) => (
         <section class="faq-group information-group" id={g.id}>
           <header class="information-group-heading">
             <span aria-hidden="true">0{i + 1}</span>
             <div>
-              <p class="eyebrow">{g.items.length} questions</p>
+              <p class="eyebrow">
+                {g.items.length} {es ? 'preguntas' : 'questions'}
+              </p>
               <h2>{g.heading}</h2>
             </div>
           </header>
           <FAQ
             items={g.items.map((item) => ({
               ...item,
-              ...(/SR.?22 page/i.test(item.a)
-                ? { link: { href: '/sr22-insurance-downey', label: 'Read the SR-22 guide' } }
-                : {}),
+              ...(es && g.id === 'sr22' && item === g.items[0]
+                ? { link: { href: '/es/sr22-downey', label: 'Ver la guía del SR-22' } }
+                : /SR.?22 page/i.test(item.a)
+                  ? { link: { href: '/sr22-insurance-downey', label: 'Read the SR-22 guide' } }
+                  : {}),
             }))}
           />
         </section>
@@ -76,6 +94,10 @@ import { contact } from '../data/site';
   </div>
 </section>
 <CTA
-  title="Some questions need a conversation."
-  text="If your situation doesn’t fit neatly into an answer, our team is here to work through it with you."
+  title={es ? '¿Quiere hablar con alguien?' : 'Some questions need a conversation.'}
+  text={
+    es
+      ? 'Cuéntenos su situación. Le ayudaremos a revisar las opciones y los siguientes pasos.'
+      : 'If your situation doesn’t fit neatly into an answer, our team is here to work through it with you.'
+  }
 />

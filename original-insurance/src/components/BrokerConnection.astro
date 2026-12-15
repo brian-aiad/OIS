@@ -1,24 +1,35 @@
 ---
+interface Props {
+  spanish?: boolean;
+}
+const { spanish: es = false } = Astro.props;
 import Icon from './Icon.astro';
 ---
 
 <div
   class="broker-connection"
   data-reveal
-  aria-label="You tell Original Insurance what you need. Our team explores available insurance markets with you."
+  role="group"
+  aria-label={es ? 'Cómo comparamos las opciones de seguro' : 'How we compare insurance options'}
 >
   <div class="connection-needs" aria-live="polite">
-    <span class="connection-stage">01 · Your needs</span>
-    <strong>What do you want to insure?</strong>
-    <span>Choose auto, property or business.</span>
+    <span class="connection-stage">{es ? '01 · Sus necesidades' : '01 · Your needs'}</span>
+    <strong>{es ? '¿Qué quiere asegurar?' : 'What do you want to insure?'}</strong>
+    <span>{es ? 'Elija auto, vivienda o negocio.' : 'Choose auto, property or business.'}</span>
   </div>
   <svg viewBox="0 0 100 24" fill="none" aria-hidden="true">
     <path pathLength="1" d="M0 12H96m-7-7 7 7-7 7" />
   </svg>
   <div class="connection-agency">
-    <span class="connection-stage">02 · Your independent agency</span>
+    <span class="connection-stage">
+      {es ? '02 · Su agencia independiente' : '02 · Your independent agency'}
+    </span>
     <strong>Original Insurance</strong>
-    <span>We explain the available options. You choose.</span>
+    <span>
+      {es
+        ? 'Le explicamos las opciones. Usted decide.'
+        : 'We explain the available options. You choose.'}
+    </span>
   </div>
   <svg viewBox="0 0 100 80" fill="none" aria-hidden="true">
     <path
@@ -27,30 +38,55 @@ import Icon from './Icon.astro';
     />
   </svg>
   <div class="connection-markets">
-    <span class="connection-stage">03 · Available markets</span>
-    {[
-      [
-        'car',
-        'Auto',
-        'Who drives your car?',
-        'We’ll ask how often it’s driven and where it’s parked.',
-        '/auto-insurance-downey-ca',
-      ],
-      [
-        'home',
-        'Property',
-        'Do you own or rent?',
-        'We’ll ask about the building and the belongings you want to cover.',
-        '/home-insurance-downey-ca',
-      ],
-      [
-        'briefcase',
-        'Business',
-        'Does a contract require proof?',
-        'Bring the wording so we can review limits and deadlines.',
-        '/business-insurance-downey',
-      ],
-    ].map(([icon, name, q, detail, url]) => (
+    <span class="connection-stage">{es ? '03 · Sus opciones' : '03 · Available markets'}</span>
+    {(es
+      ? [
+          [
+            'car',
+            'Auto',
+            '¿Quién maneja el auto?',
+            'Le preguntaremos cómo lo usa y dónde lo estaciona.',
+            '/es/seguro-de-auto-downey',
+          ],
+          [
+            'home',
+            'Vivienda',
+            '¿Es propietario o inquilino?',
+            'Hablaremos de la vivienda y de las pertenencias que quiere proteger.',
+            '/es/seguro-de-vivienda-downey',
+          ],
+          [
+            'briefcase',
+            'Negocio',
+            '¿Le piden un comprobante?',
+            'Tenga a la mano el contrato para revisar los límites y las fechas.',
+            '/es/seguro-comercial-downey',
+          ],
+        ]
+      : [
+          [
+            'car',
+            'Auto',
+            'Who drives your car?',
+            'We’ll ask how often it’s driven and where it’s parked.',
+            '/auto-insurance-downey-ca',
+          ],
+          [
+            'home',
+            'Property',
+            'Do you own or rent?',
+            'We’ll ask about the building and the belongings you want to cover.',
+            '/home-insurance-downey-ca',
+          ],
+          [
+            'briefcase',
+            'Business',
+            'Does a contract require proof?',
+            'Bring the wording so we can review limits and deadlines.',
+            '/business-insurance-downey',
+          ],
+        ]
+    ).map(([icon, name, q, detail, url]) => (
       <a href={url} data-example data-question={q} data-answer={detail}>
         <Icon name={icon} size={19} />
         {name}

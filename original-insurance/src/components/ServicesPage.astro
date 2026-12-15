@@ -43,27 +43,15 @@ import { coverageGroups as groups } from '../data/coverage-catalog';
       </div>
     </div>
     <ServiceFinder spanish={es} />
-    <div class="directory-choice" hidden>
-      <label for="browse-group">{es ? 'Ver por categoría' : 'Browse by category'}</label>
-      <select id="browse-group">
-        <option value="all">
-          {es ? 'Los' : 'All'} {groups.reduce((sum, group) => sum + group.items.length, 0)}{' '}
-          {es ? 'servicios' : 'services'}
-        </option>
-        {groups.map((g) => (
-          <option value={g.id}>
-            {es ? groupNames[g.id] : g.label} ({g.items.length})
-          </option>
-        ))}
-      </select>
-      <span role="status"></span>
-    </div>
     <nav
       class="category-nav"
+      id="browse-group"
       aria-label={es ? 'Elija una categoría' : 'Choose a coverage category'}
     >
       {groups.map((g) => (
-        <a href={'#' + g.id}>{es ? groupNames[g.id] : g.label}</a>
+        <a href={'#' + g.id}>
+          {es ? groupNames[g.id] : g.label} <span>{g.items.length}</span>
+        </a>
       ))}
     </nav>
   </div>

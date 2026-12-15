@@ -1,48 +1,310 @@
 ---
 import Icon from './Icon.astro';
-import BrokerConnection from './BrokerConnection.astro';
-const steps = [
-  {
-    n: '01',
-    title: 'Tell us what you need.',
-    text: 'Tell us who needs coverage, what’s changed and when you need it to start.',
-  },
-  {
-    n: '02',
-    title: 'Compare available options.',
-    text: 'We compare available carriers and explain limits, deductibles, exclusions, and price in plain language.',
-  },
-  {
-    n: '03',
-    title: 'Keep our number handy.',
-    text: 'You make the decision. We help with the documents, then stay available for renewals and policy questions.',
-  },
-];
+import { contact } from '../data/site';
+interface Props {
+  spanish?: boolean;
+}
+const { spanish: es = false } = Astro.props;
+const steps = es
+  ? [
+      [
+        'Cuéntenos qué necesita.',
+        'Díganos qué cambió, a quién quiere proteger y para cuándo necesita la cobertura.',
+      ],
+      [
+        'Compare las opciones.',
+        'Revisamos el precio total, los límites y los deducibles. Le explicamos qué queda fuera.',
+      ],
+      [
+        'Confirme los detalles.',
+        'Antes de contar con la cobertura, confirme con la aseguradora cuándo comienza y pida su comprobante.',
+      ],
+    ]
+  : [
+      [
+        'Tell us what changed.',
+        'Who needs coverage? When do you need it to start? A renewal notice or contract can help us get specific.',
+      ],
+      [
+        'Compare your options.',
+        'We’ll walk through the total price, limits and deductibles, including what each option leaves out.',
+      ],
+      [
+        'Confirm the details.',
+        'Once you choose, confirm when coverage starts and ask for proof. Call the same office for changes and renewals.',
+      ],
+    ];
+const examples = es
+  ? [
+      [
+        'Auto',
+        'car',
+        '¿Quién maneja el auto y cómo lo usa?',
+        'Conductores y uso del vehículo',
+        'Código postal donde se estaciona',
+        'Límites y deducibles actuales',
+      ],
+      [
+        'Vivienda',
+        'home',
+        '¿La vivienda es suya o la alquila?',
+        'Tipo de vivienda y uso',
+        'Pertenencias que desea proteger',
+        'Fecha de mudanza o renovación',
+      ],
+      [
+        'Negocio',
+        'briefcase',
+        '¿Qué seguro le pide el contrato?',
+        'Trabajo que realiza y dónde',
+        'Equipo, vehículos y empleados',
+        'Requisitos y fechas del contrato',
+      ],
+    ]
+  : [
+      [
+        'Auto',
+        'car',
+        'Who drives the car and how is it used?',
+        'Drivers and daily or business use',
+        'ZIP code where you park at night',
+        'Current limits and deductibles',
+      ],
+      [
+        'Home',
+        'home',
+        'Do you own or rent the place?',
+        'Property type and how you use it',
+        'Belongings you want to protect',
+        'Move-in or renewal date',
+      ],
+      [
+        'Business',
+        'briefcase',
+        'Does your contract require insurance?',
+        'What you do and where you work',
+        'Equipment, vehicles and employees',
+        'Contract requirements and deadlines',
+      ],
+    ];
 ---
 
-<section class="broker-process section">
-  <div class="container">
-    <div class="broker-process-opening">
-      <div>
-        <p class="eyebrow">Your independent insurance broker</p>
-        <h2>What happens when you call?</h2>
-        <p>Start with what you’re insuring. Choose an example to see what we’ll ask about.</p>
-      </div>
+<section class="broker-process section" aria-labelledby="call-heading">
+  <div class="container call-plan">
+    <div>
+      <p class="eyebrow">{es ? 'Su primera llamada' : 'Your first call'}</p>
+      <h2 id="call-heading">{es ? '¿Qué pasa cuando llama?' : 'What happens when you call?'}</h2>
+      <ol>
+        {steps.map(([title, text], i) => (
+          <li data-reveal>
+            <span aria-hidden="true">0{i + 1}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
-    <BrokerConnection />
-    <ol class="broker-steps">
-      {steps.map((step) => (
-        <li data-reveal>
-          <div class="broker-step-top">
-            <span>{step.n}</span>
-            <Icon size={22} />
-          </div>
-          <div>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </div>
-        </li>
+    <fieldset data-reveal>
+      <legend>{es ? 'Prepare su llamada' : 'Plan your call'}</legend>
+      {examples.map(([name, icon], i) => (
+        <label>
+          <input type="radio" name="example" value={i} checked={i === 0} />
+          <Icon name={icon} size={20} />
+          {name}
+        </label>
       ))}
-    </ol>
+      {examples.map(([, , question, ...items], i) => (
+        <div class={'brief brief-' + i}>
+          <h3>{question}</h3>
+          <p>{es ? 'Tenga a la mano' : 'Helpful to have nearby'}</p>
+          <ul>
+            {items.map((item) => (
+              <li>
+                <Icon name="check" size={18} />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <a href={contact.phoneHref}>
+        <Icon name="phone" size={18} />
+        {es ? 'Llamar' : 'Call'} {contact.phone}
+      </a>
+    </fieldset>
   </div>
 </section>
+<style>
+  .call-plan {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(26px, 6vw, 94px);
+    align-items: center;
+  }
+  .call-plan h2 {
+    max-width: 18ch;
+    line-height: 1.1;
+    text-wrap: balance;
+    margin: 10px 0 26px;
+  }
+  .call-plan ol,
+  .call-plan ul {
+    padding: 0;
+    list-style: none;
+    margin: 0;
+  }
+  ol li {
+    border-top: 1px solid #ffffff42;
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+    padding: 16px 0;
+  }
+  ol li span,
+  .call-plan .eyebrow {
+    color: #f8d284;
+  }
+  .call-plan ol h3 {
+    color: white;
+    font-size: 20px;
+    margin: 0 0 5px;
+  }
+  .call-plan ol p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: #e2edf6;
+    margin: 0;
+  }
+  fieldset {
+    margin: 0;
+    min-inline-size: 0;
+    background: white;
+    color: #102942;
+    border: 0;
+    border-radius: 12px;
+    padding: clamp(16px, 3vw, 38px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  legend {
+    float: left;
+    grid-column: 1/-1;
+    font-size: 18px;
+    font-weight: 650;
+    margin-bottom: 10px;
+  }
+  label {
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 6px;
+    padding: 10px 4px;
+    min-height: 46px;
+    line-height: 1.25;
+    background: #eaf1f8;
+    color: #102942;
+    font-weight: 650;
+    font-size: 15px;
+  }
+  label:has(:checked) {
+    color: white;
+    background: #163758;
+  }
+  label:has(:checked) :global(svg) {
+    color: #ffd888;
+  }
+  label:has(:focus-visible) {
+    outline: 3px solid #1a64b4;
+    outline-offset: 3px;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+  .brief,
+  fieldset a {
+    grid-column: 1/-1;
+  }
+  .call-plan .brief h3 {
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.2;
+    color: #102942;
+    margin: 18px 0;
+    letter-spacing: -0.02em;
+  }
+  .call-plan .brief p {
+    font-weight: 650;
+    color: #405d76;
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+  .brief li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #173651;
+    font-size: 16px;
+    line-height: 1.4;
+    padding: 10px 0;
+    border-top: 1px solid #d7e3ef;
+  }
+  .brief li :global(svg) {
+    flex: none;
+    color: #235c8d;
+  }
+  fieldset a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 650;
+    color: #114b85;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  @supports selector(:has(input)) {
+    .brief {
+      display: none;
+    }
+    fieldset:has([value='0']:checked) .brief-0,
+    fieldset:has([value='1']:checked) .brief-1,
+    fieldset:has([value='2']:checked) .brief-2 {
+      display: block;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .brief {
+      animation: show-question 0.28s ease-out;
+    }
+    @keyframes show-question {
+      from {
+        opacity: 0.4;
+        transform: translateY(5px);
+      }
+    }
+  }
+  @media (max-width: 900px) {
+    .call-plan {
+      grid-template-columns: 1fr;
+    }
+    .call-plan h2 {
+      max-width: none;
+    }
+  }
+  @media (max-width: 520px) {
+    label {
+      flex-direction: column;
+      font-size: 14px;
+    }
+  }
+</style>

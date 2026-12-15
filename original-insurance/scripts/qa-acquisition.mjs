@@ -171,7 +171,8 @@ try {
     '/home-insurance-downey-ca',
   );
   await axe('Spanish hub');
-  await page.locator('.assistance-options a[href*="type=home"]').click();
+  await page.locator('#coverage-tab-home').click();
+  await page.locator('#coverage-panel-home a[data-quote]').click();
   await selected('home');
   assert.match(await page.locator('.language-assistance').innerText(), /inglés/);
   await next();
@@ -190,7 +191,10 @@ try {
   await page.locator('#topic').selectOption('Proof of insurance or documents');
   await axe('Existing customer');
   await page.goto(base + '/locations');
-  assert.match(await page.locator('.visit-at-a-glance').innerText(), /9907 Paramount Blvd, Suite B/);
+  assert.match(
+    await page.locator('.visit-at-a-glance').innerText(),
+    /9907 Paramount Blvd, Suite B/,
+  );
   assert.match(await page.locator('.visit-at-a-glance a').first().getAttribute('href'), /9907/);
   assert.ok(
     (await page.locator('.visit-at-a-glance').boundingBox()).y <

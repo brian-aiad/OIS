@@ -3,9 +3,10 @@ interface Props {
   type?: string;
 }
 const { type = 'auto' } = Astro.props;
+const es = Astro.url.pathname.startsWith('/es/');
 const home = type === 'home';
 const documents = type === 'sr22' || type === 'no-license';
-const labels = home
+const englishLabels = home
   ? ['Dwelling', 'Personal property', 'Personal liability']
   : type === 'commercial'
     ? ['Your vehicles', 'Your operations', 'Your team']
@@ -41,8 +42,92 @@ const explanations: Record<string, string[]> = {
     'Options depend on the insurer’s rules. Insurance does not authorize anyone to drive without a valid license.',
   ],
 };
-const details = explanations[type] || explanations.auto;
+const inSpanish: Record<string, string[][]> = {
+  auto: [
+    [
+      'Responsabilidad civil',
+      'Revise los límites por lesiones y daños a bienes de terceros si usted causa un accidente.',
+    ],
+    [
+      'Choque y otros daños',
+      'Pregunte qué protección tiene su auto en caso de choque, robo o daños por otras causas y qué exclusiones se aplican.',
+    ],
+    [
+      'Límites y deducibles',
+      'Compare las mismas coberturas y revise cuánto le correspondería pagar en cada caso.',
+    ],
+  ],
+  home: [
+    [
+      'Vivienda',
+      'Si es propietario, revise el límite para reconstruir su casa y las causas de daño cubiertas.',
+    ],
+    [
+      'Pertenencias',
+      'Haga un inventario de sus pertenencias y pregunte si hay límites especiales para ciertos artículos.',
+    ],
+    [
+      'Responsabilidad civil',
+      'Pregunte por los límites y las exclusiones para reclamos por lesiones o daños a otras personas.',
+    ],
+  ],
+  commercial: [
+    [
+      'Vehículos',
+      'Anote los vehículos que utiliza para trabajar, incluidos los que alquila o pide prestados.',
+    ],
+    ['Actividad', 'Describa las rutas, los materiales y la frecuencia de las entregas.'],
+    ['Conductores', 'Identifique a todas las personas que manejan los vehículos del negocio.'],
+  ],
+  sr22: [
+    [
+      'Póliza',
+      'El SR-22 es una constancia de responsabilidad financiera. Pregunte qué tipo de póliza corresponde a su situación.',
+    ],
+    [
+      'Presentación',
+      'Confirme si la compañía puede presentar el formulario y en qué fecha lo hará.',
+    ],
+    [
+      'Revisión del DMV',
+      'Consulte si el DMV exige otros trámites antes de restablecer su licencia.',
+    ],
+  ],
+  'no-license': [
+    ['Propietario', 'Indique a nombre de quién está el vehículo y si esa persona lo maneja.'],
+    ['Conductores', 'Explique quién maneja el auto y qué licencia tiene cada conductor.'],
+    [
+      'Requisitos',
+      'Cada aseguradora evalúa el caso. El seguro no da permiso para manejar sin licencia válida.',
+    ],
+  ],
+  business: [
+    ['Local', 'Revise qué exige su contrato de arrendamiento y quién se encarga de las mejoras.'],
+    ['Equipo e inventario', 'Anote el valor de sus herramientas, muebles y mercancía.'],
+    ['Responsabilidad civil', 'Revise los límites que le piden sus clientes o el dueño del local.'],
+  ],
+};
+const business = type === 'business';
+const labels = es
+  ? inSpanish[type].map((item) => item[0])
+  : business
+    ? ['Your premises', 'Equipment & stock', 'Liability']
+    : englishLabels;
+const details = es
+  ? inSpanish[type].map((item) => item[1])
+  : business
+    ? [
+        'Bring your lease and check who is responsible for improvements to the space.',
+        'List the tools, furniture and stock you would need to replace.',
+        'Review the limits required by your clients or landlord before you sign a contract.',
+      ]
+    : explanations[type] || explanations.auto;
 const anchors: Record<string, number[][]> = {
+  business: [
+    [144, 53],
+    [161, 154],
+    [341, 126],
+  ],
   auto: [
     [394, 148],
     [225, 96],
@@ -74,16 +159,40 @@ const spots = anchors[type] ?? anchors.auto;
 
 <div class="coverage-diagram" aria-label={labels.join(', ')}>
   <div class="diagram-top">
-    <span class="eyebrow">{documents ? 'How it works' : 'What to compare'}</span>
+    <span class="eyebrow">
+      {es
+        ? documents
+          ? 'Cómo funciona'
+          : 'Qué comparar'
+        : documents
+          ? 'How it works'
+          : 'What to compare'}
+    </span>
     <span aria-hidden="true" class="selected-topic"></span>
   </div>
   <div class="diagram-canvas">
     <svg viewBox="0 0 480 240" aria-hidden="true" fill="none">
       <path d="M30 206H450M50 222H430" stroke="currentColor" opacity=".25" />
-      {home ? (
+      {business ? (
+        <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+          <rect x="84" y="41" width="312" height="164" rx="3" fill="#fff" />
+          <path
+            d="M74 90 84 63H396L406 90V95q-16 24-33 0-16 24-33 0-16 24-33 0-16 24-33 0-16 24-33 0-16 24-33 0-16 24-33 0-16 24-33 0-16 24-33 0-18 24-35 0Z"
+            fill="#f7d796"
+          />
+          <path d="M108 123H255V181H108zM282 205V120H368V205M327 120V205M310 165h5m20 0h5M134 181V155h42v26m14 0v-34h44v34M91 193H265M176 52h126" />
+        </g>
+      ) : home ? (
         <g stroke="currentColor" stroke-width="2">
-          <path d="m80 115 160-85 160 85M100 105v100h280V105M204 205v-80h70v80M126 125h50v40h-50zM300 125h50v40h-50zM150 74V40h25v20" />
-          <path d="M240 30v-9m-7 9h14" />
+          <path d="M98 103V205H382V103L240 31Z" fill="#fff" />
+          <path
+            d="M149 78V40H175V62M74 113L240 24L406 113L399 125L240 41L81 125Z"
+            fill="#f5d397"
+            stroke-linejoin="round"
+          />
+          <path d="M93 205H389M208 205V128q32-34 64 0V205M221 203V132H259V203M249 169h4M126 120h55v49h-55zM300 120h55v49h-55zM153 120v49m174-49v49M126 144h55m119 0h55M117 176h73m101 0h73M193 205v-8h94v8" />
+          <circle cx="240" cy="79" r="16" fill="#dfecf6" />
+          <path d="M240 63v32m-16-16h32M60 205v-32m-8 4q-20-4 0-42q9-17 18 0q19 41-1 42Z" />
           <path d="M126 145h50m-25-20v40m149-20h50m-25-20v40" opacity=".4" />
         </g>
       ) : type === 'no-license' ? (
@@ -116,11 +225,26 @@ const spots = anchors[type] ?? anchors.auto;
         </g>
       ) : (
         <g stroke="currentColor" stroke-width="2">
-          <path d="m77 127 45-56h185l59 56 45 12v48h-41m-53 0H159m-52 0H65v-44l12-16Zm0 0h289M134 82l-30 37h101V82Zm87 0v37h112l-39-37ZM80 148h30m260 0h26" />
-          <circle cx="133" cy="183" r="26" />
-          <circle cx="344" cy="183" r="26" />
-          <circle cx="133" cy="183" r="11" />
-          <circle cx="344" cy="183" r="11" />
+          <path
+            d="M58 165V134Q58 125 67 122L96 114L143 77Q153 69 175 69H267Q288 69 304 80L354 116L401 126Q419 131 421 149V177Q421 186 410 186H376A32 32 0 0 0 312 186H165A32 32 0 0 0 101 186H69Q55 185 55 171Z"
+            fill="#fff"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M118 115L155 83Q163 78 176 78H212V114ZM224 78H266Q282 78 294 86L335 114H224Z"
+            fill="#d5e6f2"
+          />
+          <path d="M218 116V175M82 126L341 124M168 173H308M138 117L144 142M325 115L316 146M186 135h17m77 0h17M61 155h32M385 159h32" />
+          <path d="M375 129L412 137L416 148H388Z M59 132L89 130L79 142H59Z" fill="#f5cd81" />
+          {[133, 344].map((x) => (
+            <g transform={`translate(${x} 182)`}>
+              <circle r="26" fill="#e1eaf1" stroke-width="4" />
+              <circle r="17" fill="white" />
+              <circle r="5" />
+              <path d="M0-17V-5M0 5V17M-17 0H-5M5 0H17M-12-12L-4-4M4 4L12 12M12-12L4-4M-4 4L-12 12" />
+            </g>
+          ))}
         </g>
       )}
       {spots.map(([x, y], i) => (
@@ -162,5 +286,9 @@ const spots = anchors[type] ?? anchors.auto;
       </details>
     ))}
   </div>
-  <p class="diagram-instruction">Open a topic to follow it on the illustration.</p>
+  <p class="diagram-instruction">
+    {es
+      ? 'Abra un tema para identificarlo en la ilustración.'
+      : 'Open a topic to follow it on the illustration.'}
+  </p>
 </div>

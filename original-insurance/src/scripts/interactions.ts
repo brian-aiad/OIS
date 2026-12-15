@@ -81,10 +81,17 @@ for (const diagram of all('.coverage-diagram')) {
     });
   });
   diagram.querySelector('.diagram-instruction')!.textContent =
-    'Select a number in the drawing or open a topic to see how they connect.';
+    document.documentElement.lang === 'es'
+      ? 'Seleccione un número en la ilustración o abra un tema para ver los detalles.'
+      : 'Select a number in the drawing or open a topic to see how they connect.';
   const sync = () => {
     const index = items.findIndex((el) => el.open);
-    current.textContent = index < 0 ? '' : 'Topic ' + (index + 1) + ' of ' + items.length;
+    current.textContent =
+      index < 0
+        ? ''
+        : document.documentElement.lang === 'es'
+          ? 'Tema ' + (index + 1) + ' de ' + items.length
+          : 'Topic ' + (index + 1) + ' of ' + items.length;
     markers.forEach((marker, i) => marker.setAttribute('aria-expanded', String(items[i].open)));
     all('[data-point]', diagram).forEach((point, i) =>
       point.classList.toggle('lit', items[i].open),
@@ -111,7 +118,10 @@ for (const panel of all('.broker-connection')) {
       for (const choice of choices) choice.setAttribute('aria-pressed', String(choice === button));
       question.textContent = link.dataset.question!;
       answer.textContent = link.dataset.answer!;
-      action.textContent = 'Explore ' + button.textContent!.trim().toLowerCase() + ' coverage →';
+      action.textContent =
+        document.documentElement.lang === 'es'
+          ? 'Ver opciones de ' + button.textContent!.trim().toLowerCase() + ' →'
+          : 'Explore ' + button.textContent!.trim().toLowerCase() + ' coverage →';
       action.href = link.getAttribute('href')!;
       action.hidden = false;
       if (!reduced.matches)
@@ -172,29 +182,18 @@ for (const meter of all('.ready-meter')) {
   sync();
 }
 
-const category = document.querySelector<HTMLSelectElement>('#browse-group');
+const category = document.querySelector<HTMLElement>('#browse-group');
 if (category) {
-  const controls = category.closest<HTMLElement>('.directory-choice')!;
   const groups = all('.directory-group');
-  controls.hidden = false;
-  const menu = document.querySelector<HTMLElement>('.category-nav');
-  if (menu) menu.hidden = true;
-  const filter = (id: string) => {
-    category.value = id;
-    for (const group of groups) group.hidden = id !== 'all' && group.id !== id;
-    controls.querySelector('[role="status"]')!.textContent =
-      id === 'all'
-        ? document.documentElement.lang === 'es'
-          ? 'Todas las categorías'
-          : 'All categories'
-        : (category.selectedOptions[0]?.textContent ?? '');
-  };
   const fromLink = () => {
     const target = document.getElementById(location.hash.slice(1))?.closest('.directory-group');
-    filter(target?.id || 'all');
+    for (const group of groups) group.hidden = !!target && target !== group;
+    for (const link of all<HTMLAnchorElement>('a', category)) {
+      if (target && link.hash === '#' + target.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    if (target) target.scrollIntoView({ block: 'start' });
   };
-  category.addEventListener('change', () => filter(category.value));
-  for (const link of all('[data-all-groups]')) link.addEventListener('click', () => filter('all'));
   window.addEventListener('hashchange', fromLink);
   fromLink();
 }
@@ -222,9 +221,14 @@ for (const box of all('.company-lookup')) {
       }
       group.hidden = !matches;
     }
-    status.textContent = names.size
-      ? names.size + (names.size === 1 ? ' company' : ' companies')
-      : 'No matches. Try all markets or another name.';
+    status.textContent =
+      document.documentElement.lang === 'es'
+        ? names.size
+          ? names.size + (names.size === 1 ? ' compañía' : ' compañías')
+          : 'No hay resultados. Pruebe con otro nombre o elija Todas.'
+        : names.size
+          ? names.size + (names.size === 1 ? ' company' : ' companies')
+          : 'No matches. Try all markets or another name.';
   };
   box.hidden = false;
   input.addEventListener('input', show);
@@ -285,11 +289,18 @@ if (expand) {
   function label() {
     const items = visible();
     expand!.hidden = !items.length;
-    expand!.textContent = items.every((a) => a.open)
-      ? 'Collapse answers'
-      : items.length === answers.length
-        ? 'Expand all answers'
-        : 'Expand matching answers';
+    expand!.textContent =
+      document.documentElement.lang === 'es'
+        ? items.every((a) => a.open)
+          ? 'Ocultar respuestas'
+          : items.length === answers.length
+            ? 'Mostrar todas las respuestas'
+            : 'Mostrar resultados'
+        : items.every((a) => a.open)
+          ? 'Collapse answers'
+          : items.length === answers.length
+            ? 'Expand all answers'
+            : 'Expand matching answers';
   }
   expand.addEventListener('click', () => {
     const items = visible(),

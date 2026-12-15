@@ -185,7 +185,7 @@ const departments = es
       {departments.map(({ id }, i) => (
         <path
           data-branch={id}
-          d={`M400 0 V12 Q400 26 ${i < 2 ? 386 : 414} 26 H${i * 200 + 100 + (i < 2 ? 14 : -14)} Q${i * 200 + 100} 26 ${i * 200 + 100} 40 V59`}
+          d={`M400 0 V12 Q400 26 ${i < 2 ? 386 : 414} 26 H${i * 200 + 100 + (i < 2 ? 14 : -14)} Q${i * 200 + 100} 26 ${i * 200 + 100} 40 V60`}
           pathLength="1"
         />
       ))}
@@ -319,7 +319,8 @@ const departments = es
     padding: 40px 0 12px;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0 clamp(12px, 2.5vw, 36px);
+    --dept-gap: clamp(12px, 2.5vw, 36px);
+    gap: 0 var(--dept-gap);
     text-align: center;
   }
   .department-route > span {
@@ -330,7 +331,8 @@ const departments = es
   }
   .department-route > svg {
     grid-column: 1/-1;
-    width: 100%;
+    width: calc(100% + var(--dept-gap));
+    margin-inline: calc(var(--dept-gap) / -2);
     height: 48px;
     color: #a2b9cc;
     fill: none;
@@ -340,10 +342,11 @@ const departments = es
     margin-top: 12px;
   }
   .department-route path {
-    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
   }
   .department-route path.lit {
     stroke: #a27327;
+    paint-order: stroke;
     stroke-width: 2.5;
   }
   .department-route a {
@@ -466,8 +469,8 @@ const departments = es
   }
   @media (prefers-reduced-motion: no-preference) {
     .department-route path.lit {
-      stroke-dasharray: 1;
-      animation: draw-department 0.42s ease-out both;
+      stroke-dasharray: 1 1;
+      animation: draw-department 0.46s ease-out backwards;
     }
     @keyframes draw-department {
       from {

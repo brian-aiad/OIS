@@ -38,8 +38,8 @@ try {
   const section = page.locator('[data-markets]');
   for (const [category, count, type] of [
     ['auto', 8, 'auto'],
-    ['property', 9, 'home'],
-    ['commercial', 7, 'other'],
+    ['property', 10, 'home'],
+    ['commercial', 8, 'other'],
   ]) {
     const button = section.locator(`[data-market="${category}"]`);
     await button.focus();
@@ -97,7 +97,7 @@ try {
   }
   const nojs = await browser.newPage({ javaScriptEnabled: false });
   await nojs.goto(base + '/');
-  assert.equal(await nojs.locator('.carrier-logo:visible').count(), 24);
+  assert.equal(await nojs.locator('.carrier-logo:visible').count(), 26);
   assert.equal(await nojs.locator('.market-quote:visible').count(), 3);
   await nojs.close();
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -112,7 +112,7 @@ try {
   assert.deepEqual(errors, []);
   writeFileSync(`${out}/measurements.json`, JSON.stringify(rows, null, 2));
   console.log(
-    'PASS: 30 layouts, 12 axe scans, 24 carriers, all category quote contexts, keyboard filters, no-JS, reduced motion, no page errors.',
+    'PASS: 30 layouts, 12 axe scans, 26 markets, all category quote contexts, keyboard filters, no-JS, reduced motion, no page errors.',
   );
 } finally {
   await browser.close();

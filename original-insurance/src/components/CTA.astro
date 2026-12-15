@@ -1,18 +1,8 @@
 ---
 import Icon from './Icon.astro';
-import LineMotif from './LineMotif.astro';
 import { intentRoutes } from '../intake/context';
 const intent = intentRoutes[Astro.url.pathname];
 const variant = intent ? 'service' : Astro.url.pathname === '/' ? 'home' : 'compact';
-const kind = intent?.need
-  ? 'document'
-  : intent?.type === 'home'
-    ? 'home'
-    : intent?.type === 'commercial'
-      ? 'business'
-      : intent?.type === 'auto'
-        ? 'auto'
-        : 'route';
 const action =
   intent?.need === 'sr22'
     ? 'Ask about SR-22'
@@ -27,15 +17,18 @@ const action =
             : 'Get a quote';
 import { contact } from '../data/site';
 import { quoteHref } from '../intake/context';
-const es = Astro.url.pathname.startsWith('/es/');
-const quoteUrl = quoteHref(Astro.url.pathname, es ? 'es' : undefined);
+const es = Astro.url.pathname === '/es' || Astro.url.pathname.startsWith('/es/');
+const quoteUrl = Astro.props.quoteTo ?? quoteHref(Astro.url.pathname, es ? 'es' : undefined);
 interface Props {
   title?: string;
+  quoteTo?: string;
   text?: string;
 }
 const {
-  title = 'Ready to compare your options?',
-  text = 'Call our Downey office or request a quote online. We’ll explain what each option covers and what it costs.',
+  title = es ? '¿Quiere comparar sus opciones?' : 'Ready to compare your options?',
+  text = es
+    ? 'Llámenos en Downey o pida una cotización en línea. Le explicaremos qué cubre cada opción y cuánto cuesta.'
+    : 'Call our Downey office or request a quote online. We’ll explain what each option covers and what it costs.',
 } = Astro.props;
 ---
 
@@ -55,5 +48,4 @@ const {
       </a>
     </div>
   </div>
-  <LineMotif kind={kind} />
 </section>

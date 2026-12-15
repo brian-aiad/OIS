@@ -461,10 +461,30 @@ try {
   await page.locator('#business .department-manager summary').click();
   assert.ok(await page.locator('#business .department-manager .answer a').isVisible());
   await page.goto(base + '/services');
-  await page.locator('#browse-group').selectOption({ index: 1 });
+  await page.locator('#browse-group a').first().click();
+  await page.locator('#browse-group a[aria-current]').waitFor({ state: 'attached' });
   assert.equal(await page.locator('.directory-group:visible').count(), 1);
   await page.locator('.directory-group:visible [data-all-groups]').click();
-  assert.ok((await page.locator('.directory-group:visible').count()) > 1);
+  await page.locator('.directory-group:visible').nth(1).waitFor();
+  assert.equal(
+    await page.locator('.directory-group:visible').count(),
+    await page.locator('#browse-group a').count(),
+  );
+  for (const route of ['/faq', '/es/preguntas']) {
+    await page.goto(base + route);
+    await page.locator('#faq-search').fill('sr22');
+    await page.locator('.expand-answers').click();
+    assert.ok((await page.locator('.faq-list details[open]:visible').count()) >= 5);
+    await page.locator('#faq-search').fill('');
+    assert.equal(await page.locator('.information-group:visible').count(), 4);
+  }
+  for (const route of ['/about', '/es/nosotros']) {
+    await page.goto(base + route);
+    await page.locator('.call-plan label').nth(2).click();
+    assert.ok(await page.locator('.brief-2').isVisible());
+    await page.keyboard.press('ArrowLeft');
+    assert.ok(await page.locator('.brief-1').isVisible());
+  }
   await page.goto(base + '/services/life');
   await page.locator('.ready-list input').first().check();
   await page.locator('[data-reset-list]').click();
@@ -549,7 +569,14 @@ try {
     const panel = explorer.locator('[role="tabpanel"]:visible');
     assert.equal(await panel.locator('.text-link').getAttribute('href'), path);
     assert.equal(await panel.locator('[data-quote]').getAttribute('href'), href);
-    for (const menu of ['.coverage-dropdown', '#mobile-nav']) {
+    for (const menu of ['.desktop-nav', '#mobile-nav']) {
+      assert.equal(await page.locator(menu + ' details').count(), 0);
+      assert.equal(await page.locator(menu + ' a[href="/services"]').count(), 1);
+    }
+    for (const menu of [
+      '.footer-coverage',
+      '[data-coverage-explorer] .explorer-panels .explorer-actions',
+    ]) {
       assert.equal(await page.locator(menu + ' a[href="' + path + '"]').count(), 1);
     }
   }

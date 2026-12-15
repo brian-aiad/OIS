@@ -3,22 +3,27 @@ import Icon from './Icon.astro';
 import LineAccent from './LineAccent.astro';
 interface Props {
   items: string[];
+  spanish?: boolean;
   kind?: 'home' | 'business' | 'renewal' | 'policy';
 }
-const { items, kind = 'policy' } = Astro.props;
+const { spanish: es = false, items, kind = 'policy' } = Astro.props;
 ---
 
 <section class="guide-preparation" id="prepare">
   <div class="guide-preparation-heading">
     <div>
-      <p class="eyebrow">Before you call</p>
-      <h2>What to have ready</h2>
+      <p class="eyebrow">{es ? 'Antes de llamar' : 'Before you call'}</p>
+      <h2>{es ? 'Qué tener a la mano' : 'What to have ready'}</h2>
     </div>
     <figure aria-hidden="true">
       <LineAccent kind={kind} />
     </figure>
   </div>
-  <p>Start with what you have. We can help you find anything missing.</p>
+  <p>
+    {es
+      ? 'Empiece con lo que tenga. Podemos ayudarle a encontrar lo que falte.'
+      : 'Start with what you have. We can help you find anything missing.'}
+  </p>
   <ul class="guide-preparation-list">
     {items.map((item) => (
       <li>
@@ -33,11 +38,13 @@ const { items, kind = 'policy' } = Astro.props;
     <span aria-hidden="true"></span>
     <p role="status"></p>
     <button type="button" data-reset-list>
-      Reset
+      {es ? 'Borrar selección' : 'Reset'}
     </button>
   </div>
   <p class="guide-preparation-footnote">
     <Icon name="phone" size={17} />
-    Prefer to talk it through? Our team can help you get started.
+    {es
+      ? 'Si prefiere hablar con alguien, llámenos y le ayudaremos a empezar.'
+      : 'Prefer to talk it through? Our team can help you get started.'}
   </p>
 </section>

@@ -1,22 +1,32 @@
 ---
 import { resources } from '../data/site';
+const es = Astro.url.pathname === '/es' || Astro.url.pathname.startsWith('/es/');
+const labels = [
+  'Consulta de licencias de California',
+  'Guía del seguro de auto',
+  'Guía para propietarios e inquilinos',
+  'Licencias de conducir de California',
+];
 ---
 
-<aside class="editorial-trust" aria-label="Insurance information standards">
+<aside
+  class="editorial-trust"
+  aria-label={es ? 'Información sobre seguros' : 'Insurance information standards'}
+>
   <div class="container">
     <div>
-      <p class="eyebrow">California insurance resources</p>
-      <p>California consumer guidance</p>
+      <p class="eyebrow">{es ? 'Recursos de California' : 'California insurance resources'}</p>
+      <p>{es ? 'Información para consumidores' : 'California consumer guidance'}</p>
       <small>
-        Coverage, eligibility, pricing, and filing times vary by carrier and circumstances. Policy
-        terms, exclusions, and underwriting control. Insurance does not establish legal permission
-        to drive.
+        {es
+          ? 'La cobertura, los precios, los requisitos y los plazos varían según la aseguradora y las circunstancias. Rigen las condiciones y exclusiones de la póliza. Tener seguro no da permiso para conducir.'
+          : 'Coverage, eligibility, pricing and filing times vary by company and circumstances. Policy terms, exclusions and underwriting apply. Insurance does not establish legal permission to drive.'}
       </small>
     </div>
     <div class="resource-links">
-      {resources.map((r) => (
+      {resources.map((r, i) => (
         <a href={r.url} target="_blank" rel="noreferrer">
-          {r.name} ↗
+          {es ? labels[i] : r.name} ↗
         </a>
       ))}
     </div>

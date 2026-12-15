@@ -89,19 +89,26 @@ const label = city
     path={path}
     label={label ?? page.h1}
     editorial={
-      !es && !['/team', '/contact', '/locations', '/privacy', '/accessibility'].includes(path)
+      !['/team', '/contact', '/locations', '/privacy', '/accessibility'].includes(
+        es ? (page.alternate ?? path) : path,
+      )
     }
   >
     {path === '/about' && <AboutPage />}
     {(path === '/team' || path === '/es/equipo') && <TeamPage />}
-    {es && !city && !spanishDirectory && path !== '/es/equipo' && (
-      <SpanishPage page={page} lead={lead} />
-    )}
+    {es &&
+      !city &&
+      !spanishDirectory &&
+      !['/es/equipo', '/es/privacidad', '/es/accesibilidad', '/es/preguntas'].includes(path) && (
+        <SpanishPage page={page} lead={lead} />
+      )}
     {path === '/contact' && <ContactPage />}
     {(path === '/services' || spanishDirectory) && <ServicesPage spanish={spanishDirectory} />}
     {path === '/locations' && <LocationsPage />}
-    {path === '/faq' && <FAQPage />}
-    {['/privacy', '/accessibility'].includes(path) && <LegalPage page={page} />}
+    {(path === '/faq' || path === '/es/preguntas') && <FAQPage spanish={es} />}
+    {['/privacy', '/accessibility', '/es/privacidad', '/es/accesibilidad'].includes(path) && (
+      <LegalPage page={page} />
+    )}
     {service && <ServicePage page={page} />}
     {city && <CityPage page={page} />}
   </Base>

@@ -28,195 +28,133 @@ const card = [
   '',
 ].join('\r\n');
 const downloadCard = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(card);
-const companyLinks = [
-  { href: '/insurance-markets', label: 'Insurance companies & markets' },
-  { href: '/es', label: 'Atención en español' },
-  { href: '/about', label: 'Our story' },
-  { href: '/team', label: 'Our team' },
-  { href: '/locations', label: 'Our Downey office' },
-  { href: '/blog', label: 'Insurance blog' },
-  { href: '/faq', label: 'Common questions' },
-  { href: '/contact', label: 'Contact & support' },
-];
+
+const es = spanish;
+const spanishCoverage: Record<string, [string, string]> = {
+  auto: ['/es/seguro-de-auto-downey', 'Auto'],
+  home: ['/es/seguro-de-vivienda-downey', 'Vivienda e inquilinos'],
+  life: ['/es/servicios/seguro-de-vida', 'Vida'],
+  business: ['/es/seguro-comercial-downey', 'Negocios'],
+  commercial: ['/es/auto-comercial-downey', 'Auto comercial'],
+  sr22: ['/es/sr22-downey', 'Trámite de SR-22'],
+  'no-license': ['/es/seguro-sin-licencia-downey', 'Sin licencia o con licencia extranjera'],
+};
+const links = [
+  [
+    es ? 'Coberturas' : 'Coverage',
+    [
+      ...coverageMenu.map((item) => (es ? spanishCoverage[item.key] : [item.path, item.name])),
+      es ? ['/es/servicios', 'Todos los servicios'] : ['/services', 'All services'],
+    ],
+  ],
+  [
+    es ? 'Nuestra agencia' : 'Our agency',
+    es
+      ? [
+          ['/es/nosotros', 'Nuestra historia'],
+          ['/es/equipo', 'Nuestro equipo'],
+          ['/es/aseguradoras', 'Aseguradoras'],
+          ['/es/ubicacion', 'Oficina de Downey'],
+          ['/es/ubicacion#service-areas', 'Ciudades que atendemos'],
+          ['/es/seguros/downey', 'Seguros en Downey'],
+        ]
+      : [
+          ['/about', 'Our story'],
+          ['/team', 'Our team'],
+          ['/insurance-markets', 'Insurance markets'],
+          ['/locations', 'Visit our office'],
+          ['/locations#service-areas', 'All service areas'],
+          ['/insurance/downey', 'Insurance in Downey'],
+        ],
+  ],
+  [
+    es ? 'Ayuda y recursos' : 'Help & resources',
+    es
+      ? [
+          ['/es/contacto', 'Contacto'],
+          ['/es#ayuda', 'Ayuda con su póliza'],
+          ['/es/preguntas', 'Preguntas frecuentes'],
+          ['/es/blog', 'Blog de seguros'],
+        ]
+      : [
+          ['/contact', 'Contact us'],
+          ['/contact#contact-form', 'Policy help'],
+          ['/faq', 'Common questions'],
+          ['/blog', 'Insurance blog'],
+        ],
+  ],
+] as const;
 ---
 
-{spanish ? (
-  <footer class="site-footer spanish-footer" lang="es">
-    <div class="container">
-      <div class="footer-opening">
-        <a class="office-save" href={downloadCard} download="Original-Insurance-Services.vcf">
-          <Icon name="download" size={18} />
-          Guardar contacto
+<footer class="site-footer" lang={es ? 'es' : 'en'}>
+  <div class="container">
+    <div class="footer-opening">
+      <a href={contact.phoneHref} class="footer-phone">
+        <Icon name="phone" size={24} />
+        {contact.phone}
+      </a>
+      <span>
+        {es
+          ? 'Lunes a viernes, 10 a. m. a 5:30 p. m. (Pacífico)'
+          : 'Mon–Fri, 10 a.m. to 5:30 p.m. Pacific'}
+      </span>
+      <a class="office-save" href={downloadCard} download="Original-Insurance-Services.vcf">
+        <Icon name="download" size={18} />
+        {es ? 'Guardar contacto' : 'Save office contact'}
+      </a>
+    </div>
+    <div class="footer-index">
+      <div class="footer-office">
+        <p class="footer-brand">Original Insurance Services</p>
+        <p>{es ? 'Agencia independiente desde 1999' : 'Independent since 1999'}</p>
+        <a href={contact.maps} target="_blank" rel="noreferrer">
+          {contact.street}
+          <br />
+          Downey, CA 90240 <Icon name="diagonal" size={14} />
         </a>
-        <a href={contact.phoneHref} class="footer-phone">
-          {contact.phone}
-          <Icon name="diagonal" size={32} />
-        </a>
+        <a href={contact.emailHref}>{contact.email}</a>
+        <p>{es ? 'Español, inglés y árabe' : 'English, Spanish and Arabic'}</p>
+        <AgencyLicense spanish={es} />
       </div>
-      <div class="spanish-footer-grid">
-        <div>
-          <p class="footer-brand">Original Insurance Services</p>
-          <address>{contact.address}</address>
-          <p>Lunes a viernes · 10:00 a. m.–5:30 p. m., hora del Pacífico.</p>
-          <a href={contact.emailHref}>Correo electrónico</a>
-          <AgencyLicense spanish />
-        </div>
-        <nav aria-label="Ayuda y contacto">
-          <a href="/es/blog">Blog de seguros</a>
-          <a href="/es/servicios">Seguros y servicios</a>
-          <a href="/es#ayuda">Ayuda con su póliza</a>
-          <a href="/es/equipo">Conozca al equipo</a>
-          <a href="/es/nosotros">Nuestra historia</a>
-          <a href="/es/ubicacion#service-areas">Ciudades que atendemos</a>
-          <a href="/es/contacto">Contacto</a>
-          <a href="/es/aseguradoras">Aseguradoras</a>
-          <a href="/es/preguntas">Preguntas frecuentes</a>
-          <a href={contact.maps} target="_blank" rel="noreferrer">
-            Cómo llegar a la oficina
-          </a>
-          <a
-            href={Astro.props.helpHref ?? Astro.props.productQuote ?? '/quote?lang=es'}
-            data-quote={Astro.props.helpHref ? undefined : true}
-          >
-            {Astro.props.helpHref ? 'Escribir a la oficina' : 'Cotizar en español'}
-          </a>
+      {links.map(([heading, items], i) => (
+        <nav aria-label={heading} class:list={[{ 'footer-coverage': i === 0 }]}>
+          <h2>{heading}</h2>
+          {items.map(([url, label]) => (
+            <a href={url}>{label}</a>
+          ))}
+          {i === 2 && (
+            <>
+              {es && (
+                <a
+                  href={Astro.props.helpHref ?? Astro.props.productQuote ?? '/quote?lang=es'}
+                  data-quote={Astro.props.helpHref ? undefined : true}
+                >
+                  {Astro.props.helpHref ? 'Escribir a la oficina' : 'Cotizar en español'}
+                </a>
+              )}
+              <a
+                class="footer-switch"
+                href={Astro.props.alternate ?? (es ? '/' : '/es')}
+                lang={es ? 'en' : 'es'}
+                data-spanish={es ? undefined : true}
+              >
+                {es ? 'Read in English' : 'Leer en español'} <Icon size={15} />
+              </a>
+            </>
+          )}
         </nav>
-      </div>
-      <SocialLinks spanish />
-      <div class="footer-legal">
-        <span>© {new Date().getFullYear()} Original Insurance Services</span>
-        <div>
-          <a href="/es/privacidad">Privacidad</a>
-          <a href="/es/accesibilidad">Accesibilidad</a>
-          <a href={Astro.props.alternate ?? '/'} lang="en">
-            English website
-          </a>
-        </div>
+      ))}
+    </div>
+    <SocialLinks spanish={es} />
+    <div class="footer-legal">
+      <span>© {new Date().getFullYear()} Original Insurance Services</span>
+      <div>
+        <a href={es ? '/es/privacidad' : '/privacy'}>{es ? 'Privacidad' : 'Privacy'}</a>
+        <a href={es ? '/es/accesibilidad' : '/accessibility'}>
+          {es ? 'Accesibilidad' : 'Accessibility'}
+        </a>
+        <a href="#top">{es ? 'Volver arriba' : 'Back to top'} ↑</a>
       </div>
     </div>
-  </footer>
-) : (
-  <>
-    <footer class="site-footer" lang="en">
-      <div class="container">
-        <div class="footer-opening">
-          <div class="footer-invitation">
-            <p>Keep our office number handy</p>
-            <span>Reach the same team for quotes, renewals and policy help.</span>
-          </div>
-          <a class="office-save" href={downloadCard} download="Original-Insurance-Services.vcf">
-            <Icon name="download" size={18} />
-            Save office contact
-          </a>
-          <a href={contact.phoneHref} class="footer-phone">
-            {contact.phone}
-            <Icon name="diagonal" size={28} />
-          </a>
-        </div>
-        <div class="footer-columns">
-          <div class="footer-office">
-            <p class="footer-brand">Original Insurance Services</p>
-            <p class="footer-intro">
-              Independent in Downey.
-              <br />
-              Here for you since 1999.
-            </p>
-            <a href={contact.maps} target="_blank" rel="noreferrer">
-              {contact.street}
-              <br />
-              Downey, CA 90240 <span aria-hidden="true">↗</span>
-            </a>
-            <a href={contact.emailHref}>{contact.email}</a>
-            <p>
-              Mon–Fri · 10 AM–5:30 PM Pacific
-              <br />
-              English · Spanish · Arabic
-            </p>
-            <AgencyLicense />
-          </div>
-          <nav aria-label="Footer coverage">
-            <h2>Coverage</h2>
-            {coverageMenu.map((c) => (
-              <a href={c.path}>{c.name}</a>
-            ))}
-            <a href="/services">All services</a>
-          </nav>
-          <nav aria-label="Footer company">
-            <h2>Company & help</h2>
-            {companyLinks.map((link) => (
-              <a
-                href={
-                  link.href === '/es' && Astro.props.alternate ? Astro.props.alternate : link.href
-                }
-                lang={link.href === '/es' ? 'es' : undefined}
-                data-spanish={link.href === '/es' ? true : undefined}
-                target={link.href.startsWith('https:') ? '_blank' : undefined}
-                rel={link.href.startsWith('https:') ? 'noreferrer' : undefined}
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-        <nav class="footer-areas" aria-label="Service areas">
-          <span>Serving Los Angeles and Orange counties from Downey</span>
-          <div>
-            <a href="/locations#service-areas">All service areas</a>
-            <a href="/insurance/downey">Insurance in Downey</a>
-          </div>
-        </nav>
-        <nav class="footer-mobile-links" aria-label="Footer navigation">
-          <details>
-            <summary>
-              Coverage <span aria-hidden="true">+</span>
-            </summary>
-            <div>
-              {coverageMenu.map((c) => (
-                <a href={c.path}>{c.name}</a>
-              ))}
-              <a href="/services">All services</a>
-            </div>
-          </details>
-          <details>
-            <summary>
-              Company & help <span aria-hidden="true">+</span>
-            </summary>
-            <div>
-              {companyLinks.map((link) => (
-                <a
-                  href={
-                    link.href === '/es' && Astro.props.alternate ? Astro.props.alternate : link.href
-                  }
-                  lang={link.href === '/es' ? 'es' : undefined}
-                  data-spanish={link.href === '/es' ? true : undefined}
-                  target={link.href.startsWith('https:') ? '_blank' : undefined}
-                  rel={link.href.startsWith('https:') ? 'noreferrer' : undefined}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </details>
-          <details>
-            <summary>
-              Service areas <span aria-hidden="true">+</span>
-            </summary>
-            <div>
-              <a href="/locations#service-areas">All service areas</a>
-              <a href="/insurance/downey">Insurance in Downey</a>
-            </div>
-          </details>
-        </nav>
-        <SocialLinks />
-        <div class="footer-legal">
-          <span>© {new Date().getFullYear()} Original Insurance Services</span>
-          <div>
-            <a href="/privacy">Privacy</a>
-            <a href="/accessibility">Accessibility</a>
-            <a href="#top">Back to top ↑</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </>
-)}
+  </div>
+</footer>

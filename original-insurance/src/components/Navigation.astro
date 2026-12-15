@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-badge.webp';
 import Icon from './Icon.astro';
-import { contact, coverageMenu } from '../data/site';
+import { contact } from '../data/site';
 import { quoteHref } from '../intake/context';
 const spanish = Astro.url.pathname === '/es' || Astro.url.pathname.startsWith('/es/');
 interface Props {
@@ -19,12 +19,15 @@ const englishHref = Astro.props.alternate ?? '/';
 const links = spanish
   ? [
       ['/es/servicios', 'Coberturas'],
+      ['/es/nosotros', 'Historia'],
       ['/es/equipo', 'Equipo'],
-      ['/es/ubicacion', 'Ciudades'],
-      ['/es/contacto', 'Contacto'],
+      ['/es/ubicacion', 'Visítenos'],
+      ['/es/preguntas', 'Preguntas'],
       ['/es/blog', 'Blog'],
+      ['/es/contacto', 'Contacto'],
     ]
   : [
+      ['/services', 'Coverage'],
       ['/about', 'Our story'],
       ['/team', 'Our team'],
       ['/locations', 'Visit us'],
@@ -78,39 +81,6 @@ const links = spanish
       </span>
     </a>
     <nav class="desktop-nav" aria-label={spanish ? 'Navegación principal' : 'Main navigation'}>
-      {!spanish && (
-        <details class="coverage-menu">
-          <summary
-            class:list={[
-              path === '/services' ||
-              path.startsWith('/services/') ||
-              coverageMenu.some((c) => c.path === path)
-                ? 'current'
-                : '',
-            ]}
-          >
-            Coverage <Icon name="plus" size={14} />
-          </summary>
-          <div class="coverage-dropdown">
-            <p class="eyebrow">Insurance coverage</p>
-            {coverageMenu.map((c) => (
-              <a href={c.path} aria-current={path === c.path ? 'page' : undefined}>
-                <span class="menu-item-title">
-                  <Icon name={'icon' in c ? String(c.icon) : 'file'} size={18} />
-                  {c.name}
-                </span>
-                <Icon size={17} />
-              </a>
-            ))}
-            <a href="/insurance-markets">
-              Insurance companies & markets <Icon size={17} />
-            </a>
-            <a href="/services" class="all-coverage">
-              Search all services <Icon size={17} />
-            </a>
-          </div>
-        </details>
-      )}
       {links.map(([url, label]) => (
         <a href={url} aria-current={path === url ? 'page' : undefined}>
           {label}
@@ -159,25 +129,6 @@ const links = spanish
     <a href={spanish ? '/es' : '/'}>
       {spanish ? 'Inicio' : 'Home'} <Icon />
     </a>
-    {!spanish && (
-      <details>
-        <summary>
-          Explore coverage <Icon name="plus" />
-        </summary>
-        <div>
-          {coverageMenu.map((c) => (
-            <a href={c.path} aria-current={path === c.path ? 'page' : undefined}>
-              <span class="menu-item-title">
-                <Icon name={'icon' in c ? String(c.icon) : 'file'} size={18} />
-                {c.name}
-              </span>
-            </a>
-          ))}
-          <a href="/services">Search all services</a>
-          <a href="/insurance-markets">Insurance companies & markets</a>
-        </div>
-      </details>
-    )}
     {links.map(([url, label]) => (
       <a href={url} aria-current={path === url ? 'page' : undefined}>
         {label}

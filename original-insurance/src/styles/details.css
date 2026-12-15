@@ -1,0 +1,262 @@
+/* Pin targets use the same 3:2 cover crop and focal point as the picture.
+   The point stays on the subject as copy wraps or the viewport changes. */
+.downey-intro .home-hero-art {
+  container-type: size;
+}
+.downey-intro .home-hero-art img {
+  object-position: 50% 59%;
+}
+@supports (width: 1cqw) {
+  .street a[data-scene] {
+    --frame: max(100cqh, 66.6667cqw);
+    --tail: clamp(20px, 9cqh, 74px);
+    left: clamp(62px, calc(50% + var(--dx) * var(--frame)), calc(100% - 62px));
+    top: max(8px, calc(59% + var(--dy) * var(--frame) - var(--tail) - 40px));
+    min-height: 40px;
+    white-space: nowrap;
+  }
+  .street [data-scene='home'] {
+    --dx: -0.236;
+    --dy: -0.164;
+  }
+  .street [data-scene='business'] {
+    --dx: 0.38;
+    --dy: -0.173;
+  }
+  .street a[data-scene='auto'] {
+    --dx: 0.045;
+    --tail: clamp(20px, 11cqh, 82px);
+    top: min(calc(100% - 46px), calc(59% + 0.053 * var(--frame) + var(--tail)));
+    bottom: auto;
+  }
+}
+@media (max-width: 760px) {
+  .downey-intro .home-hero-art {
+    height: clamp(226px, 63vw, 380px);
+  }
+  .street a[data-scene] {
+    --tail: clamp(15px, 7cqh, 35px);
+  }
+  .street a[data-scene='auto'] {
+    --tail: clamp(17px, 8cqh, 34px);
+  }
+}
+.conversion-cta .cta-inner {
+  align-items: center;
+  gap: 28px 60px;
+}
+.conversion-cta .cta-inner .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ois-highlight);
+}
+.conversion-cta .cta-inner .eyebrow::before {
+  content: '';
+  width: 36px;
+  height: 2px;
+  background: currentColor;
+}
+.conversion-cta .cta-inner h2 {
+  text-wrap: balance;
+}
+.conversion-cta .cta-actions {
+  flex-shrink: 0;
+}
+.site-footer .networks-footer .accounts a {
+  background-color: #f6f9fc;
+  border-color: #f6f9fc;
+}
+.site-footer
+  .networks-footer
+  .accounts
+  svg
+  [fill]:not([fill='none']):not([fill='white']):not([fill='#fff']) {
+  fill: #122c45;
+}
+.site-footer .networks-footer .accounts svg g[stroke] {
+  stroke: #122c45;
+}
+.site-footer .networks-footer .accounts a:is(:hover, :focus-visible) {
+  background: var(--ois-highlight);
+}
+@media (min-width: 761px) {
+  .home-hero .hero-proof > div:nth-child(2) strong {
+    color: #124e83;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blog-preview img,
+  .carrier-logo img {
+    transition: transform 0.32s ease-out;
+  }
+  .blog-preview article:focus-within img,
+  .blog-preview article:hover img,
+  .carrier-logo:hover img {
+    transform: scale(1.045);
+  }
+}
+
+#browse-group a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #aec5d8;
+  border-radius: 6px;
+  text-decoration: none;
+}
+#browse-group a[aria-current],
+#browse-group a:hover {
+  color: white;
+  background: #163653;
+}
+#browse-group a span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#browse-group {
+  gap: 8px;
+}
+.information-topics a[hidden] {
+  display: none;
+}
+.information-section.information-faq,
+.information-section.information-legal {
+  padding-bottom: clamp(42px, 5vw, 80px);
+}
+.information-group-heading h2,
+.information-reading h2 {
+  text-wrap: balance;
+}
+.information-help {
+  border-left: 3px solid #cb9c48;
+  padding: 16px 0 16px 20px;
+}
+#ayuda .form-panel {
+  margin-top: 24px;
+}
+#oficina .spanish-office-visual {
+  margin: 20px 0;
+}
+.contact-office-image {
+  overflow: hidden;
+  margin: 24px 0 14px;
+}
+.contact-office-image picture {
+  display: block;
+  overflow: hidden;
+  border-radius: 9px;
+}
+.contact-office-image picture img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  object-position: 44% 76%;
+  filter: brightness(1.19) contrast(1.04) saturate(0.92);
+}
+.contact-office-image figcaption {
+  padding-top: 10px;
+  font-size: 14px;
+  color: #405a72;
+}
+.service-area-map .map-canvas {
+  background: #f7fbff;
+  border-radius: 12px;
+  border: 1px solid #c7d9e7;
+}
+.service-area-map .area-point text {
+  paint-order: stroke;
+  stroke: #f7fbff;
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+.service-area-map figcaption {
+  padding-top: 8px;
+  line-height: 1.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-area-map .area-connections path.lit {
+    stroke-dasharray: 1;
+    animation: join-line 0.55s ease-out backwards;
+  }
+}
+@media (min-width: 761px) and (max-width: 880px) {
+  .street a[data-scene='home'] {
+    left: clamp(106px, calc(50% + var(--dx) * var(--frame)), calc(100% - 62px));
+  }
+  .street a[data-scene] {
+    font-size: 13px;
+    gap: 6px;
+    padding: 6px 10px;
+  }
+  .downey-intro .home-hero-copy {
+    width: 52%;
+  }
+}
+@media (min-width: 761px) and (max-width: 990px) {
+  .downey-intro .home-hero-art img {
+    object-position: 48% 59%;
+  }
+}
+.coverage-diagram .diagram-canvas > svg {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.life-sketch {
+  width: 164px;
+  max-width: 70%;
+  color: #254c71;
+  margin-bottom: 16px;
+}
+.life-sketch .line-motif {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .original-history-line li.reveal-enter .original-history-marker span {
+    animation: history-beat 0.58s ease-out var(--motion-delay, 0s) backwards;
+  }
+  @keyframes history-beat {
+    from {
+      transform: scale(0.5);
+    }
+    60% {
+      transform: scale(1.28);
+    }
+  }
+  .life-sketch.reveal-enter path,
+  .coverage-diagram.reveal-enter .diagram-canvas svg > g:not([data-point]) path {
+    stroke-dasharray: none;
+    animation: draw-subject 1.1s ease-out backwards;
+  }
+  @keyframes draw-subject {
+    from {
+      stroke-dasharray: 1100;
+      stroke-dashoffset: 1100;
+    }
+    to {
+      stroke-dasharray: 1100;
+      stroke-dashoffset: 0;
+    }
+  }
+}
+@media (min-width: 761px) {
+  .local-area.section,
+  .market-section.section {
+    padding-block: clamp(48px, 5vw, 84px);
+  }
+}
+@media (max-width: 760px) {
+  .home-hero .hero-proof > div > span {
+    display: block;
+    line-height: 1.7;
+  }
+  .home-hero .hero-proof > div > span a {
+    display: inline;
+  }
+}

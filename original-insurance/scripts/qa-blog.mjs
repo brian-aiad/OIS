@@ -229,7 +229,8 @@ try {
     assert.equal(await first.getAttribute('href'), '/es/servicios/' + translations[id].slug, term);
   }
   await page.locator('#find-insurance').press('Escape');
-  await page.selectOption('#browse-group', 'family');
+  await page.locator('#browse-group a[href="#family"]').click();
+  await page.locator('#browse-group a[aria-current]').waitFor({ state: 'attached' });
   assert.equal(await page.locator('.directory-group:visible').count(), 1);
   assert.equal(await page.locator('.directory-group:visible').getAttribute('id'), 'family');
   for (const route of productPaths) {

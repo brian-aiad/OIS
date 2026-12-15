@@ -1,6 +1,6 @@
 ---
 interface Props {
-  kind?: 'auto' | 'home' | 'business' | 'document' | 'route';
+  kind?: 'auto' | 'home' | 'business' | 'document' | 'life' | 'route';
 }
 const { kind = 'route' } = Astro.props;
 ---
@@ -13,7 +13,23 @@ const { kind = 'route' } = Astro.props;
   focusable="false"
 >
   <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    {kind === 'auto' ? (
+    {kind === 'life' ? (
+      <>
+        <path
+          d="M120 107C106 96 62 67 62 40C62 10 104 4 120 32C136 4 178 10 178 40C178 67 134 96 120 107Z"
+          fill="#e0ecf6"
+          stroke-width="2.6"
+        />
+        <circle cx="100" cy="48" r="10" />
+        <circle cx="140" cy="48" r="10" />
+        <circle cx="120" cy="64" r="8" />
+        <path
+          d="M84 75V71Q87 57 105 62M156 75V71Q153 57 135 62M105 92V85Q106 74 120 74Q134 74 135 85V92"
+          stroke-width="2.4"
+        />
+        <path d="M26 104H64L80 115H160L176 104H214" stroke="#a36a1e" stroke-width="2.5" />
+      </>
+    ) : kind === 'auto' ? (
       <>
         <path d="M24 79 52 47h90l33 32 29 8v23h-23M155 110H76m-24 0H22V87l2-8Zm10 0h140M66 51v28m57-28 22 28" />
         <circle cx="64" cy="110" r="12" />

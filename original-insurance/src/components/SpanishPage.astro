@@ -3,14 +3,20 @@ import NetworkIcon from './NetworkIcon.astro';
 import SocialLinks from './SocialLinks.astro';
 import type { PageData } from '../data/content';
 import { contact } from '../data/site';
-import { markets } from '../data/carriers';
+import CoverageDiagram from './CoverageDiagram.astro';
+import PreparationChecklist from './PreparationChecklist.astro';
+import Reviews from './Reviews.astro';
+import CTA from './CTA.astro';
+import Process from './Process.astro';
+import VisitPlan from './VisitPlan.astro';
+import Photo from './Photo.astro';
 import { catalog } from '../data/coverage-catalog';
 import translations from '../data/guides-es.json';
 import { guidePath } from '../data/service-links';
 import { quoteHref } from '../intake/context';
 import PageHero from './PageHero.astro';
 import OfficeMessage from './OfficeMessage.astro';
-import CarrierLogo from './CarrierLogo.astro';
+import CarrierMarkets from './CarrierMarkets.astro';
 import AreaLinks from './AreaLinks.astro';
 import Icon from './Icon.astro';
 interface Props {
@@ -22,7 +28,6 @@ const path = page.alternate!;
 const product = catalog.find((p) => p.id === page.kind);
 const local = path === '/locations',
   support = path === '/contact',
-  faq = path === '/faq',
   about = path === '/about';
 const driverHelp = [
   ['/es/seguro-de-auto-downey', 'Comparar seguros de auto'],
@@ -30,7 +35,7 @@ const driverHelp = [
   ['/es/seguro-sin-licencia-downey', 'Si el dueño del auto no maneja'],
   [guidePath('lapse', true), 'Si se interrumpió su cobertura'],
 ];
-const driverPage = faq || ['auto', 'sr22', 'no-license'].includes(page.kind ?? '');
+const driverPage = ['auto', 'sr22', 'no-license'].includes(page.kind ?? '');
 const options = product
   ? [
       product,
@@ -60,7 +65,7 @@ const links = about
 ---
 
 <PageHero
-  label={faq ? 'Preguntas frecuentes' : product ? translations[product.id].title : page.h1}
+  label={product ? translations[product.id].title : page.h1}
   title={page.h1}
   text={page.description}
   image={lead?.image}
@@ -69,10 +74,10 @@ const links = about
     local || about ? 'Oficina de Downey' : product ? translations[product.id].title : undefined
   }
   callFirst
-  quote={!support && !local && page.kind !== 'privacy'}
+  quote={!support && !local}
   quoteTo={quoteHref(path, 'es')}
 >
-  {(support || local || page.kind === 'privacy') && (
+  {(support || local) && (
     <div class="actions">
       <a class="button button-ink" href={contact.phoneHref}>
         <Icon name="phone" size={18} />
@@ -88,124 +93,163 @@ const links = about
     </div>
   )}
 </PageHero>
-<div class="container spanish-information">
-  <div>
-    {(local || support) && (
-      <section>
-        <h2>Visítenos en Downey</h2>
-        <address>
-          {contact.street}
-          <br />
-          Downey, CA 90240
-        </address>
-        <p>
-          Lunes a viernes de 10:00 a. m. a 5:30 p. m., hora del Pacífico. Cerrado los sábados y
-          domingos.
-        </p>
-        <a class="text-link" href={contact.maps}>
-          <NetworkIcon name="Maps" /> Abrir en Google Maps <Icon name="diagonal" size={17} />
-        </a>
-        <h2>{local ? 'Antes de salir de casa' : 'Si tiene una fecha límite'}</h2>
-        <p>
-          {local
-            ? 'Llame para confirmar qué documentos necesita. Puede empezar una cotización por teléfono y consultar si hace falta venir a la oficina.'
-            : 'Para un cambio urgente o un aviso de cancelación, llame directamente a la aseguradora. Enviar un mensaje no cambia su póliza ni extiende el plazo.'}
-        </p>
-        <a href={contact.emailHref} class="text-link">
-          <Icon name="mail" size={18} /> {contact.email}
-        </a>
-        {support ? (
-          <SocialLinks spanish variant="profiles" />
-        ) : (
-          <SocialLinks spanish variant="reviews" />
-        )}
-      </section>
-    )}
-    {page.kind === 'markets' &&
-      markets.map((m) => (
+{page.kind === 'markets' ? (
+  <CarrierMarkets spanish full explain />
+) : (
+  <div class="container spanish-information">
+    <div>
+      {(local || support) && (
         <section>
-          <h2>{{ auto: 'Auto', property: 'Propiedad', commercial: 'Negocios' }[m.id]}</h2>
-          <div class="insurers">
-            {m.carriers.map((carrier) => (
-              <CarrierLogo carrier={carrier} />
-            ))}
-          </div>
-          <a
-            href={
-              m.id === 'auto'
-                ? '/es/seguro-de-auto-downey'
-                : m.id === 'property'
-                  ? '/es/seguro-de-vivienda-downey'
-                  : '/es/seguro-comercial-downey'
-            }
-            class="text-link"
-          >
-            Ver opciones de cobertura <Icon />
+          <h2>Visítenos en Downey</h2>
+          <address>
+            {contact.street}
+            <br />
+            Downey, CA 90240
+          </address>
+          <p>
+            Lunes a viernes de 10:00 a. m. a 5:30 p. m., hora del Pacífico. Cerrado los sábados y
+            domingos.
+          </p>
+          <a class="text-link" href={contact.maps}>
+            <NetworkIcon name="Maps" /> Abrir en Google Maps <Icon name="diagonal" size={17} />
           </a>
+          <h2>{local ? 'Antes de salir de casa' : 'Si tiene una fecha límite'}</h2>
+          <p>
+            {local
+              ? 'Llame para confirmar qué documentos necesita. Puede empezar una cotización por teléfono y consultar si hace falta venir a la oficina.'
+              : 'Para un cambio urgente o un aviso de cancelación, llame directamente a la aseguradora. Enviar un mensaje no cambia su póliza ni extiende el plazo.'}
+          </p>
+          <a href={contact.emailHref} class="text-link">
+            <Icon name="mail" size={18} /> {contact.email}
+          </a>
+          {support ? (
+            <SocialLinks spanish variant="profiles" />
+          ) : (
+            <SocialLinks spanish variant="reviews" />
+          )}
         </section>
-      ))}
-    {faq ? (
-      <section>
-        <h2>Antes y después de contratar</h2>
-        {page.sections.map((s) => (
-          <details name="respuestas">
-            <summary>
-              {s.title}
-              <Icon name="plus" size={18} />
-            </summary>
-            <p>{s.paragraphs[0]}</p>
-          </details>
-        ))}
-      </section>
-    ) : (
-      page.sections.map((s) => (
+      )}
+      {page.sections.map((s) => (
         <section>
           <h2>{s.title}</h2>
           {s.paragraphs.map((p) => (
             <p>{p}</p>
           ))}
         </section>
-      ))
-    )}
-    {product && !faq && (
-      <section>
-        <h2>Prepare su llamada</h2>
-        <ul class="checklist">
-          {translations[product.id].ready.map((x) => (
-            <li>{x}</li>
+      ))}
+      {product && (
+        <PreparationChecklist
+          spanish
+          items={[...translations[product.id].ready]}
+          kind={product.id === 'home' ? 'home' : product.id === 'business' ? 'business' : 'policy'}
+        />
+      )}
+      {local && <VisitPlan spanish />}
+      {support && (
+        <figure class="contact-office-image">
+          <Photo
+            src="ois-consultation-room-real.jpg"
+            alt="Escritorio y sillas de la oficina de Downey"
+          />
+          <figcaption>Sala de consultas en Downey</figcaption>
+        </figure>
+      )}
+      {about && (
+        <a href="/es/equipo" class="text-link">
+          Conozca a nuestro equipo <Icon />
+        </a>
+      )}
+    </div>
+    {support ? (
+      <OfficeMessage spanish />
+    ) : (
+      <div class="es-read-next">
+        {product && <CoverageDiagram type={product.id} />}
+        <aside>
+          <h2>{product ? 'Guías relacionadas' : 'Más información'}</h2>
+          {options.map((p) => (
+            <a href={guidePath(p.id, true)}>
+              {translations[p.id].title}
+              <Icon size={17} />
+            </a>
           ))}
-        </ul>
-        <p>«{translations[product.id].question}»</p>
-      </section>
+          {links
+            .filter(
+              ([url]) => url !== page.path && !options.some((p) => guidePath(p.id, true) === url),
+            )
+            .map(([url, label]) => (
+              <a href={url}>
+                {label}
+                <Icon size={17} />
+              </a>
+            ))}
+          <a href="/es/blog">
+            Blog de seguros <Icon size={17} />
+          </a>
+        </aside>
+      </div>
     )}
   </div>
-  {support ? (
-    <OfficeMessage spanish />
-  ) : (
-    <aside>
-      <h2>{product && !faq ? 'Guías relacionadas' : 'Más información'}</h2>
-      {!faq &&
-        options.map((p) => (
-          <a href={guidePath(p.id, true)}>
-            {translations[p.id].title}
-            <Icon size={17} />
-          </a>
+)}
+{about && (
+  <>
+    <section class="container es-history">
+      <h2>Nuestra historia</h2>
+      <ol class="original-history-line">
+        {[
+          [
+            '1999',
+            'Abrimos nuestras puertas',
+            'Empezamos a ayudar a familias y negocios del sur de California a comparar seguros.',
+          ],
+          [
+            '2018',
+            'Reseñas de clientes',
+            'En Google puede leer experiencias de nuestros clientes desde al menos 2018.',
+          ],
+          [
+            'Hoy',
+            'Atención en tres idiomas',
+            'En la oficina de Downey le atendemos en español, inglés y árabe.',
+          ],
+        ].map(([date, title, text]) => (
+          <li>
+            <div class="original-history-marker" aria-hidden="true">
+              <span></span>
+            </div>
+            <p class="original-history-date">{date}</p>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
         ))}
-      {links
-        .filter(([url]) => url !== page.path && !options.some((p) => guidePath(p.id, true) === url))
-        .map(([url, label]) => (
-          <a href={url}>
-            {label}
-            <Icon size={17} />
-          </a>
-        ))}
-      <a href="/es/blog">
-        Blog de seguros <Icon size={17} />
-      </a>
-    </aside>
-  )}
-</div>
+      </ol>
+    </section>
+    <Process spanish />
+    <Reviews spanish />
+  </>
+)}
+{product?.id === 'commercial' && (
+  <aside class="container commercial-market-note">
+    <h2>¿Usa un vehículo para trabajar?</h2>
+    <p>
+      El seguro de auto comercial cubre riesgos distintos a los de otras pólizas para negocios.
+      Cuéntenos quién maneja, qué vehículos usa y qué transporta para que podamos consultar las
+      opciones disponibles.
+    </p>
+    <a class="text-link" href="/es/aseguradoras">
+      Conozca las aseguradoras <Icon />
+    </a>
+  </aside>
+)}
+{product && ['auto', 'home', 'business'].includes(product.id) && (
+  <CarrierMarkets
+    spanish
+    category={product.id === 'auto' ? 'auto' : product.id === 'home' ? 'property' : 'commercial'}
+  />
+)}
+
 {local && <AreaLinks spanish />}
+{!support && <CTA quoteTo={quoteHref(path, 'es')} />}
 <style>
   .spanish-information {
     display: grid;
@@ -236,8 +280,7 @@ const links = about
     background: #eff5fa;
     border-radius: 8px 8px 32px 8px;
   }
-  aside a,
-  summary {
+  aside a {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -247,29 +290,16 @@ const links = about
     border-top: 1px solid #bccddd;
     font-weight: 650;
   }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  details[open] summary :global(svg) {
-    transform: rotate(45deg);
-  }
-  .insurers {
+  .es-read-next {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 10px;
-    margin: 16px 0;
+    gap: 24px;
+    min-width: 0;
   }
-  .insurers :global(span) {
-    display: grid;
-    place-items: center;
-    min-height: 80px;
-    text-align: center;
-    background: white;
+  .es-history {
+    padding-block: 0 48px;
   }
-  .insurers :global(img) {
-    max-height: 52px;
-    max-width: 90%;
-    object-fit: contain;
+  .es-history h2 {
+    margin-bottom: 24px;
   }
   @media (max-width: 800px) {
     .spanish-information {

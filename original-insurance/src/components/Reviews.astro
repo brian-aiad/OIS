@@ -4,6 +4,16 @@ import Icon from './Icon.astro';
 import SocialLinks from './SocialLinks.astro';
 import { reviewMilestone } from '../data/site';
 
+interface Props {
+  spanish?: boolean;
+}
+const { spanish: es = false } = Astro.props;
+const translated = [
+  'Llevo más de 23 años confiando en Aiman como mi agente de seguros de auto, vivienda e incendio. Siempre encuentra las mejores tarifas y ofrece un servicio excelente.',
+  'Son lo máximo. Me ayudan mucho y me encantan. Llevo unos 20 años con ellos. No encontrará una compañía más amable.',
+  'Soy cliente fiel de Original Insurance desde hace más de diez años. Su atención al cliente siempre es excelente.',
+  'Contraté aquí mis seguros de auto y de inquilino y estoy muy satisfecho. Me consiguieron una tarifa excelente, la mejor que he encontrado.',
+];
 const reviews = [
   {
     name: 'RiRi Martinez',
@@ -32,24 +42,34 @@ const reviews = [
   <div class="container">
     <div class="customer-stories-heading">
       <div>
-        <p class="eyebrow">{reviewMilestone} Google reviews</p>
-        <h2>What customers say about OIS</h2>
+        <p class="review-tally">
+          <strong>{reviewMilestone}</strong> {es ? 'reseñas en Google' : 'Google reviews'}
+        </p>
+        <h2>{es ? 'Lo que dicen nuestros clientes' : 'What customers say about OIS'}</h2>
       </div>
       <div class="customer-stories-actions">
-        <SocialLinks variant="reviews" />
+        <SocialLinks spanish={es} variant="reviews" />
         <div class="review-controls" hidden>
           <div class="review-path" aria-hidden="true">
             {reviews.map(() => (
               <i></i>
             ))}
           </div>
-          <button class="icon-button" data-review-prev aria-label="Previous customer review">
+          <button
+            class="icon-button"
+            data-review-prev
+            aria-label={es ? 'Reseña anterior' : 'Previous customer review'}
+          >
             <Icon name="arrow" class="reverse-arrow" />
           </button>
           <span data-review-count aria-live="polite">
             01 / 04
           </span>
-          <button class="icon-button" data-review-next aria-label="Next customer review">
+          <button
+            class="icon-button"
+            data-review-next
+            aria-label={es ? 'Siguiente reseña' : 'Next customer review'}
+          >
             <Icon />
           </button>
         </div>
@@ -60,12 +80,13 @@ const reviews = [
         {reviews.map((r, i) => (
           <figure data-review={i}>
             <div>
-              <blockquote>{r.quote}</blockquote>
+              <blockquote>{es ? translated[i] : r.quote}</blockquote>
               <figcaption>
                 <span>
                   <strong>{r.name}</strong>
                   <small class="review-origin">
-                    <NetworkIcon name="Google" size={15} /> Google review
+                    <NetworkIcon name="Google" size={15} />{' '}
+                    {es ? 'Reseña de Google · traducida del inglés' : 'Google review'}
                   </small>
                 </span>
               </figcaption>
@@ -73,14 +94,19 @@ const reviews = [
           </figure>
         ))}
       </div>
-      <aside class="review-support" aria-label="More customer feedback" hidden>
+      <aside
+        class="review-support"
+        aria-label={es ? 'Más opiniones de clientes' : 'More customer feedback'}
+        hidden
+      >
         {reviews.map((r, i) => (
           <figure data-support-review={i}>
-            <blockquote>{r.quote}</blockquote>
+            <blockquote>{es ? translated[i] : r.quote}</blockquote>
             <figcaption>
               <strong>{r.name}</strong>
               <small class="review-origin">
-                <NetworkIcon name="Google" size={15} /> Google review
+                <NetworkIcon name="Google" size={15} />{' '}
+                {es ? 'Reseña de Google · traducida del inglés' : 'Google review'}
               </small>
             </figcaption>
           </figure>
@@ -90,6 +116,24 @@ const reviews = [
   </div>
 </section>
 <style>
+  .customer-stories-heading .review-tally {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #164b81;
+    font-size: 17px;
+    line-height: 1.2;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .review-tally strong {
+    font-size: clamp(38px, 4.5vw, 66px);
+    letter-spacing: -0.06em;
+    line-height: 1;
+    color: #122b45;
+    border-bottom: 4px solid #e5b461;
+    padding: 0 5px 6px 0;
+  }
   .customer-stories figcaption .review-origin {
     display: inline-flex;
     align-items: center;

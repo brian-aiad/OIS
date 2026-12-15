@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import LineMotif from './LineMotif.astro';
+import CoverageDiagram from './CoverageDiagram.astro';
 import Photo from './Photo.astro';
 import { catalog, coverageGroups } from '../data/coverage-catalog';
 import { articles } from '../data/blog';
@@ -116,6 +118,7 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
         />
       </div>
     </div>
+    {product.id === 'business' && <CoverageDiagram type="business" />}
     <div class="preparation">
       <div>
         <h2>{es ? 'Qué tener a la mano' : 'What to have ready'}</h2>
@@ -145,6 +148,11 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
         </div>
       </div>
       <div class="question">
+        {['life', 'term-life', 'whole-life'].includes(product.id) && (
+          <div class="life-sketch" data-reveal>
+            <LineMotif kind="life" />
+          </div>
+        )}
         <h2>{es ? 'Pregúntele a su agente' : 'Ask your broker'}</h2>
         <p>“{guide.question}”</p>
         <details class="call-notes">

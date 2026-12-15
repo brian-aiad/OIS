@@ -68,6 +68,7 @@ export const markets: {
       'Bamboo',
       'Delos',
       'Lightspeed',
+      'California FAIR Plan',
     ].map((name) => ({
       name,
       ...(officialLogos[name] ? { logo: officialLogos[name] } : {}),
@@ -78,11 +79,18 @@ export const markets: {
     label: 'Commercial',
     description: 'Discuss the business you run and the risks you need to address.',
     link: '/services#business',
-    carriers: ['Chubb', 'NEXT Insurance', 'Hiscox', 'CNA', 'THREE', 'Attune', 'Blitz'].map(
-      (name) => ({
-        name,
-        ...(officialLogos[name] ? { logo: officialLogos[name] } : {}),
-      }),
-    ),
+    carriers: [
+      'Chubb',
+      'NEXT Insurance',
+      'Hiscox',
+      'CNA',
+      'THREE',
+      'Attune',
+      'Blitz',
+      'ISC · Integrated Specialty Coverages',
+    ].map((name) => ({
+      name,
+      ...(officialLogos[name] ? { logo: officialLogos[name] } : {}),
+    })),
   },
 ];
