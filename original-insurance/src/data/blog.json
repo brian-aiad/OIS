@@ -302,5 +302,119 @@
     "year": 2021,
     "archiveSource": "https://www.insurance.ca.gov/0400-news/0100-press-releases/2021/release085-2021.cfm",
     "group": "home"
+  },
+  {
+    "id": "term-life",
+    "source": "https://www.fdic.gov/deposit-insurance/deposit-insurance-glance-brochure-english.pdf",
+    "published": "2026-12-14",
+    "en": {
+      "slug": "fdic-deposit-insurance",
+      "title": "Does FDIC insurance cover life insurance?",
+      "description": "Learn which bank deposits the FDIC protects, how the $250,000 limit works across branches and why life insurance follows a separate contract.",
+      "topic": "Term life insurance",
+      "alt": "A father holding his laughing son in the yard",
+      "heading": "A bank can offer both. Different protections apply.",
+      "body": "If an FDIC-insured bank fails, deposit insurance protects eligible deposits such as checking accounts, savings accounts and bank CDs. The standard limit is $250,000 per depositor, per insured bank, per ownership category. Life insurance policies, annuities, stocks and mutual funds have no FDIC coverage, even when purchased at a bank. A term life policy is a contract with an insurer. It can pay a beneficiary if the insured dies during the term and the claim meets the policy conditions.",
+      "example": "Ana has $60,000 in checking and a $200,000 CD at a different branch of the same insured bank. Both are single accounts in her name alone, with no beneficiaries. Assuming no other deposits or accrued interest, $250,000 of the combined $260,000 is insured and $10,000 exceeds the limit. Her separate term life policy does not use any of that limit.",
+      "items": [
+        "Check the bank’s legal name in BankFind. Two branches may share one insurance limit.",
+        "Group balances by owner and account category, including accrued interest. Use the FDIC’s estimator for joint or trust accounts.",
+        "Find the insurer’s name, term and beneficiaries on your life policy. Keep account numbers out of quote requests."
+      ],
+      "ask": "“Which company would pay my family’s life insurance claim, and on what date would my current coverage end?”"
+    },
+    "es": {
+      "slug": "seguro-de-depositos-fdic",
+      "title": "¿La FDIC cubre el seguro de vida?",
+      "description": "Conozca qué depósitos bancarios protege la FDIC, cómo se aplica el límite de $250,000 entre sucursales y qué entidad respalda su póliza de vida.",
+      "topic": "Seguro de vida a término",
+      "alt": "Un padre carga a su hijo que se ríe en el patio",
+      "heading": "Un banco puede ofrecer ambos productos. Cada uno funciona de manera distinta.",
+      "body": "Si quiebra un banco asegurado por la FDIC, el seguro de depósitos protege depósitos elegibles como cuentas de cheques, cuentas de ahorros y certificados de depósito bancarios. El límite estándar es de $250,000 por depositante, por banco asegurado y por categoría de titularidad. La FDIC no cubre pólizas de vida, anualidades, acciones ni fondos mutuos, aunque se compren en un banco. Una póliza de vida a término puede pagar al beneficiario si la persona asegurada fallece durante el plazo y se cumplen las condiciones del contrato.",
+      "example": "Ana tiene $60,000 en una cuenta de cheques y $200,000 en un certificado de depósito en otra sucursal del mismo banco asegurado. Ambas cuentas son individuales, solo a su nombre y sin beneficiarios. Si no hay otros depósitos ni intereses acumulados, de los $260,000 en total, $250,000 están asegurados y $10,000 superan el límite. Su póliza de vida a término no consume parte de ese límite.",
+      "items": [
+        "Consulte el nombre legal del banco en BankFind. Dos sucursales pueden compartir el mismo límite.",
+        "Agrupe los saldos por titular y categoría e incluya los intereses acumulados. Para cuentas conjuntas o de fideicomiso, consulte la calculadora de la FDIC.",
+        "Revise la aseguradora, el plazo y los beneficiarios de su póliza de vida. Evite incluir números de cuenta al pedir una cotización."
+      ],
+      "ask": "“¿Qué compañía pagaría el seguro de vida a mi familia y en qué fecha terminaría mi cobertura actual?”"
+    },
+    "group": "life"
+  },
+  {
+    "id": "auto",
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/auto101.cfm",
+    "published": "2026-12-14",
+    "en": {
+      "slug": "compare-auto-renewal",
+      "title": "How do I compare an auto renewal with a new quote?",
+      "description": "Compare six months of premiums and fees, then see how a $60 difference in price measures up against a $500 change in your collision deductible.",
+      "topic": "Auto insurance",
+      "alt": "A navy crossover on a residential street lined with palms",
+      "heading": "Compare the same number of months",
+      "body": "Put the declarations page from your renewal next to the new quote. Circle the policy dates, then look for the total premium and any installment fees. The first payment alone tells you very little. Check that both documents list the same drivers, vehicles, mileage and use before you compare prices.",
+      "example": "Alex’s renewal costs $960 for six months. A second quote costs $150 a month for six equal payments with no fees, or $900. The difference is $60. But the collision deductible rises from $500 to $1,000. If Alex has a covered collision with $3,000 in eligible repairs, the larger deductible could leave him paying $500 more for that claim.",
+      "items": [
+        "Match liability and uninsured motorist limits line by line.",
+        "Compare the collision and comprehensive deductibles separately for each car.",
+        "Check rental reimbursement, roadside assistance and exclusions. Confirm the new start date before ending the old policy."
+      ],
+      "ask": "“Could you quote the same deductibles and limits as my renewal, then show me the total for the full term including fees?”"
+    },
+    "es": {
+      "slug": "comparar-renovacion-de-auto",
+      "title": "¿Cómo comparo mi renovación de auto con otra oferta?",
+      "description": "Compare primas y cargos de seis meses y vea qué pasa si ahorra $60 en la prima pero el deducible por colisión aumenta $500.",
+      "topic": "Seguro de auto",
+      "alt": "Un vehículo azul marino en una calle residencial con palmeras",
+      "heading": "Compare el mismo número de meses",
+      "body": "Ponga la página de declaraciones de su renovación junto a la nueva cotización. Marque las fechas de vigencia y busque la prima total y los cargos por pagar en cuotas. El primer pago por sí solo dice poco. Verifique que ambos documentos indiquen los mismos conductores, vehículos, millas y uso del auto.",
+      "example": "La renovación de Alex cuesta $960 por seis meses. Otra oferta propone seis pagos de $150 sin cargos, o sea, $900. La diferencia es de $60. Pero el deducible por colisión sube de $500 a $1,000. Si una colisión cubierta causa $3,000 en reparaciones elegibles, Alex podría pagar $500 más de su bolsillo por ese reclamo.",
+      "items": [
+        "Compare los límites de responsabilidad civil y de cobertura contra conductores sin seguro.",
+        "Revise por separado los deducibles por colisión y por otros daños para cada auto.",
+        "Revise el reembolso de alquiler, la asistencia en carretera y las exclusiones. Confirme la fecha de inicio antes de cancelar la póliza anterior."
+      ],
+      "ask": "“¿Puede cotizar los mismos límites y deducibles de mi renovación y mostrarme el costo total de la vigencia con todos los cargos?”"
+    },
+    "group": "auto"
+  },
+  {
+    "id": "business",
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/09-comm/CommercialGuide.cfm",
+    "published": "2026-12-14",
+    "en": {
+      "slug": "business-insurance-review",
+      "title": "What changed before your business insurance renewal?",
+      "description": "Use a Downey bakery’s equipment purchases and weekend sales to review property values, off-site risks and new contract requirements.",
+      "topic": "Small business insurance",
+      "alt": "A baker with a tray of conchas outside her shop",
+      "heading": "Start with what has changed since your last renewal",
+      "body": "Walk through your business as if you were opening today. Which equipment would you need to replace? Where do you store inventory overnight? Do employees now deliver orders? Bring those answers, your current policy and any new lease or contract to a coverage review. If a change is already happening, ask your broker about it now.",
+      "example": "A Downey bakery adds a $12,000 oven and a $3,000 mixer. Its old equipment list is now $15,000 short, before delivery and installation costs. The owner also starts selling at weekend markets. Updating the value of equipment at the shop leaves a separate question about property taken off site.",
+      "items": [
+        "Update replacement estimates for equipment and peak inventory at each location.",
+        "Note changes in payroll, sales, staffing, deliveries and the services you provide.",
+        "Mark any insurance limits or endorsements required by a landlord or client and the date proof is due."
+      ],
+      "ask": "“Which items are covered when we leave the shop for a market, and what limits or exclusions apply in transit?”"
+    },
+    "es": {
+      "slug": "renovacion-seguro-negocio",
+      "title": "¿Qué cambió en su negocio antes de renovar el seguro?",
+      "description": "Use el ejemplo de una panadería de Downey para revisar el costo del equipo, los bienes fuera del local y los requisitos de contratos nuevos.",
+      "topic": "Seguro para pequeños negocios",
+      "alt": "Una panadera sostiene una bandeja de conchas frente a su negocio",
+      "heading": "Empiece con los cambios desde la última renovación",
+      "body": "Recorra el negocio como si fuera a abrir hoy. ¿Qué equipo tendría que reemplazar? ¿Dónde guarda la mercancía por la noche? ¿Ahora sus empleados hacen entregas? Lleve las respuestas, la póliza actual y cualquier contrato nuevo a la revisión. Si un cambio ya está en marcha, consulte a su agente cuanto antes.",
+      "example": "Una panadería de Downey compra un horno de $12,000 y una batidora de $3,000. A su lista de equipo le faltan $15,000, sin contar el envío y la instalación. La dueña también empieza a vender en mercados los fines de semana. Además de actualizar el valor del equipo del local, debe averiguar qué sucede con los bienes que lleva al mercado.",
+      "items": [
+        "Actualice el costo de reponer el equipo y el inventario máximo de cada local.",
+        "Anote cambios en la nómina, ventas, personal, entregas y servicios.",
+        "Marque los límites o endosos que exige el arrendador o un cliente y la fecha en que debe presentar el comprobante."
+      ],
+      "ask": "“¿Qué bienes están cubiertos cuando salimos a vender al mercado y qué límites o exclusiones se aplican durante el traslado?”"
+    },
+    "group": "work"
   }
 ]

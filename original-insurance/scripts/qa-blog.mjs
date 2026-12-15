@@ -76,7 +76,7 @@ try {
     await page.goto(base + path);
     const years = await page.locator('.journal-year strong').allTextContents();
     assert.deepEqual(years, ['2026', '2025', '2024', '2023', '2022', '2021', '2020']);
-    for (const [topic, total] of Object.entries({ life: 1, work: 1, home: 4, auto: 1, all: 7 })) {
+    for (const [topic, total] of Object.entries({ life: 2, work: 2, home: 4, auto: 2, all: 10 })) {
       const control = page.locator('[data-filter="' + topic + '"]');
       await control.click();
       assert.equal(await control.getAttribute('aria-pressed'), 'true');
@@ -95,8 +95,17 @@ try {
       );
     }
   }
-  for (const item of pages.filter((p) => p.article && p.article !== 'index')) {
+  const articles = pages.filter((p) => p.article && p.article !== 'index');
+  for (const item of articles) {
     await page.goto(base + item.path + '?private=test123');
+    if (item.article === 'term-life') {
+      const sources = page.locator('.journal-source a');
+      assert.equal(await sources.count(), 3);
+      for (const url of await sources.evaluateAll((nodes) => nodes.map((node) => node.href))) {
+        assert.match(url, /^https:\/\/(www|banks\.data|edie)\.fdic\.gov\//);
+      }
+      assert.match(await page.locator('.journal-help [data-quote]').innerText(), /life|vida/i);
+    }
     await page.locator('[data-copy]').click();
     await page.locator('.journal-checklist input').first().check();
     assert.equal(
@@ -123,7 +132,8 @@ try {
     );
   }
   console.log(
-    '14 articles: translation, checklist, canonical sharing, event isolation, matching quote intent and Quotzal redirects passed.',
+    articles.length +
+      ' articles: translation, checklist, canonical sharing, event isolation, matching quote intent and Quotzal redirects passed.',
   );
   let quoted = 0;
   for (const route of productPaths) {

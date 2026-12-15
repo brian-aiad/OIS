@@ -254,6 +254,36 @@
       "source": "/es/",
       "destination": "/es",
       "permanent": true
+    },
+    {
+      "source": "/blog/fdic-deposit-insurance/",
+      "destination": "/blog/fdic-deposit-insurance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/compare-auto-renewal/",
+      "destination": "/blog/compare-auto-renewal",
+      "permanent": true
+    },
+    {
+      "source": "/blog/business-insurance-review/",
+      "destination": "/blog/business-insurance-review",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/seguro-de-depositos-fdic/",
+      "destination": "/es/blog/seguro-de-depositos-fdic",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/comparar-renovacion-de-auto/",
+      "destination": "/es/blog/comparar-renovacion-de-auto",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/renovacion-seguro-negocio/",
+      "destination": "/es/blog/renovacion-seguro-negocio",
+      "permanent": true
     }
   ],
   "rewrites": [
