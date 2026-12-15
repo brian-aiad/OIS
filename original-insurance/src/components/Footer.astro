@@ -4,6 +4,11 @@ import Icon from './Icon.astro';
 import AgencyLicense from './AgencyLicense.astro';
 import '../styles/footer.css';
 const spanish = Astro.url.pathname === '/es';
+const socialLinks = [
+  { href: contact.instagramProfile, label: 'Instagram ↗' },
+  { href: contact.facebookProfile, label: 'Facebook ↗' },
+  { href: 'https://www.linkedin.com/company/original-insurance-services/', label: 'LinkedIn ↗' },
+];
 const companyLinks = [
   { href: '/insurance-markets', label: 'Insurance companies & markets' },
   { href: '/es', label: 'Atención en español' },
@@ -43,6 +48,11 @@ const companyLinks = [
           <a href="/quote?lang=es" data-quote>
             Cotizar en español
           </a>
+          {socialLinks.map((link) => (
+            <a href={link.href} target="_blank" rel="noreferrer">
+              {link.label}
+            </a>
+          ))}
         </nav>
       </div>
       <div class="footer-legal">
@@ -142,10 +152,7 @@ const companyLinks = [
                 ...companyLinks,
                 { href: contact.googleProfile, label: 'Google reviews ↗' },
                 { href: contact.yelpProfile, label: 'Yelp ↗' },
-                {
-                  href: 'https://www.linkedin.com/company/original-insurance-services/',
-                  label: 'LinkedIn ↗',
-                },
+                ...socialLinks,
               ].map((link) => (
                 <a
                   href={link.href}
@@ -176,13 +183,11 @@ const companyLinks = [
           <a href={contact.yelpProfile} target="_blank" rel="noreferrer">
             Yelp ↗
           </a>
-          <a
-            href="https://www.linkedin.com/company/original-insurance-services/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn ↗
-          </a>
+          {socialLinks.map((link) => (
+            <a href={link.href} target="_blank" rel="noreferrer">
+              {link.label}
+            </a>
+          ))}
         </nav>
         <div class="footer-legal">
           <span>© {new Date().getFullYear()} Original Insurance Services</span>
