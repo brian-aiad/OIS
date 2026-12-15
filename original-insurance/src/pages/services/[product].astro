@@ -103,6 +103,12 @@ const related = group.items
             </li>
           ))}
         </ul>
+        <div class="ready-meter" hidden>
+          <span aria-hidden="true"></span>
+          <button type="button" data-reset-list>
+            Reset
+          </button>
+        </div>
         <div class="guide-actions" hidden>
           <span role="status" aria-live="polite"></span>
           <button type="button" class="print-list">
@@ -111,8 +117,21 @@ const related = group.items
         </div>
       </div>
       <div class="question">
-        <h2>A question to ask</h2>
+        <h2>Ask your broker</h2>
         <p>“{guide.question}”</p>
+        <details class="call-notes">
+          <summary>
+            Plan my call <Icon name="plus" size={18} />
+          </summary>
+          <div>
+            <p>
+              Start with the question above. Mention any deadline, then ask which documents the
+              office needs and how to share them.
+            </p>
+            <span data-pending>Also have your checklist nearby.</span>
+            <a href="#overview">Back to contact options ↑</a>
+          </div>
+        </details>
       </div>
     </div>
     <div class="related">
@@ -203,6 +222,8 @@ const related = group.items
     :global(body:has(.product) :is(header, footer, nav, dialog, .mobile-actions, .utility-bar)),
     .photo,
     .related,
+    .call-notes,
+    .ready-meter,
     .guide-actions:not([hidden]),
     .opening a:not([href^='tel:']) {
       display: none;
@@ -338,9 +359,9 @@ const related = group.items
   }
   .question h2 {
     color: #ebcb8f;
-    letter-spacing: 0.05em;
-    font-size: 14px;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    font-size: 16px;
+    text-transform: none;
     margin-bottom: 12px;
   }
   .question p {

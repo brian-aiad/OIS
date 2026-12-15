@@ -77,7 +77,10 @@ const links = spanish
             <p class="eyebrow">Insurance coverage</p>
             {coverageMenu.map((c) => (
               <a href={c.path} aria-current={path === c.path ? 'page' : undefined}>
-                <span>{c.name}</span>
+                <span class="menu-item-title">
+                  <Icon name={'icon' in c ? String(c.icon) : 'file'} size={18} />
+                  {c.name}
+                </span>
                 <Icon size={17} />
               </a>
             ))}
@@ -141,7 +144,10 @@ const links = spanish
         <div>
           {coverageMenu.map((c) => (
             <a href={c.path} aria-current={path === c.path ? 'page' : undefined}>
-              {c.name}
+              <span class="menu-item-title">
+                <Icon name={'icon' in c ? String(c.icon) : 'file'} size={18} />
+                {c.name}
+              </span>
             </a>
           ))}
           <a href="/services">Search all services</a>

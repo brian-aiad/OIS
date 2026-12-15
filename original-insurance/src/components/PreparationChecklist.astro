@@ -22,13 +22,20 @@ const { items, kind = 'policy' } = Astro.props;
   <ul class="guide-preparation-list">
     {items.map((item) => (
       <li>
-        <span aria-hidden="true">
-          <Icon name="check" size={17} />
-        </span>
-        <span>{item}</span>
+        <label>
+          <input type="checkbox" autocomplete="off" />
+          <span>{item}</span>
+        </label>
       </li>
     ))}
   </ul>
+  <div class="ready-meter" hidden>
+    <span aria-hidden="true"></span>
+    <p role="status"></p>
+    <button type="button" data-reset-list>
+      Reset
+    </button>
+  </div>
   <p class="guide-preparation-footnote">
     <Icon name="phone" size={17} />
     Prefer to talk it through? Our team can help you get started.

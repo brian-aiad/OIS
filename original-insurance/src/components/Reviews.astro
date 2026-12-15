@@ -38,6 +38,11 @@ const reviews = [
           Read our Google reviews <Icon name="diagonal" size={17} />
         </a>
         <div class="review-controls" hidden>
+          <div class="review-path" aria-hidden="true">
+            {reviews.map(() => (
+              <i></i>
+            ))}
+          </div>
           <button class="icon-button" data-review-prev aria-label="Previous customer review">
             <Icon name="arrow" class="reverse-arrow" />
           </button>

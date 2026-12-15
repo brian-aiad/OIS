@@ -34,8 +34,8 @@ const quoteUrl = quoteHref(Astro.url.pathname);
           </p>
           <h1>Your insurance broker in Downey</h1>
           <p class="lede">
-            Compare auto, home, life and business insurance with a local agent. We’ll walk you
-            through prices, limits and deductibles.
+            Bring your renewal notice or start with a question. We’ll compare prices, limits and
+            deductibles for your car, home, family or business.
           </p>
           <div class="actions">
             <a href={contact.phoneHref} class="button button-ink">
@@ -58,6 +58,22 @@ const quoteUrl = quoteHref(Astro.url.pathname);
             loading="eager"
             fetchpriority="high"
           />
+          <nav class="street" aria-label="Explore coverage in the illustration">
+            {[
+              ['home', 'Home', '/home-insurance-downey-ca'],
+              ['auto', 'Auto', '/auto-insurance-downey-ca'],
+              ['business', 'Business', '/business-insurance-downey'],
+            ].map(([id, title, url]) => (
+              <a
+                href={url}
+                data-scene={id}
+                aria-label={'Show ' + title.toLowerCase() + ' insurance options'}
+              >
+                {title}
+                <Icon name="plus" size={14} />
+              </a>
+            ))}
+          </nav>
         </figure>
       </div>
     </div>
@@ -147,7 +163,7 @@ const quoteUrl = quoteHref(Astro.url.pathname);
           alt="The real Original Insurance Services storefront on Paramount Boulevard in Downey"
         />
         <div class="photo-note">
-          <span>YOUR LOCAL OFFICE</span>
+          <span>Our Downey office</span>
           <strong>
             9907-B
             <br />

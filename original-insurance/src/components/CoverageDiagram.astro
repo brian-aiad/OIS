@@ -42,64 +42,119 @@ const explanations: Record<string, string[]> = {
   ],
 };
 const details = explanations[type] || explanations.auto;
+const anchors: Record<string, number[][]> = {
+  auto: [
+    [394, 148],
+    [225, 96],
+    [134, 184],
+  ],
+  home: [
+    [231, 36],
+    [155, 147],
+    [302, 203],
+  ],
+  commercial: [
+    [347, 180],
+    [199, 80],
+    [343, 122],
+  ],
+  'no-license': [
+    [83, 101],
+    [239, 98],
+    [387, 127],
+  ],
+  sr22: [
+    [146, 84],
+    [169, 161],
+    [335, 147],
+  ],
+};
+const spots = anchors[type] ?? anchors.auto;
 ---
 
 <div class="coverage-diagram" aria-label={labels.join(', ')}>
   <div class="diagram-top">
-    <span class="eyebrow">The coverage picture</span>
-    <span>O / I</span>
+    <span class="eyebrow">{documents ? 'How it works' : 'What to compare'}</span>
+    <span aria-hidden="true" class="selected-topic"></span>
   </div>
-  <svg viewBox="0 0 480 240" aria-hidden="true" fill="none">
-    <path d="M30 206H450M50 222H430" stroke="currentColor" opacity=".25" />
-    {home ? (
-      <g stroke="currentColor" stroke-width="2">
-        <path d="m80 115 160-85 160 85M100 105v100h280V105M204 205v-80h70v80M126 125h50v40h-50zM300 125h50v40h-50zM150 74V40h25v20" />
-        <path d="M240 30v-9m-7 9h14" />
-        <path d="M126 145h50m-25-20v40m149-20h50m-25-20v40" opacity=".4" />
-      </g>
-    ) : type === 'no-license' ? (
-      <g stroke="currentColor" stroke-width="2">
-        <rect x="30" y="70" width="110" height="95" rx="4" />
-        <path d="m46 117 15-20h43l19 20v21H45v-21Zm4 0h65" />
-        <circle cx="61" cy="138" r="7" />
-        <circle cx="108" cy="138" r="7" />
-        <path pathLength="1" d="M145 118h35m-7-6 7 6-7 6M299 118h35m-7-6 7 6-7 6" />
-        <rect x="187" y="70" width="105" height="95" rx="4" />
-        <circle cx="239" cy="98" r="13" />
-        <path d="M214 146v-12c0-25 50-25 50 0v12" />
-        <path d="M343 165V70h62l25 25v70Zm62-95v25h25m-67 20h47m-47 17h35m-35 17h42" />
-      </g>
-    ) : documents ? (
-      <g stroke="currentColor" stroke-width="2">
-        <path d="M110 190V38h138l35 35v117H110ZM248 38v35h35M140 90h85m-85 22h112m-112 22h75M95 60H80v145h170v-15" />
-        <path d="m153 161 10 10 21-23" />
-        <rect x="282" y="109" width="113" height="72" rx="5" fill="var(--sage)" />
-        <circle cx="309" cy="132" r="9" />
-        <path d="M294 165v-10c0-13 30-13 30 0v10m16-34h40m-40 16h28" />
-      </g>
-    ) : type === 'commercial' ? (
-      <g stroke="currentColor" stroke-width="2">
-        <path d="M67 166V55h235v111m0-74h63l44 54v35h-28m-48 0H153m-48 0H67v-15m245-64v43h76l-34-43h-42ZM89 80h191m-191 19h191m-191 19h191" />
-        <circle cx="129" cy="180" r="25" />
-        <circle cx="357" cy="180" r="25" />
-        <circle cx="129" cy="180" r="10" />
-        <circle cx="357" cy="180" r="10" />
-      </g>
-    ) : (
-      <g stroke="currentColor" stroke-width="2">
-        <path d="m77 127 45-56h185l59 56 45 12v48h-41m-53 0H159m-52 0H65v-44l12-16Zm0 0h289M134 82l-30 37h101V82Zm87 0v37h112l-39-37ZM80 148h30m260 0h26" />
-        <circle cx="133" cy="183" r="26" />
-        <circle cx="344" cy="183" r="26" />
-        <circle cx="133" cy="183" r="11" />
-        <circle cx="344" cy="183" r="11" />
-      </g>
-    )}
-  </svg>
+  <div class="diagram-canvas">
+    <svg viewBox="0 0 480 240" aria-hidden="true" fill="none">
+      <path d="M30 206H450M50 222H430" stroke="currentColor" opacity=".25" />
+      {home ? (
+        <g stroke="currentColor" stroke-width="2">
+          <path d="m80 115 160-85 160 85M100 105v100h280V105M204 205v-80h70v80M126 125h50v40h-50zM300 125h50v40h-50zM150 74V40h25v20" />
+          <path d="M240 30v-9m-7 9h14" />
+          <path d="M126 145h50m-25-20v40m149-20h50m-25-20v40" opacity=".4" />
+        </g>
+      ) : type === 'no-license' ? (
+        <g stroke="currentColor" stroke-width="2">
+          <rect x="30" y="70" width="110" height="95" rx="4" />
+          <path d="m46 117 15-20h43l19 20v21H45v-21Zm4 0h65" />
+          <circle cx="61" cy="138" r="7" />
+          <circle cx="108" cy="138" r="7" />
+          <path pathLength="1" d="M145 118h35m-7-6 7 6-7 6M299 118h35m-7-6 7 6-7 6" />
+          <rect x="187" y="70" width="105" height="95" rx="4" />
+          <circle cx="239" cy="98" r="13" />
+          <path d="M214 146v-12c0-25 50-25 50 0v12" />
+          <path d="M343 165V70h62l25 25v70Zm62-95v25h25m-67 20h47m-47 17h35m-35 17h42" />
+        </g>
+      ) : documents ? (
+        <g stroke="currentColor" stroke-width="2">
+          <path d="M110 190V38h138l35 35v117H110ZM248 38v35h35M140 90h85m-85 22h112m-112 22h75M95 60H80v145h170v-15" />
+          <path d="m153 161 10 10 21-23" />
+          <rect x="282" y="109" width="113" height="72" rx="5" fill="var(--sage)" />
+          <circle cx="309" cy="132" r="9" />
+          <path d="M294 165v-10c0-13 30-13 30 0v10m16-34h40m-40 16h28" />
+        </g>
+      ) : type === 'commercial' ? (
+        <g stroke="currentColor" stroke-width="2">
+          <path d="M67 166V55h235v111m0-74h63l44 54v35h-28m-48 0H153m-48 0H67v-15m245-64v43h76l-34-43h-42ZM89 80h191m-191 19h191m-191 19h191" />
+          <circle cx="129" cy="180" r="25" />
+          <circle cx="357" cy="180" r="25" />
+          <circle cx="129" cy="180" r="10" />
+          <circle cx="357" cy="180" r="10" />
+        </g>
+      ) : (
+        <g stroke="currentColor" stroke-width="2">
+          <path d="m77 127 45-56h185l59 56 45 12v48h-41m-53 0H159m-52 0H65v-44l12-16Zm0 0h289M134 82l-30 37h101V82Zm87 0v37h112l-39-37ZM80 148h30m260 0h26" />
+          <circle cx="133" cy="183" r="26" />
+          <circle cx="344" cy="183" r="26" />
+          <circle cx="133" cy="183" r="11" />
+          <circle cx="344" cy="183" r="11" />
+        </g>
+      )}
+      {spots.map(([x, y], i) => (
+        <g data-point={i}>
+          <path
+            d={`M${x} ${y} L${x} ${Math.min(222, y + 12)} Q${x} 229 ${x > 240 ? x - 15 : x + 15} 229 L240 229 V240`}
+            pathLength="1"
+          />
+          <circle cx={x} cy={y} r="13" />
+          <text x={x} y={y + 5} text-anchor="middle">
+            {i + 1}
+          </text>
+        </g>
+      ))}
+    </svg>
+    {spots.map(([x, y], i) => (
+      <button
+        type="button"
+        hidden
+        data-marker={i}
+        aria-label={`${i + 1}. ${labels[i]}`}
+        aria-controls={`detail-${type}-${i}`}
+        aria-expanded="false"
+        style={`left:${x / 4.8}%;top:${y / 2.4}%`}
+      >
+        {i + 1}
+      </button>
+    ))}
+  </div>
   <div class="diagram-explanations">
     {labels.map((label, i) => (
-      <details>
+      <details id={`detail-${type}-${i}`} name={'diagram-' + type}>
         <summary>
-          <span>0{i + 1}</span>
+          <span>{i + 1}</span>
           {label}
           <b aria-hidden="true">+</b>
         </summary>
@@ -107,5 +162,5 @@ const details = explanations[type] || explanations.auto;
       </details>
     ))}
   </div>
-  <p class="diagram-instruction">Choose a topic to see how it fits.</p>
+  <p class="diagram-instruction">Open a topic to follow it on the illustration.</p>
 </div>

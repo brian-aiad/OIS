@@ -14,8 +14,8 @@ const { current } = Astro.props;
       <p class="eyebrow">Downey & Southeast Los Angeles</p>
       <h2>Serving Downey and nearby cities</h2>
       <p>
-        Our office is in Downey. Choose your city for local coverage questions, or call us from
-        anywhere in the area.
+        Choose your city on the map or in the list. You can handle most questions by phone or visit
+        our office on Paramount Boulevard.
       </p>
       <a href="/locations" class="text-link">
         Office hours & directions <Icon />
@@ -23,6 +23,7 @@ const { current } = Astro.props;
       <nav class="area-city-links" aria-label="Explore a service area">
         {cities.map((city) => (
           <a
+            data-city={city.slug}
             href={`/insurance/${city.slug}`}
             aria-current={current === city.slug ? 'page' : undefined}
           >

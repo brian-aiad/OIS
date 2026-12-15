@@ -35,6 +35,20 @@ import { coverageGroups as groups } from '../data/coverage-catalog';
       </div>
     </div>
     <ServiceFinder />
+    <div class="directory-choice" hidden>
+      <label for="browse-group">Browse by category</label>
+      <select id="browse-group">
+        <option value="all">
+          All {groups.reduce((sum, group) => sum + group.items.length, 0)} services
+        </option>
+        {groups.map((g) => (
+          <option value={g.id}>
+            {g.label} ({g.items.length})
+          </option>
+        ))}
+      </select>
+      <span role="status"></span>
+    </div>
     <nav class="category-nav" aria-label="Choose a coverage category">
       {groups.map((g) => (
         <a href={'#' + g.id}>{g.label}</a>
@@ -48,7 +62,9 @@ import { coverageGroups as groups } from '../data/coverage-catalog';
       <div class="container">
         <div class="group-title">
           <h2>{g.label}</h2>
-          <a href="#directory">All services ↑</a>
+          <a href="#directory" data-all-groups>
+            All services ↑
+          </a>
         </div>
         {g.id === 'office-services' && (
           <p>Call before visiting to confirm availability, fees and what to bring.</p>

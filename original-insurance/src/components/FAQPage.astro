@@ -50,6 +50,9 @@ import { contact } from '../data/site';
       </div>
     </aside>
     <div class="information-answers">
+      <button hidden class="expand-answers" type="button">
+        Expand all answers
+      </button>
       {faqGroups.map((g, i) => (
         <section class="faq-group information-group" id={g.id}>
           <header class="information-group-heading">

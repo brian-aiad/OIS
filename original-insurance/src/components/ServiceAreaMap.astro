@@ -24,7 +24,11 @@ const downey = serviceArea.find((city) => city.slug === 'downey')!;
         {serviceArea
           .filter((city) => city.slug !== 'downey')
           .map((city) => (
-            <path pathLength="1" d={`M${downey.x} ${downey.y}L${city.x} ${city.y}`} />
+            <path
+              data-route={city.slug}
+              pathLength="1"
+              d={`M${downey.x} ${downey.y}L${city.x} ${city.y}`}
+            />
           ))}
       </g>
       <g transform="translate(680 38)" aria-hidden="true">
@@ -35,6 +39,7 @@ const downey = serviceArea.find((city) => city.slug === 'downey')!;
       </g>
       {serviceArea.map((city) => (
         <a
+          data-city={city.slug}
           href={`/insurance/${city.slug}`}
           aria-label={city.slug === 'downey' ? undefined : `${city.name}, service area`}
           class:list={[

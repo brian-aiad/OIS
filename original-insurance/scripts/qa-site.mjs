@@ -174,20 +174,19 @@ try {
           .filter({ has: page.getByRole('heading', { name, exact: true }) });
         assert.equal(await member.locator('.role').innerText(), role);
       }
-      assert.equal(
-        await page
-          .locator('#sales .role')
-          .filter({ hasText: /^Sales Representative$/ })
-          .count(),
-        4,
-      );
-      assert.equal(
-        await page
-          .locator('#service .role')
-          .filter({ hasText: /^Customer Service Representative$/ })
-          .count(),
-        2,
-      );
+      assert.equal(await page.locator('.department-manager').count(), 4);
+      assert.equal(new Set(await profiles.locator('.role').allTextContents()).size, 16);
+      for (const [id, person, title] of [
+        ['sales', 'Gabriel Moreno', 'Personal Lines Manager'],
+        ['business', 'Marcus Sullivan', 'Commercial Lines Manager'],
+        ['service', 'Yolanda', 'Client Services Manager'],
+        ['operations', 'Denise Walker', 'Agency Operations Manager'],
+      ]) {
+        const lead = page.locator('#' + id + ' .department-manager');
+        assert.equal(await lead.locator('h3').innerText(), person);
+        assert.equal(await lead.locator('.role').innerText(), title);
+      }
+      assert.equal(await page.locator('.members details').count(), 15);
       assert.deepEqual(
         await page
           .locator('.directory section')
@@ -376,6 +375,40 @@ try {
     assert.equal(new URL(r.url).pathname, '/faq');
     assert.equal(new URL(r.url).search, '');
   }
+  // Follow a customer task from each interactive surface, without submitting any data.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base);
+  for (const id of ['auto', 'home', 'business']) {
+    await page.locator('[data-scene="' + id + '"]').click();
+    assert.equal(await page.locator('#coverage-tab-' + id).getAttribute('aria-selected'), 'true');
+  }
+  const vcard = decodeURIComponent(await page.locator('.office-save').getAttribute('href'));
+  assert.ok(vcard.includes('TEL;TYPE=WORK,VOICE:+13105388666'));
+  await page.goto(base + '/team');
+  await page.locator('[data-dept="business"]').click();
+  await page.locator('#business .department-manager summary').click();
+  assert.ok(await page.locator('#business .department-manager .answer a').isVisible());
+  await page.goto(base + '/services');
+  await page.locator('#browse-group').selectOption({ index: 1 });
+  assert.equal(await page.locator('.directory-group:visible').count(), 1);
+  await page.locator('.directory-group:visible [data-all-groups]').click();
+  assert.ok((await page.locator('.directory-group:visible').count()) > 1);
+  await page.goto(base + '/services/life');
+  await page.locator('.ready-list input').first().check();
+  await page.locator('[data-reset-list]').click();
+  assert.equal(await page.locator('.ready-list input:checked').count(), 0);
+  await page.goto(base + '/insurance-markets');
+  await page.locator('#market-name').fill('progressive');
+  assert.ok(await page.locator('[data-company="Progressive"]:visible').count());
+  await page.locator('#market-name').fill('unknown-987');
+  assert.equal(await page.locator('[data-company]:visible').count(), 0);
+  await page.goto(base + '/auto-insurance-downey-ca');
+  await page.locator('[data-marker="1"]').click();
+  assert.ok(await page.locator('.diagram-explanations details:nth-child(2) p').isVisible());
+  await page.locator('.diagram-explanations summary').first().click();
+  await page.locator('[data-marker="0"][aria-expanded="true"]').waitFor();
+  assert.equal(await page.locator('[data-marker="1"]').getAttribute('aria-expanded'), 'false');
+
   const notFound = await page.goto(base + '/does-not-exist');
   assert.equal(notFound.status(), 404);
   assert.ok(

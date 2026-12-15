@@ -1,3 +1,4 @@
+import './interactions';
 import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 
@@ -34,8 +35,7 @@ document.addEventListener('click', (event) => {
               : location.pathname.startsWith('/insurance/')
                 ? 'city'
                 : 'content';
-    if (scheme === 'tel')
-      trackAction('phone_click', { placement });
+    if (scheme === 'tel') trackAction('phone_click', { placement });
     trackAction('contact_click', {
       placement,
       contact_method: scheme === 'tel' ? 'phone' : 'email',

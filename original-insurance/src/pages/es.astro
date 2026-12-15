@@ -1,4 +1,5 @@
 ---
+import VisitPlan from '../components/VisitPlan.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
@@ -150,6 +151,7 @@ const options = [
           Atendemos a clientes de Downey y las comunidades cercanas desde esta oficina. También
           puede comunicarse por teléfono o correo electrónico.
         </p>
+        <VisitPlan spanish />
         <a class="button button-ink" href={contact.maps} target="_blank" rel="noreferrer">
           Cómo llegar <Icon name="pin" />
         </a>

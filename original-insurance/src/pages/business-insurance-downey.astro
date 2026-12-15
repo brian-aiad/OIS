@@ -64,6 +64,14 @@ const options = [
         A quote or certificate request does not bind coverage. Confirm coverage, endorsements and
         effective dates with the broker and insurer before relying on them.
       </p>
+      <nav class="business-jumps" aria-label="Choose a business need">
+        {['I work at client sites', 'I’m opening a shop', 'I’m hiring'].map((topic, i) => (
+          <a href={'#' + options[i].id}>
+            {topic}
+            <Icon size={16} />
+          </a>
+        ))}
+      </nav>
       <div class="coverage-rows">
         {options.map((option) => (
           <article class="coverage-row" id={option.id}>

@@ -12,8 +12,8 @@ const quoteUrl = quoteHref(Astro.url.pathname);
 <PageHero
   variant="team-hero"
   label="Our team"
-  title="Meet our team."
-  text="When you call Original Insurance, our Downey team can help you compare quotes, update your policy or get a question answered."
+  title="Meet our Downey team"
+  text="From your first quote to your next renewal, call one number. Find the team that handles your question below."
   quote={false}
 >
   <div class="actions">
@@ -30,13 +30,35 @@ const quoteUrl = quoteHref(Astro.url.pathname);
       <h2>{owner.name}</h2>
       <p class="role">{owner.role}</p>
       <p class="owner-focus">
-        Aiman leads our agency and works directly with the insurance companies we represent.
+        Aiman leads the brokerage and works directly with our insurance companies.
       </p>
     </div>
   </div>
 </PageHero>
 
 <div class="container directory">
+  <nav class="department-route" aria-label="Find a department">
+    <span>Who can help?</span>
+    <svg viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true">
+      {departments.map(({ id }, i) => (
+        <path
+          data-branch={id}
+          d={`M400 0 V12 Q400 26 ${i < 2 ? 386 : 414} 26 H${i * 200 + 100 + (i < 2 ? 14 : -14)} Q${i * 200 + 100} 26 ${i * 200 + 100} 40 V59`}
+          pathLength="1"
+        />
+      ))}
+    </svg>
+    {departments.map(({ id, link, icon, members }) => (
+      <a href={'#' + id} data-dept={id}>
+        <Icon name={icon} size={21} />
+        <span>
+          {link}
+          <small>Led by {members[0].name}</small>
+        </span>
+        <Icon class="down" size={16} />
+      </a>
+    ))}
+  </nav>
   {departments.map(({ id, name, description, members }) => (
     <section id={id} aria-labelledby={id + '-title'}>
       <div class="department-heading">
@@ -64,12 +86,32 @@ const quoteUrl = quoteHref(Astro.url.pathname);
         )}
       </div>
       <ul class="members">
-        {members.map(({ photo, name, role }) => (
-          <li>
-            <img width="192" height="192" src={photo.src} loading="lazy" decoding="async" alt="" />
-            <div>
-              <h3>{name}</h3>
-              <p class="role">{role}</p>
+        {members.map((person, i) => (
+          <li class:list={[{ 'department-manager': i === 0 }]}>
+            <img
+              width="192"
+              height="192"
+              src={person.photo.src}
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
+            <div class="bio">
+              <h3>{person.name}</h3>
+              <p class="role">{person.role}</p>
+              <details name={'work-' + id}>
+                <summary>
+                  <span>{person.focus}</span>
+                  <Icon name="plus" size={15} />
+                </summary>
+                <div class="answer">
+                  <p>“{person.question}”</p>
+                  <a href={person.path}>
+                    {person.action}
+                    <Icon size={15} />
+                  </a>
+                </div>
+              </details>
             </div>
           </li>
         ))}
@@ -78,10 +120,9 @@ const quoteUrl = quoteHref(Astro.url.pathname);
   ))}
 </div>
 <CTA
-  title="Talk with our team."
-  text="Call our Downey office for help in English, Spanish or Arabic. We’re here Monday through Friday, 10 AM to 5:30 PM Pacific."
+  title="Call our Downey office"
+  text="Ask for the department you need. We can help in English, Spanish or Arabic, Monday through Friday from 10 a.m. to 5:30 p.m. Pacific."
 />
-
 <style>
   :global(.page-hero.team-hero .page-hero-grid) {
     grid-template-columns: 1fr 1.08fr;
@@ -122,52 +163,191 @@ const quoteUrl = quoteHref(Astro.url.pathname);
     max-width: 37ch;
     text-wrap: pretty;
   }
+
+  .department-route {
+    padding: 40px 0 12px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 clamp(12px, 2.5vw, 36px);
+    text-align: center;
+  }
+  .department-route > span {
+    grid-column: 1/-1;
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+  .department-route > svg {
+    grid-column: 1/-1;
+    width: 100%;
+    height: 48px;
+    color: #a2b9cc;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    overflow: visible;
+    margin-top: 12px;
+  }
+  .department-route path {
+    vector-effect: non-scaling-stroke;
+  }
+  .department-route path.lit {
+    stroke: #a27327;
+    stroke-width: 2.5;
+  }
+  .department-route a {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--ink);
+    border-block: 1px solid #b9cbd9;
+    font-size: clamp(15px, 1.3vw, 18px);
+    font-weight: 640;
+    text-decoration: none;
+  }
+  .department-route a:is(:hover, :focus-visible, .lit) {
+    background: var(--ois-light);
+    color: #144c81;
+  }
+  .department-route a :global(.down) {
+    transform: rotate(90deg);
+  }
   .directory section {
     display: grid;
-    grid-template-columns: 26% minmax(0, 1fr);
-    gap: 5%;
-    align-items: center;
-    padding-block: clamp(32px, 4vw, 54px);
+    grid-template-columns: minmax(196px, 24%) 1fr;
+    gap: clamp(24px, 4.4vw, 70px);
+    padding-block: clamp(36px, 4.2vw, 70px);
+    align-items: start;
+    scroll-margin-top: 98px;
   }
   .directory section + section {
     border-top: 1px solid var(--line);
   }
+  .directory section:target .department-heading h2 {
+    color: #174f85;
+  }
   .department-heading .text-link {
-    margin-top: 10px;
+    margin-top: 14px;
   }
   .members {
     display: flex;
-    justify-content: center;
-    --gap: clamp(16px, 1.9vw, 32px);
+    gap: clamp(14px, 2vw, 30px);
     list-style: none;
     padding: 0;
     margin: 0;
-    gap: var(--gap);
-    text-align: center;
+    align-items: start;
   }
   .members li {
-    width: calc((100% - var(--gap) * 3) / 4);
+    flex: 1;
+    min-width: 0;
     margin: 0;
   }
+
   .members img {
-    width: min(100%, 192px);
-    margin: 0 auto 14px;
+    width: 100%;
+    max-width: 224px;
+    border-radius: 8px;
   }
-  h3 {
-    font-size: clamp(17px, 1.4vw, 21px);
+  .members h3 {
+    font-size: clamp(17px, 1.38vw, 21px);
+    letter-spacing: -0.025em;
+    margin-top: 16px;
   }
-  .role {
-    margin-top: 4px;
+  .members .role {
     font-size: 14px;
-    line-height: 1.4;
-    color: var(--color-brand-blue);
-    text-wrap: balance;
+    line-height: 1.45;
+    min-height: 2.9em;
+    color: #255789;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+  }
+  .members .department-manager img {
+    border-bottom: 4px solid #d9a550;
+  }
+  .members .department-manager .role {
+    font-weight: 700;
+  }
+  .members details {
+    margin-top: 12px;
+    border-top: 1px solid #c7d4df;
+  }
+  .members summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    cursor: pointer;
+    list-style: none;
+    padding: 10px 0;
+    min-height: 44px;
+    line-height: 1.32;
+    font-size: 14px;
+    font-weight: 620;
+  }
+  .members summary::-webkit-details-marker {
+    display: none;
+  }
+  .members summary :global(svg) {
+    flex: none;
+  }
+  .members details[open] summary :global(svg) {
+    transform: rotate(45deg);
+  }
+  .answer p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 2px 0 9px;
+    color: #254663;
+  }
+  .answer a {
+    font-weight: 620;
+    color: #164d84;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .answer a :global(svg) {
+    display: inline;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .department-route path.lit {
+      stroke-dasharray: 1;
+      animation: draw-department 0.42s ease-out both;
+    }
+    @keyframes draw-department {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+  @media (max-width: 1060px) {
+    .directory section {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .department-heading p {
+      max-width: 70ch;
+    }
+    .department-route a {
+      font-size: 14px;
+      gap: 6px;
+    }
+    .department-route a :global(.down) {
+      display: none;
+    }
   }
   @media (max-width: 980px) {
     :global(.page-hero.team-hero .page-hero-grid) {
       grid-template-columns: 1fr;
-      padding: 0;
-      gap: 26px;
+      padding-block: 0;
+      gap: 24px;
     }
     .team-owner {
       border-top: 1px solid var(--line);
@@ -175,69 +355,175 @@ const quoteUrl = quoteHref(Astro.url.pathname);
       gap: 18px;
     }
     .team-owner img {
-      width: clamp(100px, 30vw, 152px);
+      width: clamp(100px, 28vw, 152px);
     }
     .owner-focus {
-      max-width: 48ch;
-    }
-    .directory section {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-    .department-heading p {
-      max-width: 62ch;
-    }
-    .members img {
-      width: min(100%, 174px);
+      max-width: 52ch;
     }
   }
-  @media (min-width: 631px) and (max-width: 760px) {
+  @media (max-width: 760px) {
+    .department-route {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 28px 0 0;
+      text-align: left;
+    }
+    .department-route > span {
+      margin-bottom: 8px;
+    }
+    .department-route > svg {
+      display: none;
+    }
+    .department-route a {
+      justify-content: flex-start;
+      border: none;
+      border-left: 3px solid #c49b4e;
+      background: #f0f5f9;
+      line-height: 1.35;
+      padding: 10px;
+      font-size: 14px;
+    }
+    .department-route a :global(svg) {
+      flex: none;
+    }
     .members {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      row-gap: 26px;
+      flex-direction: column;
+      gap: 16px;
     }
     .members li {
       width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
     }
-    #operations .members {
-      grid-template-columns: repeat(3, 1fr);
+    .members img {
+      width: clamp(80px, 24vw, 110px);
+      flex: none;
     }
-  }
-  @media (max-width: 630px) {
-    :global(.page-hero.team-hero .page-hero-copy h1) {
-      margin-bottom: 12px;
+    .members .department-manager img {
+      width: clamp(100px, 28vw, 132px);
+    }
+    .members h3 {
+      margin-top: 0;
+      font-size: 19px;
+    }
+    .bio {
+      flex: 1;
+    }
+    .members .role {
+      min-height: 0;
+    }
+    .members details {
+      margin-top: 9px;
+    }
+    .members summary {
+      padding-block: 7px;
     }
     .team-owner h2 {
       font-size: 24px;
     }
     .team-owner .role,
-    .owner-focus,
-    .role {
+    .owner-focus {
       font-size: 14px;
     }
-    .owner-focus,
-    .department-heading p {
-      margin-top: 8px;
+    .owner-focus {
+      margin-top: 7px;
     }
-    .members {
-      flex-direction: column;
-      text-align: left;
-      gap: 20px;
+  }
+  .department-route a span {
+    display: grid;
+    gap: 2px;
+    text-align: left;
+  }
+  .department-route a small {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #395673;
+    letter-spacing: 0;
+  }
+  .department-route a {
+    padding-block: 15px;
+  }
+  .department-route path.lit {
+    stroke: #92672a;
+  }
+  @media (min-width: 761px) {
+    .members .department-manager img {
+      border: 0;
+      box-shadow: 0 4px 0 #d8ab5e;
     }
     .members li {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 18px;
+      max-width: 224px;
+    }
+    .members h3 {
+      font-size: clamp(17px, 1.34vw, 21px);
+    }
+    .members li:has(details[open]) img {
+      outline: 2px solid #316b9d;
+      outline-offset: 4px;
+    }
+    .members li:has(details[open]) .role {
+      color: #164d84;
+    }
+  }
+  @media (min-width: 1061px) and (max-width: 1250px) {
+    .members h3 {
+      min-height: 2.32em;
+    }
+    .members .role {
+      min-height: 3.1em;
+    }
+  }
+  @media (max-width: 760px) {
+    .department-route a {
+      align-items: flex-start;
+    }
+    .department-route a small {
+      font-size: 12px;
+      margin-top: 3px;
+    }
+    .department-route a span {
+      gap: 0;
+    }
+    .members li {
+      border-top: 1px solid #d1dce4;
+      padding-top: 18px;
+    }
+    .members .department-manager {
+      padding: 16px 13px 12px;
+      background: #eef4f9;
+      border: 0;
+      border-radius: 8px;
+    }
+    .members li .bio {
+      min-width: 0;
+    }
+    .members .department-manager img {
+      width: clamp(84px, 25vw, 118px);
+    }
+    .members .department-manager h3 {
+      font-size: 20px;
     }
     .members img {
-      width: clamp(80px, 24vw, 108px);
-      flex: none;
-      margin: 0;
+      align-self: flex-start;
     }
-    h3 {
-      font-size: 19px;
+  }
+  @media (max-width: 435px) {
+    .department-route a :global(svg) {
+      display: none;
+    }
+    .department-route a {
+      padding: 12px 9px;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 360px) {
+    .members .department-manager {
+      padding: 14px 8px;
+    }
+    .members li {
+      gap: 12px;
     }
   }
 </style>

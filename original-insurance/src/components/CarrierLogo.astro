@@ -14,6 +14,7 @@ const source = carrier.logo ? assets[`../assets/carriers/${carrier.logo}`]?.defa
 
 <span
   class="carrier-logo"
+  data-company={carrier.name}
   data-logo-shape={
     source
       ? source.width / source.height > 6

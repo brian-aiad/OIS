@@ -58,6 +58,14 @@ import { agency } from '../intake/agency';
           <a href={agency.phoneHref}>{agency.phone}</a> for help with a quote.
         </div>
       </noscript>
+      <details class="quote-help">
+        <summary>What if I don’t have everything handy?</summary>
+        <p>
+          Skip optional questions. For a required detail you’re unsure of, call{' '}
+          <a href={agency.phoneHref}>{agency.phone}</a> before entering an answer. You can review
+          your information before sending.
+        </p>
+      </details>
       <footer class="quote-footer">
         <span>Your information goes to {agency.name}.</span>
         <a href="/privacy" target="_blank" rel="noopener">
@@ -70,3 +78,48 @@ import { agency } from '../intake/agency';
     import '../intake/quote';
   </script>
 </Intake>
+<style>
+  .quote-help {
+    border-block: 1px solid #b4c4d4;
+    margin: 20px 0 0;
+    padding: 0 4px;
+    color: #193c60;
+  }
+  .quote-help summary {
+    display: flex;
+    cursor: pointer;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.35;
+    padding: 14px 0;
+    list-style: none;
+  }
+  .quote-help summary::-webkit-details-marker {
+    display: none;
+  }
+  .quote-help summary:after {
+    content: '+';
+    font-size: 22px;
+  }
+  .quote-help[open] summary:after {
+    content: '−';
+  }
+  .quote-help p {
+    max-width: 62ch;
+    margin: 0 0 16px;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .quote-help a {
+    text-decoration: underline;
+    color: inherit;
+    font-weight: 650;
+  }
+  :global(body[data-quote-step='success']) .quote-help,
+  .quote-workspace:has(:global(.success-card)) .quote-help {
+    display: none;
+  }
+</style>

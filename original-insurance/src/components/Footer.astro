@@ -1,9 +1,27 @@
 ---
-import { contact, coverageMenu } from '../data/site';
+import { contact, coverageMenu, origin } from '../data/site';
 import Icon from './Icon.astro';
 import AgencyLicense from './AgencyLicense.astro';
 import '../styles/footer.css';
 const spanish = Astro.url.pathname === '/es';
+// Generate the office card from the same public contact details displayed on the page.
+const card = [
+  'BEGIN:VCARD',
+  'VERSION:3.0',
+  'N:Original Insurance Services;;;;',
+  'FN:Original Insurance Services',
+  'ORG:Original Insurance Services',
+  'TEL;TYPE=WORK,VOICE:' + contact.phoneHref.slice(4),
+  'EMAIL;TYPE=WORK:' + contact.email,
+  'ADR;TYPE=WORK:;;' + contact.address.split(',')[0] + ';Downey;CA;90240;USA',
+  'URL:' + origin,
+  spanish
+    ? 'NOTE:Lunes a viernes 10 AM a 5:30 PM (hora del Pacífico)'
+    : 'NOTE:Monday to Friday 10 AM to 5:30 PM Pacific',
+  'END:VCARD',
+  '',
+].join('\r\n');
+const downloadCard = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(card);
 const socialLinks = [
   { href: contact.instagramProfile, label: 'Instagram ↗' },
   { href: contact.facebookProfile, label: 'Facebook ↗' },
@@ -24,7 +42,10 @@ const companyLinks = [
   <footer class="site-footer spanish-footer" lang="es">
     <div class="container">
       <div class="footer-opening">
-        <p>¿Tiene preguntas? Hable con nuestro equipo.</p>
+        <a class="office-save" href={downloadCard} download="Original-Insurance-Services.vcf">
+          <Icon name="download" size={18} />
+          Guardar contacto
+        </a>
         <a href={contact.phoneHref} class="footer-phone">
           {contact.phone}
           <Icon name="diagonal" size={32} />
@@ -73,9 +94,13 @@ const companyLinks = [
       <div class="container">
         <div class="footer-opening">
           <div class="footer-invitation">
-            <p>New coverage or an existing policy?</p>
-            <span>Talk with our Downey team.</span>
+            <p>Keep our office number handy</p>
+            <span>Reach the same team for quotes, renewals and policy help.</span>
           </div>
+          <a class="office-save" href={downloadCard} download="Original-Insurance-Services.vcf">
+            <Icon name="download" size={18} />
+            Save office contact
+          </a>
           <a href={contact.phoneHref} class="footer-phone">
             {contact.phone}
             <Icon name="diagonal" size={28} />

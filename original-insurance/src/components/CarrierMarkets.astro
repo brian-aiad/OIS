@@ -24,8 +24,8 @@ const groups = category ? markets.filter((group) => group.id === category) : mar
         <h2>{full ? 'Our insurance companies and markets' : <>Compare insurance companies</>}</h2>
       </div>
       <p>
-        Original Insurance works with multiple insurance companies and markets. We help you
-        understand available options, then you decide how to move forward.
+        Have a company in mind? Ask us which options fit your address, the coverage you need and how
+        you’ll use it.
       </p>
     </div>
     {explain && <BrokerConnection />}
@@ -41,6 +41,18 @@ const groups = category ? markets.filter((group) => group.id === category) : mar
         ))}
       </div>
     )}
+    {full && (
+      <div class="company-lookup" hidden>
+        <label for="market-name">Find a company</label>
+        <input
+          type="search"
+          id="market-name"
+          placeholder="Enter a company name"
+          autocomplete="off"
+        />
+        <span role="status"></span>
+      </div>
+    )}
     <div class="market-groups">
       {groups.map((group) => (
         <div class="market-group" data-market-group={group.id} data-reveal>
@@ -54,7 +66,11 @@ const groups = category ? markets.filter((group) => group.id === category) : mar
             </a>
             <a
               class="market-quote"
-              href={group.id === 'commercial' ? '/quote?type=other' : quoteHref(group.link)}
+              href={
+                group.id === 'commercial'
+                  ? '/quote?type=other&need=business'
+                  : quoteHref(group.link)
+              }
             >
               {group.id === 'commercial' ? 'Ask about business coverage' : quoteLabel(group.link)}{' '}
               <Icon size={17} />

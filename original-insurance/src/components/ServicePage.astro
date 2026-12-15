@@ -19,7 +19,6 @@ interface Props {
 const { page } = Astro.props;
 const service = coverage.find((c) => c.path === page.path)!;
 const guide = guides[service.key];
-const documents = service.key === 'sr22' || service.key === 'no-license';
 const chapters = page.sections.filter(
   (s) =>
     s.paragraphs.length &&
@@ -39,7 +38,7 @@ const chapters = page.sections.filter(
   callFirst={service.key === 'auto' || service.key === 'sr22'}
 />
 <section class="section service-overview">
-  <div class:list={['container', 'overview-grid', { 'overview-wide': documents }]}>
+  <div class="container overview-grid">
     <div class="overview-copy">
       <p class="eyebrow">Understand your options</p>
       <h2>{guide.overview}</h2>
@@ -76,7 +75,7 @@ const chapters = page.sections.filter(
         </div>
       )}
     </div>
-    {!documents && <CoverageDiagram type={service.key} />}
+    <CoverageDiagram type={service.key} />
   </div>
   <div class="container coverage-rows">
     {guide.coverage.map((c) => (

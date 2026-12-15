@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  spanish?: boolean;
+}
+const { spanish = false } = Astro.props;
+const plans = spanish
+  ? [
+      [
+        'Auto',
+        'Tenga a mano el año, la marca y el modelo de cada auto, los datos de los conductores y su póliza actual si la tiene.',
+      ],
+      [
+        'Vivienda',
+        'Traiga la dirección y las condiciones de seguro que le haya enviado su arrendador o prestamista.',
+      ],
+      [
+        'Negocio',
+        'Traiga la sección de seguros de su contrato, la fecha límite y una descripción de su trabajo.',
+      ],
+      [
+        'Póliza actual',
+        'Traiga el aviso de su aseguradora y anote qué necesita cambiar y para cuándo.',
+      ],
+    ]
+  : [
+      [
+        'Car',
+        'Bring the year, make and model for each vehicle, a list of drivers and your current policy if you have one.',
+      ],
+      [
+        'Home or rental',
+        'Bring the address and any insurance requirements from your lender or landlord.',
+      ],
+      [
+        'Business',
+        'Bring the insurance section of the lease or contract. Mark the due date and tell us what work you do.',
+      ],
+      [
+        'Current policy',
+        'Bring the notice or renewal you received. Write down what you want to change and when.',
+      ],
+    ];
+---
+
+<details class="visit-kit">
+  <summary>
+    {spanish ? '¿Qué debo llevar?' : 'What should I bring?'} <Icon name="plus" size={18} />
+  </summary>
+  <div>
+    {plans.map(([title, note]) => (
+      <details name="visit-task">
+        <summary>
+          {title}
+          <Icon size={16} />
+        </summary>
+        <p>{note}</p>
+      </details>
+    ))}
+  </div>
+</details>
+<style>
+  .visit-kit {
+    margin: 20px 0 16px;
+    border-block: 1px solid #99aec3;
+    color: inherit;
+  }
+  summary {
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    gap: 8px;
+    justify-content: space-between;
+    min-height: 46px;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 650;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(svg) {
+    flex: none;
+  }
+  .visit-kit[open] > summary :global(svg) {
+    transform: rotate(45deg);
+  }
+  .visit-kit > div {
+    padding: 0 0 12px 14px;
+  }
+  .visit-kit details {
+    border-top: 1px solid #a2b7ca88;
+    padding-left: 12px;
+  }
+  .visit-kit details[open] {
+    border-inline-start: 3px solid #cba45e;
+  }
+  .visit-kit details summary {
+    font-size: 15px;
+  }
+  .visit-kit details[open] :global(svg) {
+    transform: rotate(90deg);
+  }
+  .visit-kit details p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: inherit;
+    margin: 0 0 14px;
+  }
+</style>

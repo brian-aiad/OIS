@@ -1,4 +1,5 @@
 ---
+import VisitPlan from './VisitPlan.astro';
 import type { PageData } from '../data/content';
 import { cities, contact, coverage } from '../data/site';
 import { quoteHref, contextHref } from '../intake/context';
@@ -70,11 +71,15 @@ const unique: Record<string, string> = {
 
 <PageHero
   label={`${city.name}, California`}
-  title={local
-    ? 'Independent insurance broker in Downey, CA'
-    : slug === 'norwalk'
-      ? 'Car insurance quotes for Norwalk drivers'
-      : leadPage ? leadContent.title : `Insurance in ${city.name}, California.`}
+  title={
+    local
+      ? 'Independent insurance broker in Downey, CA'
+      : slug === 'norwalk'
+        ? 'Car insurance quotes for Norwalk drivers'
+        : leadPage
+          ? leadContent.title
+          : `Insurance in ${city.name}, California.`
+  }
   callFirst={leadPage || local || slug === 'norwalk'}
   quoteText={leadPage ? 'Get an auto quote' : undefined}
   text={
@@ -119,7 +124,9 @@ const unique: Record<string, string> = {
           {leadPage ? 'Get an auto quote' : 'Compare my options'} <Icon />
         </a>
         {local && (
-          <a href="/locations" class="text-link">Get directions to Suite B <Icon /></a>
+          <a href="/locations" class="text-link">
+            Get directions to Suite B <Icon />
+          </a>
         )}
         {slug === 'pico-rivera' && (
           <a href={rentersQuote} data-quote class="text-link">
@@ -157,6 +164,7 @@ const unique: Record<string, string> = {
           </span>
         </li>
       </ul>
+      <VisitPlan />
       <div class="city-note-footer">
         <a href="/locations" class="text-link">
           Plan your visit <Icon size={18} />
@@ -192,7 +200,11 @@ const unique: Record<string, string> = {
   <div class="container">
     <h2>Need a different kind of help?</h2>
     <nav class="city-help-links" aria-label="Special coverage and local help">
-      {local && <a href="/business-insurance-downey">Small business coverage <Icon /></a>}
+      {local && (
+        <a href="/business-insurance-downey">
+          Small business coverage <Icon />
+        </a>
+      )}
       <a href={contextHref('/sr22-insurance-downey', { city: slug })}>
         SR-22 filing questions <Icon />
       </a>

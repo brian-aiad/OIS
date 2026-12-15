@@ -1,4 +1,5 @@
 ---
+import ServiceFinder from '../components/ServiceFinder.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 ---
@@ -13,8 +14,9 @@ import Icon from '../components/Icon.astro';
     <span class="error-number" aria-hidden="true">
       404
     </span>
-    <h1>Page not found.</h1>
+    <h1>Let’s find the right page.</h1>
     <p>The link may have changed. Explore our coverage or contact our team for help.</p>
+    <ServiceFinder />
     <div class="actions">
       <a href="/" class="text-link">
         Home <Icon />

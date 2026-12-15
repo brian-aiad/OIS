@@ -7,10 +7,10 @@ import Icon from './Icon.astro';
   data-reveal
   aria-label="You tell Original Insurance what you need. Our team explores available insurance markets with you."
 >
-  <div class="connection-needs">
+  <div class="connection-needs" aria-live="polite">
     <span class="connection-stage">01 · Your needs</span>
-    <strong>Start with what you need to insure.</strong>
-    <span>Your vehicle, property, or business.</span>
+    <strong>What do you want to insure?</strong>
+    <span>Choose auto, property or business.</span>
   </div>
   <svg viewBox="0 0 100 24" fill="none" aria-hidden="true">
     <path pathLength="1" d="M0 12H96m-7-7 7 7-7 7" />
@@ -28,14 +28,33 @@ import Icon from './Icon.astro';
   </svg>
   <div class="connection-markets">
     <span class="connection-stage">03 · Available markets</span>
-    <span>
-      <Icon name="car" size={19} /> Auto
-    </span>
-    <span>
-      <Icon name="home" size={19} /> Property
-    </span>
-    <span>
-      <Icon name="file" size={19} /> Business
-    </span>
+    {[
+      [
+        'car',
+        'Auto',
+        'Who drives your car?',
+        'We’ll ask how often it’s driven and where it’s parked.',
+        '/auto-insurance-downey-ca',
+      ],
+      [
+        'home',
+        'Property',
+        'Do you own or rent?',
+        'We’ll ask about the building and the belongings you want to cover.',
+        '/home-insurance-downey-ca',
+      ],
+      [
+        'briefcase',
+        'Business',
+        'Does a contract require proof?',
+        'Bring the wording so we can review limits and deadlines.',
+        '/business-insurance-downey',
+      ],
+    ].map(([icon, name, q, detail, url]) => (
+      <a href={url} data-example data-question={q} data-answer={detail}>
+        <Icon name={icon} size={19} />
+        {name}
+      </a>
+    ))}
   </div>
 </div>

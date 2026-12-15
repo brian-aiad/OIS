@@ -149,7 +149,7 @@ const key = (
         </div>
         <div class="field">
           <label for="topic">What can we help with? *</label>
-          <select id="topic" name="topic" required>
+          <select aria-describedby="topic-help" id="topic" name="topic" required>
             <option value="">Choose a topic</option>
             <option>Question about my policy</option>
             <option>Proof of insurance or documents</option>
@@ -160,6 +160,7 @@ const key = (
             <option>General question</option>
             <option>Something else</option>
           </select>
+          <p id="topic-help" role="status"></p>
         </div>
         <div class="field">
           <label for="message">Your message *</label>
