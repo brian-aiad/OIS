@@ -343,7 +343,7 @@ export const catalog = [
     id: 'notary',
     title: 'Notary Public Services',
     image: 'ois-notary-coverage.webp',
-    alt: 'Documents and a pen on an office desk',
+    alt: 'A notary stamps a document as a customer looks on',
     description:
       'Call the Downey office before your visit to confirm notary availability, fees and identification requirements. Tell us the document type and how many people need to sign.',
     intent: 'call',

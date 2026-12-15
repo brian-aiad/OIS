@@ -1,0 +1,357 @@
+/* Small screens share the existing desktop components and the same link destinations. */
+@media screen and (max-width: 760px) {
+  html {
+    --section: clamp(28px, 7vw, 38px);
+    scroll-padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+  main .section {
+    padding-block: var(--section);
+  }
+  main .section .section-heading {
+    margin-bottom: 18px;
+    row-gap: 12px;
+  }
+  main .page-hero {
+    padding-block: 18px 26px;
+  }
+  main .page-hero .breadcrumbs,
+  main .product .crumb {
+    margin: 0 0 16px;
+    min-height: 24px;
+    padding-block: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  main .page-hero .page-hero-grid {
+    gap: 18px;
+    padding-block: 0;
+  }
+  main .page-hero .page-hero-copy h1 {
+    font-size: clamp(29px, 7.9vw, 39px);
+    text-wrap: pretty;
+    margin-block: 8px 12px;
+  }
+  main .page-hero .page-hero-copy .lede {
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  main :is(.page-hero, .product .related, .community) .actions {
+    gap: 6px 15px;
+    margin-top: 16px;
+    align-items: center;
+  }
+  main .page-hero .actions > :is(.button, .text-link),
+  main .community .actions > :is(.button, .text-link) {
+    min-height: 44px;
+    font-size: 14px;
+    gap: 7px;
+  }
+  main :is(.page-hero, .community) .actions .button {
+    padding: 11px 14px;
+  }
+
+  /* Avoid four vertically stacked calls to action just above the fixed contact bar. */
+  main .cta-section.conversion-cta {
+    padding-block: 26px;
+  }
+  main .conversion-cta .cta-inner {
+    gap: 16px;
+  }
+  main .conversion-cta .cta-inner .eyebrow {
+    display: none;
+  }
+  main .conversion-cta .cta-inner h2 {
+    font-size: clamp(26px, 6.8vw, 32px);
+    margin: 0 0 10px;
+    line-height: 1.13;
+    text-wrap: pretty;
+  }
+  main .conversion-cta .cta-inner p:not(.eyebrow) {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  main .conversion-cta .cta-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 15px;
+    align-items: center;
+    width: 100%;
+  }
+  main .conversion-cta .cta-actions :is(.button, .text-link) {
+    font-size: 14px;
+    min-height: 44px;
+    gap: 7px;
+    text-align: center;
+  }
+  main .conversion-cta .cta-actions .button {
+    padding: 9px 13px;
+  }
+
+  /* Keep the phone checklist, next question and related guides together. */
+  main .product {
+    padding-block: 18px 24px;
+  }
+  main .product .opening {
+    gap: 16px;
+    padding-bottom: 22px;
+  }
+  main .product .preparation {
+    margin-block: 0;
+    padding-block: 24px;
+    gap: 22px;
+  }
+  main .product .question {
+    padding: 20px;
+  }
+  main .product .related {
+    padding-block: 18px;
+  }
+  main .product .related .actions {
+    margin-top: 10px;
+  }
+  main .product .related a {
+    min-height: 40px;
+  }
+  main .product .guide-actions {
+    gap: 6px 14px;
+  }
+  main .guide-choices h2 {
+    margin-bottom: 16px;
+  }
+  main :is(.overview-grid, .guide-layout, .faq-grid, .personal-grid, .about-office, .call-plan) {
+    row-gap: 20px;
+  }
+  main .service-overview .coverage-rows {
+    margin-top: 20px;
+    gap: 14px;
+  }
+  main .service-overview .coverage-row {
+    padding-block: 16px;
+  }
+  main .service-related .service-related-options {
+    gap: 10px;
+  }
+  main .section .coverage-directory {
+    margin-top: 16px;
+    padding-top: 16px;
+    gap: 16px;
+  }
+  main .coverage-directory .directory-driver,
+  main .coverage-directory .directory-driver + div,
+  main .coverage-directory > div:last-child:nth-child(3) {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    align-content: start;
+  }
+  main .coverage-directory > div h3 {
+    font-size: 19px;
+    margin: 0 0 7px;
+    grid-column: 1/-1;
+  }
+  main .coverage-directory > div a {
+    font-size: 14px;
+    line-height: 1.36;
+    min-height: 42px;
+    padding-block: 7px;
+  }
+  main .coverage-directory > div a svg {
+    flex: none;
+  }
+  main .market-section .market-heading {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  main .market-section .market-groups {
+    margin-top: 16px;
+  }
+  main .market-section .market-footnote {
+    gap: 8px;
+    padding-top: 16px;
+  }
+  main .customer-stories .customer-stories-heading {
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  main .original-story {
+    padding-block: 28px;
+  }
+  main .original-story .original-story-copy {
+    gap: 12px;
+    margin-block: 18px;
+  }
+  main .original-story .original-history {
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+  main .directory .members {
+    gap: 10px;
+  }
+  main .directory .members li:not(.department-manager) {
+    padding: 12px 0 0;
+    gap: 12px;
+  }
+  main .directory .members li:not(.department-manager) img {
+    width: clamp(68px, 20vw, 92px);
+  }
+  main .directory .department-heading p {
+    margin-block: 8px;
+  }
+  main .directory .department-heading .text-link {
+    margin-top: 0;
+    min-height: 40px;
+  }
+
+  /* Nearby cities, office hours and local service pages. */
+  /* Use outlying cities for orientation. The two-column list retains every destination. */
+  @media (max-width: 600px) {
+    main .service-area-map .area-office text {
+      transform: translate(14px, 25px);
+    }
+    main .service-area-map .area-office .area-office-label {
+      display: none;
+    }
+    main
+      .service-area-map
+      .area-point:is(
+        [data-city='montebello'],
+        [data-city='whittier'],
+        [data-city='lakewood'],
+        [data-city='long-beach'],
+        [data-city='anaheim'],
+        [data-city='santa-ana'],
+        [data-city='huntington-beach']
+      )
+      text {
+      display: inline;
+      font-size: 46px;
+      font-weight: 620;
+      transform: translate(12px, 10px);
+    }
+    main
+      .service-area-map
+      .area-point:is([data-city='anaheim'], [data-city='santa-ana'], [data-city='huntington-beach'])
+      text {
+      text-anchor: end;
+      transform: translate(-48px, 10px);
+    }
+  }
+  main .section .local-area-grid {
+    gap: 18px;
+  }
+  main .local-area .area-city-links {
+    margin-block: 14px;
+    column-gap: 16px;
+  }
+  main .local-area .area-city-links a {
+    min-height: 44px;
+    line-height: 1.3;
+    padding-block: 9px;
+    gap: 4px;
+  }
+  main .locations-visit .visit-layout,
+  main .locations-visit .locations-info {
+    gap: 20px;
+  }
+  main .locations-visit .hours-list > div {
+    padding-block: 7px;
+    font-size: 14px;
+  }
+  main .locations-visit .locations-practical {
+    padding-block: 16px;
+  }
+  main .community {
+    padding-block: 26px;
+    row-gap: 20px;
+  }
+  main .community .takealong {
+    margin-block: 18px;
+  }
+  main .community aside {
+    padding: 18px;
+  }
+  main .neighbor {
+    padding-block: 18px;
+    gap: 5px 14px;
+  }
+
+  /* Topic lists and service contact forms retain their existing controls. */
+  main .journal .journal-nav {
+    padding-block: 10px;
+    margin-bottom: 16px;
+  }
+  main .journal .journal-lead > div {
+    padding: 18px;
+  }
+  main .journal .journal-body {
+    gap: 22px;
+    padding-block: 22px;
+  }
+  main .journal .journal-row {
+    gap: 13px;
+    padding: 14px 0;
+    grid-template-columns: clamp(76px, 22vw, 118px) minmax(0, 1fr);
+    align-items: center;
+  }
+  main .journal .journal-row picture {
+    aspect-ratio: 1;
+  }
+  main .journal .journal-row h3 {
+    font-size: clamp(17px, 4.55vw, 21px);
+    line-height: 1.21;
+  }
+  main .journal .journal-year {
+    padding-block: 12px;
+    min-height: 44px;
+  }
+  main .journal .journal-checklist {
+    margin-block: 18px;
+  }
+  main .information-section:is(.information-legal, .information-faq) {
+    padding-block: 20px 28px;
+  }
+  main .information-layout {
+    gap: 22px;
+  }
+  main .information-layout .information-group + .information-group {
+    margin-top: 28px;
+  }
+  main .information-layout .information-group-heading {
+    margin-bottom: 13px;
+  }
+  main .information-layout .information-topics a {
+    padding-block: 9px;
+    min-height: 44px;
+  }
+  main .contact-layout,
+  main .spanish-help {
+    gap: 24px;
+  }
+  main .contact-direct .contact-office-image {
+    margin-block: 18px;
+  }
+  main .contact-direct .contact-office-image img {
+    aspect-ratio: 2;
+    object-fit: cover;
+  }
+  main .contact-direct .networks-profiles {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  main .form-panel .contact-form {
+    row-gap: 16px;
+  }
+  main .contact-form :is(input, textarea, select) {
+    font-size: 16px;
+  }
+}
+@media screen and (min-width: 540px) and (max-width: 760px) {
+  main .local-area .area-city-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  main .coverage-directory > div:last-child:nth-child(3) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -23,7 +23,7 @@ const items = ids.map((key) => catalog.find((row) => row.id === key)!);
           src={item.image}
           alt={copy.alt}
           widths={[400, 720, 1080]}
-          sizes="(max-width: 650px) 92vw, (max-width: 1000px) 45vw, 37vw"
+          sizes="(max-width: 760px) 112px, (max-width: 1000px) 45vw, 37vw"
         />
         <div class="coverage-info">
           <h3>{copy.title}</h3>
@@ -164,6 +164,55 @@ const items = ids.map((key) => catalog.find((row) => row.id === key)!);
     }
     .paired .coverage-tile :global(img) {
       aspect-ratio: 1.57;
+    }
+  }
+  @media screen and (max-width: 760px) {
+    .coverage-deck,
+    .coverage-deck.paired {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    :global(main) .coverage-deck .coverage-tile {
+      display: grid;
+      grid-template-columns: clamp(76px, 22vw, 112px) minmax(0, 1fr);
+      align-items: start;
+      column-gap: 13px;
+      padding: 13px 14px 0;
+      scroll-margin-top: 88px;
+    }
+    .coverage-tile :global(picture) {
+      grid-row: 1;
+      grid-column: 1;
+    }
+    .coverage-deck .coverage-tile :global(img) {
+      aspect-ratio: 1;
+      border-radius: 6px;
+    }
+    .coverage-info {
+      display: contents;
+    }
+    :global(main) .coverage-tile .coverage-info h3 {
+      align-self: center;
+      margin: 0;
+      font-size: clamp(18px, 4.6vw, 21px);
+      letter-spacing: -0.025em;
+    }
+    .coverage-info p,
+    .coverage-links {
+      grid-column: 1 / -1;
+    }
+    .coverage-info p {
+      font-size: 15px;
+      line-height: 1.45;
+      margin: 11px 0;
+    }
+    :global(main) .coverage-tile .coverage-links {
+      padding-top: 0;
+      gap: 0 6px;
+    }
+    .coverage-links a {
+      min-height: 46px;
+      font-size: 14px;
     }
   }
 </style>

@@ -65,7 +65,7 @@ const mobileFocus: Partial<Record<(typeof catalog)[number]['id'], number>> = {
   'policy-review': 0,
   paperwork: 0,
   translation: 4,
-  notary: 58,
+  notary: 66,
   'no-license': 54,
 };
 const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id === key)!);
@@ -144,7 +144,10 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
             ))}
         </div>
       </div>
-      <div class="photo" style={{ '--phone-focus': (mobileFocus[product.id] ?? 31) + '%' }}>
+      <div
+        class:list={['photo', { 'notary-photo': product.id === 'notary' }]}
+        style={{ '--phone-focus': (mobileFocus[product.id] ?? 31) + '%' }}
+      >
         <Photo
           src={product.image}
           alt={alt}
@@ -559,6 +562,11 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
     .opening .eyebrow {
       font-size: 12px;
       letter-spacing: 0.07em;
+    }
+  }
+  @media screen and (max-width: 760px) {
+    .photo.notary-photo :global(img) {
+      aspect-ratio: 1.62;
     }
   }
 </style>

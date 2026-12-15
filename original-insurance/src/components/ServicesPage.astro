@@ -9,7 +9,21 @@ interface Props {
   spanish?: boolean;
 }
 const { spanish: es = false } = Astro.props;
-import { coverageGroups as groups } from '../data/coverage-catalog';
+import { coverageGroups as groups, catalog } from '../data/coverage-catalog';
+
+const topics = {
+  personal: ['car', 'Auto', 'Auto'],
+  housing: ['home', 'Home & renters', 'Vivienda'],
+  work: ['briefcase', 'Business', 'Negocios'],
+  industries: ['shop', 'By industry', 'Por actividad'],
+  'business-help': ['file', 'Business help', 'Trámites de negocio'],
+  'commercial-vehicles': ['van', 'Commercial auto', 'Auto comercial'],
+  family: ['heart', 'Life', 'Vida'],
+  recreational: ['boat', 'Moto, RV & boat', 'Moto, RV y barco'],
+  drivers: ['idcard', 'SR-22 & licenses', 'SR-22 y licencias'],
+  'policy-help': ['shield', 'Policy help', 'Mi póliza'],
+  'office-services': ['pin', 'Office services', 'En la oficina'],
+} satisfies Record<(typeof groups)[number]['id'], [string, string, string]>;
 ---
 
 <section class="guide-intro" id="directory">
@@ -50,18 +64,25 @@ import { coverageGroups as groups } from '../data/coverage-catalog';
     >
       {groups.map((g) => (
         <a href={'#' + g.id}>
-          {es ? groupNames[g.id] : g.label} <span>{g.items.length}</span>
+          <Icon class="topic-icon" name={topics[g.id][0]} size={19} />
+          <span class="topic-full">{es ? groupNames[g.id] : g.label}</span>
+          <span class="topic-short">{topics[g.id][es ? 2 : 1]}</span>
+          <span class="topic-count">{g.items.length}</span>
         </a>
       ))}
+      <a href="#more-insurance" class="browse-everything">
+        <Icon name="grid" size={19} />
+        {es ? 'Ver todos' : 'Browse all'} <span class="topic-count">{catalog.length}</span>
+      </a>
     </nav>
   </div>
 </section>
-<div id="more-insurance">
+<div id="more-insurance" tabindex="-1">
   {groups.map((g) => (
-    <section class="directory-group" id={g.id}>
+    <section class="directory-group" id={g.id} tabindex="-1" aria-labelledby={g.id + '-heading'}>
       <div class="container">
         <div class="group-title">
-          <h2>{es ? groupNames[g.id] : g.label}</h2>
+          <h2 id={g.id + '-heading'}>{es ? groupNames[g.id] : g.label}</h2>
           <a href="#directory" data-all-groups>
             {es ? 'Todos los servicios' : 'All services'} ↑
           </a>
@@ -215,6 +236,171 @@ import { coverageGroups as groups } from '../data/coverage-catalog';
     }
     .guide-intro .breadcrumbs {
       margin-bottom: 25px;
+    }
+  }
+  #browse-group .topic-full {
+    font-size: inherit;
+  }
+  #browse-group .topic-short,
+  #browse-group :global(.topic-icon),
+  #browse-group .browse-everything {
+    display: none;
+  }
+  @media screen and (max-width: 760px) {
+    :global(main) .guide-intro {
+      padding: 18px 0 20px;
+    }
+    :global(main) .guide-intro .breadcrumbs {
+      margin-bottom: 15px;
+      gap: 8px;
+    }
+    :global(main) .guide-intro .intro-spread {
+      gap: 10px;
+    }
+    :global(main) .guide-intro .intro-spread .eyebrow {
+      display: none;
+    }
+    :global(main) .guide-intro .intro-spread h1 {
+      margin: 0;
+      font-size: clamp(29px, 7.8vw, 38px);
+      max-width: 22ch;
+      line-height: 1.09;
+    }
+    :global(main) .guide-intro .container .breadcrumbs {
+      margin: 0 0 12px;
+      padding: 0;
+      min-height: 26px;
+    }
+    .intro-text {
+      font-size: 15px;
+      line-height: 1.45;
+      max-width: none;
+    }
+    .intro-links {
+      margin-top: 8px;
+    }
+    .intro-links .button {
+      min-height: 44px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+    .intro-links .text-link {
+      min-height: 42px;
+      font-size: 14px;
+    }
+    :global(main) .guide-intro :global(.guide-finder) {
+      margin: 14px 0 0;
+    }
+    :global(main) .guide-intro :global(.guide-finder label) {
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+    :global(main) .guide-intro :global(.guide-finder input) {
+      height: 46px;
+    }
+    :global(main) .guide-intro :global(.guide-finder [role='status']:empty) {
+      display: none;
+    }
+    :global(main) #browse-group.category-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      border: none;
+      margin: 14px 0 0;
+      padding: 0;
+      scroll-margin-top: 90px;
+    }
+    :global(main) #browse-group.category-nav a {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      min-height: 54px;
+      gap: 7px;
+      padding: 8px 9px;
+      line-height: 1.25;
+      border: 1px solid #cad9e5;
+      color: #132f4c;
+      border-radius: 8px;
+      background: white;
+      font-weight: 620;
+    }
+    #browse-group .topic-full {
+      display: none;
+    }
+    :global(main) #browse-group .topic-short,
+    :global(main) #browse-group :global(.topic-icon) {
+      display: block;
+      font-size: 14px;
+    }
+    :global(main) #browse-group :global(svg) {
+      color: #195a94;
+    }
+    :global(main) #browse-group .topic-count {
+      color: #3e556c;
+      font-size: 12px;
+      font-weight: 550;
+    }
+    :global(main) #browse-group.category-nav a:is([aria-current], :focus-visible, :active) {
+      background: #133451;
+      border-color: #133451;
+      color: white;
+    }
+    :global(main)
+      #browse-group.category-nav
+      a:is([aria-current], :focus-visible, :active)
+      :is(.topic-count, :global(svg)) {
+      color: #ffda93;
+    }
+    :global(main) #browse-group.category-nav .browse-everything {
+      background: #daeaf7;
+      border-color: #b9d1e6;
+    }
+    :global(main) #more-insurance .directory-group {
+      padding: 22px 0;
+      scroll-margin-top: 82px;
+    }
+    :global(main) .directory-group .group-title {
+      margin: 0 0 10px;
+      align-items: center;
+    }
+    :global(main) .directory-group .group-title h2 {
+      font-size: 24px;
+    }
+    :global(main) .directory-group .group-title a {
+      font-size: 14px;
+    }
+    #office-services .group-title + p {
+      margin: 0 0 15px;
+      font-size: 15px;
+    }
+    .catalog-office .policy-note {
+      margin: 16px auto 20px;
+      line-height: 1.5;
+    }
+  }
+  @media screen and (min-width: 520px) and (max-width: 760px) {
+    :global(main) #browse-group.category-nav {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media screen and (max-width: 359px) {
+    :global(main) #browse-group.category-nav a {
+      padding-inline: 6px;
+      gap: 5px;
+    }
+    :global(main) #browse-group :global(svg) {
+      width: 16px;
+    }
+    .intro-links {
+      column-gap: 10px;
+    }
+    .intro-links .button {
+      padding-inline: 8px;
+      font-size: 13px;
+      gap: 5px;
+    }
+    .intro-links .text-link {
+      gap: 5px;
+      font-size: 13px;
     }
   }
 </style>

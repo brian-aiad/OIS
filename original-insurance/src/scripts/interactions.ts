@@ -182,20 +182,64 @@ for (const meter of all('.ready-meter')) {
   sync();
 }
 
+// Keep the ordinary link groups for desktop, print and browsers without scripts.
+const narrow = matchMedia('screen and (max-width: 760px)');
+for (const index of all('.footer-index')) {
+  const controls = index.querySelector<HTMLElement>('.footer-sections')!;
+  const buttons = all<HTMLButtonElement>('button', controls);
+  const menus = all('nav', index);
+  const language = index.querySelector<HTMLAnchorElement>('.footer-switch')!;
+  const original = language.parentElement!;
+  const brand = index.querySelector<HTMLElement>('.footer-brand')!;
+  let selection = 0;
+  function select(i: number) {
+    selection = i;
+    buttons.forEach((button, j) => {
+      button.setAttribute('aria-pressed', String(j === i));
+      menus[j].hidden = narrow.matches && j !== i;
+    });
+  }
+  function adaptFooter() {
+    const active = menus.findIndex((menu) => menu.contains(document.activeElement));
+    controls.hidden = !narrow.matches;
+    if (narrow.matches) brand.after(language);
+    else original.append(language);
+    select(active >= 0 ? active : selection);
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+  narrow.addEventListener('change', adaptFooter);
+  adaptFooter();
+}
+
 const category = document.querySelector<HTMLElement>('#browse-group');
 if (category) {
   const groups = all('.directory-group');
-  const fromLink = () => {
-    const target = document.getElementById(location.hash.slice(1))?.closest('.directory-group');
-    for (const group of groups) group.hidden = !!target && target !== group;
-    for (const link of all<HTMLAnchorElement>('a', category)) {
-      if (target && link.hash === '#' + target.id) link.setAttribute('aria-current', 'location');
+  const phone = narrow;
+  // Leave all guides in the HTML for ordinary anchor navigation without JavaScript.
+  function showCategory(scroll: boolean) {
+    const anchor = document.getElementById(location.hash.slice(1));
+    const target = anchor?.closest('.directory-group');
+    const showAll = anchor?.id === 'more-insurance';
+    for (const group of groups)
+      group.hidden = target ? target !== group : phone.matches && !showAll;
+    for (const link of all<HTMLAnchorElement>('a', category!)) {
+      if (link.hash === (target ? '#' + target.id : showAll ? '#more-insurance' : ''))
+        link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    if (target) target.scrollIntoView({ block: 'start' });
-  };
-  window.addEventListener('hashchange', fromLink);
-  fromLink();
+    // A previously hidden hash target has no position until its group opens.
+    if (scroll && anchor && (target || showAll)) {
+      const destination = anchor.closest<HTMLElement>('.coverage-tile') ?? anchor;
+      if (phone.matches) {
+        destination.tabIndex = -1;
+        destination.focus({ preventScroll: true });
+      }
+      destination.scrollIntoView({ block: 'start' });
+    }
+  }
+  window.addEventListener('hashchange', () => showCategory(true));
+  phone.addEventListener('change', () => showCategory(false));
+  showCategory(true);
 }
 for (const box of all('.company-lookup')) {
   const input = box.querySelector('input')!;

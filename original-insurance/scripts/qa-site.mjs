@@ -486,6 +486,33 @@ try {
   const vcard = decodeURIComponent(await page.locator('.office-save').getAttribute('href'));
   assert.ok(vcard.includes('TEL;TYPE=WORK,VOICE:+13105388666'));
   assert.ok(vcard.includes('ADR;TYPE=WORK:;;9907 Paramount Blvd\\, Suite B;Downey;CA;90240;USA'));
+  for (const [home, alternate] of [
+    ['/', '/es'],
+    ['/es', '/'],
+  ]) {
+    await page.goto(base + home);
+    for (const width of [320, 390, 562]) {
+      await page.setViewportSize({ width, height: 844 });
+      const choices = page.locator('.footer-sections button');
+      const language = page.locator('footer .footer-switch');
+      await choices.first().waitFor();
+      for (const index of [1, 2, 0]) {
+        await choices.nth(index).click();
+        assert.equal(await page.locator('.footer-index nav:visible').count(), 1);
+        assert.equal(
+          await page.locator('.footer-index nav:visible').getAttribute('id'),
+          'footer-group-' + index,
+        );
+        assert.equal(await language.getAttribute('href'), alternate);
+        assert((await language.isVisible()) && (await language.innerText()).trim().length > 0);
+      }
+      assert((await page.locator('.site-footer').boundingBox()).height < 850);
+    }
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await page.locator('.footer-sections').waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('.footer-index nav:visible').count(), 3);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '/team');
   await page.locator('[data-dept="business"]').click();
   await page.locator('#business .department-manager summary').click();
@@ -495,11 +522,15 @@ try {
   await page.locator('#browse-group a[aria-current]').waitFor({ state: 'attached' });
   assert.equal(await page.locator('.directory-group:visible').count(), 1);
   await page.locator('.directory-group:visible [data-all-groups]').click();
+  await page.waitForURL('**/services#directory');
+  await page.locator('.directory-group:visible').first().waitFor({ state: 'hidden' });
+  await page.locator('#browse-group .browse-everything').click();
   await page.locator('.directory-group:visible').nth(1).waitFor();
   assert.equal(
     await page.locator('.directory-group:visible').count(),
-    await page.locator('#browse-group a').count(),
+    await page.locator('#browse-group a:not(.browse-everything)').count(),
   );
+  assert.equal(await page.locator('.coverage-tile:visible').count(), 45);
   for (const route of ['/faq', '/es/preguntas']) {
     await page.goto(base + route);
     await page.locator('#faq-search').fill('sr22');

@@ -111,6 +111,15 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
   function setupFinder(root: HTMLElement) {
     const spanish = document.documentElement.lang === 'es';
     const field = root.querySelector('input')!;
+    if (spanish) {
+      const original = field.placeholder;
+      const phone = matchMedia('(max-width: 530px)');
+      const setHint = () => {
+        field.placeholder = phone.matches ? 'Auto, vida o SR-22' : original;
+      };
+      setHint();
+      phone.addEventListener('change', setHint);
+    }
     const clear = root.querySelector('button')!;
     const status = root.querySelector('[role="status"]')!;
     const list = root.querySelector<HTMLElement>('#service-matches')!;

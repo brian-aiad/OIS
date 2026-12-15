@@ -39,6 +39,21 @@ const spanishCoverage: Record<string, [string, string]> = {
   sr22: ['/es/sr22-downey', 'Trámite de SR-22'],
   'no-license': ['/es/seguro-sin-licencia-downey', 'Sin licencia o con licencia extranjera'],
 };
+// Keep the full link names on larger screens, with shorter labels for narrow columns.
+const phoneLabels: Record<string, string> = {
+  '/no-license-auto-insurance-downey': 'License options',
+  '/es/seguro-sin-licencia-downey': 'Tipos de licencia',
+  '/es/seguro-de-vivienda-downey': 'Vivienda y renta',
+  '/es/ubicacion#service-areas': 'Ciudades',
+  '/es/preguntas': 'Preguntas',
+  '/es/ubicacion': 'Visítenos',
+  '/es#ayuda': 'Mi póliza',
+  '/es/sr22-downey': 'SR-22',
+  '/es/seguros/downey': 'Seguros en Downey',
+  '/insurance/downey': 'Insure in Downey',
+  '/insurance-markets': 'Insurers',
+  '/faq': 'FAQs',
+};
 const links = [
   [
     es ? 'Coberturas' : 'Coverage',
@@ -98,9 +113,15 @@ const links = [
           ? 'Lunes a viernes, 10 a. m. a 5:30 p. m. (Pacífico)'
           : 'Mon–Fri, 10 a.m. to 5:30 p.m. Pacific'}
       </span>
-      <a class="office-save" href={downloadCard} download="Original-Insurance-Services.vcf">
+      <a
+        class="office-save"
+        aria-label={es ? 'Guardar contacto' : 'Save office contact'}
+        href={downloadCard}
+        download="Original-Insurance-Services.vcf"
+      >
         <Icon name="download" size={18} />
-        {es ? 'Guardar contacto' : 'Save office contact'}
+        <span class="wide-label">{es ? 'Guardar contacto' : 'Save office contact'}</span>
+        <span class="phone-label">{es ? 'Guardar' : 'Save'}</span>
       </a>
     </div>
     <div class="footer-index">
@@ -110,17 +131,44 @@ const links = [
         <a href={contact.maps} target="_blank" rel="noreferrer">
           {contact.street}
           <br />
-          Downey, CA 90240 <Icon name="diagonal" size={14} />
+          <span class="phone-label">, </span>Downey, CA 90240 <Icon name="diagonal" size={14} />
         </a>
         <a href={contact.emailHref}>{contact.email}</a>
         <p>{es ? 'Español, inglés y árabe' : 'English, Spanish and Arabic'}</p>
         <AgencyLicense spanish={es} />
       </div>
+      <div
+        class="footer-sections"
+        role="group"
+        aria-label={es ? 'Enlaces por tema' : 'Links by topic'}
+        hidden
+      >
+        {(es ? ['Coberturas', 'Agencia', 'Ayuda'] : ['Coverage', 'Agency', 'Help']).map(
+          (title, index) => (
+            <button type="button" aria-controls={'footer-group-' + index}>
+              {title}
+            </button>
+          ),
+        )}
+      </div>
       {links.map(([heading, items], i) => (
-        <nav aria-label={heading} class:list={[{ 'footer-coverage': i === 0 }]}>
+        <nav
+          id={'footer-group-' + i}
+          aria-label={heading}
+          class:list={[{ 'footer-coverage': i === 0 }]}
+        >
           <h2>{heading}</h2>
           {items.map(([url, label]) => (
-            <a href={url}>{label}</a>
+            <a href={url}>
+              {phoneLabels[url] ? (
+                <>
+                  <span class="wide-label">{label}</span>
+                  <span class="phone-label">{phoneLabels[url]}</span>
+                </>
+              ) : (
+                label
+              )}
+            </a>
           ))}
           {i === 2 && (
             <>
@@ -138,7 +186,8 @@ const links = [
                 lang={es ? 'en' : 'es'}
                 data-spanish={es ? undefined : true}
               >
-                {es ? 'Read in English' : 'Leer en español'} <Icon size={15} />
+                <span class="wide-label">{es ? 'Read in English' : 'Leer en español'}</span>
+                <span class="phone-label">{es ? 'English' : 'Español'}</span> <Icon size={15} />
               </a>
             </>
           )}
