@@ -6,6 +6,7 @@ import Icon from '../../components/Icon.astro';
 import Photo from '../../components/Photo.astro';
 import { catalog, coverageGroups } from '../../data/coverage-catalog';
 import { articles } from '../../data/blog';
+import summaries from '../../data/service-seo.json';
 import { productGuides } from '../../data/product-guides';
 import { contact } from '../../data/site';
 
@@ -21,6 +22,7 @@ const article = articles('en').find((post) => post.id === product.id);
 const spanishArticle = articles('es').find((post) => post.id === product.id);
 const group = coverageGroups.find((g) => g.items.some((key) => key === product.id))!;
 const guide = productGuides[product.id];
+const summary = summaries[product.id];
 const detail = '/services/' + product.id;
 const office = group.id === 'office-services';
 const quote = product.intent === 'call' ? undefined : '/quote?type=' + product.intent;
@@ -44,13 +46,13 @@ const related = group.items
 ---
 
 <Base
-  title={product.title + ' | Original Insurance Services, Downey'}
-  description={product.description}
+  title={summary.title + ' | Original Insurance'}
+  description={summary.description}
   path={detail}
   label={product.title}
   image={social.src}
   imageAlt={product.alt}
-  campaignPage
+  serviceGuide
   productQuote={quote}
 >
   <section id="overview" class="container product">
@@ -144,10 +146,7 @@ const related = group.items
             Plan my call <Icon name="plus" size={18} />
           </summary>
           <div>
-            <p>
-              Start with the question above. Mention any deadline, then ask which documents the
-              office needs and how to share them.
-            </p>
+            <p>{summary.description}</p>
             <span data-pending>Also have your checklist nearby.</span>
             <a href="#overview">Back to contact options ↑</a>
           </div>

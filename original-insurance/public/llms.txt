@@ -22,12 +22,12 @@ The agency’s only office is at 9907 Paramount Blvd, Suite B, Downey, CA 90240.
 - [¿Cuánto es un deducible de terremoto del 15%?](https://originalinsurance.net/es/blog/deducible-de-terremoto-en-dolares): Convierta el porcentaje de un deducible en dólares y sepa qué preguntar sobre las pertenencias y el alojamiento temporal después de un terremoto.
 - [¿El seguro de inundación cubre mis pertenencias?](https://originalinsurance.net/es/blog/inundacion-vivienda-y-pertenencias): Aprenda a distinguir entre el seguro del edificio y el de sus pertenencias, qué revisar en una carta del banco y cuándo podría comenzar la cobertura.
 - [¿Qué debo revisar antes de recoger las llaves?](https://originalinsurance.net/es/blog/seguro-de-inquilinos-antes-de-mudarse): ¿Se muda a un departamento en Downey? Revise el contrato, el comprobante de seguro de inquilinos y cuánto costaría reponer sus pertenencias.
-- [Does FDIC insurance cover life insurance?](https://originalinsurance.net/blog/fdic-deposit-insurance) Learn which bank deposits the FDIC protects, how the $250,000 limit works across branches and why life insurance follows a separate contract.
-- [How do I compare an auto renewal with a new quote?](https://originalinsurance.net/blog/compare-auto-renewal) Compare six months of premiums and fees, then see how a $60 difference in price measures up against a $500 change in your collision deductible.
-- [What changed before your business insurance renewal?](https://originalinsurance.net/blog/business-insurance-review) Use a Downey bakery’s equipment purchases and weekend sales to review property values, off-site risks and new contract requirements.
-- [¿La FDIC cubre el seguro de vida?](https://originalinsurance.net/es/blog/seguro-de-depositos-fdic) Conozca qué depósitos bancarios protege la FDIC, cómo se aplica el límite de $250,000 entre sucursales y qué entidad respalda su póliza de vida.
-- [¿Cómo comparo mi renovación de auto con otra oferta?](https://originalinsurance.net/es/blog/comparar-renovacion-de-auto) Compare primas y cargos de seis meses y vea qué pasa si ahorra $60 en la prima pero el deducible por colisión aumenta $500.
-- [¿Qué cambió en su negocio antes de renovar el seguro?](https://originalinsurance.net/es/blog/renovacion-seguro-negocio) Use el ejemplo de una panadería de Downey para revisar el costo del equipo, los bienes fuera del local y los requisitos de contratos nuevos.
+- [Does FDIC insurance cover life insurance?](https://originalinsurance.net/blog/fdic-deposit-insurance): Learn which bank deposits the FDIC protects, how the $250,000 limit works across branches and why life insurance follows a separate contract.
+- [How do I compare an auto renewal with a new quote?](https://originalinsurance.net/blog/compare-auto-renewal): Compare six months of premiums and fees, then see how a $60 difference in price measures up against a $500 change in your collision deductible.
+- [What changed before your business insurance renewal?](https://originalinsurance.net/blog/business-insurance-review): Use a Downey bakery’s equipment purchases and weekend sales to review property values, off-site risks and new contract requirements.
+- [¿La FDIC cubre el seguro de vida?](https://originalinsurance.net/es/blog/seguro-de-depositos-fdic): Conozca qué depósitos bancarios protege la FDIC, cómo se aplica el límite de $250,000 entre sucursales y qué entidad respalda su póliza de vida.
+- [¿Cómo comparo mi renovación de auto con otra oferta?](https://originalinsurance.net/es/blog/comparar-renovacion-de-auto): Compare primas y cargos de seis meses y vea qué pasa si ahorra $60 en la prima pero el deducible por colisión aumenta $500.
+- [¿Qué cambió en su negocio antes de renovar el seguro?](https://originalinsurance.net/es/blog/renovacion-seguro-negocio): Use el ejemplo de una panadería de Downey para revisar el costo del equipo, los bienes fuera del local y los requisitos de contratos nuevos.
 
 ## Compare insurance and get help
 
@@ -68,3 +68,83 @@ The office is in Downey. The other cities below are service areas. The former Ga
 - [Insurance questions](https://originalinsurance.net/faq): General answers about quotes, coverage, and customer service.
 - [Privacy](https://originalinsurance.net/privacy): How the agency handles personal information.
 - [Accessibility](https://originalinsurance.net/accessibility): How to get help using the website.
+
+## Coverage and office guides
+
+### Auto Insurance
+
+- [Auto Insurance](https://originalinsurance.net/services/auto): Ask for auto quotes at two deductible amounts with other details held constant. Compare the premium difference with what you could pay after a loss.
+- [Used Car Insurance](https://originalinsurance.net/services/used-car): Get the vehicle identification number and planned pickup time from the seller. Ask your insurer to confirm when your used car coverage takes effect.
+- [Non-Owner Auto Insurance](https://originalinsurance.net/services/non-owner): Tell a broker which cars you borrow, how often and who owns them. Ask whether regular access to a household vehicle changes your eligibility.
+- [Auto Insurance Coverage Review](https://originalinsurance.net/services/auto-review): Line up two quotes with the same drivers, vehicles, limits and policy term. Compare each deductible and fee before looking at the monthly payment.
+- [Auto Insurance Payment Options](https://originalinsurance.net/services/auto-payments): Compare the down payment, remaining installments and fees over the same policy term. Ask for the total in writing before you choose a plan.
+- [Auto Insurance After a Lapse](https://originalinsurance.net/services/lapse): Have the date your prior policy ended and the date you need a new one. Ask the insurer to confirm the exact start time before you drive.
+
+### Home & Renters
+
+- [Homeowners Insurance](https://originalinsurance.net/services/home): Check the square footage, roof, finishes and recent renovations on your home insurance estimate. Ask how those details affect the rebuilding figure.
+- [Condo Insurance](https://originalinsurance.net/services/condo): Bring your HOA insurance summary and a list of upgrades. Ask which policy would cover new cabinets, floors or a loss assessment.
+- [Renters Insurance](https://originalinsurance.net/services/renters): Have the lease handy when you request renters insurance. Check the address, required liability limit and exact wording your landlord wants on the proof.
+- [Rental Property Insurance](https://originalinsurance.net/services/landlord): List the rental units, lease terms and expected gaps between tenants. Ask how the quote treats a vacant unit, rental income and the building itself.
+- [Property Insurance](https://originalinsurance.net/services/property): Before a move or change of tenants, describe who will live at the property and when. Ask your broker how a vacancy or rental affects your options.
+- [Earthquake Insurance](https://originalinsurance.net/services/earthquake): Ask for each earthquake deductible in dollars using the limit shown on your offer. Compare the amounts for the dwelling and other covered property.
+- [Flood Insurance](https://originalinsurance.net/services/flood): Ask for separate building and contents limits, deductibles and effective dates. If you rent, identify which belongings you want to protect.
+- [Umbrella Insurance](https://originalinsurance.net/services/umbrella): Bring your home and auto declarations pages to a Downey broker. Ask whether your current liability limits meet the umbrella insurer’s requirements.
+
+### Business Insurance
+
+- [Small Business Insurance](https://originalinsurance.net/services/business): Before signing a commercial lease, highlight the coverage limits and proof requirements. Ask a Downey broker which terms a proposed policy can meet.
+- [Business Owner’s Policy](https://originalinsurance.net/services/business-package): Compare the property and liability sections of a business owner’s policy with your lease. Ask how the proposal handles vehicles, equipment and payroll.
+- [General Liability Insurance](https://originalinsurance.net/services/general-liability): Describe work at your premises and at customer sites. Ask which types of damage the liability quote addresses and which exclusions affect your trade.
+- [Workers’ Compensation Insurance](https://originalinsurance.net/services/workers-comp): Group your payroll by the work employees actually do. If someone splits time between jobs, ask what records the insurer needs to review both duties.
+- [Professional Liability Insurance Options](https://originalinsurance.net/services/professional): Describe your services and when you started doing that work. Ask how the quote treats prior projects, reporting deadlines and any retroactive date.
+- [Commercial Insurance](https://originalinsurance.net/services/commercial-insurance): List the tools and equipment you move between job sites. Ask about limits for transit, overnight storage and items kept away from your main location.
+
+### Business by Industry
+
+- [Restaurant Insurance](https://originalinsurance.net/services/restaurant): Outline your kitchen equipment, food inventory and payroll. Ask how a temporary closure would be evaluated under the terms of each proposal.
+- [Retail Store Insurance](https://originalinsurance.net/services/retail): Compare your usual inventory value with your busiest month. Ask whether your proposed limit covers the peak and what records the insurer needs.
+- [Contractor Insurance](https://originalinsurance.net/services/contractors): Bring the insurance section of your job contract and the project start date. Ask what proof or policy changes the general contractor requires.
+
+### Business Policy Help
+
+- [Business Insurance Quotes](https://originalinsurance.net/services/business-quotes): Compare proposals for the same operations and revenue. Mark exclusions, deductibles and endorsements that differ before choosing a business policy.
+- [Commercial Insurance Renewals](https://originalinsurance.net/services/business-renewal): Review changes in payroll, sales, equipment and locations before your renewal. Ask your broker to check each change against the proposed terms.
+- [Certificates of Insurance](https://originalinsurance.net/services/certificates): Share the certificate holder’s exact name and contract requirements with your broker. Ask if the request also calls for a change to the policy.
+
+### Commercial Auto
+
+- [Commercial Auto Insurance](https://originalinsurance.net/services/commercial): List who drives each van, where it stays overnight and whether employees take it home. Ask how the proposed policy treats personal trips.
+- [Delivery Vehicle Insurance](https://originalinsurance.net/services/delivery): Describe what you deliver, who owns the vehicle and when an app is active. Ask about waiting for orders, driving to pickup and returning after a job.
+
+### Life Insurance
+
+- [Life Insurance](https://originalinsurance.net/services/life): List the debts, income and care costs you want to cover. Ask a broker to compare life insurance options for the same benefit and time period.
+- [Term Life Insurance](https://originalinsurance.net/services/term-life): Choose the years you want protection for, then ask what happens when the initial term ends. Compare future premiums and any conversion deadlines.
+- [Whole Life Insurance](https://originalinsurance.net/services/whole-life): Ask your broker to walk through a whole life illustration year by year. Identify guaranteed values, projected amounts and the premiums needed.
+- [Final Expense Life Insurance](https://originalinsurance.net/services/final-expense): Ask for the benefit schedule in writing. Compare what the policy would pay in the first year with later years and check how premiums may change.
+
+### Motorcycle, RV & Boat
+
+- [Motorcycle Insurance](https://originalinsurance.net/services/motorcycle): Make a list of custom motorcycle parts and keep receipts for upgrades. Ask which items the quote includes and what limit applies to accessories.
+- [Motorcycle Accessories Coverage Review](https://originalinsurance.net/services/riding-gear): List your helmet, jacket, luggage and installed accessories separately. Ask which items qualify and whether the proposed limit applies to all of them.
+- [RV Insurance](https://originalinsurance.net/services/rv): Tell the broker how many months you use your RV, where it stays between trips and whether you live in it. Ask which uses the quote includes.
+- [Boat Insurance](https://originalinsurance.net/services/boat): List the hull, motor, trailer and equipment separately with their values. Check which items appear on the proposal and where you can use the boat.
+
+### SR-22 & Licensing
+
+- [SR-22 Filing Assistance](https://originalinsurance.net/services/sr22): Have your DMV notice and deadline ready. Ask the insurer when the SR-22 will be sent, then check your driving status directly with the DMV.
+- [Foreign License Auto Insurance](https://originalinsurance.net/services/foreign-license): Tell the broker where your license was issued and when it expires. Ask what driving history and documents each insurer will accept for a quote.
+- [Auto Insurance for Non-Driving Owners](https://originalinsurance.net/services/no-license): Tell the broker who owns the car, who drives it and where it stays. Ask how the owner and each regular driver would appear on the proposed policy.
+
+### Policy Help
+
+- [Insurance Policy Reviews](https://originalinsurance.net/services/policy-review): Check names, addresses, vehicles and coverage limits against your current policy. Ask the office to confirm any requested updates in writing.
+- [Proof of Insurance and Start Dates](https://originalinsurance.net/services/proof): Check the name, vehicle and start time on your insurance documents. Ask the office to confirm the effective date before relying on proof of coverage.
+- [Insurance Paperwork Assistance](https://originalinsurance.net/services/paperwork): Mark the deadline and requested documents on your insurer’s letter. Ask how to send them securely and how to confirm the insurer received them.
+- [Insurance Proof for Vehicle Registration](https://originalinsurance.net/services/registration): Compare the VIN and vehicle details on your insurance proof with the registration notice. Ask the broker about insurance records and the DMV about registration.
+
+### Office Services
+
+- [Notary Public Services](https://originalinsurance.net/services/notary): Call before visiting our Downey office. Share the document type and number of signers, then confirm availability, fees and identification requirements.
+- [Document Translation](https://originalinsurance.net/services/translation): Ask the recipient which language, format and certification it requires. Call our Downey office to confirm translation availability and timing.

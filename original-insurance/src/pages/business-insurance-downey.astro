@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import bakery from '../assets/photos/ois-business-coverage.webp';
 import Photo from '../components/Photo.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
@@ -7,6 +9,15 @@ import Icon from '../components/Icon.astro';
 import { contact } from '../data/site';
 import { getPage } from '../data/content';
 const page = getPage('/business-insurance-downey');
+const social = await getImage({
+  src: bakery,
+  format: 'jpeg',
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  quality: 85,
+});
+const imageAlt = 'Baker outside a neighborhood shop with a tray of fresh conchas';
 const options = [
   {
     id: 'general-liability',
@@ -30,6 +41,8 @@ const options = [
   title={page.title}
   description={page.description}
   path={page.path}
+  image={social.src}
+  imageAlt={imageAlt}
   label="Business insurance"
   editorial
 >
@@ -40,7 +53,7 @@ const options = [
     callFirst
     quoteText="Get a business quote"
     image="ois-business-coverage.webp"
-    alt="Baker outside a neighborhood shop with a tray of fresh conchas"
+    alt={imageAlt}
     imageCaption="Small business insurance"
     variant="service-hero"
   />

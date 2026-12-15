@@ -38,10 +38,10 @@ mapfile -t canonical_urls < <(
     | sed -E 's#</?loc>##g'
 )
 
-if [[ ${#canonical_urls[@]} -eq 45 ]] && [[ "$sitemap" == *"<loc>$PROD/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/es/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/team</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/business-insurance-downey</loc>"* ]]; then
-  ok "45 canonical URLs found, including the team, business and bilingual blog pages"
+if [[ ${#canonical_urls[@]} -eq 96 ]] && [[ "$sitemap" == *"<loc>$PROD/services/life</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/es/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/team</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/business-insurance-downey</loc>"* ]]; then
+  ok "96 canonical URLs found, including service guides and both blog languages"
 else
-  fail "Expected 45 canonical URLs including /team, /business-insurance-downey, /blog and /es/blog, found ${#canonical_urls[@]}"
+  fail "Expected 96 canonical URLs including /services/life, /team, /business-insurance-downey, /blog and /es/blog, found ${#canonical_urls[@]}"
 fi
 
 city_count=$(printf '%s\n' "${canonical_urls[@]}" | grep -c '^https://originalinsurance\.net/insurance/' || true)
@@ -52,6 +52,13 @@ else
 fi
 
 echo ""
+indexnow_key="41ea8f6e002d4881adaff3e10fb3825c"
+if [[ "$(curl -fsS "$PROD/$indexnow_key.txt" || true)" == "$indexnow_key" ]]; then
+  ok "IndexNow verification file available"
+else
+  fail "IndexNow verification file missing or incorrect"
+fi
+
 echo "Canonical sitemap URLs (expected 200, prerendered HTML, self-canonical):"
 for url in "${canonical_urls[@]}"; do
   path="${url#"$PROD"}"

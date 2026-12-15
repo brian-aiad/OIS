@@ -1,6 +1,8 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import assert from 'node:assert/strict';
+import './qa-local-discovery.mjs';
+import { coveragePaths } from '../src/server/coverage-routing.js';
 const root = resolve(import.meta.dirname, '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const pages = JSON.parse(read('src/data/pages.json'));
@@ -55,10 +57,24 @@ const expected = [
 ];
 assert.deepEqual(new Set(pages.map((p) => p.path)), new Set(expected), 'Route inventory changed');
 assert.equal(pages.length, expected.length);
-assert.equal(urls.length, expected.length);
+const summaries = JSON.parse(read('src/data/service-seo.json'));
+const indexable = [...expected, ...coveragePaths];
+assert.equal(new Set(indexable).size, indexable.length, 'Duplicate public URL');
+assert.deepEqual(
+  new Set(coveragePaths),
+  new Set(Object.keys(summaries).map((id) => '/services/' + id)),
+);
+assert.ok(
+  config.redirects.some(
+    (r) =>
+      r.source === '/services/:product/' && r.destination === '/services/:product' && r.permanent,
+  ),
+  'Missing guide redirect',
+);
+assert.equal(urls.length, indexable.length);
 assert.deepEqual(
   new Set(urls),
-  new Set(expected.map((p) => origin + p)),
+  new Set(indexable.map((p) => origin + p)),
   'Sitemap and route manifest differ',
 );
 assert.equal(new Set(pages.map((p) => p.title)).size, expected.length, 'Duplicate titles');
@@ -163,5 +179,5 @@ assert.ok(expiry > Date.now() && expiry < Date.now() + 366 * 86400000, 'security
 assert.ok(security.includes('Contact: mailto:contact@originalinsurance.net'));
 assert.ok(existsSync(join(root, '../.vercel/project.json')), 'Vercel project link missing');
 console.log(
-  `SEO source checks passed: all ${expected.length} routes, metadata, sitemap, static architecture, ${expected.length - 1} slash redirects, legacy redirects, query cleanup, 410, 404, schema safeguards, images, and security.txt.`,
+  `SEO source checks passed: all ${indexable.length} routes, metadata, sitemap, static architecture, ${indexable.length - 1} slash redirects, legacy redirects, query cleanup, 410, 404, schema safeguards, images, and security.txt.`,
 );

@@ -1,0 +1,182 @@
+{
+  "commercial": {
+    "title": "Work Van & Fleet Insurance in Downey",
+    "description": "List who drives each van, where it stays overnight and whether employees take it home. Ask how the proposed policy treats personal trips."
+  },
+  "auto-payments": {
+    "title": "Compare Auto Insurance Payment Plans",
+    "description": "Compare the down payment, remaining installments and fees over the same policy term. Ask for the total in writing before you choose a plan."
+  },
+  "condo": {
+    "title": "Condo Insurance in Downey, CA",
+    "description": "Bring your HOA insurance summary and a list of upgrades. Ask which policy would cover new cabinets, floors or a loss assessment."
+  },
+  "renters": {
+    "title": "Renters Insurance & Proof for Your Lease",
+    "description": "Have the lease handy when you request renters insurance. Check the address, required liability limit and exact wording your landlord wants on the proof."
+  },
+  "business": {
+    "title": "Insurance for a New Business Lease",
+    "description": "Before signing a commercial lease, highlight the coverage limits and proof requirements. Ask a Downey broker which terms a proposed policy can meet."
+  },
+  "sr22": {
+    "title": "Checking Your California SR-22 Filing",
+    "description": "Have your DMV notice and deadline ready. Ask the insurer when the SR-22 will be sent, then check your driving status directly with the DMV."
+  },
+  "motorcycle": {
+    "title": "Motorcycle Insurance in Downey, CA",
+    "description": "Make a list of custom motorcycle parts and keep receipts for upgrades. Ask which items the quote includes and what limit applies to accessories."
+  },
+  "final-expense": {
+    "title": "Final Expense Life Insurance Options",
+    "description": "Ask for the benefit schedule in writing. Compare what the policy would pay in the first year with later years and check how premiums may change."
+  },
+  "auto-review": {
+    "title": "Compare Car Insurance Limits & Deductibles",
+    "description": "Line up two quotes with the same drivers, vehicles, limits and policy term. Compare each deductible and fee before looking at the monthly payment."
+  },
+  "workers-comp": {
+    "title": "Workers’ Compensation Quotes in Downey",
+    "description": "Group your payroll by the work employees actually do. If someone splits time between jobs, ask what records the insurer needs to review both duties."
+  },
+  "term-life": {
+    "title": "Term Life Insurance in Downey, CA",
+    "description": "Choose the years you want protection for, then ask what happens when the initial term ends. Compare future premiums and any conversion deadlines."
+  },
+  "auto": {
+    "title": "Car Insurance Deductible Options",
+    "description": "Ask for auto quotes at two deductible amounts with other details held constant. Compare the premium difference with what you could pay after a loss."
+  },
+  "home": {
+    "title": "Home Insurance & Rebuilding Estimates",
+    "description": "Check the square footage, roof, finishes and recent renovations on your home insurance estimate. Ask how those details affect the rebuilding figure."
+  },
+  "no-license": {
+    "title": "Car Insurance for Non-Driving Owners",
+    "description": "Tell the broker who owns the car, who drives it and where it stays. Ask how the owner and each regular driver would appear on the proposed policy."
+  },
+  "general-liability": {
+    "title": "General Liability Insurance in Downey",
+    "description": "Describe work at your premises and at customer sites. Ask which types of damage the liability quote addresses and which exclusions affect your trade."
+  },
+  "life": {
+    "title": "Compare Life Insurance Options in Downey",
+    "description": "List the debts, income and care costs you want to cover. Ask a broker to compare life insurance options for the same benefit and time period."
+  },
+  "whole-life": {
+    "title": "Whole Life Insurance Illustrations",
+    "description": "Ask your broker to walk through a whole life illustration year by year. Identify guaranteed values, projected amounts and the premiums needed."
+  },
+  "rv": {
+    "title": "RV Insurance for Seasonal Travel",
+    "description": "Tell the broker how many months you use your RV, where it stays between trips and whether you live in it. Ask which uses the quote includes."
+  },
+  "boat": {
+    "title": "Boat & Trailer Insurance in Downey",
+    "description": "List the hull, motor, trailer and equipment separately with their values. Check which items appear on the proposal and where you can use the boat."
+  },
+  "contractors": {
+    "title": "Contractor Insurance & Job Site Proof",
+    "description": "Bring the insurance section of your job contract and the project start date. Ask what proof or policy changes the general contractor requires."
+  },
+  "business-package": {
+    "title": "Business Owner’s Policy in Downey",
+    "description": "Compare the property and liability sections of a business owner’s policy with your lease. Ask how the proposal handles vehicles, equipment and payroll."
+  },
+  "flood": {
+    "title": "Flood Insurance for Buildings & Contents",
+    "description": "Ask for separate building and contents limits, deductibles and effective dates. If you rent, identify which belongings you want to protect."
+  },
+  "umbrella": {
+    "title": "Personal Umbrella Insurance in Downey",
+    "description": "Bring your home and auto declarations pages to a Downey broker. Ask whether your current liability limits meet the umbrella insurer’s requirements."
+  },
+  "foreign-license": {
+    "title": "Auto Quotes With a Foreign License",
+    "description": "Tell the broker where your license was issued and when it expires. Ask what driving history and documents each insurer will accept for a quote."
+  },
+  "certificates": {
+    "title": "Request a Certificate of Insurance",
+    "description": "Share the certificate holder’s exact name and contract requirements with your broker. Ask if the request also calls for a change to the policy."
+  },
+  "property": {
+    "title": "Property Insurance & Occupancy Changes",
+    "description": "Before a move or change of tenants, describe who will live at the property and when. Ask your broker how a vacancy or rental affects your options."
+  },
+  "commercial-insurance": {
+    "title": "Commercial Insurance for Mobile Equipment",
+    "description": "List the tools and equipment you move between job sites. Ask about limits for transit, overnight storage and items kept away from your main location."
+  },
+  "business-quotes": {
+    "title": "Compare Business Insurance Quotes",
+    "description": "Compare proposals for the same operations and revenue. Mark exclusions, deductibles and endorsements that differ before choosing a business policy."
+  },
+  "business-renewal": {
+    "title": "Commercial Insurance Renewal Review",
+    "description": "Review changes in payroll, sales, equipment and locations before your renewal. Ask your broker to check each change against the proposed terms."
+  },
+  "policy-review": {
+    "title": "Insurance Policy Review in Downey",
+    "description": "Check names, addresses, vehicles and coverage limits against your current policy. Ask the office to confirm any requested updates in writing."
+  },
+  "riding-gear": {
+    "title": "Motorcycle Gear & Accessories Insurance",
+    "description": "List your helmet, jacket, luggage and installed accessories separately. Ask which items qualify and whether the proposed limit applies to all of them."
+  },
+  "proof": {
+    "title": "Proof of Insurance & Effective Dates",
+    "description": "Check the name, vehicle and start time on your insurance documents. Ask the office to confirm the effective date before relying on proof of coverage."
+  },
+  "lapse": {
+    "title": "Auto Insurance After a Lapse",
+    "description": "Have the date your prior policy ended and the date you need a new one. Ask the insurer to confirm the exact start time before you drive."
+  },
+  "paperwork": {
+    "title": "Help With Insurance Letters & Forms",
+    "description": "Mark the deadline and requested documents on your insurer’s letter. Ask how to send them securely and how to confirm the insurer received them."
+  },
+  "notary": {
+    "title": "Notary Public in Downey, CA",
+    "description": "Call before visiting our Downey office. Share the document type and number of signers, then confirm availability, fees and identification requirements."
+  },
+  "translation": {
+    "title": "Document Translation in Downey, CA",
+    "description": "Ask the recipient which language, format and certification it requires. Call our Downey office to confirm translation availability and timing."
+  },
+  "registration": {
+    "title": "Vehicle Registration Insurance Proof",
+    "description": "Compare the VIN and vehicle details on your insurance proof with the registration notice. Ask the broker about insurance records and the DMV about registration."
+  },
+  "used-car": {
+    "title": "Used Car Insurance Before Pickup",
+    "description": "Get the vehicle identification number and planned pickup time from the seller. Ask your insurer to confirm when your used car coverage takes effect."
+  },
+  "restaurant": {
+    "title": "Restaurant Insurance in Downey, CA",
+    "description": "Outline your kitchen equipment, food inventory and payroll. Ask how a temporary closure would be evaluated under the terms of each proposal."
+  },
+  "delivery": {
+    "title": "Insurance for Delivery Drivers in Downey",
+    "description": "Describe what you deliver, who owns the vehicle and when an app is active. Ask about waiting for orders, driving to pickup and returning after a job."
+  },
+  "non-owner": {
+    "title": "Non-Owner Car Insurance in Downey",
+    "description": "Tell a broker which cars you borrow, how often and who owns them. Ask whether regular access to a household vehicle changes your eligibility."
+  },
+  "earthquake": {
+    "title": "Compare Earthquake Insurance Deductibles",
+    "description": "Ask for each earthquake deductible in dollars using the limit shown on your offer. Compare the amounts for the dwelling and other covered property."
+  },
+  "landlord": {
+    "title": "Landlord Insurance for Downey Rentals",
+    "description": "List the rental units, lease terms and expected gaps between tenants. Ask how the quote treats a vacant unit, rental income and the building itself."
+  },
+  "professional": {
+    "title": "Professional Liability Insurance in Downey",
+    "description": "Describe your services and when you started doing that work. Ask how the quote treats prior projects, reporting deadlines and any retroactive date."
+  },
+  "retail": {
+    "title": "Retail Store Insurance in Downey",
+    "description": "Compare your usual inventory value with your busiest month. Ask whether your proposed limit covers the peak and what records the insurer needs."
+  }
+}

@@ -20,7 +20,7 @@ interface Props {
   label?: string;
   editorial?: boolean;
   noindex?: boolean;
-  campaignPage?: boolean;
+  serviceGuide?: boolean;
   productQuote?: string;
   imageAlt?: string;
   image?: string;
@@ -35,7 +35,7 @@ const {
   label = '',
   editorial = false,
   noindex = false,
-  campaignPage = false,
+  serviceGuide = false,
   productQuote,
   imageAlt = 'Insurance coverage and personal service from Original Insurance in Downey',
   image,
@@ -44,6 +44,7 @@ const canonical = origin + (path === '/' ? '/' : path.replace(/\/$/, ''));
 const intent = intentRoutes[path];
 const socialKey = lang === 'es' ? 'es' : intent?.need || intent?.type || 'original-insurance';
 const imageUrl = origin + (image || `/images/social/${socialKey}.jpg`);
+const translation = alternate ?? (path === '/' ? '/es' : path === '/es' ? '/' : undefined);
 const blogHome = lang === 'es' ? '/es/blog' : '/blog';
 const agency =
   !alternate &&
@@ -169,8 +170,9 @@ if (agency && !noindex) {
     ],
   });
 }
-const service =
-  path === '/business-insurance-downey'
+const service = serviceGuide
+  ? { name: label, description }
+  : path === '/business-insurance-downey'
     ? { name: 'Small business insurance', description }
     : coverage.find((c) => c.path === path);
 if (service)
@@ -215,7 +217,7 @@ if (path !== '/' && !noindex)
             },
             { '@type': 'ListItem', position: 3, name: label, item: canonical },
           ]
-        : campaignPage
+        : serviceGuide
           ? [
               {
                 '@type': 'ListItem',
@@ -251,14 +253,22 @@ if (path !== '/' && !noindex)
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {alternate && (
+    {translation && (
       <>
-        <link rel="alternate" hreflang="en" href={lang === 'en' ? canonical : origin + alternate} />
-        <link rel="alternate" hreflang="es" href={lang === 'es' ? canonical : origin + alternate} />
+        <link
+          rel="alternate"
+          hreflang="en"
+          href={lang === 'en' ? canonical : origin + translation}
+        />
+        <link
+          rel="alternate"
+          hreflang="es"
+          href={lang === 'es' ? canonical : origin + translation}
+        />
         <link
           rel="alternate"
           hreflang="x-default"
-          href={lang === 'en' ? canonical : origin + alternate}
+          href={lang === 'en' ? canonical : origin + translation}
         />
       </>
     )}
@@ -266,7 +276,7 @@ if (path !== '/' && !noindex)
     <meta
       name="robots"
       content={
-        noindex || campaignPage
+        noindex
           ? 'noindex, follow'
           : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
       }

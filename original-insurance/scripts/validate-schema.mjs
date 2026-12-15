@@ -288,6 +288,7 @@ console.log('\n' + '─'.repeat(50));
 console.log(`\n  Checked ${totalFiles} pages`);
 
 if (failures === 0) {
+  await import('./qa-indexing.mjs');
   console.log('  ✅ All schema checks passed.\n');
   process.exit(0);
 } else {
