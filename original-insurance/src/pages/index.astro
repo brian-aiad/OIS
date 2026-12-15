@@ -113,21 +113,19 @@ const quoteUrl = quoteHref(Astro.url.pathname);
           </a>
         </div>
         <div>
-          <h3>More insurance</h3>
-          {additional.slice(0, 4).map((service) => (
-            <a
-              href={
-                service.id === 'business'
-                  ? '/business-insurance-downey'
-                  : service.id === 'recreational'
-                    ? '/services#recreational'
-                    : `/services/${service.id}`
-              }
-            >
-              {service.name}
-              <Icon size={16} />
-            </a>
-          ))}
+          <h3>More coverage options</h3>
+          <a href="/services/term-life">
+            Term life insurance <Icon size={16} />
+          </a>
+          <a href="/services/general-liability">
+            General liability <Icon size={16} />
+          </a>
+          <a href="/services/motorcycle">
+            Motorcycle insurance <Icon size={16} />
+          </a>
+          <a href="/services#recreational">
+            RV & boat insurance <Icon size={16} />
+          </a>
         </div>
         <div>
           <h3>Office services</h3>

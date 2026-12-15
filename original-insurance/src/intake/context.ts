@@ -17,6 +17,8 @@ export const intentRoutes: Record<string, { type: string; need?: string }> = {
   '/auto-insurance-downey-ca': { type: 'auto' },
   '/home-insurance-downey-ca': { type: 'home' },
   '/commercial-auto-insurance-downey': { type: 'commercial' },
+  '/services/life': { type: 'life' },
+  '/business-insurance-downey': { type: 'other', need: 'business' },
   '/sr22-insurance-downey': { type: 'auto', need: 'sr22' },
   '/no-license-auto-insurance-downey': { type: 'auto', need: 'license' },
 };
@@ -60,6 +62,7 @@ export function contextHref(href: string, context: QuoteContext): string {
   if (
     url.pathname === '/quote' ||
     intentRoutes[url.pathname] ||
+    url.pathname.startsWith('/services/') ||
     ['/services', '/insurance-markets', '/es'].includes(url.pathname)
   ) {
     const safe = cleanContext(context);
@@ -71,6 +74,8 @@ export function contextHref(href: string, context: QuoteContext): string {
 
 export function quoteLabel(path: string): string {
   const intent = intentRoutes[path];
+  if (intent?.type === 'life') return 'Get a life quote';
+  if (intent?.need === 'business') return 'Get a business quote';
   return intent?.need === 'sr22'
     ? 'Ask about SR-22'
     : intent?.need === 'license'

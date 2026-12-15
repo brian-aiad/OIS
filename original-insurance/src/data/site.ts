@@ -83,6 +83,55 @@ export const coverage = [
     alt: 'Vehicle keys on a folder with a car parked outside',
   },
 ];
+// The homepage and primary navigation share one ordered set of choices.
+export const featuredCoverage = [
+  {
+    ...coverage[0],
+    icon: 'car',
+    topics: ['Liability limits', 'Your vehicle', 'Drivers & use'],
+    link: 'Auto insurance options',
+  },
+  {
+    ...coverage[1],
+    icon: 'home',
+    topics: ['Your property', 'Your belongings', 'Personal liability'],
+    link: 'Home and renters insurance',
+  },
+  {
+    key: 'life',
+    name: 'Life insurance',
+    short: 'For the people who count on you.',
+    path: '/services/life',
+    icon: 'heart',
+    image: 'ois-life-coverage.webp',
+    alt: 'Father and adult daughter sharing a moment on the porch',
+    description:
+      'Who relies on your income, and for how long? Compare term and whole life options with a broker who can walk you through the costs.',
+    topics: ['Coverage amount', 'Time frame', 'Budget'],
+    link: 'Explore life insurance',
+  },
+  {
+    key: 'business',
+    name: 'Business insurance',
+    short: 'For your shop, crew or contracts.',
+    path: '/business-insurance-downey',
+    icon: 'briefcase',
+    image: 'ois-business-coverage.webp',
+    alt: 'A baker holding a tray of conchas outside her shop',
+    description:
+      'Opening a shop, hiring your first employee or bidding on a job? Bring your lease or contract so we can review the insurance it calls for.',
+    topics: ['Liability', 'Business property', 'Workers’ comp'],
+    link: 'Explore business coverage',
+  },
+  {
+    ...coverage[2],
+    icon: 'van',
+    topics: ['Work vehicles', 'Business use', 'Your drivers'],
+    link: 'Commercial auto coverage',
+  },
+];
+
+export const coverageMenu = [...featuredCoverage, ...coverage.slice(3)];
 export const additional = [
   {
     id: 'life',

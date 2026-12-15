@@ -1,5 +1,5 @@
 ---
-import { contact, coverage } from '../data/site';
+import { contact, coverageMenu } from '../data/site';
 import Icon from './Icon.astro';
 import AgencyLicense from './AgencyLicense.astro';
 import '../styles/footer.css';
@@ -94,7 +94,7 @@ const companyLinks = [
           </div>
           <nav aria-label="Footer coverage">
             <h2>Coverage</h2>
-            {coverage.map((c) => (
+            {coverageMenu.map((c) => (
               <a href={c.path}>{c.name}</a>
             ))}
             <a href="/services">All services</a>
@@ -127,7 +127,7 @@ const companyLinks = [
               Coverage <span aria-hidden="true">+</span>
             </summary>
             <div>
-              {coverage.map((c) => (
+              {coverageMenu.map((c) => (
                 <a href={c.path}>{c.name}</a>
               ))}
               <a href="/services">All services</a>

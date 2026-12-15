@@ -129,6 +129,25 @@ try {
     if (item.path === '/' || item.path === '/contact') {
       assert.equal(await page.locator('main .team-link[href="/team"] img').count(), 3);
     }
+    if (item.path === '/business-insurance-downey') {
+      for (const id of ['general-liability', 'business-package', 'workers-comp']) {
+        const link = page.locator('#' + id + ' a[data-quote]');
+        assert.equal(await link.getAttribute('href'), '/quote?type=other&need=' + id);
+      }
+    }
+    if (item.path === '/es') {
+      const choices = page.locator('#opciones a[data-quote]');
+      assert.equal(await choices.count(), 8);
+      const links = await choices.evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')));
+      assert.ok(
+        links.every(
+          (link) =>
+            new URL(link, 'https://originalinsurance.net').searchParams.get('lang') === 'es',
+        ),
+      );
+      assert.ok(links.includes('/quote?type=life&lang=es'));
+      assert.ok(links.includes('/quote?type=other&need=business&lang=es'));
+    }
     if (item.path === '/team') {
       assert.equal(
         await page.locator('.team-hero a[href^="tel:"]').getAttribute('href'),
@@ -200,6 +219,10 @@ try {
         ['inquilinos', 'renters'],
         ['sr 22', 'sr22'],
         ['proof', 'proof'],
+        ['seguro de vida', 'life'],
+        ['تأمين سيارات', 'auto'],
+        ['workers comp', 'workers-comp'],
+        ['insurance card', 'proof'],
       ]) {
         await search.fill(query);
         assert.ok(
@@ -207,6 +230,34 @@ try {
           query,
         );
       }
+      for (const [text, id] of [
+        ['quiero seguro de vida', 'life'],
+        ['تأمين سيارات', 'auto'],
+        ['تأمين حياة', 'life'],
+        ['business insurance', 'business'],
+      ]) {
+        await search.fill(text);
+        assert.equal(
+          await page
+            .locator('#service-matches [data-keywords]:visible')
+            .first()
+            .getAttribute('href'),
+          '/services/' + id,
+        );
+      }
+      await search.fill('life insurance');
+      await search.press('ArrowDown');
+      assert.equal(
+        await page.evaluate(() => document.activeElement?.getAttribute('href')),
+        '/services/life',
+      );
+      await page.keyboard.press('ArrowDown');
+      assert.notEqual(
+        await page.evaluate(() => document.activeElement?.getAttribute('href')),
+        '/services/life',
+      );
+      await page.keyboard.press('Escape');
+      assert.equal(await search.inputValue(), '');
       await search.fill('zzzz');
       assert.ok(await page.locator('.finder-fallback').isVisible());
       await search.press('Escape');
@@ -380,14 +431,23 @@ try {
     '/home-insurance-downey-ca',
   );
   await page.keyboard.press('End');
-  assert.equal(await tabs.nth(2).getAttribute('aria-selected'), 'true');
+  assert.equal(await tabs.count(), 5);
+  assert.equal(await tabs.last().getAttribute('aria-selected'), 'true');
   await page.keyboard.press('Home');
   assert.equal(await tabs.nth(0).getAttribute('aria-selected'), 'true');
-  await tabs.nth(2).click();
-  assert.equal(
-    await explorer.locator('[role="tabpanel"]:visible .text-link').getAttribute('href'),
-    '/commercial-auto-insurance-downey',
-  );
+  for (const [key, path, href] of [
+    ['life', '/services/life', '/quote?type=life'],
+    ['business', '/business-insurance-downey', '/quote?type=other&need=business'],
+    ['commercial', '/commercial-auto-insurance-downey', '/quote?type=commercial'],
+  ]) {
+    await explorer.locator('#coverage-tab-' + key).click();
+    const panel = explorer.locator('[role="tabpanel"]:visible');
+    assert.equal(await panel.locator('.text-link').getAttribute('href'), path);
+    assert.equal(await panel.locator('[data-quote]').getAttribute('href'), href);
+    for (const menu of ['.coverage-dropdown', '#mobile-nav']) {
+      assert.equal(await page.locator(menu + ' a[href="' + path + '"]').count(), 1);
+    }
+  }
   for (let i = 0; i < 4; i++) {
     const visibleReviews = await review.locator('figure:visible blockquote').allTextContents();
     assert.equal(visibleReviews.length, 3);
@@ -470,7 +530,7 @@ try {
       .then((t) => t.length > 1000),
   );
   await staticPage.goto(base);
-  assert.equal(await staticPage.locator('[data-coverage-panel]:visible').count(), 3);
+  assert.equal(await staticPage.locator('[data-coverage-panel]:visible').count(), 5);
   assert.equal(await staticPage.locator('[data-review]:visible').count(), 4);
   assert.equal(await staticPage.locator('.review-support:visible').count(), 0);
   await nojs.close();

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-badge.webp';
 import Icon from './Icon.astro';
-import { contact, coverage } from '../data/site';
+import { contact, coverageMenu } from '../data/site';
 import { quoteHref } from '../intake/context';
 const spanish = Astro.url.pathname === '/es';
 interface Props {
@@ -64,14 +64,18 @@ const links = spanish
         <details class="coverage-menu">
           <summary
             class:list={[
-              path === '/services' || coverage.some((c) => c.path === path) ? 'current' : '',
+              path === '/services' ||
+              path.startsWith('/services/') ||
+              coverageMenu.some((c) => c.path === path)
+                ? 'current'
+                : '',
             ]}
           >
             Coverage <Icon name="plus" size={14} />
           </summary>
           <div class="coverage-dropdown">
             <p class="eyebrow">Insurance coverage</p>
-            {coverage.map((c) => (
+            {coverageMenu.map((c) => (
               <a href={c.path} aria-current={path === c.path ? 'page' : undefined}>
                 <span>{c.name}</span>
                 <Icon size={17} />
@@ -135,7 +139,7 @@ const links = spanish
           Explore coverage <Icon name="plus" />
         </summary>
         <div>
-          {coverage.map((c) => (
+          {coverageMenu.map((c) => (
             <a href={c.path} aria-current={path === c.path ? 'page' : undefined}>
               {c.name}
             </a>

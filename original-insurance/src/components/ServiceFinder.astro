@@ -4,24 +4,62 @@ import { contact } from '../data/site';
 import Icon from './Icon.astro';
 
 const aliases: Partial<Record<(typeof catalog)[number]['id'], string>> = {
-  auto: 'car vehicle personal coche carro automóvil',
-  commercial: 'work van work truck company vehicle fleet business car contractor pickup camioneta',
-  'general-liability': 'gl contractor liability cgl',
-  'workers-comp': 'payroll workers compensation employee injury',
-  'business-package': 'bop business owners policy',
-  professional: 'errors omissions e&o professional liability',
-  certificates: 'certificate of insurance coi additional insured',
-  delivery: 'delivery driver courier van',
-  home: 'house property homeowners casa vivienda',
-  renters: 'apartment tenant lease move in rental inquilinos renta',
-  landlord: 'rental owner property duplex',
-  life: 'family protection vida',
+  auto: 'car vehicle personal coche carro automóvil auto autos سيارات سيارة السيارة عربيات',
+  'used-car': 'preowned used vehicle carro usado سيارة مستعملة',
+  'auto-payments': 'bill pay plan installments pago cuotas دفع أقساط',
+  'auto-review': 'renew car compare premium renovar auto تجديد السيارة',
+  'non-owner': 'borrow car borrowed no vehicle sin auto',
+  lapse: 'cancelled canceled expired reinstatement vencido cancelación',
+  commercial:
+    'work van work truck company vehicle fleet business car contractor pickup camioneta trabajo vehículos comerciales سيارات تجارية شاحنة',
+  'general-liability': 'gl contractor liability cgl responsabilidad civil general مسؤولية عامة',
+  'workers-comp':
+    'payroll workers compensation employee injury empleados compensación laboral تعويض العمال',
+  'business-package': 'bop business owners policy paquete negocios',
+  professional: 'errors omissions e&o eando professional liability responsabilidad profesional',
+  certificates:
+    'certificate of insurance coi additional insured certificado constancia responsabilidad شهادة التأمين',
+  business:
+    'shop store business small business insurance company empresa negocio negocios comercial شركة شركات أعمال',
+  'commercial-insurance': 'commercial business risk negocio comercial',
+  'business-quotes': 'business estimate cotización negocio',
+  'business-renewal': 'renew business policy renovar negocio',
+  contractors: 'contractor builder trades contratista construcción مقاول',
+  restaurant: 'food cafe bakery restaurante comida مطعم',
+  retail: 'store boutique tienda local محل',
+  delivery: 'delivery driver courier van reparto entregas توصيل',
+  home: 'house property homeowner homeowners casa vivienda hogar منزل المنزل بيت منازل',
+  condo: 'condominium ho6 condominio apartamento',
+  renters: 'apartment tenant lease move in rental inquilino inquilinos renta alquiler مستأجر إيجار',
+  landlord: 'rental owner property duplex arrendador propietario renta مالك العقار',
+  property: 'buildings estructura propiedad عقار',
+  flood: 'water inundación فيضان',
+  earthquake: 'quake seismic terremoto temblor زلزال',
+  umbrella: 'excess liability responsabilidad adicional',
+  life: 'family protection vida familia حياة الحياة',
+  'term-life': 'temporary fixed term years vida plazo término vida temporal حياة مؤقت',
+  'whole-life': 'permanent lifetime vida permanente entera حياة دائم',
+  'final-expense': 'burial funeral gastos finales entierro',
+  motorcycle: 'bike moto motocicleta دراجة نارية',
+  'riding-gear': 'helmet motorcycle accessories casco',
+  rv: 'motorhome camper trailer casa rodante',
+  boat: 'watercraft marine vessel barco lancha قارب',
   sr22: 'sr 22 reinstatement dmv filing',
-  proof: 'insurance card id card proof documents',
-  notary: 'notarize notario',
-  registration: 'dmv vehicle renewal',
-  'foreign-license': 'foreign drivers license international licencia',
-  'business-renewal': 'renew business policy',
+  proof: 'insurance card id card proof documents tarjeta comprobante seguro بطاقة التأمين',
+  'policy-review': 'renew renewal existing coverage review renovar renovación póliza تجديد وثيقة',
+  paperwork: 'documents forms copy documentos papeles نسخ',
+  notary: 'notarize notario notarización توثيق',
+  translation: 'translate traducción traducir ترجمة',
+  registration: 'dmv vehicle renewal registro placas تسجيل',
+  'no-license': 'unlicensed no drivers license sin licencia بدون رخصة',
+  'foreign-license': 'foreign drivers license international licencia extranjera رخصة دولية',
+};
+const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
+  auto: 'auto car personal carro coche automóvil سيارات سيارة السيارة',
+  home: 'home casa house hogar vivienda منزل بيت',
+  life: 'life vida حياة الحياة',
+  business: 'business company negocio negocios empresa comercial أعمال شركة شركات',
+  commercial: 'van camioneta شاحنة',
 };
 ---
 
@@ -31,7 +69,8 @@ const aliases: Partial<Record<(typeof catalog)[number]['id'], string>> = {
     <Icon name="search" size={22} />
     <input
       id="find-insurance"
-      placeholder="Try work van, renters or SR-22"
+      placeholder="Try life, work van or SR-22"
+      dir="auto"
       type="search"
       autocomplete="off"
       spellcheck="false"
@@ -45,7 +84,12 @@ const aliases: Partial<Record<(typeof catalog)[number]['id'], string>> = {
   <p role="status" aria-live="polite" aria-atomic="true"></p>
   <div id="service-matches" hidden>
     {catalog.map(({ id, title }) => (
-      <a href={'/services/' + id} data-keywords={aliases[id] ?? ''} hidden>
+      <a
+        href={'/services/' + id}
+        data-keywords={aliases[id] ?? ''}
+        data-main-terms={mainTerms[id]}
+        hidden
+      >
         {title}
         <Icon size={16} />
       </a>
@@ -62,28 +106,86 @@ const aliases: Partial<Record<(typeof catalog)[number]['id'], string>> = {
     const status = root.querySelector('[role="status"]')!;
     const list = root.querySelector<HTMLElement>('#service-matches')!;
     const fallback = list.querySelector<HTMLAnchorElement>('.finder-fallback')!;
+    // Keep the query on the device. Rank exact product names ahead of partial matches.
     const normalize = (value: string) =>
       value
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '');
+        .normalize('NFD')
+        .replace(/\p{M}/gu, '')
+        .replace(/\b(sr)[ -]+22\b/g, 'sr22')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ')
+        .trim();
     const entries = [...list.querySelectorAll<HTMLAnchorElement>('[data-keywords]')].map(
       (node) => ({
         node,
         title: normalize(node.textContent ?? ''),
         other: normalize(node.dataset.keywords ?? ''),
+        primary: normalize(node.dataset.mainTerms ?? '').split(' '),
       }),
     );
+    const filler = new Set([
+      'a',
+      'i',
+      'my',
+      'for',
+      'need',
+      'an',
+      'of',
+      'the',
+      'get',
+      'quote',
+      'quotes',
+      'insurance',
+      'de',
+      'un',
+      'una',
+      'el',
+      'la',
+      'para',
+      'seguro',
+      'seguros',
+      'aseguranza',
+      'quiero',
+      'busco',
+      'necesito',
+      'cotizar',
+      'cotizacion',
+      'del',
+      'تامين',
+      'على',
+    ]);
     function update() {
       const search = field.value.trim();
-      const tokens = search.split(/\s+/).map(normalize).filter(Boolean);
-      let count = 0;
-      for (const { node, title, other } of entries) {
-        node.hidden =
-          !tokens.length || !tokens.every((t) => title.includes(t) || other.includes(t));
-        if (!node.hidden) count++;
+      const query = normalize(search);
+      const words = query.split(' ').filter(Boolean);
+      const terms = words.filter((word) => !filler.has(word));
+      const tokens = terms.length ? terms : words;
+      const core = tokens.join(' ');
+      const results = [];
+      for (const { node, title, other, primary } of entries) {
+        const match =
+          tokens.length > 0 &&
+          tokens.every((t) => title.includes(t) || other.includes(t) || primary.includes(t));
+        node.hidden = !match;
+        if (!match) continue;
+        const score =
+          title === query || primary.includes(core)
+            ? 6
+            : title === core + ' insurance'
+              ? 5
+              : title.startsWith(core)
+                ? 4
+                : title.includes(core)
+                  ? 3
+                  : other.includes(core)
+                    ? 2
+                    : 1;
+        results.push({ node, score });
       }
+      results.sort((a, b) => b.score - a.score);
+      for (const { node } of results) list.insertBefore(node, fallback);
+      const count = results.length;
+      list.scrollTop = 0;
       list.hidden = clear.hidden = !search;
       fallback.hidden = count > 0 || !search;
       status.textContent = !search
@@ -112,6 +214,15 @@ const aliases: Partial<Record<(typeof catalog)[number]['id'], string>> = {
       }
     });
     list.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        const links = [...list.querySelectorAll<HTMLAnchorElement>('a:not([hidden])')];
+        const i = links.indexOf(e.target as HTMLAnchorElement);
+        if (i === -1) return;
+        e.preventDefault();
+        const next = i + (e.key === 'ArrowUp' ? -1 : 1);
+        if (next < 0) field.focus();
+        else if (links[next]) links[next].focus();
+      }
       if (e.key === 'Escape') {
         e.preventDefault();
         reset();

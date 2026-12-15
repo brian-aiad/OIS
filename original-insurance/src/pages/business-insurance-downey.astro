@@ -38,7 +38,7 @@ const options = [
     title="Small business insurance in Downey, CA"
     text="Opening a shop, signing a lease or bidding on a job? Original Insurance Services is an independent brokerage. We help business owners compare general liability, commercial property and workers’ compensation options."
     callFirst
-    quoteText="Start a quote"
+    quoteText="Get a business quote"
     image="ois-business-coverage.webp"
     alt="Baker outside a neighborhood shop with a tray of fresh conchas"
     imageCaption="Small business insurance"
@@ -84,7 +84,7 @@ const options = [
               <p>{option.text}</p>
               <a
                 class="text-link"
-                href="/quote?type=other"
+                href={'/quote?type=other&need=' + option.id}
                 data-quote
                 aria-label={'Request a quote for ' + option.title}
               >

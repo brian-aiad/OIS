@@ -4,12 +4,27 @@ import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import LineMotif from '../components/LineMotif.astro';
 import { contact } from '../data/site';
+const quoteLinks: Record<string, string> = {
+  business: 'other&need=business',
+  sr22: 'auto&need=sr22',
+  license: 'auto&need=license',
+};
 const options = [
   ['auto', 'Seguro de auto', 'Para su vehículo personal. Díganos quién lo maneja y cómo lo usa.'],
   [
     'home',
     'Casa o departamento',
     'Opciones para propietarios e inquilinos, según la propiedad y sus necesidades.',
+  ],
+  [
+    'life',
+    'Seguro de vida',
+    'Compare el seguro de vida a término y el permanente según su presupuesto y las necesidades de su familia.',
+  ],
+  [
+    'business',
+    'Seguro para negocios',
+    '¿Va a firmar un contrato o abrir un local? Revisemos los requisitos de seguro para su negocio.',
   ],
   [
     'commercial',
@@ -29,7 +44,7 @@ const options = [
   [
     'other',
     'Otro seguro o servicio',
-    'Pregunte por seguros de negocio, vida, motocicleta y servicios de oficina.',
+    'Pregunte por seguros de motocicleta, casas rodantes o embarcaciones.',
   ],
 ];
 ---
@@ -88,7 +103,7 @@ const options = [
                   ? 'auto'
                   : key === 'home'
                     ? 'home'
-                    : key === 'commercial'
+                    : key === 'commercial' || key === 'business'
                       ? 'business'
                       : 'document'
               }
@@ -96,8 +111,9 @@ const options = [
             <h3>{title}</h3>
             <p>{text}</p>
             <a
-              href={`/quote?type=${key === 'sr22' || key === 'license' ? 'auto' : key}&lang=es${key === 'sr22' || key === 'license' ? `&need=${key}` : ''}`}
+              href={'/quote?type=' + (quoteLinks[key] ?? key) + '&lang=es'}
               data-quote
+              aria-label={'Cotizar en español · ' + title}
             >
               Cotizar en español
               <Icon size={18} />
@@ -178,6 +194,8 @@ const options = [
       auto: 'seguro de auto',
       home: 'seguro de casa o departamento',
       commercial: 'seguro para vehículos de trabajo',
+      life: 'seguro de vida',
+      business: 'seguro para su negocio',
       sr22: 'el trámite de SR-22',
       license: 'opciones relacionadas con su licencia',
     };
