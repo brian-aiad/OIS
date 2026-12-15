@@ -126,6 +126,20 @@ try {
       );
       assert.equal(await page.getByRole('link', { name: /Downey\s*Our office city/i }).count(), 1);
     }
+    if (item.path === '/') {
+      const urls = await page
+        .locator('.quote-start [data-quote]')
+        .evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+      assert.deepEqual(urls, [
+        '/quote?type=auto',
+        '/quote?type=home',
+        '/quote?type=life',
+        '/quote?type=other&need=business',
+      ]);
+    }
+    if (item.path === '/es') {
+      assert.equal(await page.locator('[data-start-es]').getAttribute('href'), '/quote?lang=es');
+    }
     if (item.path === '/' || item.path === '/contact') {
       assert.equal(await page.locator('main .team-link[href="/team"] img').count(), 3);
     }
@@ -413,6 +427,7 @@ try {
   }
   const vcard = decodeURIComponent(await page.locator('.office-save').getAttribute('href'));
   assert.ok(vcard.includes('TEL;TYPE=WORK,VOICE:+13105388666'));
+  assert.ok(vcard.includes('ADR;TYPE=WORK:;;9907 Paramount Blvd\\, Suite B;Downey;CA;90240;USA'));
   await page.goto(base + '/team');
   await page.locator('[data-dept="business"]').click();
   await page.locator('#business .department-manager summary').click();

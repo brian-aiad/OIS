@@ -16,12 +16,17 @@ import CoverageExplorer from '../components/CoverageExplorer.astro';
 import CarrierMarkets from '../components/CarrierMarkets.astro';
 import { additional, contact, reviewMilestone } from '../data/site';
 import { quoteHref } from '../intake/context';
-const quoteUrl = quoteHref(Astro.url.pathname);
+const starts = [
+  ['Auto', 'car', '/auto-insurance-downey-ca'],
+  ['Home', 'home', '/home-insurance-downey-ca'],
+  ['Life', 'heart', '/services/life'],
+  ['Business', 'briefcase', '/business-insurance-downey'],
+] as const;
 ---
 
 <Base
   title="Downey Insurance Broker | Original Insurance Services"
-  description="Compare auto, home and business insurance with Original Insurance Services in Downey. Call (310) 538-8666 for help in English, Spanish or Arabic."
+  description="Compare auto, home, life and business insurance with a Downey broker. Call (310) 538-8666 for help in English, Spanish or Arabic."
   path="/"
   editorial
 >
@@ -31,19 +36,30 @@ const quoteUrl = quoteHref(Astro.url.pathname);
         <div class="home-hero-copy">
           <p class="eyebrow">
             <Icon name="pin" size={18} />
-            Independent insurance in Downey, CA
+            Independent since 1999
           </p>
           <h1>Your insurance broker in Downey</h1>
           <p class="lede">
-            Bring your renewal notice or start with a question. We’ll compare prices, limits and
-            deductibles for your car, home, family or business.
+            Compare prices, coverage and deductibles with a local broker. Start online or call us in
+            English, Spanish or Arabic.
           </p>
+          <nav class="quote-start" aria-label="Start an insurance quote">
+            <strong>What would you like to insure?</strong>
+            <div>
+              {starts.map(([label, icon, href]) => (
+                <a href={quoteHref(href)} data-quote aria-label={label + ' insurance quote'}>
+                  <Icon name={icon} size={26} />
+                  {label}
+                </a>
+              ))}
+            </div>
+          </nav>
           <div class="actions">
-            <a href={contact.phoneHref} class="button button-ink">
-              <Icon name="phone" size={18} /> Call {contact.phone}
+            <a href="/quote" data-quote>
+              All quote options <Icon size={17} />
             </a>
-            <a href={quoteUrl} data-quote class="hero-call">
-              Get a quote <Icon size={18} />
+            <a href={contact.phoneHref} class="hero-call">
+              <Icon name="phone" size={17} /> {contact.phone}
             </a>
           </div>
           <p class="hero-footnote">
@@ -58,7 +74,7 @@ const quoteUrl = quoteHref(Astro.url.pathname);
             src={art}
             formats={['avif']}
             fallbackFormat="webp"
-            widths={[480, 800, 1100, art.width]}
+            widths={[480, 800, 1100, 1500, art.width].filter((w) => w <= art.width)}
             sizes="(max-width: 760px) 100vw, 60vw"
             alt="Conceptual illustration of a Southern California home, car, and small business"
             loading="eager"

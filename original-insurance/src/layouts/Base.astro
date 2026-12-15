@@ -138,7 +138,7 @@ if (agency && !noindex) {
     logo: origin + '/logo.png',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '9907-B Paramount Blvd',
+      streetAddress: contact.street,
       addressLocality: 'Downey',
       addressRegion: 'CA',
       postalCode: '90240',
@@ -247,6 +247,7 @@ if (path !== '/' && !noindex)
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://quotzal.com" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -286,6 +287,7 @@ if (path !== '/' && !noindex)
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {schemas.map((schema) => (

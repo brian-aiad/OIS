@@ -1,4 +1,5 @@
 ---
+import { contact } from '../data/site';
 import { serviceArea } from '../data/service-area';
 interface Props {
   current?: string;
@@ -71,6 +72,6 @@ const downey = serviceArea.find((city) => city.slug === 'downey')!;
   <p class="map-swipe-hint">Choose a city from the list for coverage and contact options.</p>
   <figcaption>
     City positions shown for orientation. Connections are not driving routes. Our only office is at
-    9907-B Paramount Blvd in Downey.
+    {contact.street} in Downey.
   </figcaption>
 </figure>

@@ -152,6 +152,31 @@ try {
       (productPaths.length - quoted) +
       ' assistance routes validated.',
   );
+  const cases = {
+    '/auto-insurance-downey-ca': ['auto'],
+    '/home-insurance-downey-ca': ['home'],
+    '/commercial-auto-insurance-downey': ['commercial'],
+    '/services/life': ['life'],
+    '/business-insurance-downey': ['other', 'business'],
+    '/sr22-insurance-downey': ['auto', 'sr22'],
+    '/no-license-auto-insurance-downey': ['auto', 'license'],
+  };
+  for (const route of pages.filter((p) => p.path.startsWith('/insurance/')))
+    cases[route.path] = ['auto', null, route.path.split('/')[2]];
+  for (const [path, [type, need, city]] of Object.entries(cases)) {
+    await page.goto(base + '/es?from=' + encodeURIComponent(path));
+    const a = await page.locator('[data-start-es]').evaluate((e) => e.href);
+    const dest = new URL(a);
+    checkUrl(a);
+    const route = dest.searchParams;
+    assert.equal(route.get('type'), type, path + ' at ' + a);
+    assert.equal(route.get('need'), need ?? null, path);
+    assert.equal(route.get('lang'), 'es', path);
+    assert.equal(route.get('city'), city ?? null, path);
+  }
+  console.log(
+    'All ' + Object.keys(cases).length + ' Spanish city and coverage transitions passed.',
+  );
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

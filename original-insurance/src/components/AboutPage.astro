@@ -115,7 +115,7 @@ import { agencyLicense, contact, reviewMilestone } from '../data/site';
   <div class="container about-office">
     <Photo
       src="ois-storefront-real.jpg"
-      alt="Original Insurance Services storefront at 9907-B Paramount Boulevard in Downey"
+      alt={`Original Insurance Services storefront at ${contact.street} in Downey`}
     />
     <div>
       <p class="eyebrow">Visit the people behind your policy</p>
@@ -125,7 +125,7 @@ import { agencyLicense, contact, reviewMilestone } from '../data/site';
         Downey office.
       </h2>
       <p class="about-street">
-        9907-B Paramount Boulevard
+        {contact.street}
         <br />
         Downey, CA 90240
       </p>

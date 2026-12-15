@@ -49,6 +49,9 @@ const sources = new Map(
   }),
 );
 
+// Keep conversion source pages limited to the same public guides as the directory links.
+export const coveragePaths = Array.from(sources.keys(), (id) => '/services/' + id);
+
 export function coverageRedirect(request) {
   if (!['GET', 'HEAD'].includes(request.method)) return;
   const url = new URL(request.url);
