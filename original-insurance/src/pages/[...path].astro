@@ -99,12 +99,16 @@ const label = city
     {es &&
       !city &&
       !spanishDirectory &&
-      !['/es/equipo', '/es/privacidad', '/es/accesibilidad', '/es/preguntas'].includes(path) && (
-        <SpanishPage page={page} lead={lead} />
-      )}
+      ![
+        '/es/ubicacion',
+        '/es/equipo',
+        '/es/privacidad',
+        '/es/accesibilidad',
+        '/es/preguntas',
+      ].includes(path) && <SpanishPage page={page} lead={lead} />}
     {path === '/contact' && <ContactPage />}
     {(path === '/services' || spanishDirectory) && <ServicesPage spanish={spanishDirectory} />}
-    {path === '/locations' && <LocationsPage />}
+    {(path === '/locations' || path === '/es/ubicacion') && <LocationsPage spanish={es} />}
     {(path === '/faq' || path === '/es/preguntas') && <FAQPage spanish={es} />}
     {['/privacy', '/accessibility', '/es/privacidad', '/es/accesibilidad'].includes(path) && (
       <LegalPage page={page} />

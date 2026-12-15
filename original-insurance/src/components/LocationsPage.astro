@@ -5,41 +5,61 @@ import VisitPlan from './VisitPlan.astro';
 import PageHero from './PageHero.astro';
 import AreaLinks from './AreaLinks.astro';
 import Icon from './Icon.astro';
+interface Props {
+  spanish?: boolean;
+}
+const { spanish: es = false } = Astro.props;
+const weekdays = es
+  ? ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
+  : ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 import { agencyLicense, contact, officeVisit } from '../data/site';
 ---
 
 <PageHero
-  label="Our Downey office"
-  title="Visit our Downey office."
-  text="Look for the red INSURANCE sign above Suite B on Paramount Boulevard. Stop by for a quote or call us to compare auto, home or business coverage."
+  label={es ? 'Oficina de Downey' : 'Our Downey office'}
+  title={es ? 'Oficina de Downey y ciudades cercanas' : 'Visit our Downey office.'}
+  text={
+    es
+      ? 'Busque el letrero rojo de INSURANCE sobre la entrada de la oficina B en Paramount Boulevard. Puede venir a cotizar o llamarnos para comparar opciones de seguro.'
+      : 'Look for the red INSURANCE sign above Suite B on Paramount Boulevard. Stop by for a quote or call us to compare auto, home or business coverage.'
+  }
   image="ois-storefront-real.jpg"
-  alt={`Original Insurance Services entrance under the red awning at ${contact.street} in Downey`}
+  alt={
+    es
+      ? 'Entrada de Original Insurance Services bajo el toldo rojo en Downey'
+      : `Original Insurance Services entrance under the red awning at ${contact.street} in Downey`
+  }
   quote={false}
 >
   <div class="visit-at-a-glance">
     <address>{contact.address}</address>
     <p>
-      Monday–Friday · 10 AM–5:30 PM Pacific
+      {es
+        ? 'Lunes a viernes · 10 a. m. a 5:30 p. m. (Pacífico)'
+        : 'Monday–Friday · 10 AM–5:30 PM Pacific'}
       <br />
-      Closed Saturday & Sunday
+      {es ? 'Cerrado los sábados y domingos' : 'Closed Saturday & Sunday'}
     </p>
     <div class="actions">
       <a class="button button-ink" href={contact.maps} target="_blank" rel="noreferrer">
-        Get directions <Icon name="pin" />
+        {es ? 'Cómo llegar' : 'Get directions'} <Icon name="pin" />
       </a>
       <a class="text-link" href={contact.phoneHref}>
-        Call {contact.phone} <Icon name="phone" size={17} />
+        {es ? 'Llame al' : 'Call'} {contact.phone} <Icon name="phone" size={17} />
       </a>
     </div>
   </div>
 </PageHero>
-<section class="section locations-visit" aria-label="Plan your visit">
+<section
+  class="section locations-visit"
+  aria-label={es ? 'Planifique su visita' : 'Plan your visit'}
+>
   <div class="container visit-layout">
     <div class="locations-map-column">
       <p class="eyebrow">Original Insurance Services</p>
-      <h2>Find our Downey office.</h2>
+      <h2>{es ? 'Cómo encontrar la oficina' : 'Find our Downey office.'}</h2>
       <button class="text-link" data-copy-address={contact.address}>
-        Copy office address <Icon />
+        {es ? 'Copiar la dirección' : 'Copy office address'} <Icon />
       </button>
       <p id="copy-status" role="status" class="form-note"></p>
       <div class="office-map">
@@ -49,8 +69,12 @@ import { agencyLicense, contact, officeVisit } from '../data/site';
           <small>{contact.street} · Downey</small>
         </div>
         <iframe
-          title={`Map showing Original Insurance Services at ${contact.address}`}
-          src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`}
+          title={
+            es
+              ? 'Mapa de la oficina de Original Insurance en Downey'
+              : `Map showing Original Insurance Services at ${contact.address}`
+          }
+          src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed&hl=${es ? 'es' : 'en'}`}
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
@@ -59,71 +83,98 @@ import { agencyLicense, contact, officeVisit } from '../data/site';
         <Icon name="pin" size={17} /> Original Insurance Services · Downey, California
       </p>
       <a class="locations-map-external" href={contact.maps} target="_blank" rel="noreferrer">
-        <NetworkIcon name="Maps" size={21} /> Open in Google Maps <Icon name="diagonal" size={15} />
+        <NetworkIcon name="Maps" size={21} /> {es ? 'Abrir en Google Maps' : 'Open in Google Maps'}{' '}
+        <Icon name="diagonal" size={15} />
       </a>
-      <SocialLinks variant="reviews" />
+      <SocialLinks spanish={es} variant="reviews" />
       <div class="locations-prepare">
         <Icon name="file" size={25} />
         <div>
-          <h3>Before your visit</h3>
+          <h3>{es ? 'Antes de venir' : 'Before your visit'}</h3>
           <p>
-            Comparing quotes? Bring your renewal notice so we can check the limits and deductibles
-            together. For a business policy, bring any insurance requirements from your lease or
-            contract. Call first if you’re unsure what to bring.
+            {es
+              ? 'Para comparar cotizaciones, traiga el aviso de renovación de su póliza. Si tiene un negocio, traiga los requisitos de seguro que figuran en su contrato o arrendamiento. Llámenos si tiene dudas.'
+              : 'Comparing quotes? Bring your renewal notice so we can check the limits and deductibles together. For a business policy, bring any insurance requirements from your lease or contract. Call first if you’re unsure what to bring.'}
           </p>
           <p>
-            {agencyLicense.name} does business as Original Insurance Services. You can check our
-            agency license, {agencyLicense.number}, with the
-            <a href={agencyLicense.lookup}>California Department of Insurance</a>.
+            {es ? (
+              <>
+                {agencyLicense.name} opera bajo el nombre de Original Insurance Services. Consulte
+                la licencia {agencyLicense.number} en el{' '}
+                <a href={agencyLicense.lookup}>Departamento de Seguros de California</a>.
+              </>
+            ) : (
+              <>
+                {agencyLicense.name} does business as Original Insurance Services. You can check our
+                agency license, {agencyLicense.number}, with the{' '}
+                <a href={agencyLicense.lookup}>California Department of Insurance</a>.
+              </>
+            )}
           </p>
         </div>
       </div>
     </div>
     <div class="locations-info">
       <div class="visit-details locations-hours">
-        <p class="eyebrow">When to stop by</p>
-        <h3>Office hours</h3>
-        <p>All times Pacific. Holiday hours may vary; call before a holiday visit.</p>
-        <VisitPlan />
+        <p class="eyebrow">{es ? 'Planifique su visita' : 'When to stop by'}</p>
+        <h3>{es ? 'Horario de atención' : 'Office hours'}</h3>
+        <p>
+          {es
+            ? 'Hora del Pacífico. Llame antes de venir en días festivos para confirmar el horario.'
+            : 'All times Pacific. Call before visiting on a holiday to confirm our hours.'}
+        </p>
+        <VisitPlan spanish={es} />
         <dl class="hours-list">
-          {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(
-            (day, i) => (
-              <div>
-                <dt>{day}</dt>
-                <dd>{i < 5 ? officeVisit.weekdayHours : 'Closed'}</dd>
-              </div>
-            ),
-          )}
+          {weekdays.map((day, i) => (
+            <div>
+              <dt>{day}</dt>
+              <dd>
+                {i < 5
+                  ? es
+                    ? '10 a. m. a 5:30 p. m.'
+                    : officeVisit.weekdayHours
+                  : es
+                    ? 'Cerrado'
+                    : 'Closed'}
+              </dd>
+            </div>
+          ))}
         </dl>
         <a class="text-link" href={contact.phoneHref}>
-          Call {contact.phone} <Icon name="phone" size={17} />
+          {es ? 'Llame al' : 'Call'} {contact.phone} <Icon name="phone" size={17} />
         </a>
       </div>
       <div class="visit-details locations-practical">
         <Icon name="pin" size={24} />
         <div>
-          <h3>Parking & access</h3>
-          <p>{officeVisit.parkingAndAccess}</p>
+          <h3>{es ? 'Estacionamiento y acceso' : 'Parking & access'}</h3>
           <p>
-            Downey is our only office. Our former Gardena and Hawthorne offices are permanently
-            closed.
+            {es
+              ? 'Si necesita estacionamiento accesible o ayuda para entrar, llámenos antes de su visita para confirmar los detalles.'
+              : 'For accessible parking or help entering the office, call before your visit to confirm arrangements.'}
+          </p>
+          <p>
+            {es
+              ? 'Nuestra única oficina está en Downey. Las oficinas de Gardena y Hawthorne cerraron definitivamente.'
+              : 'Downey is our only office. Our former Gardena and Hawthorne offices are permanently closed.'}
           </p>
         </div>
       </div>
       <div class="visit-details locations-practical">
         <Icon name="phone" size={24} />
         <div>
-          <h3>In your language</h3>
+          <h3>{es ? 'En su idioma' : 'In your language'}</h3>
           <p>
-            English, Spanish, and Arabic. You can also work with us by phone or email if you prefer
-            not to visit.
+            {es
+              ? 'Atendemos en español, inglés y árabe. También puede llamarnos o escribirnos por correo electrónico.'
+              : 'We speak English, Spanish and Arabic. You can also reach us by phone or email.'}
           </p>
-          <a href="/contact" class="text-link">
-            Find your way to reach us <Icon size={17} />
+          <a href={es ? '/es/contacto' : '/contact'} class="text-link">
+            {es ? 'Contactar a la oficina' : 'Contact our office'} <Icon size={17} />
           </a>
         </div>
       </div>
     </div>
   </div>
 </section>
-<AreaLinks />
+<AreaLinks spanish={es} />

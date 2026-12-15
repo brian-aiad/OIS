@@ -275,12 +275,15 @@ document
   ?.addEventListener('click', async (event) => {
     const button = event.currentTarget as HTMLButtonElement;
     const status = document.querySelector<HTMLElement>('#copy-status');
+    const es = document.documentElement.lang === 'es';
     try {
       await navigator.clipboard.writeText(button.dataset.copyAddress ?? '');
-      if (status) status.textContent = 'Address copied.';
+      if (status) status.textContent = es ? 'Dirección copiada.' : 'Address copied.';
     } catch {
       if (status)
-        status.textContent = 'Could not copy. Select the address above to copy it manually.';
+        status.textContent = es
+          ? 'Seleccione la dirección de arriba para copiarla manualmente.'
+          : 'Could not copy. Select the address above to copy it manually.';
     }
   });
 

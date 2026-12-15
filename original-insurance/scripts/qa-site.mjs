@@ -485,6 +485,34 @@ try {
     await page.keyboard.press('ArrowLeft');
     assert.ok(await page.locator('.brief-1').isVisible());
   }
+  for (const path of ['/locations', '/es/ubicacion']) {
+    await page.goto(base + path);
+    assert.equal(await page.locator('.hours-list dt').count(), 7);
+    assert.match(
+      await page.locator('.visit-at-a-glance address').innerText(),
+      /9907 Paramount Blvd/,
+    );
+    assert.ok(
+      (await page.locator('.office-map iframe').getAttribute('src')).endsWith(
+        'hl=' + (path === '/locations' ? 'en' : 'es'),
+      ),
+    );
+    await page.evaluate(() =>
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+          writeText: async (text) => {
+            if (!text.includes('9907 Paramount Blvd')) throw new Error('Missing address');
+          },
+        },
+      }),
+    );
+    await page.locator('[data-copy-address]').click();
+    assert.equal(
+      await page.locator('#copy-status').innerText(),
+      path === '/locations' ? 'Address copied.' : 'Dirección copiada.',
+    );
+  }
   await page.goto(base + '/services/life');
   await page.locator('.ready-list input').first().check();
   await page.locator('[data-reset-list]').click();

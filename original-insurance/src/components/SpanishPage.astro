@@ -8,7 +8,6 @@ import PreparationChecklist from './PreparationChecklist.astro';
 import Reviews from './Reviews.astro';
 import CTA from './CTA.astro';
 import Process from './Process.astro';
-import VisitPlan from './VisitPlan.astro';
 import Photo from './Photo.astro';
 import { catalog } from '../data/coverage-catalog';
 import translations from '../data/guides-es.json';
@@ -17,7 +16,6 @@ import { quoteHref } from '../intake/context';
 import PageHero from './PageHero.astro';
 import OfficeMessage from './OfficeMessage.astro';
 import CarrierMarkets from './CarrierMarkets.astro';
-import AreaLinks from './AreaLinks.astro';
 import Icon from './Icon.astro';
 interface Props {
   page: PageData;
@@ -26,8 +24,7 @@ interface Props {
 const { page, lead } = Astro.props;
 const path = page.alternate!;
 const product = catalog.find((p) => p.id === page.kind);
-const local = path === '/locations',
-  support = path === '/contact',
+const support = path === '/contact',
   about = path === '/about';
 const driverHelp = [
   ['/es/seguro-de-auto-downey', 'Comparar seguros de auto'],
@@ -70,24 +67,19 @@ const links = about
   text={page.description}
   image={lead?.image}
   alt={lead?.alt}
-  imageCaption={
-    local || about ? 'Oficina de Downey' : product ? translations[product.id].title : undefined
-  }
+  imageCaption={about ? 'Oficina de Downey' : product ? translations[product.id].title : undefined}
   callFirst
-  quote={!support && !local}
+  quote={!support}
   quoteTo={quoteHref(path, 'es')}
 >
-  {(support || local) && (
+  {support && (
     <div class="actions">
       <a class="button button-ink" href={contact.phoneHref}>
         <Icon name="phone" size={18} />
         Llame al {contact.phone}
       </a>
-      <a
-        class="text-link"
-        href={local ? contact.maps : support ? '#office-message' : '/es/contacto'}
-      >
-        {local ? 'Cómo llegar' : 'Enviar mensaje'}
+      <a class="text-link" href="#office-message">
+        Enviar mensaje
         <Icon size={17} />
       </a>
     </div>
@@ -98,7 +90,7 @@ const links = about
 ) : (
   <div class="container spanish-information">
     <div>
-      {(local || support) && (
+      {support && (
         <section>
           <h2>Visítenos en Downey</h2>
           <address>
@@ -113,20 +105,15 @@ const links = about
           <a class="text-link" href={contact.maps}>
             <NetworkIcon name="Maps" /> Abrir en Google Maps <Icon name="diagonal" size={17} />
           </a>
-          <h2>{local ? 'Antes de salir de casa' : 'Si tiene una fecha límite'}</h2>
+          <h2>Si tiene una fecha límite</h2>
           <p>
-            {local
-              ? 'Llame para confirmar qué documentos necesita. Puede empezar una cotización por teléfono y consultar si hace falta venir a la oficina.'
-              : 'Para un cambio urgente o un aviso de cancelación, llame directamente a la aseguradora. Enviar un mensaje no cambia su póliza ni extiende el plazo.'}
+            Para un cambio urgente o un aviso de cancelación, llame directamente a la aseguradora.
+            Enviar un mensaje no cambia su póliza ni extiende el plazo.
           </p>
           <a href={contact.emailHref} class="text-link">
             <Icon name="mail" size={18} /> {contact.email}
           </a>
-          {support ? (
-            <SocialLinks spanish variant="profiles" />
-          ) : (
-            <SocialLinks spanish variant="reviews" />
-          )}
+          <SocialLinks spanish variant="profiles" />
         </section>
       )}
       {page.sections.map((s) => (
@@ -144,7 +131,6 @@ const links = about
           kind={product.id === 'home' ? 'home' : product.id === 'business' ? 'business' : 'policy'}
         />
       )}
-      {local && <VisitPlan spanish />}
       {support && (
         <figure class="contact-office-image">
           <Photo
@@ -248,7 +234,6 @@ const links = about
   />
 )}
 
-{local && <AreaLinks spanish />}
 {!support && <CTA quoteTo={quoteHref(path, 'es')} />}
 <style>
   .spanish-information {
