@@ -72,6 +72,29 @@ try {
     assert.equal(dest.search, req.search);
     assert.equal(result.status, 307);
   };
+  for (const path of ['/blog', '/es/blog']) {
+    await page.goto(base + path);
+    const years = await page.locator('.journal-year strong').allTextContents();
+    assert.deepEqual(years, ['2026', '2025', '2024', '2023', '2022', '2021', '2020']);
+    for (const [topic, total] of Object.entries({ life: 1, work: 1, home: 4, auto: 1, all: 7 })) {
+      const control = page.locator('[data-filter="' + topic + '"]');
+      await control.click();
+      assert.equal(await control.getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('.journal-row:visible').count(), total);
+    }
+    const urls = await page.locator('.journal-year').evaluateAll((a) => a.map((el) => el.href));
+    for (const [i, link] of urls.entries()) {
+      await page.goto(link);
+      assert.ok(
+        (await page.locator('#archive-note:target strong').textContent()).includes(years[i]),
+      );
+      assert.ok(
+        (await page.locator('#archive-note .archive-source').getAttribute('href')).startsWith(
+          'https://',
+        ),
+      );
+    }
+  }
   for (const item of pages.filter((p) => p.article && p.article !== 'index')) {
     await page.goto(base + item.path + '?private=test123');
     await page.locator('[data-copy]').click();

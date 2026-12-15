@@ -1,21 +1,38 @@
 import { readFileSync } from 'node:fs';
 
-const key = process.env.PUBLIC_WEB3FORMS_KEY?.trim();
-if (!key || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(key)) {
-  throw Error('Set the OIS production PUBLIC_WEB3FORMS_KEY before publishing.');
+// A release must not disable the existing channel before the new inbox is available.
+const endpoint = 'https://quotzal.com/api/forms/original-insurance/contact';
+for (const path of ['contact', 'es']) {
+  const html = readFileSync(new URL('../dist/' + path + '/index.html', import.meta.url), 'utf8');
+  const form = html.match(/<form\b[^>]*\bid="contact-form"[^>]*>[\s\S]*?<\/form>/)?.[0];
+  if (
+    !form?.includes('action="' + endpoint + '"') ||
+    !form.includes('method="POST"') ||
+    /access_key|web3forms/i.test(form) ||
+    ['name', 'phone', 'email', 'topic', 'message', 'language', 'consent'].some(
+      (key) => !form.includes('name="' + key + '"'),
+    )
+  )
+    throw Error('Incorrect office message configuration at /' + path);
 }
-
-const html = readFileSync(new URL('../dist/contact/index.html', import.meta.url), 'utf8');
-const form = html.match(/<form\b[^>]*\bid="contact-form"[^>]*>[\s\S]*?<\/form>/)?.[0];
-const access = form?.match(/<input\b[^>]*\bname="access_key"[^>]*>/g);
-if (
-  !form?.includes('action="https://api.web3forms.com/submit"') ||
-  !form.includes('method="POST"') ||
-  access?.length !== 1 ||
-  !access[0].includes(`value="${key}"`) ||
-  !form.includes('name="email"') ||
-  !form.includes('name="message"')
-) {
-  throw Error('Contact form does not match production delivery settings. Deployment stopped.');
+for (const origin of ['https://originalinsurance.net', 'https://www.originalinsurance.net']) {
+  const response = await fetch(endpoint, {
+    method: 'GET',
+    headers: { Origin: origin },
+    redirect: 'error',
+    signal: AbortSignal.timeout(10000),
+  });
+  const result = response.ok ? await response.json() : null;
+  if (
+    response.headers.get('access-control-allow-origin') !== origin ||
+    result?.ready !== true ||
+    result.form !== 'website-message' ||
+    result.revision !== 1
+  )
+    throw Error(
+      'OIS inbox or email routing is unavailable. Release Quotzal and verify the OIS channel first.',
+    );
 }
-console.log('Contact form endpoint and rendered routing key match production.');
+console.log(
+  'Both contact forms target the published OIS inbox with staff notifications configured.',
+);

@@ -221,21 +221,37 @@ for (const box of all('.company-lookup')) {
 const topic = document.querySelector<HTMLSelectElement>('#topic');
 if (topic) {
   const note = document.querySelector('#topic-help')!;
-  const hints: Record<string, string> = {
-    'Question about my policy':
-      'Tell us which part of the policy you want to understand. Leave out policy numbers.',
-    'Proof of insurance or documents':
-      'Name the document and when you need it. We can arrange a way to share the details.',
-    'Request a policy change':
-      'Describe the change and requested date. Wait for confirmation before relying on a change.',
-    'Help with a claim':
-      'To report a loss, use the claims contact on your policy. We can help locate it. Keep medical and accident details out of this form.',
-    'Coverage question': 'What are you insuring, and what would you like to compare?',
-    'Billing question':
-      'Mention the payment question and due date. Keep card and bank details private.',
-    'General question': 'Tell us what you need and when we can reach you.',
-    'Something else': 'Briefly describe your request. We’ll help you find the right department.',
-  };
+  const hints: Record<string, string> =
+    topic.closest('[lang]')?.getAttribute('lang') === 'es'
+      ? {
+          'Question about my policy': 'Cuéntenos su duda sin incluir el número de póliza.',
+          'Proof of insurance or documents': 'Indique qué documento necesita y para cuándo.',
+          'Request a policy change':
+            'Describa el cambio y la fecha solicitada. Espere la confirmación de la agencia o aseguradora.',
+          'Help with a claim':
+            'Para reportar un siniestro, llame al número de reclamos de su póliza. Omita detalles médicos y del accidente.',
+          'Coverage question': '¿Qué necesita asegurar y qué desea comparar?',
+          'Billing question':
+            'Indique la fecha de pago. No incluya datos bancarios ni de tarjetas.',
+          'General question': 'Cuéntenos cómo podemos ayudarle.',
+          'Something else': 'Describa brevemente su solicitud.',
+        }
+      : {
+          'Question about my policy':
+            'Tell us which part of the policy you want to understand. Leave out policy numbers.',
+          'Proof of insurance or documents':
+            'Name the document and when you need it. We can arrange a way to share the details.',
+          'Request a policy change':
+            'Describe the change and requested date. Wait for confirmation before relying on a change.',
+          'Help with a claim':
+            'To report a loss, use the claims contact on your policy. We can help locate it. Keep medical and accident details out of this form.',
+          'Coverage question': 'What are you insuring, and what would you like to compare?',
+          'Billing question':
+            'Mention the payment question and due date. Keep card and bank details private.',
+          'General question': 'Tell us what you need and when we can reach you.',
+          'Something else':
+            'Briefly describe your request. We’ll help you find the right department.',
+        };
   const update = () => {
     note.textContent = hints[topic.value] ?? '';
   };

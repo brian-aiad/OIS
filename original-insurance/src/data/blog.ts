@@ -33,6 +33,8 @@ export function articles(lang: Language) {
         ...story[lang],
         id: story.id,
         source: story.source,
+        group: story.group,
+        archiveSource: story.archiveSource,
         year: story.year,
         published: story.published,
         modified,

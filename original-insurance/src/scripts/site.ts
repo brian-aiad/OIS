@@ -178,58 +178,94 @@ setupMotion();
 reducedMotion.addEventListener('change', setupMotion);
 
 const form = document.querySelector<HTMLFormElement>('#contact-form');
-form
-  ?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('#name, #message')
-  .forEach((field) => {
-    field.addEventListener('input', () => field.setCustomValidity(''));
-  });
-form?.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+if (form) {
+  const es = form.closest('[lang]')?.getAttribute('lang') === 'es';
+  const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const label = button.querySelector('span')!;
   const status = document.querySelector<HTMLElement>('#form-status')!;
-  if (button.disabled) return;
-  for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-    '#name, #message',
-  )) {
-    field.setCustomValidity(field.value.trim() ? '' : 'Please enter more than spaces.');
-  }
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  if (data.get('botcheck')) return;
-  button.disabled = true;
-  label.textContent = 'Sending…';
-  form.setAttribute('aria-busy', 'true');
-  status.textContent = '';
-  status.removeAttribute('data-state');
-  try {
-    if (!data.get('access_key')) throw new Error('missing configuration');
-    const response = await fetch(form.action, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(Object.fromEntries(data)),
-      signal: AbortSignal.timeout(20000),
+  const initial = label.textContent;
+  const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('#name, #message');
+  // Keep the receipt in memory only. A response lost after acceptance can be retried safely.
+  let attempt: { body: string; id: string } | undefined;
+  fields.forEach((field) => field.addEventListener('input', () => field.setCustomValidity('')));
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    for (const field of fields)
+      field.setCustomValidity(
+        field.value.trim()
+          ? ''
+          : es
+            ? 'Escriba algo más que espacios.'
+            : 'Please enter more than spaces.',
+      );
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    if (data.get('botcheck')) return;
+    const values = {
+      ...Object.fromEntries(data),
+      locale: es ? 'es' : 'en',
+      consent: data.has('consent'),
+    };
+    const body = JSON.stringify(values);
+    button.disabled = true;
+    label.textContent = es ? 'Enviando…' : 'Sending…';
+    form.setAttribute('aria-busy', 'true');
+    status.textContent = '';
+    status.removeAttribute('data-state');
+    // Avoid clearing new edits while a slow submission is in flight.
+    const controls = form.querySelectorAll<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >('input,select,textarea');
+    controls.forEach((el) => {
+      el.disabled = true;
     });
-    const result = await response.json();
-    if (!response.ok || result.success !== true) throw new Error('submission failed');
-  } catch {
-    status.dataset.state = 'error';
-    status.textContent =
-      'We couldn’t confirm your message was sent. Your details are still here. Try again, email us below or call (310) 538-8666.';
-    status.focus();
-    return;
-  } finally {
-    button.disabled = false;
-    label.textContent = 'Send message';
-    form.removeAttribute('aria-busy');
-  }
-  form.reset();
-  status.dataset.state = 'success';
-  status.textContent = 'Message sent. Our team will follow up during office hours.';
-  status.focus();
-  trackAction('contact_message_sent');
-  trackAction('contact_submit');
-});
+    try {
+      if (attempt?.body !== body) attempt = { body, id: crypto.randomUUID() };
+      const response = await fetch(form.action, {
+        method: 'POST',
+        redirect: 'error',
+        credentials: 'omit',
+        referrerPolicy: 'strict-origin',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...values, id: attempt.id }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true || result.reference !== attempt.id)
+        throw Error('No matching receipt');
+      const ref = attempt.id.slice(0, 8).toUpperCase();
+      attempt = undefined;
+      form.reset();
+      status.dataset.state = 'success';
+      status.textContent = es
+        ? 'Mensaje recibido. Su referencia es ' +
+          ref +
+          '. Revisaremos su mensaje en horario de oficina.'
+        : 'Message received. Your reference is ' +
+          ref +
+          '. Our office will review your message during business hours.';
+    } catch {
+      status.dataset.state = 'error';
+      status.textContent = es
+        ? 'No pudimos confirmar la entrega. Sus datos siguen aquí. Vuelva a intentarlo o llame al (310) 538-8666.'
+        : "We couldn't confirm receipt. Your details are still here. Try again or call (310) 538-8666.";
+    } finally {
+      label.textContent = initial;
+      form.removeAttribute('aria-busy');
+      controls.forEach((el) => {
+        el.disabled = false;
+      });
+      button.disabled = false;
+      status.focus();
+    }
+    if (status.dataset.state === 'success') {
+      trackAction('contact_message_sent');
+      trackAction('contact_submit');
+    }
+  });
+  button.disabled = false;
+}
 
 document
   .querySelector<HTMLButtonElement>('[data-copy-address]')

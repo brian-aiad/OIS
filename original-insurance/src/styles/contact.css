@@ -177,3 +177,10 @@
     padding: 20px;
   }
 }
+
+.contact-workspace .es-message {
+  max-width: 720px;
+}
+.contact-workspace .es-message .form-panel {
+  width: 100%;
+}

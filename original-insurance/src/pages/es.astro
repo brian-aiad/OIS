@@ -1,5 +1,6 @@
 ---
 import { catalog } from '../data/coverage-catalog';
+import OfficeMessage from '../components/OfficeMessage.astro';
 import BlogPreview from '../components/BlogPreview.astro';
 import VisitPlan from '../components/VisitPlan.astro';
 import Base from '../layouts/Base.astro';
@@ -143,6 +144,9 @@ const options = [
     <div class="container spanish-help">
       <div id="ayuda">
         <h2>¿Ya tiene una póliza?</h2>
+        <a class="text-link" href="#office-message">
+          Enviar un mensaje <Icon />
+        </a>
         <p>
           Para preguntas sobre pagos, documentos, renovaciones o cambios en su póliza, comuníquese
           con nosotros. No necesita llenar una nueva solicitud de cotización.
@@ -172,6 +176,11 @@ const options = [
         </a>
         <p>El horario puede cambiar en días festivos. Llame antes de su visita.</p>
       </div>
+    </div>
+  </section>
+  <section class="section contact-workspace" aria-label="Mensaje a la oficina">
+    <div class="container es-message">
+      <OfficeMessage spanish />
     </div>
   </section>
   <BlogPreview lang="es" />

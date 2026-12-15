@@ -38,10 +38,10 @@ mapfile -t canonical_urls < <(
     | sed -E 's#</?loc>##g'
 )
 
-if [[ ${#canonical_urls[@]} -eq 29 ]] && [[ "$sitemap" == *"<loc>$PROD/team</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/business-insurance-downey</loc>"* ]]; then
-  ok "29 canonical URLs found, including the team directory and business insurance"
+if [[ ${#canonical_urls[@]} -eq 45 ]] && [[ "$sitemap" == *"<loc>$PROD/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/es/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/team</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/business-insurance-downey</loc>"* ]]; then
+  ok "45 canonical URLs found, including the team, business and bilingual blog pages"
 else
-  fail "Expected 29 canonical URLs including /team and /business-insurance-downey, found ${#canonical_urls[@]}"
+  fail "Expected 45 canonical URLs including /team, /business-insurance-downey, /blog and /es/blog, found ${#canonical_urls[@]}"
 fi
 
 city_count=$(printf '%s\n' "${canonical_urls[@]}" | grep -c '^https://originalinsurance\.net/insurance/' || true)
@@ -191,12 +191,22 @@ if [[ "$security_txt" == *'Contact: mailto:contact@originalinsurance.net'* && "$
 if [[ "$root_security_code" == "308" && "$root_security_location" == "/.well-known/security.txt" ]]; then ok "/security.txt redirects to RFC location"; else fail "/security.txt did not permanently redirect to RFC location"; fi
 
 echo ""
-echo "Contact form:"
-contact_html=$(curl -fsS "$PROD/contact" || true)
-if grep -Eq '<input [^>]*name="access_key"[^>]*value="[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}"' <<< "$contact_html"; then
-  ok "Contact form routing key present"
+echo "Office message forms:"
+endpoint="https://quotzal.com/api/forms/original-insurance/contact"
+for path in /contact /es; do
+  contact_html=$(curl -fsS "$PROD$path" || true)
+  if [[ "$contact_html" == *'id="contact-form"'* && "$contact_html" == *"action=\"$endpoint\""* && "$contact_html" == *'name="consent"'* && "$contact_html" != *'name="access_key"'* ]]; then
+    ok "$path has an OIS office message form"
+  else
+    fail "$path has an incorrect office message destination or consent field"
+  fi
+done
+# This GET never creates a message or sends a notification.
+ready=$(curl -fsS --max-time 10 -H "Origin: $PROD" "$endpoint" || true)
+if node -e 'const value = JSON.parse(process.argv[1]); if (value.form !== "website-message" || value.ready !== true || value.revision !== 1) process.exit(1)' "$ready" 2>/dev/null; then
+  ok "OIS message intake and office email routing configured"
 else
-  fail "Contact form routing key missing or malformed"
+  fail "OIS message delivery readiness could not be verified"
 fi
 
 echo "Schema audit:"

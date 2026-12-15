@@ -1,4 +1,5 @@
 ---
+import OfficeMessage from './OfficeMessage.astro';
 import PageHero from './PageHero.astro';
 import Photo from './Photo.astro';
 import TeamLink from './TeamLink.astro';
@@ -7,11 +8,6 @@ import Icon from './Icon.astro';
 import { contact } from '../data/site';
 import { quoteHref } from '../intake/context';
 const quoteUrl = quoteHref(Astro.url.pathname);
-const key = (
-  import.meta.env.PUBLIC_WEB3FORMS_KEY ||
-  import.meta.env.VITE_WEB3FORMS_KEY ||
-  ''
-).trim();
 ---
 
 <PageHero
@@ -92,105 +88,6 @@ const key = (
         <figcaption>Our consultation room in Downey</figcaption>
       </figure>
     </div>
-    <div class="form-panel">
-      <div class="contact-form-heading">
-        <p class="eyebrow">Questions & policy support</p>
-        <h2 id="message-heading">Send a message</h2>
-        <p>Your message goes to our office by email. We’ll reply during office hours.</p>
-      </div>
-      <div class="policy-support">
-        <strong>Policy changes</strong>
-        <p>Changes take effect only after the agency or insurer confirms them.</p>
-      </div>
-      <p class="contact-required-note">Required fields are marked with an asterisk (*).</p>
-      <form
-        id="contact-form"
-        aria-labelledby="message-heading"
-        class="contact-form"
-        action="https://api.web3forms.com/submit"
-        method="POST"
-      >
-        <input type="hidden" name="access_key" value={key} />
-        <input type="hidden" name="subject" value="New message — Original Insurance Website" />
-        <input type="hidden" name="from_name" value="Original Insurance Website" />
-        <div class="honeypot" aria-hidden="true">
-          <label for="botcheck">Leave this blank</label>
-          <input id="botcheck" type="text" name="botcheck" tabindex="-1" autocomplete="off" />
-        </div>
-        <div class="field">
-          <label for="name">Your name *</label>
-          <input id="name" name="name" autocomplete="name" required maxlength="120" />
-        </div>
-        <div class="field-pair">
-          <div class="field">
-            <label for="email">Email *</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              required
-              maxlength="254"
-            />
-          </div>
-          <div class="field">
-            <label for="phone">
-              Phone <span>(optional)</span>
-            </label>
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              inputmode="tel"
-              autocomplete="tel"
-              maxlength="40"
-            />
-          </div>
-        </div>
-        <div class="field">
-          <label for="topic">What can we help with? *</label>
-          <select aria-describedby="topic-help" id="topic" name="topic" required>
-            <option value="">Choose a topic</option>
-            <option>Question about my policy</option>
-            <option>Proof of insurance or documents</option>
-            <option>Request a policy change</option>
-            <option>Help with a claim</option>
-            <option>Coverage question</option>
-            <option>Billing question</option>
-            <option>General question</option>
-            <option>Something else</option>
-          </select>
-          <p id="topic-help" role="status"></p>
-        </div>
-        <div class="field">
-          <label for="message">Your message *</label>
-          <textarea
-            id="message"
-            name="message"
-            rows="5"
-            required
-            maxlength="5000"
-            aria-describedby="sensitive-note"
-          ></textarea>
-        </div>
-        <p id="sensitive-note" class="form-note">
-          Please don’t include Social Security numbers, payment details, or driver’s-license images.
-          Read our <a href="/privacy">privacy notice</a>.
-        </p>
-        <button type="submit" class="button button-ink" disabled={!key}>
-          <span>Send message</span> <Icon />
-        </button>
-        {!key && (
-          <p class="form-note">Online messaging is unavailable. Please use the email below.</p>
-        )}
-        <p id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
-        <noscript>
-          <p class="form-note">Submitting opens our form provider’s confirmation page.</p>
-        </noscript>
-      </form>
-      <p class="contact-email-option">
-        Prefer to email us directly? <a href={contact.emailHref}>{contact.email}</a>
-      </p>
-    </div>
+    <OfficeMessage />
   </div>
 </section>

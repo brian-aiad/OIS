@@ -71,7 +71,7 @@ else
     cd "$APP_DIR"
     npm run build || fail "Preview build failed"
   else
-    # This snapshot replaces the Vercel build's HTML, so it needs the production form key.
+    # Check the published OIS inbox and staff email configuration before taking the HTML snapshot.
     cd "$REPO_ROOT"
     vercel env run --environment production -- npm --prefix original-insurance run build:production \
       || fail "Production build or contact configuration check failed"

@@ -1,0 +1,187 @@
+---
+import { contact } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  spanish?: boolean;
+}
+const es = Astro.props.spanish;
+const copy = (en: string, spanish: string) => (es ? spanish : en);
+const topics = [
+  ['Question about my policy', 'Pregunta sobre mi póliza'],
+  ['Proof of insurance or documents', 'Comprobante de seguro o documentos'],
+  ['Request a policy change', 'Solicitar un cambio de póliza'],
+  ['Help with a claim', 'Ayuda con un reclamo'],
+  ['Coverage question', 'Pregunta sobre cobertura'],
+  ['Billing question', 'Pregunta sobre pagos'],
+  ['General question', 'Pregunta general'],
+  ['Something else', 'Otro asunto'],
+];
+---
+
+<div class="form-panel" lang={es ? 'es' : 'en'} id="office-message">
+  <div class="contact-form-heading">
+    <p class="eyebrow">Original Insurance Services · Downey</p>
+    <h2 id="message-heading">{copy('Send a message', 'Envíenos un mensaje')}</h2>
+    <p>
+      {copy(
+        'Our office reviews messages Monday through Friday, 10 a.m. to 5:30 p.m. Pacific.',
+        'Atendemos mensajes de lunes a viernes, de 10 a. m. a 5:30 p. m., hora del Pacífico.',
+      )}
+    </p>
+    {!es && (
+      <a href="/es#office-message" lang="es" data-spanish>
+        Escribir en español
+      </a>
+    )}
+  </div>
+  <p class="contact-required-note">
+    {copy('An asterisk marks required fields.', 'El asterisco indica los campos obligatorios.')}
+  </p>
+  <form
+    id="contact-form"
+    aria-labelledby="message-heading"
+    class="contact-form"
+    action="https://quotzal.com/api/forms/original-insurance/contact"
+    method="POST"
+  >
+    <div class="honeypot" aria-hidden="true">
+      <label for="botcheck">Leave this blank</label>
+      <input id="botcheck" type="text" name="botcheck" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="name">{copy('Full name', 'Nombre completo')} *</label>
+      <input id="name" name="name" autocomplete="name" required maxlength="120" />
+    </div>
+    <div class="field">
+      <label for="email">{copy('Email', 'Correo electrónico')} *</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" />
+    </div>
+    <div class="field-pair">
+      <div class="field">
+        <label for="phone">{copy('Phone (optional)', 'Teléfono (opcional)')}</label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          maxlength="40"
+          pattern="[0-9+ .x\(\)\-]+"
+        />
+      </div>
+      <div class="field">
+        <label for="language">{copy('Reply language', 'Idioma de respuesta')} *</label>
+        <select id="language" name="language" required>
+          <option value="English" selected={!es}>
+            English
+          </option>
+          <option value="Spanish" selected={es}>
+            Español
+          </option>
+          <option value="Arabic">العربية</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="topic">{copy('What can we help with?', '¿En qué podemos ayudarle?')} *</label>
+      <select aria-describedby="topic-help" id="topic" name="topic" required>
+        <option value="">{copy('Choose a topic', 'Seleccione un tema')}</option>
+        {topics.map(([key, label]) => (
+          <option value={key}>{copy(key, label)}</option>
+        ))}
+      </select>
+      <p id="topic-help" role="status"></p>
+    </div>
+    <div class="field">
+      <label for="message">{copy('Your message', 'Su mensaje')} *</label>
+      <textarea
+        id="message"
+        name="message"
+        rows="5"
+        required
+        maxlength="5000"
+        aria-describedby="sensitive-note"
+      ></textarea>
+    </div>
+    <p id="sensitive-note" class="form-note">
+      {copy(
+        'Leave out policy numbers, identification, medical and payment details. Policy changes require confirmation from the agency or insurer.',
+        'Omita números de póliza, identificación, datos médicos y de pago. Los cambios de póliza requieren confirmación de la agencia o la aseguradora.',
+      )}
+      <a href="/privacy">{copy('Privacy notice', 'Aviso de privacidad (en inglés)')}</a>
+    </p>
+    <label class="contact-consent">
+      <input type="checkbox" name="consent" required />
+      <span>
+        {copy(
+          'I agree that Original Insurance Services may contact me about this message.',
+          'Acepto que Original Insurance Services se comunique conmigo sobre este mensaje.',
+        )}{' '}
+        *
+      </span>
+    </label>
+    <button type="submit" class="button button-ink" disabled>
+      <span>{copy('Send message', 'Enviar mensaje')}</span> <Icon />
+    </button>
+    <p id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+    <noscript>
+      <p class="form-note">
+        {copy(
+          'Enable JavaScript or use the email link below.',
+          'Active JavaScript o use el enlace de correo electrónico.',
+        )}
+      </p>
+    </noscript>
+  </form>
+  <p class="contact-email-option">
+    {copy('Prefer email?', '¿Prefiere escribirnos por correo?')}{' '}
+    <a href={contact.emailHref}>{contact.email}</a>
+  </p>
+</div>
+<style>
+  #office-message {
+    scroll-margin-top: 24px;
+    min-width: 0;
+  }
+  #office-message .contact-form-heading a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-brand-blue);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  #office-message .contact-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--ink);
+    line-height: 1.5;
+    font-size: 15px;
+    margin: 16px 0 24px;
+    cursor: pointer;
+  }
+  #office-message .contact-consent input {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: var(--ink);
+    margin: 2px 0 0;
+  }
+  #office-message .form-note a {
+    display: inline-block;
+    text-decoration: underline;
+  }
+  #office-message .field-pair {
+    align-items: end;
+  }
+  #office-message .field {
+    min-width: 0;
+  }
+  #office-message select {
+    width: 100%;
+    max-width: 100%;
+  }
+</style>

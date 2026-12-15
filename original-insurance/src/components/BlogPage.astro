@@ -21,6 +21,13 @@ const posts = articles(lang);
 const story = posts.find((p) => p.id === id);
 if (!story && id !== 'index') throw new Error('Unknown article ' + id);
 const lead = story ?? posts[0];
+const groups = [
+  ['all', 'All topics', 'Todos'],
+  ['work', 'Business', 'Negocios'],
+  ['auto', 'Auto', 'Auto'],
+  ['home', 'Home & renters', 'Vivienda'],
+  ['life', 'Life', 'Vida'],
+];
 const history = posts.filter((p) => p.year).sort((a, b) => Number(b.year) - Number(a.year));
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*', { eager: true });
 const social = await getImage({
@@ -51,6 +58,11 @@ const serviceTeam = lead.id === 'delivery' ? 'business' : 'sales';
   <div class="journal container" data-article={id}>
     <div class="journal-nav">
       {story ? <a href={blogRoot(lang)}>{blog}</a> : <h1>{blog}</h1>}
+      {!story && (
+        <a href="#california" class="jump-archive">
+          {es ? 'Archivo 2020–2026' : 'Archive 2020–2026'}
+        </a>
+      )}
       <a href={alternate} lang={es ? 'en' : 'es'} data-spanish={!es || undefined}>
         {es ? 'Read in English' : 'Leer en español'}
       </a>
@@ -102,11 +114,16 @@ const serviceTeam = lead.id === 'delivery' ? 'business' : 'sales';
           <h2>{story.heading}</h2>
           <p>{story.body}</p>
           {story.update && (
-            <p class="journal-update">
+            <p class="journal-update" id="archive-note">
               <strong>
-                {es ? 'En California' : 'California'} · {story.year}
+                {es ? 'Del archivo' : 'From the archive'} · {story.year}
               </strong>{' '}
               {story.update}
+              <a class="archive-source" href={story.archiveSource ?? story.source}>
+                {es ? 'Consultar la fuente de ' : 'Read the '}
+                {story.year}
+                {es ? ' (en inglés)' : ' source'} <Icon name="diagonal" size={16} />
+              </a>
             </p>
           )}
           <h2>{es ? 'Un ejemplo ficticio' : 'A fictional example'}</h2>
@@ -175,9 +192,17 @@ const serviceTeam = lead.id === 'delivery' ? 'business' : 'sales';
     ) : (
       <div class="journal-body">
         <section aria-labelledby="more-articles">
-          <h2 id="more-articles">{es ? 'Más artículos' : 'More articles'}</h2>
-          {posts.slice(1).map((post) => (
-            <a class="journal-row" href={post.path}>
+          <h2 id="more-articles">{es ? 'Artículos por tema' : 'Browse by topic'}</h2>
+          <div class="journal-filter" hidden role="group" aria-labelledby="more-articles">
+            {groups.map(([key, en, label]) => (
+              <button type="button" data-filter={key} aria-pressed={key === 'all'}>
+                {es ? label : en}
+              </button>
+            ))}
+            <span class="sr-only" role="status"></span>
+          </div>
+          {[...posts.slice(1), lead].map((post) => (
+            <a class="journal-row" data-group={post.group} href={post.path}>
               <Photo
                 src={post.image}
                 alt=""
@@ -187,24 +212,24 @@ const serviceTeam = lead.id === 'delivery' ? 'business' : 'sales';
               <div>
                 <span class="journal-topic">{post.topic}</span>
                 <h3>{post.title}</h3>
-                <time datetime={post.modified ?? post.published}>
-                  {date(post.modified ?? post.published)}
-                </time>
+                <span class="row-detail">
+                  {es ? 'Leer la guía' : 'Read guide'} <Icon size={15} />
+                </span>
               </div>
             </a>
           ))}
         </section>
         <aside id="california">
-          <h2>{es ? 'California año por año' : 'California by year'}</h2>
+          <h2>{es ? 'Archivo de seguros' : 'Insurance archive'}</h2>
           <p>
             {es
-              ? 'Explore los avisos y las guías estatales por año de publicación.'
-              : 'Explore state notices and guides by the year California issued them.'}
+              ? 'Avisos y guías de los reguladores por año de publicación, con ejemplos para hoy.'
+              : 'Browse regulatory notices by the year they came out, with examples of what they mean today.'}
           </p>
           {history.map((post) => (
-            <a class="journal-year" href={post.path}>
+            <a class="journal-year" href={post.path + '#archive-note'}>
               <strong>{post.year}</strong>
-              {post.topic}
+              {post.archive}
               <Icon size={16} />
             </a>
           ))}
@@ -226,6 +251,26 @@ const serviceTeam = lead.id === 'delivery' ? 'business' : 'sales';
 </Base>
 <script>
   import { trackAction } from '../scripts/analytics';
+  const filters = document.querySelector<HTMLElement>('.journal-filter');
+  if (filters) {
+    filters.hidden = false;
+    const buttons = filters.querySelectorAll<HTMLButtonElement>('button');
+    const rows = document.querySelectorAll<HTMLElement>('.journal-row');
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(button === b)));
+        let total = 0;
+        rows.forEach((row) => {
+          row.hidden =
+            button.dataset.filter !== 'all' && row.dataset.group !== button.dataset.filter;
+          if (!row.hidden) total++;
+        });
+        filters.querySelector('[role=status]')!.textContent =
+          (document.documentElement.lang === 'es' ? 'Artículos visibles: ' : 'Articles shown: ') +
+          total;
+      }),
+    );
+  }
   const tools = document.querySelector<HTMLElement>('.journal-tools');
   if (tools) {
     tools.hidden = false;

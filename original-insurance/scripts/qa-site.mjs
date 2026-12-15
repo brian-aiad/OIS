@@ -36,7 +36,7 @@ const mime = {
 };
 const dist = resolve(app, 'dist');
 const server = createServer((req, res) => {
-  const url = new URL(req.url, 'http://localhost:3003');
+  const url = new URL(req.url, base);
   const redirect = config.redirects.find((r) => r.source === url.pathname);
   if (redirect) {
     res.writeHead(308, { Location: redirect.destination + url.search });
@@ -69,8 +69,8 @@ const server = createServer((req, res) => {
   res.writeHead(status, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' });
   res.end(readFileSync(file));
 });
-await new Promise((r) => server.listen(3003, '127.0.0.1', r));
-const base = 'http://127.0.0.1:3003';
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const base = 'http://127.0.0.1:' + server.address().port;
 const browser = await chromium.launch({ headless: true, channel: 'chrome' });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
 await context.route('**/*', (route) => {
@@ -522,23 +522,22 @@ try {
   }
   // Form validation, mocked success/failure. No real customer messages are sent.
   await page.goto(base + '/contact');
-  // This static checkout need not contain production contact credentials. The request is mocked below.
-  await page.locator('[name="access_key"]').evaluate((input) => {
-    if (!input.value) {
-      input.value = 'qa-mocked-contact-key';
-      input.form.querySelector('[type="submit"]').disabled = false;
-    }
-  });
   await page.locator('button[type="submit"]').click();
   assert.equal(await page.locator('#name').evaluate((e) => e.validity.valueMissing), true);
   await page.locator('#name').fill('QA Test');
   await page.locator('#email').fill('qa@example.com');
   await page.locator('#topic').selectOption('General question');
   await page.locator('#message').fill('Mocked browser test, never sent.');
+  await page.locator('input[name=consent]').check();
+  let receipt;
   let requestCount = 0;
-  await page.route('https://api.web3forms.com/submit', async (route) => {
+  await page.route('https://quotzal.com/api/forms/original-insurance/contact', async (route) => {
     requestCount++;
     const payload = route.request().postDataJSON();
+    receipt = payload.id;
+    assert.equal(payload.consent, true);
+    assert.equal(payload.language, 'English');
+    assert.equal(payload.locale, 'en');
     assert.equal(payload.email, 'qa@example.com');
     assert.equal(payload.topic, 'General question');
     assert.equal(payload.message, 'Mocked browser test, never sent.');
@@ -556,13 +555,14 @@ try {
     await page.locator('.contact-email-option a').getAttribute('href'),
     'mailto:contact@originalinsurance.net',
   );
-  await page.unroute('https://api.web3forms.com/submit');
-  await page.route('https://api.web3forms.com/submit', async (route) => {
+  await page.unroute('https://quotzal.com/api/forms/original-insurance/contact');
+  await page.route('https://quotzal.com/api/forms/original-insurance/contact', async (route) => {
     requestCount++;
+    assert.equal(route.request().postDataJSON().id, receipt);
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ success: true }),
+      body: JSON.stringify({ success: true, reference: receipt }),
     });
   });
   await page.locator('#contact-form').evaluate((form) => {
@@ -572,6 +572,24 @@ try {
   await page.locator('#form-status[data-state="success"]').waitFor();
   assert.equal(await page.locator('#name').inputValue(), '');
   assert.equal(requestCount, 2);
+  await page.unroute('https://quotzal.com/api/forms/original-insurance/contact');
+  await page.goto(base + '/es#office-message');
+  await page.route('https://quotzal.com/api/forms/original-insurance/contact', async (route) => {
+    requestCount++;
+    const data = route.request().postDataJSON();
+    assert.equal(data.language, 'Spanish');
+    assert.equal(data.locale, 'es');
+    assert.notEqual(data.id, receipt);
+    await route.fulfill({ json: { success: true, reference: data.id } });
+  });
+  await page.locator('#name').fill('Prueba local');
+  await page.locator('#email').fill('qa@example.com');
+  await page.locator('#topic').selectOption('General question');
+  await page.locator('#message').fill('Mensaje de prueba local.');
+  await page.locator('input[name=consent]').check();
+  await page.locator('#contact-form button[type=submit]').click();
+  await page.locator('#form-status[data-state="success"]').waitFor();
+  assert.equal(requestCount, 3);
   // Reduced motion, 200%-equivalent layout, and no-JavaScript navigation/content.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(base);

@@ -4,6 +4,9 @@
     "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/09-comm/commercialguide.cfm",
     "published": "2026-12-14",
     "en": {
+      "slug": "personal-car-business-deliveries",
+      "title": "Can I use my own car for business deliveries?",
+      "description": "Before you take a delivery order, see how vehicle ownership, drivers and routes shape the insurance questions to ask for a small business in Downey.",
       "topic": "Small business",
       "alt": "A florist carrying an arrangement to a delivery vehicle",
       "heading": "Describe a real day behind the wheel",
@@ -14,9 +17,14 @@
         "Note the farthest stop, typical weekly mileage and whether orders come through an app.",
         "Ask separately about damage to the car, liability to others and damage to the goods inside."
       ],
-      "ask": "“We use both personal and employee cars. Can you show me where each trip is covered and whether the business needs hired or non-owned auto liability?”"
+      "ask": "“We use both personal and employee cars. Can you show me where each trip is covered and whether the business needs hired or non-owned auto liability?”",
+      "update": "In April 2020, California asked insurers to extend protection for certain essential deliveries during the emergency. That temporary guidance cannot tell you what your policy covers today. Check your current terms before taking an order.",
+      "archive": "Delivery drivers during COVID-19"
     },
     "es": {
+      "slug": "auto-personal-para-repartos",
+      "title": "¿Puedo hacer entregas con mi auto personal?",
+      "description": "¿Reparte pedidos en Downey? Sepa qué preguntar sobre los conductores, las rutas y el uso del auto antes de aceptar una entrega para su negocio.",
       "topic": "Negocios",
       "alt": "Florista con un arreglo junto al vehículo de reparto",
       "heading": "Cuente cómo usa el auto en un día de trabajo",
@@ -27,14 +35,22 @@
         "Indique la entrega más lejana, las millas semanales y si recibe pedidos por una aplicación.",
         "Pregunte por separado por los daños al auto, la responsabilidad ante terceros y los daños a la mercancía."
       ],
-      "ask": "“Usamos mi auto y el de un empleado. ¿Dónde se cubre cada viaje? ¿Necesita el negocio cobertura de responsabilidad civil para autos alquilados o ajenos?”"
-    }
+      "ask": "“Usamos mi auto y el de un empleado. ¿Dónde se cubre cada viaje? ¿Necesita el negocio cobertura de responsabilidad civil para autos alquilados o ajenos?”",
+      "update": "En abril de 2020, California pidió a las aseguradoras ampliar la protección para ciertas entregas esenciales durante la emergencia. Esa medida temporal no determina lo que cubre su póliza hoy. Consulte su cobertura antes de aceptar pedidos.",
+      "archive": "Repartos durante la pandemia"
+    },
+    "year": 2020,
+    "archiveSource": "https://www.insurance.ca.gov/0400-news/0100-press-releases/2020/release037-2020.cfm",
+    "group": "work"
   },
   {
     "id": "life",
     "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/07-life/life-ins-guide.cfm",
     "published": "2026-12-14",
     "en": {
+      "slug": "life-insurance-family-budget",
+      "title": "How much life insurance would my family need?",
+      "description": "Use a household budget and a childcare example to estimate which expenses a life insurance benefit might need to cover and for how many years.",
       "topic": "Life insurance",
       "alt": "A father and daughter on the porch",
       "heading": "Put a time frame next to each expense",
@@ -45,9 +61,14 @@
         "List accessible savings and existing policies. Check which benefits would continue after a job change.",
         "Compare the same benefit and term, then ask which premiums are guaranteed and when they could rise."
       ],
-      "ask": "“If I paid this premium for the next ten years, what would be guaranteed, what could change and what options would I have after that?”"
+      "ask": "“If I paid this premium for the next ten years, what would be guaranteed, what could change and what options would I have after that?”",
+      "update": "In September 2022, the National Association of Insurance Commissioners explained how families can use its policy locator after a death. While you’re making a plan, tell a trusted person where to find the insurer’s name and your policy records.",
+      "archive": "Finding a lost life policy"
     },
     "es": {
+      "slug": "seguro-de-vida-presupuesto-familiar",
+      "title": "¿Cuánto seguro de vida necesitaría mi familia?",
+      "description": "Use su presupuesto familiar y un ejemplo de cuidado infantil para calcular qué gastos tendría que cubrir un seguro de vida y por cuánto tiempo.",
       "topic": "Seguro de vida",
       "alt": "Un padre y su hija en el porche",
       "heading": "Anote cuánto tiempo duraría cada gasto",
@@ -58,8 +79,13 @@
         "Anote los ahorros disponibles y las pólizas vigentes. Averigüe qué beneficios conservaría si cambia de empleo.",
         "Compare el mismo monto y plazo. Pregunte qué primas están garantizadas y cuándo podrían subir."
       ],
-      "ask": "“Si pago esta prima durante diez años, ¿qué se garantiza, qué podría cambiar y qué opciones tendría después?”"
-    }
+      "ask": "“Si pago esta prima durante diez años, ¿qué se garantiza, qué podría cambiar y qué opciones tendría después?”",
+      "update": "En septiembre de 2022, la Asociación Nacional de Comisionados de Seguros (NAIC) explicó cómo buscar una póliza tras un fallecimiento. Al preparar su plan, avise a alguien de confianza dónde encontrar el nombre de la aseguradora y los documentos de su póliza.",
+      "archive": "Cómo localizar una póliza"
+    },
+    "year": 2022,
+    "archiveSource": "https://content.naic.org/article/naic-life-insurance-policy-locator-helps-consumers-find-lost-life-insurance-benefits",
+    "group": "life"
   },
   {
     "id": "auto-review",
@@ -67,6 +93,9 @@
     "published": "2026-12-14",
     "year": 2025,
     "en": {
+      "slug": "california-auto-limits-30-60-15",
+      "title": "What does 30/60/15 mean on my California auto policy?",
+      "description": "Read the three liability limits on a California auto renewal, see what changed in 2025 and learn where to look for coverage for damage to your own car.",
       "topic": "Auto insurance",
       "alt": "Two drivers looking over their options in a parked car",
       "heading": "Read the three numbers from left to right",
@@ -78,9 +107,13 @@
         "Ask for the total premium at a second set of liability limits, then compare the difference over the full term."
       ],
       "ask": "“Can you show me the cost difference if I raise liability limits and leave everything else the same?”",
-      "update": "California raised standard auto minimums from 15/30/5 to 30/60/15 for new and renewing policies starting January 1, 2025. California’s Low Cost Auto program has different limits."
+      "update": "California raised standard auto minimums from 15/30/5 to 30/60/15 for new and renewing policies starting January 1, 2025. California’s Low Cost Auto program has different limits.",
+      "archive": "Higher auto liability limits"
     },
     "es": {
+      "slug": "limites-de-auto-30-60-15-california",
+      "title": "¿Qué significa 30/60/15 en mi seguro de auto?",
+      "description": "Entienda los límites de responsabilidad civil en California, qué cambió en 2025 y dónde buscar la cobertura de daños a su propio auto.",
       "topic": "Seguro de auto",
       "alt": "Dos personas en un auto estacionado",
       "heading": "Lea las tres cifras de izquierda a derecha",
@@ -92,8 +125,10 @@
         "Pida otra cotización con límites más altos y compare la diferencia de precio por todo el plazo."
       ],
       "ask": "“¿Cuánto cambiaría el precio si subo los límites de responsabilidad civil y dejo lo demás igual?”",
-      "update": "Desde el 1 de enero de 2025, California elevó los límites mínimos de 15/30/5 a 30/60/15 para pólizas estándar nuevas y renovaciones. El programa estatal de seguro de auto de bajo costo tiene otros límites."
-    }
+      "update": "Desde el 1 de enero de 2025, California elevó los límites mínimos de 15/30/5 a 30/60/15 para pólizas estándar nuevas y renovaciones. El programa estatal de seguro de auto de bajo costo tiene otros límites.",
+      "archive": "Nuevos límites de auto"
+    },
+    "group": "auto"
   },
   {
     "id": "home",
@@ -101,6 +136,9 @@
     "published": "2026-12-14",
     "year": 2026,
     "en": {
+      "slug": "california-home-insurance-renewal",
+      "title": "Is it worth comparing home insurance again?",
+      "description": "California home insurers filed new plans in 2026. See what that means for your address and what to compare before replacing an existing policy.",
       "topic": "Home insurance",
       "alt": "A Southern California home with palms beside the lawn",
       "heading": "Start with your address and renewal date",
@@ -112,9 +150,13 @@
         "Before canceling existing coverage, obtain written confirmation that the new coverage is in effect and check any lender requirements."
       ],
       "ask": "“Which details still need to be verified before this quote can become an active policy?”",
-      "update": "In September 2026, California reported that two major insurers had filed plans to write new residential policies. A filing alone says nothing about approval for an individual home."
+      "update": "In September 2026, California reported that two major insurers had filed plans to write new residential policies. A filing alone says nothing about approval for an individual home.",
+      "archive": "Home insurance filings"
     },
     "es": {
+      "slug": "renovar-seguro-de-casa-california",
+      "title": "¿Conviene volver a comparar seguros de casa?",
+      "description": "En 2026, varias aseguradoras de California presentaron nuevos planes. Vea qué revisar para su domicilio antes de cambiar de póliza de vivienda.",
       "topic": "Seguro de casa",
       "alt": "Casa del sur de California con palmeras en el jardín",
       "heading": "Empiece por su domicilio y la fecha de renovación",
@@ -126,8 +168,10 @@
         "Antes de cancelar su póliza actual, confirme por escrito que la nueva ya está vigente y revise los requisitos de su prestamista."
       ],
       "ask": "“¿Qué datos quedan por verificar para que esta cotización se convierta en una póliza vigente?”",
-      "update": "En septiembre de 2026, California informó que dos aseguradoras importantes presentaron planes para emitir nuevas pólizas de vivienda. Cada casa se evalúa por separado."
-    }
+      "update": "En septiembre de 2026, California informó que dos aseguradoras importantes presentaron planes para emitir nuevas pólizas de vivienda. Cada casa se evalúa por separado.",
+      "archive": "Seguros de vivienda"
+    },
+    "group": "home"
   },
   {
     "id": "earthquake",
@@ -135,6 +179,9 @@
     "published": "2026-12-14",
     "year": 2024,
     "en": {
+      "slug": "earthquake-deductible-in-dollars",
+      "title": "What would a 15% earthquake deductible cost?",
+      "description": "Turn an earthquake deductible into dollars with a worked example. See which limit to use and what to ask about belongings and temporary housing.",
       "topic": "Earthquake insurance",
       "alt": "Tile roof on a Southern California bungalow",
       "heading": "Find the amount the percentage applies to",
@@ -146,9 +193,13 @@
         "Ask how the deductible would apply if you had damage to both the building and your belongings."
       ],
       "ask": "“Can you write the deductible in dollars beside each option and show how temporary housing would work?”",
-      "update": "California’s April 2024 earthquake guide explains why homeowners and renters should check separately for earthquake protection. A standard home policy generally excludes damage from shaking."
+      "update": "California’s April 2024 earthquake guide explains why homeowners and renters should check separately for earthquake protection. A standard home policy generally excludes damage from shaking.",
+      "archive": "Earthquake deductibles"
     },
     "es": {
+      "slug": "deducible-de-terremoto-en-dolares",
+      "title": "¿Cuánto es un deducible de terremoto del 15%?",
+      "description": "Convierta el porcentaje de un deducible en dólares y sepa qué preguntar sobre las pertenencias y el alojamiento temporal después de un terremoto.",
       "topic": "Seguro de terremoto",
       "alt": "Techo de tejas de una casa en el sur de California",
       "heading": "Identifique a qué cantidad se aplica el porcentaje",
@@ -160,8 +211,10 @@
         "Pregunte cómo se aplicaría el deducible si se dañan tanto la casa como sus pertenencias."
       ],
       "ask": "“¿Podría anotar el deducible en dólares junto a cada opción y explicarme cómo funcionaría el alojamiento temporal?”",
-      "update": "En abril de 2024, California actualizó su guía de seguro de terremoto para propietarios e inquilinos. Una póliza estándar de vivienda suele excluir los daños por movimientos sísmicos."
-    }
+      "update": "En abril de 2024, California actualizó su guía de seguro de terremoto para propietarios e inquilinos. Una póliza estándar de vivienda suele excluir los daños por movimientos sísmicos.",
+      "archive": "Deducibles de terremoto"
+    },
+    "group": "home"
   },
   {
     "id": "flood",
@@ -169,6 +222,9 @@
     "published": "2026-12-14",
     "year": 2023,
     "en": {
+      "slug": "flood-insurance-buildings-belongings",
+      "title": "Does flood insurance cover what’s inside my home?",
+      "description": "Learn how to check building and contents coverage separately, what to ask about a flood policy’s start date and how to review a lender letter.",
       "topic": "Flood insurance",
       "alt": "A home reflected in rainwater on the street",
       "heading": "Look for two separate limits",
@@ -180,9 +236,13 @@
         "Ask when coverage could begin, whether a waiting period applies and which items or storage areas are excluded."
       ],
       "ask": "“If water from the street entered my home, which policy would respond and how would the value of my belongings be determined?”",
-      "update": "During California’s January 2023 storms, the state reminded residents that flood insurance is generally separate from standard homeowners and renters coverage."
+      "update": "During California’s January 2023 storms, the state reminded residents that flood insurance is generally separate from standard homeowners and renters coverage.",
+      "archive": "Winter storms and flooding"
     },
     "es": {
+      "slug": "inundacion-vivienda-y-pertenencias",
+      "title": "¿El seguro de inundación cubre mis pertenencias?",
+      "description": "Aprenda a distinguir entre el seguro del edificio y el de sus pertenencias, qué revisar en una carta del banco y cuándo podría comenzar la cobertura.",
       "topic": "Seguro de inundación",
       "alt": "Una casa reflejada en la calle después de la lluvia",
       "heading": "Busque dos límites por separado",
@@ -194,14 +254,19 @@
         "Pregunte cuándo empezaría la cobertura, si hay un período de espera y qué artículos o espacios están excluidos."
       ],
       "ask": "“Si entrara agua de la calle a mi casa, ¿qué póliza podría cubrir los daños y cómo se calcularía el valor de mis pertenencias?”",
-      "update": "Durante las tormentas de enero de 2023, California recordó que el seguro de inundación generalmente se compra aparte de las pólizas estándar de propietarios e inquilinos."
-    }
+      "update": "Durante las tormentas de enero de 2023, California recordó que el seguro de inundación generalmente se compra aparte de las pólizas estándar de propietarios e inquilinos.",
+      "archive": "Tormentas e inundaciones"
+    },
+    "group": "home"
   },
   {
     "id": "renters",
     "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/03-res/res-ins-guide.cfm",
     "published": "2026-12-14",
     "en": {
+      "slug": "renters-insurance-before-move-in",
+      "title": "What should I ask before I pick up my apartment keys?",
+      "description": "Moving into a Downey apartment? Check your lease, proof of renters insurance and the cost of replacing your belongings before you collect the keys.",
       "topic": "Renters insurance",
       "alt": "Two people unpacking records in their new apartment",
       "heading": "Read the insurance paragraph in the lease",
@@ -212,9 +277,14 @@
         "Price the contents of one room, then repeat for each room, including shared spaces.",
         "Ask about replacement cost versus actual cash value, which may take depreciation into account."
       ],
-      "ask": "“Can you show me who is insured, what proof the manager will get and what I would pay out of pocket if my laptop were stolen?”"
+      "ask": "“Can you show me who is insured, what proof the manager will get and what I would pay out of pocket if my laptop were stolen?”",
+      "update": "In August 2021, California reminded renters that extra living expenses during mandatory wildfire evacuations may qualify for reimbursement. Ask which orders trigger coverage and keep itemized lodging and meal receipts.",
+      "archive": "Evacuation and housing costs"
     },
     "es": {
+      "slug": "seguro-de-inquilinos-antes-de-mudarse",
+      "title": "¿Qué debo revisar antes de recoger las llaves?",
+      "description": "¿Se muda a un departamento en Downey? Revise el contrato, el comprobante de seguro de inquilinos y cuánto costaría reponer sus pertenencias.",
       "topic": "Seguro de inquilinos",
       "alt": "Dos personas sacan discos de una caja en su nuevo departamento",
       "heading": "Lea la cláusula de seguro del contrato",
@@ -225,7 +295,12 @@
         "Calcule cuánto costaría reponer las cosas de cada habitación, incluidas las áreas comunes.",
         "Pregunte por la diferencia entre el costo de reemplazo y el valor real en efectivo, que puede descontar la depreciación."
       ],
-      "ask": "“¿Quién figura como asegurado, qué comprobante recibirá la administración y cuánto tendría que pagar yo si me roban la computadora?”"
-    }
+      "ask": "“¿Quién figura como asegurado, qué comprobante recibirá la administración y cuánto tendría que pagar yo si me roban la computadora?”",
+      "update": "En agosto de 2021, California recordó a los inquilinos que podrían recibir reembolsos por gastos adicionales durante una evacuación obligatoria por incendio forestal. Pregunte qué órdenes activan la cobertura y guarde los recibos detallados de alojamiento y comidas.",
+      "archive": "Gastos por evacuación"
+    },
+    "year": 2021,
+    "archiveSource": "https://www.insurance.ca.gov/0400-news/0100-press-releases/2021/release085-2021.cfm",
+    "group": "home"
   }
 ]
