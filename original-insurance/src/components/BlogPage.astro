@@ -40,7 +40,8 @@ const social = await getImage({
 });
 const blog = es ? 'Blog de seguros' : 'Insurance blog';
 const date = (iso: string) => blogDate(iso, lang);
-const serviceTeam = lead.id === 'delivery' ? 'business' : 'sales';
+const deposits = story?.source.startsWith('https://www.fdic.gov/');
+const serviceTeam = ['business', 'delivery'].includes(lead.id) ? 'business' : 'sales';
 ---
 
 <Base
@@ -142,10 +143,27 @@ const serviceTeam = lead.id === 'delivery' ? 'business' : 'sales';
           <h2>{es ? 'Una pregunta para su agente' : 'A question to ask your broker'}</h2>
           <blockquote>{story.ask}</blockquote>
           <div class="journal-source">
+            {deposits && (
+              <p>
+                {es
+                  ? 'Para consultas sobre depósitos, verifique su banco en '
+                  : 'For deposit questions, check your bank in '}
+                <a href="https://banks.data.fdic.gov/bankfind-suite/bankfind">BankFind</a>
+                {es ? ' y estime la cobertura con ' : ' and estimate coverage with '}
+                <a href="https://edie.fdic.gov/">EDIE</a>.
+                {es
+                  ? ' OIS no vende seguros de depósitos ni representa a la FDIC.'
+                  : ' OIS does not sell deposit insurance or represent the FDIC.'}
+              </p>
+            )}
             <a href={story.source}>
-              {es
-                ? 'Fuente en inglés del Departamento de Seguros de California'
-                : 'Source from the California Department of Insurance'}{' '}
+              {deposits
+                ? es
+                  ? 'Guía de la FDIC sobre depósitos (PDF en inglés)'
+                  : 'FDIC deposit insurance guide (PDF)'
+                : es
+                  ? 'Fuente en inglés del Departamento de Seguros de California'
+                  : 'Source from the California Department of Insurance'}{' '}
               <Icon name="diagonal" size={16} />
             </a>
             <p>
@@ -157,7 +175,15 @@ const serviceTeam = lead.id === 'delivery' ? 'business' : 'sales';
         </article>
         <aside>
           <div class="journal-help">
-            <h2>{es ? 'Hable con un agente en Downey' : 'Talk to a Downey broker'}</h2>
+            <h2>
+              {deposits
+                ? es
+                  ? 'Preguntas sobre el seguro de vida'
+                  : 'Questions about life insurance'
+                : es
+                  ? 'Hable con un agente en Downey'
+                  : 'Talk to a Downey broker'}
+            </h2>
             <p>
               {es
                 ? 'Atendemos en español de lunes a viernes, de 10 a. m. a 5:30 p. m., hora del Pacífico.'
@@ -168,7 +194,14 @@ const serviceTeam = lead.id === 'delivery' ? 'business' : 'sales';
               {contact.phone}
             </a>
             <a class="text-link" href={story.quote} data-quote>
-              {es ? 'Cotizar en español' : 'Request a quote'} <Icon size={18} />
+              {deposits
+                ? es
+                  ? 'Cotizar un seguro de vida'
+                  : 'Request a life insurance quote'
+                : es
+                  ? 'Cotizar en español'
+                  : 'Request a quote'}{' '}
+              <Icon size={18} />
             </a>
             <a href={es ? '/es#ayuda' : '/services/' + story.id}>
               {es

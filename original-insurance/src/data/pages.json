@@ -788,5 +788,53 @@
     "article": "renters",
     "sections": [],
     "faq": []
+  },
+  {
+    "path": "/blog/fdic-deposit-insurance",
+    "title": "Does FDIC insurance cover life insurance? | Original Insurance",
+    "description": "Learn which bank deposits the FDIC protects, how the $250,000 limit works across branches and why life insurance follows a separate contract.",
+    "article": "term-life",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/blog/compare-auto-renewal",
+    "title": "How do I compare an auto renewal with a new quote? | Original Insurance",
+    "description": "Compare six months of premiums and fees, then see how a $60 difference in price measures up against a $500 change in your collision deductible.",
+    "article": "auto",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/blog/business-insurance-review",
+    "title": "What changed before your business insurance renewal? | Original Insurance",
+    "description": "Use a Downey bakery’s equipment purchases and weekend sales to review property values, off-site risks and new contract requirements.",
+    "article": "business",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog/seguro-de-depositos-fdic",
+    "title": "¿La FDIC cubre el seguro de vida? | Original Insurance",
+    "description": "Conozca qué depósitos bancarios protege la FDIC, cómo se aplica el límite de $250,000 entre sucursales y qué entidad respalda su póliza de vida.",
+    "article": "term-life",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog/comparar-renovacion-de-auto",
+    "title": "¿Cómo comparo mi renovación de auto con otra oferta? | Original Insurance",
+    "description": "Compare primas y cargos de seis meses y vea qué pasa si ahorra $60 en la prima pero el deducible por colisión aumenta $500.",
+    "article": "auto",
+    "sections": [],
+    "faq": []
+  },
+  {
+    "path": "/es/blog/renovacion-seguro-negocio",
+    "title": "¿Qué cambió en su negocio antes de renovar el seguro? | Original Insurance",
+    "description": "Use el ejemplo de una panadería de Downey para revisar el costo del equipo, los bienes fuera del local y los requisitos de contratos nuevos.",
+    "article": "business",
+    "sections": [],
+    "faq": []
   }
 ]

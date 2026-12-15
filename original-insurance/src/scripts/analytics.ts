@@ -42,7 +42,18 @@ export function trackAction(name: string, raw: Record<string, string | number> =
   const article = document.querySelector<HTMLElement>('.journal[data-article]')?.dataset.article;
   if (
     article &&
-    ['delivery', 'auto-review', 'life', 'home', 'renters', 'earthquake', 'flood'].includes(article)
+    [
+      'delivery',
+      'auto-review',
+      'life',
+      'home',
+      'renters',
+      'earthquake',
+      'flood',
+      'term-life',
+      'auto',
+      'business',
+    ].includes(article)
   ) {
     parameters.source_page = document.documentElement.lang === 'es' ? '/es/blog' : '/blog';
     parameters.article_id = article;
