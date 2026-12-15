@@ -4,25 +4,30 @@ import logo from '../assets/logo-badge.webp';
 import Icon from './Icon.astro';
 import { contact, coverageMenu } from '../data/site';
 import { quoteHref } from '../intake/context';
-const spanish = Astro.url.pathname === '/es';
+const spanish = Astro.url.pathname === '/es' || Astro.url.pathname.startsWith('/es/');
 interface Props {
   productQuote?: string;
+  alternate?: string;
 }
 const quoteUrl =
   Astro.props.productQuote ?? quoteHref(Astro.url.pathname, spanish ? 'es' : undefined);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const spanishHref = Astro.props.alternate ?? '/es?from=' + encodeURIComponent(path);
+const englishHref = Astro.props.alternate ?? '/';
 const links = spanish
   ? [
       ['/es#opciones', 'Coberturas'],
       ['/es#ayuda', 'Su póliza'],
       ['/es#oficina', 'Ubicación'],
-      ['/', 'English'],
+      ['/es/blog', 'Blog'],
+      [englishHref, 'English'],
     ]
   : [
       ['/about', 'Our story'],
       ['/team', 'Our team'],
       ['/locations', 'Visit us'],
       ['/faq', 'FAQs'],
+      ['/blog', 'Blog'],
       ['/contact', 'Contact & policy help'],
     ];
 ---
@@ -40,10 +45,21 @@ const links = spanish
       {spanish ? 'Agencia independiente · Desde 1999' : 'Independent insurance · Established 1999'}
     </span>
     <span>
-      English ·{' '}
-      <a href={`/es?from=${encodeURIComponent(path)}`} lang="es" data-spanish>
-        Español
-      </a>{' '}
+      {spanish ? (
+        <>
+          <a class="language-switch" href={englishHref} lang="en">
+            English
+          </a>{' '}
+          · Español
+        </>
+      ) : (
+        <>
+          English ·{' '}
+          <a class="language-switch" href={spanishHref} lang="es" data-spanish>
+            Español
+          </a>
+        </>
+      )}{' '}
       · <bdi lang="ar">العربية</bdi> <span class="utility-separator">/</span>{' '}
       <a href={contact.phoneHref}>
         <bdi>{contact.phone}</bdi>
@@ -53,7 +69,7 @@ const links = spanish
 </nav>
 <header class="site-header" lang={spanish ? 'es' : 'en'}>
   <div class="container nav-inner">
-    <a href="/" class="brand">
+    <a href={spanish ? '/es' : '/'} class="brand">
       <Image src={logo} width={48} height={48} densities={[1, 2, 3]} loading="eager" alt="" />
       <span>
         ORIGINAL <small>INSURANCE SERVICES</small>
@@ -132,9 +148,9 @@ const links = spanish
       <Icon name="close" />
     </button>
   </div>
-  <nav aria-label="Mobile navigation">
-    <a href="/">
-      {spanish ? 'Sitio en inglés' : 'Home'} <Icon />
+  <nav aria-label={spanish ? 'Navegación móvil' : 'Mobile navigation'}>
+    <a href={spanish ? '/es' : '/'}>
+      {spanish ? 'Inicio' : 'Home'} <Icon />
     </a>
     {!spanish && (
       <details>
@@ -163,9 +179,11 @@ const links = spanish
     ))}
   </nav>
   <div class="mobile-menu-bottom">
-    <a href={`/es?from=${encodeURIComponent(path)}`} lang="es" data-spanish>
-      Atención en español <Icon />
-    </a>
+    {!spanish && (
+      <a href={spanishHref} lang="es" data-spanish>
+        {Astro.props.alternate ? 'Leer en español' : 'Atención en español'} <Icon />
+      </a>
+    )}
     <a href={contact.phoneHref}>{contact.phone}</a>
     <p>
       {spanish

@@ -1,0 +1,113 @@
+---
+import { articles, blogRoot, type Language } from '../data/blog';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+interface Props {
+  lang?: Language;
+  exclude?: string;
+}
+const { lang = 'en', exclude } = Astro.props;
+const es = lang === 'es';
+const picks = articles(lang)
+  .filter((p) => p.id !== exclude)
+  .slice(0, 3);
+---
+
+<section class="reading" aria-labelledby="reading-title">
+  <div class="container">
+    <div class="reading-top">
+      <h2 id="reading-title">
+        {exclude
+          ? es
+            ? 'Siga leyendo'
+            : 'Keep reading'
+          : es
+            ? 'Del blog de seguros'
+            : 'From the insurance blog'}
+      </h2>
+      <a class="text-link" href={blogRoot(lang)}>
+        {es ? 'Ver todos los artículos' : 'Browse all articles'} <Icon />
+      </a>
+    </div>
+    <div class="reading-grid">
+      {picks.map((p) => (
+        <a href={p.path}>
+          <Photo
+            src={p.image}
+            alt=""
+            sizes="(max-width:760px) 30vw, 31vw"
+            widths={[240, 480, 800]}
+          />
+          <div>
+            <span>{p.topic}</span>
+            <h3>{p.title}</h3>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .reading {
+    padding-block: clamp(36px, 5vw, 74px);
+    background: var(--sand);
+  }
+  .reading-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 28px;
+  }
+  .reading h2,
+  .reading h3,
+  .reading-top a {
+    margin: 0;
+  }
+  .reading-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 3vw, 42px);
+  }
+  .reading-grid :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.9;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .reading-grid span {
+    display: block;
+    margin: 18px 0 6px;
+    color: var(--color-brand-blue);
+    font-weight: 650;
+    font-size: 15px;
+  }
+  .reading-grid a:is(:hover, :focus-visible) h3 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 760px) {
+    .reading-grid {
+      grid-template-columns: 1fr;
+    }
+    .reading-grid a {
+      display: grid;
+      grid-template-columns: 30% 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .reading-grid :global(img) {
+      aspect-ratio: 1;
+    }
+    .reading-grid span {
+      margin-top: 0;
+      font-size: 13px;
+    }
+    .reading h3 {
+      font-size: 19px;
+      line-height: 1.25;
+    }
+  }
+</style>

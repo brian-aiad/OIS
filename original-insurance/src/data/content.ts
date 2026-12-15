@@ -9,6 +9,7 @@ export interface Chapter {
   paragraphs: string[];
 }
 export interface PageData {
+  article?: string;
   path: string;
   title: string;
   description: string;

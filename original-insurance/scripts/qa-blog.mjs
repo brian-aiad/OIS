@@ -1,0 +1,136 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { extname, resolve, join } from 'node:path';
+import { quotzalPublicQuoteRedirect } from '../src/server/quotzal-routing.js';
+const root = resolve('dist');
+const pages = JSON.parse(readFileSync('src/data/pages.json', 'utf8'));
+const productPaths = readdirSync('dist/services', { withFileTypes: true })
+  .filter((f) => f.isDirectory())
+  .map((f) => '/services/' + f.name);
+const server = createServer((req, res) => {
+  let file = resolve(root, '.' + new URL(req.url, 'http://localhost').pathname);
+  if (!file.startsWith(root)) {
+    res.writeHead(400);
+    res.end();
+    return;
+  }
+  if (!extname(file)) file = join(file, 'index.html');
+  if (!existsSync(file)) {
+    res.writeHead(404);
+    res.end();
+    return;
+  }
+  res.setHeader(
+    'content-type',
+    {
+      '.html': 'text/html; charset=utf-8',
+      '.css': 'text/css',
+      '.js': 'text/javascript',
+      '.woff2': 'font/woff2',
+    }[extname(file)] || 'application/octet-stream',
+  );
+  res.end(readFileSync(file));
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const base = 'http://127.0.0.1:' + server.address().port;
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+try {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+  });
+  await context.route('**/*', (route) =>
+    route
+      .request()
+      .url()
+      .startsWith(base + '/') && route.request().resourceType() !== 'image'
+      ? route.continue()
+      : route.abort(),
+  );
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.addInitScript(() => {
+    window.events = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async (v) => (window.copied = v) },
+    });
+    window.addEventListener('ois:conversion', (e) => window.events.push(e.detail));
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('a[data-quote]')) e.preventDefault();
+    });
+  });
+  process.env.OIS_QUOTZAL_PUBLIC_FORM_ENABLED = 'true';
+  process.env.OIS_QUOTZAL_AGENCY = 'original-insurance';
+  const checkUrl = (url) => {
+    const req = new URL(url, base);
+    const result = quotzalPublicQuoteRedirect({ url: req.href, method: 'GET' });
+    const dest = new URL(result.headers.get('Location'));
+    assert.equal(dest.host, 'quotzal.com');
+    assert.equal(dest.search, req.search);
+    assert.equal(result.status, 307);
+  };
+  for (const item of pages.filter((p) => p.article && p.article !== 'index')) {
+    await page.goto(base + item.path + '?private=test123');
+    await page.locator('[data-copy]').click();
+    await page.locator('.journal-checklist input').first().check();
+    assert.equal(
+      await page.evaluate(() => window.copied),
+      'https://originalinsurance.net' + item.path,
+    );
+    await page.locator('.mobile-actions [data-quote]').click();
+    const events = await page.evaluate(() => window.events);
+    for (const name of ['article_share', 'quote_open']) {
+      const group = events.filter((e) => e.name === name);
+      assert.equal(group.length, 1);
+      assert.equal(group[0].parameters.article_id, item.article);
+    }
+    assert.ok(!JSON.stringify(events).includes('test123'));
+    const quotes = await page
+      .locator('[data-quote]')
+      .evaluateAll((nodes) => nodes.map((a) => a.href));
+    assert.equal(new Set(quotes).size, 1);
+    checkUrl(quotes[0]);
+    await page.locator('.journal-nav a[lang]').click();
+    assert.equal(
+      new URL(page.url()).pathname,
+      pages.find((p) => p.article === item.article && p.path !== item.path).path,
+    );
+  }
+  console.log(
+    '14 articles: translation, checklist, canonical sharing, event isolation, matching quote intent and Quotzal redirects passed.',
+  );
+  let quoted = 0;
+  for (const route of productPaths) {
+    await page.goto(base + route);
+    const es = page.locator('.language a');
+    const spanishUrl = await es.getAttribute('href');
+    assert.equal(await es.count(), 1);
+    assert.ok(await es.isVisible());
+    if (spanishUrl.startsWith('/quote')) {
+      const primary = await page.locator('#overview .actions [data-quote]').getAttribute('href');
+      assert.equal(spanishUrl, primary + '&lang=es');
+      checkUrl(spanishUrl);
+      const lang = await page.locator('.language-switch').getAttribute('href');
+      await page.goto(base + lang);
+      const link = await page.locator('[data-product-quotes]').evaluate((a) => a.href);
+      assert.equal(link, base + spanishUrl, route);
+      assert.equal(await page.locator('.language-switch').evaluate((a) => a.href), base + route);
+      quoted++;
+    } else assert.equal(spanishUrl, '/es#ayuda');
+  }
+  console.log(
+    productPaths.length +
+      ' service pages: ' +
+      quoted +
+      ' Spanish quote handoffs and ' +
+      (productPaths.length - quoted) +
+      ' assistance routes validated.',
+  );
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+  server.close();
+}

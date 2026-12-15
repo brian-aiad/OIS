@@ -117,7 +117,7 @@ try {
     assert.match(await lookup.innerText(), /0E08517/);
     assert.match(
       await lookup.innerText(),
-      item.path === '/es' ? /Ver licencia/ : /Check CA license/,
+      item.path === '/es' || item.path.startsWith('/es/') ? /Ver licencia/ : /Check CA license/,
     );
     if (item.path === '/') {
       assert.equal(
@@ -161,6 +161,35 @@ try {
       );
       assert.ok(links.includes('/quote?type=life&lang=es'));
       assert.ok(links.includes('/quote?type=other&need=business&lang=es'));
+    }
+    if (item.article) {
+      const es = item.path.startsWith('/es/');
+      const sibling = pages.find((p) => p.article === item.article && p.path !== item.path);
+      assert.equal(await page.locator('html').getAttribute('lang'), es ? 'es' : 'en');
+      assert.equal(await page.locator('.language-switch').getAttribute('href'), sibling.path);
+      assert.equal(await page.locator('.journal-nav a[lang]').getAttribute('href'), sibling.path);
+      for (const variant of [item, sibling]) {
+        const lang = variant.path.startsWith('/es/') ? 'es' : 'en';
+        assert.equal(
+          await page.locator('link[hreflang="' + lang + '"]').getAttribute('href'),
+          'https://originalinsurance.net' + variant.path,
+        );
+      }
+      if (item.article !== 'index') {
+        const quotes = await page
+          .locator('[data-quote]')
+          .evaluateAll((nodes) => nodes.map((a) => a.href));
+        assert.equal(
+          new Set(quotes).size,
+          1,
+          'Article quote links should preserve the same intent',
+        );
+        const params = new URL(quotes[0]).searchParams;
+        assert.ok(params.has('type'));
+        assert.equal(params.get('lang'), es ? 'es' : null);
+        assert.equal(await page.locator('.journal-checklist input').count(), 3);
+        assert.equal(await page.locator('[data-copy]').isVisible(), true);
+      }
     }
     if (item.path === '/team') {
       assert.equal(
@@ -581,6 +610,14 @@ try {
   assert.equal(await staticPage.locator('[data-coverage-panel]:visible').count(), 5);
   assert.equal(await staticPage.locator('[data-review]:visible').count(), 4);
   assert.equal(await staticPage.locator('.review-support:visible').count(), 0);
+  const example = pages.find((p) => p.article === 'delivery' && p.path.startsWith('/es/'));
+  await staticPage.goto(base + example.path);
+  assert.equal(await staticPage.locator('article h2').first().isVisible(), true);
+  assert.equal(await staticPage.locator('.journal-tools').isHidden(), true);
+  assert.equal(
+    await staticPage.locator('.journal-help [data-quote]').getAttribute('href'),
+    '/quote?type=commercial&lang=es',
+  );
   await nojs.close();
   assert.equal(errors.length, 0, 'Browser errors: ' + errors.join('; '));
   writeFileSync(

@@ -8,7 +8,19 @@ const config = JSON.parse(read('vercel.json'));
 const sitemap = read('public/sitemap.xml');
 const origin = 'https://originalinsurance.net';
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const stories = JSON.parse(read('src/data/blog.json'));
+const blogPaths = [];
+for (const root of ['/blog', '/es/blog']) {
+  for (const id of ['index', ...stories.map((p) => p.id)]) {
+    const matches = pages.filter(
+      (p) => p.article === id && (id === 'index' ? p.path === root : p.path.startsWith(root + '/')),
+    );
+    assert.equal(matches.length, 1, 'Missing or duplicate translation for ' + root + '/' + id);
+    blogPaths.push(matches[0].path);
+  }
+}
 const expected = [
+  ...blogPaths,
   '/',
   '/services',
   '/insurance-markets',

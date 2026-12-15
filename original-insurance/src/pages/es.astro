@@ -1,10 +1,17 @@
 ---
+import { catalog } from '../data/coverage-catalog';
+import BlogPreview from '../components/BlogPreview.astro';
 import VisitPlan from '../components/VisitPlan.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import LineMotif from '../components/LineMotif.astro';
 import { contact } from '../data/site';
+const productQuotes = Object.fromEntries(
+  catalog
+    .filter((p) => p.intent !== 'call')
+    .map((p) => ['/services/' + p.id, '/quote?type=' + p.intent + '&lang=es']),
+);
 const quoteLinks: Record<string, string> = {
   business: 'other&need=business',
   sr22: 'auto&need=sr22',
@@ -67,17 +74,23 @@ const options = [
           cuesta cada opción, qué cubre y qué deducible tendría que pagar.
         </p>
         <div class="actions">
-          <a class="button button-ink" data-quote data-start-es href="/quote?lang=es">
+          <a
+            class="button button-ink"
+            href="/quote?lang=es"
+            data-quote
+            data-start-es
+            data-product-quotes={JSON.stringify(productQuotes)}
+          >
             Cotizar en español <Icon />
           </a>
           <a class="text-link" href={contact.phoneHref}>
             Llamar en español <Icon name="phone" />
           </a>
-          <a class="text-link" href={contact.emailHref}>
-            Escribir por correo electrónico <Icon />
-          </a>
         </div>
         <p>Lunes a viernes, 10:00 a. m.–5:30 p. m., hora del Pacífico.</p>
+        <p class="es-contact">
+          <a href={contact.emailHref}>Escribir por correo electrónico</a>
+        </p>
         <p class="spanish-context" role="status" hidden></p>
       </div>
       <figure class="spanish-office-visual" data-motion="art">
@@ -100,7 +113,7 @@ const options = [
       </p>
       <div class="assistance-options">
         {options.map(([key, title, text]) => (
-          <div>
+          <div id={'seguro-' + key}>
             <LineMotif
               kind={
                 key === 'auto'
@@ -162,6 +175,7 @@ const options = [
       </div>
     </div>
   </section>
+  <BlogPreview lang="es" />
   <section class="section spanish-next">
     <div class="container">
       <h2>¿Qué pasa después?</h2>
@@ -183,19 +197,47 @@ const options = [
 <script>
   import { intentRoutes, citySlugs, quoteHref } from '../intake/context';
   const from = new URLSearchParams(location.search).get('from') || '';
-  const intent = intentRoutes[from];
+  const intent = Object.hasOwn(intentRoutes, from) ? intentRoutes[from] : undefined;
+  const primary = document.querySelector<HTMLAnchorElement>('[data-product-quotes]')!;
+  const products: Record<string, string> = JSON.parse(primary.dataset.productQuotes!);
+  const product = Object.hasOwn(products, from) ? products[from] : undefined;
   const city = from.startsWith('/insurance/') ? from.split('/').at(-1) : undefined;
-  const knownCity = !!city && citySlugs.includes(city);
-  if (intent || knownCity) {
-    document.querySelector<HTMLAnchorElement>('[data-return-english]')!.href = from;
-    document.querySelector<HTMLAnchorElement>('[data-start-es]')!.href = quoteHref(from, 'es');
+  const knownCity = !!city && citySlugs.includes(city) && from === '/insurance/' + city;
+  if (intent || product || knownCity) {
+    document
+      .querySelectorAll<HTMLAnchorElement>(
+        '[data-return-english], .language-switch, .desktop-nav a[href="/"], #mobile-nav a[href="/"]',
+      )
+      .forEach((link) => {
+        link.href = from;
+      });
   }
+  if (knownCity) primary.href = quoteHref(from, 'es');
   if (knownCity)
     document.querySelectorAll<HTMLAnchorElement>('a[data-quote]').forEach((link) => {
       const url = new URL(link.href);
       url.searchParams.set('city', city!);
       link.href = url.pathname + url.search;
     });
+  const option =
+    product ??
+    (intent &&
+      document.querySelector<HTMLAnchorElement>(
+        '#seguro-' + (intent.need || intent.type) + ' a[data-quote]',
+      )?.href);
+  if (option) {
+    const url = new URL(option, location.origin);
+    const selectedCity = new URLSearchParams(location.search).get('city');
+    if (selectedCity && citySlugs.includes(selectedCity))
+      url.searchParams.set('city', selectedCity);
+    document
+      .querySelectorAll<HTMLAnchorElement>(
+        '[data-product-quotes], .nav-quote, #mobile-nav [data-quote], footer [data-quote]',
+      )
+      .forEach((link) => {
+        link.href = url.href;
+      });
+  }
   if (intent) {
     const names: Record<string, string> = {
       auto: 'seguro de auto',

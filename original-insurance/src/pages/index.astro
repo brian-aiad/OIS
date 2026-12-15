@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import art from '../assets/southern-california-auto-home-business-v3.png';
+import BlogPreview from '../components/BlogPreview.astro';
 import ServiceFinder from '../components/ServiceFinder.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
@@ -61,7 +62,12 @@ const starts = [
               <Icon name="phone" size={17} /> {contact.phone}
             </a>
           </div>
-          <p class="hero-footnote">Mon–Fri, 10 a.m. to 5:30 p.m. Pacific</p>
+          <p class="hero-footnote">
+            <a href="/es" lang="es" data-spanish>
+              Hablamos español <Icon size={16} />
+            </a>
+            <span>Mon–Fri, 10 a.m. to 5:30 p.m. Pacific</span>
+          </p>
         </div>
         <figure class="home-hero-art">
           <Picture
@@ -209,6 +215,7 @@ const starts = [
   </section>
   <CarrierMarkets explain />
   <Reviews />
+  <BlogPreview />
   <AreaLinks />
   <section class="section">
     <div class="container faq-grid">
@@ -266,7 +273,11 @@ const starts = [
     align-items: center;
     gap: 4px 24px;
   }
-  .hero-footnote [data-spanish] {
+  .downey-intro .hero-footnote [data-spanish] {
+    color: var(--ois-highlight);
+    font-weight: 700;
+    font-size: 16px;
+    gap: 6px;
     display: inline-flex;
     align-items: center;
     min-height: 44px;

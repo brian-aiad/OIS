@@ -1,4 +1,5 @@
 ---
+import BlogPage from '../components/BlogPage.astro';
 import Base from '../layouts/Base.astro';
 import { pages, type PageData } from '../data/content';
 import { cities, coverage } from '../data/site';
@@ -13,7 +14,9 @@ import ServicePage from '../components/ServicePage.astro';
 import CityPage from '../components/CityPage.astro';
 export function getStaticPaths() {
   return pages
-    .filter((p) => !['/', '/insurance-markets', '/es', '/business-insurance-downey'].includes(p.path))
+    .filter(
+      (p) => !['/', '/insurance-markets', '/es', '/business-insurance-downey'].includes(p.path),
+    )
     .map((page) => ({ params: { path: page.path.slice(1) }, props: { page } }));
 }
 interface Props {
@@ -39,20 +42,24 @@ const label = city
       }[path];
 ---
 
-<Base
-  title={page.title}
-  description={page.description}
-  path={path}
-  label={label}
-  editorial={!['/team', '/contact', '/locations', '/privacy', '/accessibility'].includes(path)}
->
-  {path === '/about' && <AboutPage />}
-  {path === '/team' && <TeamPage />}
-  {path === '/contact' && <ContactPage />}
-  {path === '/services' && <ServicesPage />}
-  {path === '/locations' && <LocationsPage />}
-  {path === '/faq' && <FAQPage />}
-  {['/privacy', '/accessibility'].includes(path) && <LegalPage page={page} />}
-  {service && <ServicePage page={page} />}
-  {city && <CityPage page={page} />}
-</Base>
+{page.article ? (
+  <BlogPage id={page.article} />
+) : (
+  <Base
+    title={page.title}
+    description={page.description}
+    path={path}
+    label={label}
+    editorial={!['/team', '/contact', '/locations', '/privacy', '/accessibility'].includes(path)}
+  >
+    {path === '/about' && <AboutPage />}
+    {path === '/team' && <TeamPage />}
+    {path === '/contact' && <ContactPage />}
+    {path === '/services' && <ServicesPage />}
+    {path === '/locations' && <LocationsPage />}
+    {path === '/faq' && <FAQPage />}
+    {['/privacy', '/accessibility'].includes(path) && <LegalPage page={page} />}
+    {service && <ServicePage page={page} />}
+    {city && <CityPage page={page} />}
+  </Base>
+)}

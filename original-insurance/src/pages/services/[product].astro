@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Photo from '../../components/Photo.astro';
 import { catalog, coverageGroups } from '../../data/coverage-catalog';
+import { articles } from '../../data/blog';
 import { productGuides } from '../../data/product-guides';
 import { contact } from '../../data/site';
 
@@ -16,6 +17,8 @@ interface Props {
   product: (typeof catalog)[number];
 }
 const { product } = Astro.props;
+const article = articles('en').find((post) => post.id === product.id);
+const spanishArticle = articles('es').find((post) => post.id === product.id);
 const group = coverageGroups.find((g) => g.items.some((key) => key === product.id))!;
 const guide = productGuides[product.id];
 const detail = '/services/' + product.id;
@@ -78,7 +81,24 @@ const related = group.items
         </div>
         <p class="language" lang="es">
           <strong>Hablamos español.</strong> {guide.es}
+          {quote ? (
+            <a href={quote + '&lang=es'} data-quote>
+              Cotizar en español
+            </a>
+          ) : (
+            <a href="/es#ayuda" data-spanish>
+              Ayuda en español
+            </a>
+          )}
         </p>
+        {article && spanishArticle && (
+          <p class="product-reading">
+            <a href={article.path}>{article.title}</a>
+            <a href={spanishArticle.path} lang="es" data-spanish>
+              Leer en español
+            </a>
+          </p>
+        )}
       </div>
       <div class="photo">
         <Photo
@@ -171,6 +191,27 @@ const related = group.items
   }
 </script>
 <style>
+  .language a {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    color: var(--color-brand-blue);
+  }
+  .language a,
+  .product-reading a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 650;
+  }
+  .product-reading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    color: var(--color-brand-blue);
+    font-size: 16px;
+    margin-top: 22px;
+  }
   ul.ready-list {
     list-style: none;
     padding: 0;

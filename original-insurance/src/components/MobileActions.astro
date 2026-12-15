@@ -27,13 +27,19 @@ const policyHelp = Astro.url.pathname === '/contact';
     href={
       policyHelp
         ? '#contact-form'
-        : lang === 'es'
+        : lang === 'es' && !Astro.props.productQuote
           ? '/es#opciones'
           : (Astro.props.productQuote ?? quoteHref(Astro.url.pathname))
     }
-    data-quote={lang === 'es' || policyHelp ? undefined : true}
+    data-quote={(lang === 'es' && !Astro.props.productQuote) || policyHelp ? undefined : true}
   >
-    {policyHelp ? 'Policy help' : lang === 'es' ? 'Opciones' : 'Get a quote'}
+    {policyHelp
+      ? 'Policy help'
+      : lang === 'es'
+        ? Astro.props.productQuote
+          ? 'Cotizar'
+          : 'Opciones'
+        : 'Get a quote'}
     <Icon size={18} />
   </a>
 </nav>
