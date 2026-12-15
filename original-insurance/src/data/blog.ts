@@ -1,3 +1,4 @@
+import { guidePath, productLink } from './service-links';
 import stories from './blog.json';
 import { catalog } from './coverage-catalog';
 import { pages } from './content';
@@ -42,7 +43,8 @@ export function articles(lang: Language) {
         path: page.path,
         description: page.description,
         image: product.image,
-        quote: '/quote?type=' + product.intent + (lang === 'es' ? '&lang=es' : ''),
+        guide: guidePath(product.id, lang === 'es'),
+        quote: productLink(product, lang === 'es')!,
       };
     })
     .sort((a, b) => (b.modified ?? b.published).localeCompare(a.modified ?? a.published));

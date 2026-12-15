@@ -55,7 +55,8 @@ for (const [url, html] of pages) {
     nodes.some((n) => n['@id'] === url + '#webpage' && n.url === url && n.inLanguage === lang),
     url,
   );
-  if (pathname.startsWith('/services/')) {
+  const guide = pathname.startsWith('/services/') || pathname.startsWith('/es/servicios/');
+  if (guide) {
     assert.ok(
       nodes.some((n) => n['@type'] === 'Service' && n.url === url),
       url,
@@ -71,7 +72,11 @@ for (const [url, html] of pages) {
       m[2],
     ]),
   );
-  if (['/', '/es'].includes(pathname) || /^\/(?:es\/)?blog(?:\/|$)/.test(pathname)) {
+  if (
+    guide ||
+    ['/', '/es', '/services', '/es/servicios'].includes(pathname) ||
+    /^\/(?:es\/)?blog(?:\/|$)/.test(pathname)
+  ) {
     assert.equal(translations[lang], url, url);
     assert.equal(translations['x-default'], translations.en, url);
     assert.ok(

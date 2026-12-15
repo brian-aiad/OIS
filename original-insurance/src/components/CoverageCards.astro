@@ -1,45 +1,52 @@
 ---
+import { guidePath, productLink } from '../data/service-links';
+import translations from '../data/guides-es.json';
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { catalog } from '../data/coverage-catalog';
 import { contact } from '../data/site';
 interface Props {
+  spanish?: boolean;
   ids: readonly (typeof catalog)[number]['id'][];
 }
-const { ids } = Astro.props;
+const { ids, spanish: es = false } = Astro.props;
 const items = ids.map((key) => catalog.find((row) => row.id === key)!);
 ---
 
 <div class:list={['coverage-deck', { paired: [2, 4, 8].includes(items.length) }]}>
   {items.map((item) => {
     const call = item.intent === 'call';
+    const copy = es ? translations[item.id] : item;
     return (
       <article id={item.id} class="coverage-tile">
         <Photo
           src={item.image}
-          alt={item.alt}
+          alt={copy.alt}
           widths={[400, 720, 1080]}
           sizes="(max-width: 650px) 92vw, (max-width: 1000px) 45vw, 37vw"
         />
         <div class="coverage-info">
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
+          <h3>{copy.title}</h3>
+          <p>{copy.description}</p>
           <div class="coverage-links">
             {call ? (
               <a href={contact.phoneHref}>
-                <Icon name="phone" size={16} /> Call the office
+                <Icon name="phone" size={16} /> {es ? 'Llamar a la oficina' : 'Call the office'}
               </a>
             ) : (
               <a
-                href={'/quote?type=' + item.intent}
+                href={productLink(item, es)}
                 data-quote
-                aria-label={'Request a quote for ' + item.title}
+                aria-label={(es ? 'Cotizar · ' : 'Request a quote for ') + copy.title}
               >
-                Request a quote <Icon size={16} />
+                {es ? 'Cotizar' : 'Request a quote'} <Icon size={16} />
               </a>
             )}
-            <a href={'/services/' + item.id} aria-label={'View details for ' + item.title}>
-              View details
+            <a
+              href={guidePath(item.id, es)}
+              aria-label={(es ? 'Ver guía · ' : 'View details for ') + copy.title}
+            >
+              {es ? 'Ver guía' : 'View details'}
             </a>
           </div>
         </div>

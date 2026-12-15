@@ -38,10 +38,10 @@ mapfile -t canonical_urls < <(
     | sed -E 's#</?loc>##g'
 )
 
-if [[ ${#canonical_urls[@]} -eq 96 ]] && [[ "$sitemap" == *"<loc>$PROD/services/life</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/es/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/team</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/business-insurance-downey</loc>"* ]]; then
-  ok "96 canonical URLs found, including service guides and both blog languages"
+if [[ ${#canonical_urls[@]} -eq 142 ]] && [[ "$sitemap" == *"<loc>$PROD/es/servicios/seguro-de-vida</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/services/life</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/es/blog</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/team</loc>"* ]] && [[ "$sitemap" == *"<loc>$PROD/business-insurance-downey</loc>"* ]]; then
+  ok "142 canonical URLs found, including service guides and both blog languages"
 else
-  fail "Expected 96 canonical URLs including /services/life, /team, /business-insurance-downey, /blog and /es/blog, found ${#canonical_urls[@]}"
+  fail "Expected 142 canonical URLs including /services/life, /team, /business-insurance-downey, /blog and /es/blog, found ${#canonical_urls[@]}"
 fi
 
 city_count=$(printf '%s\n' "${canonical_urls[@]}" | grep -c '^https://originalinsurance\.net/insurance/' || true)

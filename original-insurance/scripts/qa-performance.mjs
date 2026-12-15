@@ -27,9 +27,31 @@ const files = new Map(
     }),
 );
 const guides = [...files.keys()]
-  .filter((p) => /^\/services\/[^/]+\/index\.html$/.test(p))
+  .filter((p) => /^\/(?:services|es\/servicios)\/[^/]+\/index\.html$/.test(p))
   .map((p) => p.slice(0, -11));
-assert.ok(guides.length >= 45, 'Build all service guides before testing');
+const translations = JSON.parse(
+  readFileSync(resolve(import.meta.dirname, '../src/data/guides-es.json')),
+);
+assert.equal(
+  guides.length,
+  2 * Object.keys(translations).length,
+  'Build both languages before testing',
+);
+// Service-only topics have a message action instead of a quote. Check the exact office form in each language.
+const assistance = new Map();
+for (const id of [
+  'certificates',
+  'notary',
+  'paperwork',
+  'policy-review',
+  'proof',
+  'registration',
+  'translation',
+]) {
+  assistance.set('/services/' + id, '/contact#contact-form');
+  assistance.set('/es/servicios/' + translations[id].slug, '/es#office-message');
+}
+for (const route of assistance.keys()) assert.ok(guides.includes(route), route);
 const paths = [...new Set([...pages, ...guides])];
 const mime = {
   '.html': 'text/html; charset=utf-8',
@@ -79,8 +101,10 @@ try {
         if (r.status() >= 400 && new URL(r.url()).origin === origin)
           failures.push(new URL(r.url()).pathname);
       });
-      await page.addInitScript(() => {
-        const vitals = (window.oisPerf = { lcp: 0, cls: 0, quote: 0, maxTask: 0 });
+      const href = assistance.get(route);
+      const selector = href ? 'a[href="' + href + '"]' : 'a[href^="/quote"]';
+      await page.addInitScript((actionSelector) => {
+        const vitals = (window.oisPerf = { lcp: 0, cls: 0, action: 0, maxTask: 0 });
         const observe = (type, fn) =>
           new PerformanceObserver((list) => list.getEntries().forEach(fn)).observe({
             type,
@@ -98,8 +122,7 @@ try {
         });
         const tick = () => {
           if (
-            document.querySelector('a[href^="/quote"]') &&
-            [...document.querySelectorAll('a[href^="/quote"]')].some((a) => {
+            [...document.querySelectorAll(actionSelector)].some((a) => {
               const b = a.getBoundingClientRect();
               return (
                 b.width > 0 &&
@@ -110,11 +133,11 @@ try {
               );
             })
           )
-            vitals.quote = Math.round(performance.now());
+            vitals.action = Math.round(performance.now());
           else if (performance.now() < 5000) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
-      });
+      }, selector);
       try {
         const response = await page.goto(origin + route, { waitUntil: 'load', timeout: 15000 });
         assert.equal(response.status(), 200, route);
@@ -148,7 +171,7 @@ try {
         if (data.cls > 0.1) problems.push('layout shift');
         if (data.overflow) problems.push('overflow');
         if (data.kib > 1024) problems.push('page weight');
-        if (!data.quote || data.quote > 1500) problems.push('quote link');
+        if (!data.action || data.action > 1500) problems.push(href ? 'office link' : 'quote link');
         if (failures.length) problems.push(...failures);
         results.push({ route, width, ...data, problems });
         if (problems.length) console.warn(route, width, problems);
@@ -163,7 +186,7 @@ try {
       width,
       routes: rows.length,
       p75LcpMs: p75('lcp'),
-      p75QuoteLinkMs: p75('quote'),
+      p75ActionLinkMs: p75('action'),
       p75LoadMs: p75('load'),
       p75InitialKiB: p75('kib'),
       maxEarlyShift: Math.max(...rows.map((r) => r.cls)),

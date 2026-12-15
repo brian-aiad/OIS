@@ -25,6 +25,7 @@ const expected = [
   ...blogPaths,
   '/',
   '/services',
+  '/es/servicios',
   '/insurance-markets',
   '/es',
   '/locations',
@@ -58,7 +59,32 @@ const expected = [
 assert.deepEqual(new Set(pages.map((p) => p.path)), new Set(expected), 'Route inventory changed');
 assert.equal(pages.length, expected.length);
 const summaries = JSON.parse(read('src/data/service-seo.json'));
-const indexable = [...expected, ...coveragePaths];
+const guidesEs = JSON.parse(read('src/data/guides-es.json'));
+assert.deepEqual(new Set(Object.keys(guidesEs)), new Set(Object.keys(summaries)));
+const spanishPaths = Object.values(guidesEs).map((guide) => {
+  assert.match(guide.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  assert.equal(guide.ready.length, 3);
+  for (const text of [
+    guide.title,
+    guide.description,
+    guide.alt,
+    guide.intro,
+    guide.question,
+    ...guide.ready,
+  ])
+    assert.ok(text?.trim(), guide.slug);
+  return '/es/servicios/' + guide.slug;
+});
+assert.ok(
+  config.redirects.some(
+    (r) =>
+      r.source === '/es/servicios/:product/' &&
+      r.destination === '/es/servicios/:product' &&
+      r.permanent,
+  ),
+  'Spanish guide slash redirect missing',
+);
+const indexable = [...expected, ...coveragePaths, ...spanishPaths];
 assert.equal(new Set(indexable).size, indexable.length, 'Duplicate public URL');
 assert.deepEqual(
   new Set(coveragePaths),

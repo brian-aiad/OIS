@@ -7,16 +7,18 @@ import { quoteHref } from '../intake/context';
 const spanish = Astro.url.pathname === '/es' || Astro.url.pathname.startsWith('/es/');
 interface Props {
   productQuote?: string;
+  helpHref?: string;
   alternate?: string;
 }
+const { helpHref } = Astro.props;
 const quoteUrl =
-  Astro.props.productQuote ?? quoteHref(Astro.url.pathname, spanish ? 'es' : undefined);
+  helpHref ?? Astro.props.productQuote ?? quoteHref(Astro.url.pathname, spanish ? 'es' : undefined);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const spanishHref = Astro.props.alternate ?? '/es?from=' + encodeURIComponent(path);
 const englishHref = Astro.props.alternate ?? '/';
 const links = spanish
   ? [
-      ['/es#opciones', 'Coberturas'],
+      ['/es/servicios', 'Coberturas'],
       ['/es#ayuda', 'Su póliza'],
       ['/es#oficina', 'Ubicación'],
       ['/es/blog', 'Blog'],
@@ -116,8 +118,13 @@ const links = spanish
       ))}
     </nav>
     <div class="nav-actions">
-      <a href={quoteUrl} data-quote class="button button-ink nav-quote">
-        {spanish ? 'Cotización' : 'Get a quote'} <Icon size={17} />
+      <a
+        href={quoteUrl}
+        data-quote={helpHref ? undefined : true}
+        class="button button-ink nav-quote"
+      >
+        {helpHref ? (spanish ? 'Contacto' : 'Get help') : spanish ? 'Cotización' : 'Get a quote'}{' '}
+        <Icon size={17} />
       </a>
       <button
         class="menu-toggle"
@@ -190,8 +197,15 @@ const links = spanish
         ? 'Lun–vie · 10:00 a. m.–5:30 p. m., hora del Pacífico'
         : 'Mon–Fri · 10:00 AM–5:30 PM Pacific'}
     </p>
-    <a href={quoteUrl} data-quote class="button button-gold">
-      {spanish ? 'Cotizar en español' : 'Start your quote'} <Icon />
+    <a href={quoteUrl} data-quote={helpHref ? undefined : true} class="button button-gold">
+      {helpHref
+        ? spanish
+          ? 'Escribir a la oficina'
+          : 'Contact the office'
+        : spanish
+          ? 'Cotizar en español'
+          : 'Start your quote'}{' '}
+      <Icon />
     </a>
   </div>
 </dialog>

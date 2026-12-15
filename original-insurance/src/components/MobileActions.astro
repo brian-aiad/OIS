@@ -5,9 +5,11 @@ import Icon from './Icon.astro';
 interface Props {
   lang?: 'en' | 'es';
   productQuote?: string;
+  helpHref?: string;
 }
 const { lang = 'en' } = Astro.props;
-const policyHelp = Astro.url.pathname === '/contact';
+const policyHelp =
+  Astro.props.helpHref ?? (Astro.url.pathname === '/contact' ? '#contact-form' : undefined);
 ---
 
 <nav
@@ -26,7 +28,7 @@ const policyHelp = Astro.url.pathname === '/contact';
     class="mobile-quote"
     href={
       policyHelp
-        ? '#contact-form'
+        ? policyHelp
         : lang === 'es' && !Astro.props.productQuote
           ? '/es#opciones'
           : (Astro.props.productQuote ?? quoteHref(Astro.url.pathname))
@@ -34,7 +36,9 @@ const policyHelp = Astro.url.pathname === '/contact';
     data-quote={(lang === 'es' && !Astro.props.productQuote) || policyHelp ? undefined : true}
   >
     {policyHelp
-      ? 'Policy help'
+      ? lang === 'es'
+        ? 'Ayuda'
+        : 'Get help'
       : lang === 'es'
         ? Astro.props.productQuote
           ? 'Cotizar'

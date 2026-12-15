@@ -20,6 +20,13 @@ const productPaths = new Set(
     .map((entry) => '/services/' + entry.name),
 );
 assert.ok(productPaths.size >= 45, 'Product guides are missing');
+const esGuides = JSON.parse(readFileSync(resolve(app, 'src/data/guides-es.json')));
+assert.equal(Object.keys(esGuides).length, productPaths.size);
+for (const { slug } of Object.values(esGuides)) {
+  assert.ok(existsSync(resolve(app, 'dist/es/servicios', slug, 'index.html')), slug);
+  productPaths.add('/es/servicios/' + slug);
+}
+const englishPaths = new Set([...productPaths].filter((path) => path.startsWith('/services/')));
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css',
@@ -251,10 +258,10 @@ try {
     if (item.path === '/' || item.path === '/services') {
       const search = page.locator('#find-insurance');
       const matches = page.locator('#service-matches [data-keywords]');
-      assert.equal(await matches.count(), productPaths.size);
+      assert.equal(await matches.count(), englishPaths.size);
       assert.deepEqual(
         new Set(await matches.evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')))),
-        productPaths,
+        englishPaths,
       );
       for (const [query, slug] of [
         ['work van', 'commercial'],

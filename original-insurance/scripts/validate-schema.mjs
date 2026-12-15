@@ -40,6 +40,7 @@ const NO_INSURANCE_AGENCY = new Set([
   '/team',
   '/contact',
   '/services',
+  '/es/servicios',
   '/privacy',
   '/accessibility',
 ]);

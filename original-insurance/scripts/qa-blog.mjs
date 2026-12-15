@@ -135,25 +135,93 @@ try {
     articles.length +
       ' articles: translation, checklist, canonical sharing, event isolation, matching quote intent and Quotzal redirects passed.',
   );
+  const translations = JSON.parse(readFileSync('src/data/guides-es.json'));
   let quoted = 0;
-  for (const route of productPaths) {
-    await page.goto(base + route);
-    const es = page.locator('.language a');
-    const spanishUrl = await es.getAttribute('href');
-    assert.equal(await es.count(), 1);
-    assert.ok(await es.isVisible());
-    if (spanishUrl.startsWith('/quote')) {
-      const primary = await page.locator('#overview .actions [data-quote]').getAttribute('href');
-      assert.equal(spanishUrl, primary + '&lang=es');
-      checkUrl(spanishUrl);
-      const lang = await page.locator('.language-switch').getAttribute('href');
-      await page.goto(base + lang);
-      const link = await page.locator('[data-product-quotes]').evaluate((a) => a.href);
-      assert.equal(link, base + spanishUrl, route);
-      assert.equal(await page.locator('.language-switch').evaluate((a) => a.href), base + route);
-      quoted++;
-    } else assert.equal(spanishUrl, '/es#ayuda');
+  page.setDefaultTimeout(6500);
+  await page.goto(base + '/es/servicios');
+  for (const [term, id] of [
+    ['seguro de vida', 'life'],
+    ['camioneta', 'commercial'],
+    ['inquilinos', 'renters'],
+    ['sr 22', 'sr22'],
+    ['compensacion laboral', 'workers-comp'],
+  ]) {
+    await page.fill('#find-insurance', term);
+    const first = page.locator('#service-matches [data-keywords]:visible').first();
+    assert.equal(await first.getAttribute('href'), '/es/servicios/' + translations[id].slug, term);
   }
+  await page.locator('#find-insurance').press('Escape');
+  await page.selectOption('#browse-group', 'family');
+  assert.equal(await page.locator('.directory-group:visible').count(), 1);
+  assert.equal(await page.locator('.directory-group:visible').getAttribute('id'), 'family');
+  for (const route of productPaths) {
+    const translation = translations[route.split('/').pop()];
+    const translated = '/es/servicios/' + translation.slug;
+    await page.goto(base + route);
+    assert.equal(await page.locator('.language-switch').getAttribute('href'), translated, route);
+    assert.equal(await page.locator('.read-guide').getAttribute('href'), translated, route);
+    const es = page.locator('.language a:not(.read-guide)');
+    assert.equal(await es.count(), 1);
+    const spanishUrl = await es.getAttribute('href');
+    const primary = page.locator('#overview .actions [data-quote]');
+    if (spanishUrl.startsWith('/quote')) {
+      assert.equal(spanishUrl, (await primary.getAttribute('href')) + '&lang=es');
+      checkUrl(spanishUrl);
+      quoted++;
+    } else {
+      assert.equal(spanishUrl, '/es#ayuda');
+      assert.equal(await page.locator('[data-quote]').count(), 0, route);
+    }
+    await page.locator('.read-guide').click();
+    assert.equal(new URL(page.url()).pathname, translated);
+    assert.equal(await page.locator('.language-switch').getAttribute('href'), route);
+    assert.equal(await page.locator('h1').innerText(), translation.title);
+    const quoteLinks = await page
+      .locator('[data-quote]')
+      .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')));
+    if (spanishUrl.startsWith('/quote')) {
+      assert.ok(quoteLinks.length >= 3, translated);
+      assert.ok(
+        quoteLinks.every((url) => url === spanishUrl),
+        translated,
+      );
+    } else {
+      assert.equal(quoteLinks.length, 0, translated);
+      assert.equal(await page.locator('.mobile-quote').getAttribute('href'), '/es#office-message');
+    }
+    const fields = page.locator('.ready-list input');
+    assert.equal(await fields.count(), 3);
+    await fields.first().check();
+    assert.match(await page.locator('.guide-actions [role=status]').innerText(), /1 de 3/);
+    await page.locator('details.call-notes summary').click();
+    const pending = await page.locator('[data-pending]').innerText();
+    assert.ok(
+      pending.includes(translation.ready[1]) && !pending.includes(translation.ready[0]),
+      translated,
+    );
+    await page.locator('[data-reset-list]').click();
+    assert.equal(await page.locator('.ready-list input:checked').count(), 0);
+    assert.match(await page.locator('.guide-actions [role=status]').innerText(), /0 de 3/);
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+      translated + ' overflow',
+    );
+  }
+  const staticPage = await browser.newPage({ javaScriptEnabled: false });
+  await staticPage.route('**/*', (route) =>
+    route
+      .request()
+      .url()
+      .startsWith(base + '/') && route.request().resourceType() !== 'image'
+      ? route.continue()
+      : route.abort(),
+  );
+  await staticPage.goto(base + '/es/servicios');
+  const plainLinks = staticPage.locator('.coverage-links a[href^="/es/servicios/"]:visible');
+  assert.equal(await plainLinks.count(), productPaths.length);
+  await plainLinks.first().click();
+  assert.equal(await staticPage.locator('.ready-list input:visible').count(), 3);
+  await staticPage.close();
   console.log(
     productPaths.length +
       ' service pages: ' +

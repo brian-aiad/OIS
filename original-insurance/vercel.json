@@ -6,6 +6,16 @@
   "ignoreCommand": "exit 0",
   "redirects": [
     {
+      "source": "/es/servicios/",
+      "destination": "/es/servicios",
+      "permanent": true
+    },
+    {
+      "source": "/es/servicios/:product/",
+      "destination": "/es/servicios/:product",
+      "permanent": true
+    },
+    {
       "source": "/blog/",
       "destination": "/blog",
       "permanent": true

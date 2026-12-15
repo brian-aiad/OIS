@@ -1,0 +1,14 @@
+---
+import ProductGuide from '../../../components/ProductGuide.astro';
+import { catalog } from '../../../data/coverage-catalog';
+import translations from '../../../data/guides-es.json';
+
+export function getStaticPaths() {
+  return catalog.map((product) => ({
+    params: { product: translations[product.id].slug },
+    props: { product },
+  }));
+}
+---
+
+<ProductGuide product={Astro.props.product} spanish />

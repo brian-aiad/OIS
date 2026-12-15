@@ -4,54 +4,66 @@ import ServiceFinder from './ServiceFinder.astro';
 import CoverageCards from './CoverageCards.astro';
 import CTA from './CTA.astro';
 import Icon from './Icon.astro';
+import { groupNames } from '../data/service-links';
+interface Props {
+  spanish?: boolean;
+}
+const { spanish: es = false } = Astro.props;
 import { coverageGroups as groups } from '../data/coverage-catalog';
 ---
 
 <section class="guide-intro" id="directory">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a>
+    <nav class="breadcrumbs" aria-label={es ? 'Ruta de navegación' : 'Breadcrumb'}>
+      <a href={es ? '/es' : '/'}>{es ? 'Inicio' : 'Home'}</a>
       <span aria-hidden="true">/</span>
-      <span aria-current="page">Coverage &amp; services</span>
+      <span aria-current="page">{es ? 'Seguros y servicios' : 'Coverage & services'}</span>
     </nav>
     <div class="intro-spread">
       <div>
-        <p class="eyebrow">Independent insurance broker in Downey</p>
-        <h1>Insurance and policy services</h1>
+        <p class="eyebrow">
+          {es ? 'Agencia independiente en Downey' : 'Independent insurance broker in Downey'}
+        </p>
+        <h1>{es ? 'Seguros y servicios en español' : 'Insurance and policy services'}</h1>
       </div>
       <div>
         <p class="intro-text">
-          Compare coverage for your car, home, family or business. Our Downey team can help in
-          English, Spanish or Arabic.
+          {es
+            ? 'Encuentre una guía para su auto, vivienda, familia o negocio. Prepare su llamada con una lista de tres puntos o solicite una cotización en español.'
+            : 'Compare coverage for your car, home, family or business. Our Downey team can help in English, Spanish or Arabic.'}
         </p>
         <div class="intro-links">
           <a class="button button-ink" href={contact.phoneHref}>
-            <Icon name="phone" size={17} /> Call {contact.phone}
+            <Icon name="phone" size={17} /> {es ? 'Llame al' : 'Call'} {contact.phone}
           </a>
-          <a href="/es" lang="es" class="text-link">
-            En español <Icon size={17} />
+          <a href={es ? '/services' : '/es/servicios'} lang={es ? 'en' : 'es'} class="text-link">
+            {es ? 'In English' : 'En español'} <Icon size={17} />
           </a>
         </div>
       </div>
     </div>
-    <ServiceFinder />
+    <ServiceFinder spanish={es} />
     <div class="directory-choice" hidden>
-      <label for="browse-group">Browse by category</label>
+      <label for="browse-group">{es ? 'Ver por categoría' : 'Browse by category'}</label>
       <select id="browse-group">
         <option value="all">
-          All {groups.reduce((sum, group) => sum + group.items.length, 0)} services
+          {es ? 'Los' : 'All'} {groups.reduce((sum, group) => sum + group.items.length, 0)}{' '}
+          {es ? 'servicios' : 'services'}
         </option>
         {groups.map((g) => (
           <option value={g.id}>
-            {g.label} ({g.items.length})
+            {es ? groupNames[g.id] : g.label} ({g.items.length})
           </option>
         ))}
       </select>
       <span role="status"></span>
     </div>
-    <nav class="category-nav" aria-label="Choose a coverage category">
+    <nav
+      class="category-nav"
+      aria-label={es ? 'Elija una categoría' : 'Choose a coverage category'}
+    >
       {groups.map((g) => (
-        <a href={'#' + g.id}>{g.label}</a>
+        <a href={'#' + g.id}>{es ? groupNames[g.id] : g.label}</a>
       ))}
     </nav>
   </div>
@@ -61,15 +73,19 @@ import { coverageGroups as groups } from '../data/coverage-catalog';
     <section class="directory-group" id={g.id}>
       <div class="container">
         <div class="group-title">
-          <h2>{g.label}</h2>
+          <h2>{es ? groupNames[g.id] : g.label}</h2>
           <a href="#directory" data-all-groups>
-            All services ↑
+            {es ? 'Todos los servicios' : 'All services'} ↑
           </a>
         </div>
         {g.id === 'office-services' && (
-          <p>Call before visiting to confirm availability, fees and what to bring.</p>
+          <p>
+            {es
+              ? 'Antes de venir, llame para confirmar la disponibilidad, las tarifas y los documentos que necesita.'
+              : 'Call before visiting to confirm availability, fees and what to bring.'}
+          </p>
         )}
-        <CoverageCards ids={g.items} />
+        <CoverageCards ids={g.items} spanish={es} />
       </div>
     </section>
   ))}
@@ -77,12 +93,26 @@ import { coverageGroups as groups } from '../data/coverage-catalog';
 <section class="catalog-office">
   <div class="container">
     <p class="policy-note">
-      Availability and coverage depend on the insurer and policy terms. A quote request does not
-      start coverage. Photos illustrate examples of each service.
+      {es
+        ? 'La disponibilidad y la cobertura dependen de la aseguradora y de la póliza. Pedir una cotización no inicia la cobertura. Las fotos son ilustrativas.'
+        : 'Availability and coverage depend on the insurer and policy terms. A quote request does not start coverage. Photos illustrate examples of each service.'}
     </p>
   </div>
 </section>
-<CTA />
+{es ? (
+  <section class="container section">
+    <h2>¿Ya tiene una póliza?</h2>
+    <p>
+      Si necesita una constancia, tiene una duda sobre un pago o quiere solicitar un cambio,
+      escríbanos directamente.
+    </p>
+    <a class="button button-ink" href="/es#office-message">
+      Enviar un mensaje <Icon />
+    </a>
+  </section>
+) : (
+  <CTA />
+)}
 <style>
   .guide-intro {
     background: var(--color-surface-warm);

@@ -133,19 +133,31 @@ for (const meter of all('.ready-meter')) {
   const fields = all<HTMLInputElement>('input[type="checkbox"]', meter.previousElementSibling!);
   if (!fields.length) continue;
   const reset = meter.querySelector<HTMLButtonElement>('[data-reset-list]')!;
-  const status = meter.querySelector('[role="status"]');
+  const actions = meter.closest('.preparation')?.querySelector<HTMLElement>('.guide-actions');
+  const status =
+    meter.querySelector('[role="status"]') ?? actions?.querySelector('[role="status"]');
+  const spanish = document.documentElement.lang === 'es';
+  if (actions) {
+    actions.hidden = false;
+    actions.querySelector('button')?.addEventListener('click', () => window.print());
+  }
   const next = meter.closest('.preparation')?.querySelector('[data-pending]');
   function sync() {
     const left = fields.filter((f) => !f.checked);
     const count = fields.length - left.length;
     reset.disabled = !count;
     meter.style.setProperty('--fraction', String(count / fields.length));
-    if (status) status.textContent = count + ' of ' + fields.length + ' ready';
+    if (status)
+      status.textContent = spanish
+        ? count + ' de ' + fields.length + ' puntos listos'
+        : count + ' of ' + fields.length + ' ready';
     if (next)
       next.textContent = left.length
-        ? 'Still on your list — ' +
+        ? (spanish ? 'Le falta preparar ' : 'Still on your list — ') +
           left.map((f) => f.nextElementSibling?.textContent?.trim()).join(' · ')
-        : 'Your checklist is complete. Have it nearby when you call.';
+        : spanish
+          ? 'Su lista está completa. Téngala a la mano cuando llame.'
+          : 'Your checklist is complete. Have it nearby when you call.';
   }
   meter.hidden = false;
   reset.addEventListener('click', () => {
@@ -171,7 +183,11 @@ if (category) {
     category.value = id;
     for (const group of groups) group.hidden = id !== 'all' && group.id !== id;
     controls.querySelector('[role="status"]')!.textContent =
-      id === 'all' ? 'All categories' : (category.selectedOptions[0]?.textContent ?? '');
+      id === 'all'
+        ? document.documentElement.lang === 'es'
+          ? 'Todas las categorías'
+          : 'All categories'
+        : (category.selectedOptions[0]?.textContent ?? '');
   };
   const fromLink = () => {
     const target = document.getElementById(location.hash.slice(1))?.closest('.directory-group');

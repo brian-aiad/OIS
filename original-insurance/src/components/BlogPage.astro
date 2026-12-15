@@ -203,9 +203,11 @@ const serviceTeam = ['business', 'delivery'].includes(lead.id) ? 'business' : 's
                   : 'Request a quote'}{' '}
               <Icon size={18} />
             </a>
-            <a href={es ? '/es#ayuda' : '/services/' + story.id}>
+            <a href={story.guide}>
               {es
-                ? 'Ayuda con mi póliza'
+                ? deposits
+                  ? 'Guía del seguro de vida'
+                  : 'Ver la guía y la lista para la llamada'
                 : story.id === 'delivery'
                   ? 'Explore delivery vehicle insurance'
                   : 'Explore ' + story.topic.toLowerCase()}

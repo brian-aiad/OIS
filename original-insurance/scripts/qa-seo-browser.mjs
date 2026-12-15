@@ -12,6 +12,13 @@ for (const [id, summary] of Object.entries(summaries)) {
     description: summary.description,
   });
 }
+for (const item of Object.values(JSON.parse(fs.readFileSync('src/data/guides-es.json')))) {
+  pages.push({
+    path: '/es/servicios/' + item.slug,
+    title: item.title + ' | Original Insurance',
+    description: item.description,
+  });
+}
 const files = new Map(pages.map(({ path }) => [path, join('dist', path, 'index.html')]));
 fs.mkdirSync('../output/playwright', { recursive: true });
 const server = createServer((req, res) => {

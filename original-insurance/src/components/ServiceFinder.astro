@@ -3,6 +3,12 @@ import { catalog } from '../data/coverage-catalog';
 import { contact } from '../data/site';
 import Icon from './Icon.astro';
 
+import translations from '../data/guides-es.json';
+import { guidePath } from '../data/service-links';
+interface Props {
+  spanish?: boolean;
+}
+const { spanish: es = false } = Astro.props;
 const aliases: Partial<Record<(typeof catalog)[number]['id'], string>> = {
   auto: 'car vehicle personal coche carro automóvil auto autos سيارات سيارة السيارة عربيات',
   'used-car': 'preowned used vehicle carro usado سيارة مستعملة',
@@ -63,13 +69,15 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
 };
 ---
 
-<section class="guide-finder" aria-label="Find a service" hidden>
-  <label for="find-insurance">Find insurance or policy help</label>
+<section class="guide-finder" aria-label={es ? 'Buscar un servicio' : 'Find a service'} hidden>
+  <label for="find-insurance">
+    {es ? 'Buscar un seguro o servicio' : 'Find insurance or policy help'}
+  </label>
   <div class="finder-field">
     <Icon name="search" size={22} />
     <input
       id="find-insurance"
-      placeholder="Try life, work van or SR-22"
+      placeholder={es ? 'Pruebe con vida, camioneta o SR-22' : 'Try life, work van or SR-22'}
       dir="auto"
       type="search"
       autocomplete="off"
@@ -78,29 +86,30 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
       aria-controls="service-matches"
     />
     <button type="button" hidden>
-      Clear
+      {es ? 'Borrar' : 'Clear'}
     </button>
   </div>
   <p role="status" aria-live="polite" aria-atomic="true"></p>
   <div id="service-matches" hidden>
     {catalog.map(({ id, title }) => (
       <a
-        href={'/services/' + id}
-        data-keywords={aliases[id] ?? ''}
+        href={guidePath(id, es)}
+        data-keywords={[aliases[id], es ? title : translations[id].title].filter(Boolean).join(' ')}
         data-main-terms={mainTerms[id]}
         hidden
       >
-        {title}
+        {es ? translations[id].title : title}
         <Icon size={16} />
       </a>
     ))}
     <a class="finder-fallback" href={contact.phoneHref} hidden>
-      Ask a broker at {contact.phone} <Icon name="phone" size={17} />
+      {es ? 'Llámenos al' : 'Ask a broker at'} {contact.phone} <Icon name="phone" size={17} />
     </a>
   </div>
 </section>
 <script>
   function setupFinder(root: HTMLElement) {
+    const spanish = document.documentElement.lang === 'es';
     const field = root.querySelector('input')!;
     const clear = root.querySelector('button')!;
     const status = root.querySelector('[role="status"]')!;
@@ -191,8 +200,12 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
       status.textContent = !search
         ? ''
         : count
-          ? count + (count === 1 ? ' service found' : ' services found')
-          : 'No match. Try another term or call us.';
+          ? spanish
+            ? count + (count === 1 ? ' servicio encontrado' : ' servicios encontrados')
+            : count + (count === 1 ? ' service found' : ' services found')
+          : spanish
+            ? 'No encontramos ese servicio. Pruebe otra palabra o llámenos.'
+            : 'No match. Try another term or call us.';
     }
     function reset() {
       field.value = '';

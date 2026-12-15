@@ -46,14 +46,22 @@ const socialKey = lang === 'es' ? 'es' : intent?.need || intent?.type || 'origin
 const imageUrl = origin + (image || `/images/social/${socialKey}.jpg`);
 const translation = alternate ?? (path === '/' ? '/es' : path === '/es' ? '/' : undefined);
 const blogHome = lang === 'es' ? '/es/blog' : '/blog';
+const blogPage = path === blogHome || path.startsWith(blogHome + '/');
+const helpHref =
+  serviceGuide && !productQuote
+    ? lang === 'es'
+      ? '/es#office-message'
+      : '/contact#contact-form'
+    : undefined;
 const agency =
-  !alternate &&
+  !blogPage &&
   ![
     '/faq',
     '/about',
     '/team',
     '/contact',
     '/services',
+    '/es/servicios',
     '/privacy',
     '/accessibility',
     '/404',
@@ -88,7 +96,7 @@ const schemas: Record<string, unknown>[] = [
       : {}),
   },
 ];
-if (alternate) {
+if (blogPage) {
   const agencyRef = {
     '@type': 'Organization',
     '@id': origin + '/#agency',
@@ -222,8 +230,8 @@ if (path !== '/' && !noindex)
               {
                 '@type': 'ListItem',
                 position: 2,
-                name: 'Coverage and services',
-                item: origin + '/services',
+                name: lang === 'es' ? 'Seguros y servicios' : 'Coverage and services',
+                item: origin + (lang === 'es' ? '/es/servicios' : '/services'),
               },
               { '@type': 'ListItem', position: 3, name: label, item: canonical },
             ]
@@ -309,13 +317,13 @@ if (path !== '/' && !noindex)
     <Analytics />
   </head>
   <body>
-    <Navigation productQuote={productQuote} alternate={alternate} />
+    <Navigation helpHref={helpHref} productQuote={productQuote} alternate={alternate} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     {editorial && <EditorialTrust />}
-    <Footer alternate={alternate} productQuote={productQuote} />
-    {!noindex && <MobileActions lang={lang} productQuote={productQuote} />}
+    <Footer helpHref={helpHref} alternate={alternate} productQuote={productQuote} />
+    {!noindex && <MobileActions helpHref={helpHref} lang={lang} productQuote={productQuote} />}
 
     <script src="../scripts/site.ts"></script>
   </body>

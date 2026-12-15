@@ -1,0 +1,563 @@
+{
+  "auto": {
+    "slug": "seguro-de-auto",
+    "title": "Seguro de auto",
+    "alt": "Una camioneta azul en una calle con palmeras",
+    "intro": "¿Alguien más en casa maneja su carro? Cuéntenos quién lo usa, dónde lo guarda por la noche y cuántas millas recorre. Así podremos comparar opciones para el uso que realmente le da.",
+    "description": "Compare límites y deducibles de su seguro de auto en Downey. Pregunte cuánto pagaría si su carro sufriera daños y quién estaría cubierto al manejarlo.",
+    "ready": [
+      "Año, marca y modelo del auto",
+      "Personas que lo manejan",
+      "Millas que recorre al año"
+    ],
+    "question": "¿Qué cambiaría en la cotización si mi hijo empezara a usar el carro?"
+  },
+  "used-car": {
+    "slug": "comprar-auto-usado",
+    "title": "Seguro para un auto usado",
+    "alt": "Una persona con las llaves de un auto plateado",
+    "intro": "Antes de recoger el vehículo, pida al vendedor el número de identificación (VIN). Revise que coincida con el contrato de compra y avísenos si va a financiar el auto.",
+    "description": "Prepare la información para asegurar un auto usado. Antes de salir del lote, confirme con el agente la fecha y hora en que empieza la cobertura.",
+    "ready": [
+      "VIN del auto que va a comprar",
+      "Fecha y hora de entrega",
+      "Requisitos de la financiera"
+    ],
+    "question": "¿Qué documento necesito mostrar al vendedor antes de llevarme el carro?"
+  },
+  "non-owner": {
+    "slug": "seguro-sin-auto-propio",
+    "title": "Seguro sin auto propio",
+    "alt": "Un familiar presta su auto estacionado",
+    "intro": "Si suele pedir un auto prestado o rentar uno los fines de semana, explique con qué frecuencia lo hace. Mencione también si tiene acceso habitual a un carro en su domicilio.",
+    "description": "Consulte opciones de seguro si maneja autos prestados. Pregunte qué pasa con los daños al vehículo que usa y qué restricciones tiene la póliza.",
+    "ready": [
+      "Autos que usa con frecuencia",
+      "Relación con los propietarios",
+      "Días y motivos de los viajes"
+    ],
+    "question": "¿Cómo se coordinaría esta opción con el seguro del dueño del auto?"
+  },
+  "auto-review": {
+    "slug": "renovacion-de-auto",
+    "title": "Renovación del seguro de auto",
+    "alt": "Dos personas conversan en un auto estacionado",
+    "intro": "Una mensualidad más baja puede corresponder a un plazo distinto. Ponga el aviso de renovación junto a la oferta nueva y compare las mismas fechas, vehículos y personas.",
+    "description": "Compare su renovación de auto con una nueva oferta. Revise el costo del período completo y anote cualquier cambio en los límites o el deducible.",
+    "ready": ["Aviso de renovación", "Hoja de coberturas vigente", "Cotización con el mismo plazo"],
+    "question": "¿Qué parte de la diferencia se debe a cambios en la cobertura?"
+  },
+  "auto-payments": {
+    "slug": "pagos-del-seguro-de-auto",
+    "title": "Pagos del seguro de auto",
+    "alt": "Una persona revisa los pagos en casa",
+    "intro": "Si el pago de hoy parece bajo, mire cuánto tendría que pagar el próximo mes. Podemos repasar juntos el calendario de pagos que ofrece cada aseguradora.",
+    "description": "Compare el pago inicial, las cuotas y los cargos del seguro de auto. Sume todos los pagos del mismo período para saber cuánto cuesta cada plan.",
+    "ready": ["Monto del primer pago", "Número y fecha de las cuotas", "Cargos por pagos a plazos"],
+    "question": "¿Cuánto pagaría en total si elijo cuotas en vez de un solo pago?"
+  },
+  "lapse": {
+    "slug": "interrupcion-del-seguro-de-auto",
+    "title": "Interrupción del seguro de auto",
+    "alt": "Una conductora llama desde su auto estacionado",
+    "intro": "Si recibió un aviso de cancelación, tenga a la mano la carta completa y el comprobante de su último pago. Distinga la fecha de envío de la fecha que señala el fin de la cobertura.",
+    "description": "Pida ayuda en español para revisar una cancelación. Confirme el estado de su póliza y la fecha efectiva de cualquier cambio antes de conducir.",
+    "ready": [
+      "Aviso de la aseguradora",
+      "Fecha del pago más reciente",
+      "Hora y fecha de cancelación indicadas"
+    ],
+    "question": "¿Puede la aseguradora confirmar por escrito desde cuándo tengo cobertura?"
+  },
+  "home": {
+    "slug": "seguro-de-casa",
+    "title": "Seguro de casa",
+    "alt": "Casa de una planta con jardín y palmeras",
+    "intro": "¿Remodeló la cocina o cambió el techo? Una lista de las mejoras ayuda a repasar los datos que se usaron para estimar el costo de reconstruir su vivienda.",
+    "description": "Revise su seguro de casa con un agente en Downey. Pregunte cómo se calculó el costo de reconstrucción y qué gastos tendría que pagar después de un daño.",
+    "ready": [
+      "Año de construcción y superficie",
+      "Mejoras y reparaciones recientes",
+      "Resumen de su póliza actual"
+    ],
+    "question": "¿Cómo se estimó el costo de reconstruir mi casa con los acabados actuales?"
+  },
+  "condo": {
+    "slug": "seguro-de-condominio",
+    "title": "Seguro de condominio",
+    "alt": "Condominios con balcones y palmeras",
+    "intro": "El seguro del edificio y el de su unidad pueden tener responsabilidades distintas. Si instaló pisos o gabinetes nuevos, señálelos al revisar los documentos de la asociación.",
+    "description": "Compare el seguro de su condominio con la póliza de la asociación. Revise qué pasa con las mejoras interiores y las cuotas especiales por daños.",
+    "ready": [
+      "Resumen del seguro de la asociación",
+      "Mejoras dentro de la unidad",
+      "Valor aproximado de sus pertenencias"
+    ],
+    "question": "Si una fuga dañara mis gabinetes, ¿qué póliza tendría que revisar primero?"
+  },
+  "renters": {
+    "slug": "seguro-de-inquilinos",
+    "title": "Seguro de inquilinos",
+    "alt": "Una pareja desempaca discos y cajas en su departamento",
+    "intro": "Antes de mudarse, busque en el contrato de alquiler el límite solicitado y la fecha en que debe entregar la constancia. Haga un inventario por habitación para estimar el valor de sus cosas.",
+    "description": "Prepare su cotización de seguro de inquilinos. Revise los requisitos del contrato de renta y pregunte cómo obtener la constancia para el propietario.",
+    "ready": [
+      "Fecha de la mudanza",
+      "Cláusula de seguro del contrato",
+      "Inventario de muebles y aparatos"
+    ],
+    "question": "¿La constancia puede incluir los datos que pide la administración del edificio?"
+  },
+  "landlord": {
+    "slug": "seguro-para-arrendadores",
+    "title": "Seguro para arrendadores",
+    "alt": "Un propietario frente a un edificio de alquiler",
+    "intro": "Una casa que antes habitaba su familia ahora puede estar en renta. Explique si la alquila completa o por habitación y cuánto tiempo suele pasar entre inquilinos.",
+    "description": "Revise cómo influye el uso de una vivienda en renta en su seguro. Pregunte por los períodos sin inquilinos y la posible pérdida de ingresos por alquiler.",
+    "ready": [
+      "Número de unidades y ocupación",
+      "Duración habitual de los contratos",
+      "Renta mensual y equipo que aporta"
+    ],
+    "question": "¿Qué debo avisar si la vivienda queda vacía durante una reparación?"
+  },
+  "property": {
+    "slug": "seguro-segun-uso-de-vivienda",
+    "title": "Seguro según el uso de la vivienda",
+    "alt": "Una mujer lleva una caja a su nueva casa",
+    "intro": "¿La casa será su domicilio principal, una segunda residencia o una propiedad en renta? Si piensa remodelar antes de ocuparla, cuéntenos qué trabajo se hará y cuánto durará.",
+    "description": "Al comprar una propiedad, revise con su agente quién la ocupará y cuándo. Tenga a la mano la fecha de cierre y los requisitos de su prestamista.",
+    "ready": [
+      "Fecha prevista de cierre",
+      "Personas que ocuparán la propiedad",
+      "Obras antes de la mudanza"
+    ],
+    "question": "¿Qué debo hacer si el cierre y la mudanza son en fechas distintas?"
+  },
+  "earthquake": {
+    "slug": "seguro-de-terremoto",
+    "title": "Seguro de terremoto",
+    "alt": "Casa con techo de tejas en el sur de California",
+    "intro": "Si la cotización muestra un deducible en porcentaje, pida que se lo expliquen en dólares. Identifique el monto al que se aplica y pregunte si hay deducibles distintos para otras coberturas.",
+    "description": "Revise una cotización de seguro de terremoto. Pida un ejemplo en dólares y compare los límites para la vivienda, sus pertenencias y el alojamiento temporal.",
+    "ready": [
+      "Tipo de vivienda y construcción",
+      "Límites de cada cobertura",
+      "Porcentaje y base del deducible"
+    ],
+    "question": "Con los límites de esta propuesta, ¿cuánto representaría mi deducible en dólares?"
+  },
+  "flood": {
+    "slug": "seguro-de-inundacion",
+    "title": "Seguro de inundación",
+    "alt": "Reflejo de una casa y palmeras en una calle mojada",
+    "intro": "Una familia que renta y el propietario del edificio pueden necesitar proteger cosas distintas. Separe el valor de la estructura del de los muebles, la ropa y los electrodomésticos.",
+    "description": "Pregunte por el seguro de inundación para su vivienda o sus pertenencias. Confirme los límites, los deducibles y cualquier plazo antes de que empiece la póliza.",
+    "ready": [
+      "Dirección y tipo de vivienda",
+      "Bienes que desea asegurar",
+      "Fecha en que necesita el seguro"
+    ],
+    "question": "¿Cuándo comenzaría esta cobertura si la solicito hoy?"
+  },
+  "umbrella": {
+    "slug": "responsabilidad-civil-adicional",
+    "title": "Responsabilidad civil adicional",
+    "alt": "Dos personas pasean a su perro por el vecindario",
+    "intro": "Si está considerando una póliza de responsabilidad civil adicional, reúna los límites de sus seguros de auto y vivienda. Incluya otras propiedades o vehículos que tenga la familia.",
+    "description": "Pregunte cómo funcionaría una póliza de responsabilidad adicional junto con sus seguros de auto y hogar. Revise los límites mínimos y las exclusiones.",
+    "ready": [
+      "Límites actuales de responsabilidad",
+      "Lista de viviendas y vehículos",
+      "Personas que manejan en su hogar"
+    ],
+    "question": "¿Tendría que cambiar los límites de alguna de mis pólizas actuales?"
+  },
+  "commercial": {
+    "slug": "seguro-de-auto-comercial",
+    "title": "Seguro de auto comercial",
+    "alt": "Un empresario carga una camioneta blanca frente a una bodega",
+    "intro": "Explique un día típico de trabajo con su vehículo, desde la primera parada hasta donde lo estaciona por la noche. Incluya los viajes personales y los empleados que manejan ocasionalmente.",
+    "description": "Cotice el seguro de vehículos comerciales en Downey. Revise quién maneja cada camioneta, qué transporta y qué rutas recorre su negocio.",
+    "ready": [
+      "Vehículos y propietarios",
+      "Conductores y tareas habituales",
+      "Rutas y millas por semana"
+    ],
+    "question": "¿Qué pasa si un empleado se lleva la camioneta del trabajo a su casa?"
+  },
+  "delivery": {
+    "slug": "vehiculos-de-reparto",
+    "title": "Seguro para vehículos de reparto",
+    "alt": "Una florista lleva flores al vehículo de reparto",
+    "intro": "Una florería puede hacer entregas solo en días festivos o tener una ruta diaria. Díganos de quién es el vehículo, si reparte productos propios o de terceros y cómo recibe los pedidos.",
+    "description": "Revise el uso de su auto para entregas. Pregunte por el trayecto hacia el pedido, el tiempo de espera y el regreso después del reparto.",
+    "ready": [
+      "Quién es dueño del vehículo",
+      "Productos y zona de reparto",
+      "Plataformas o contratos de entrega"
+    ],
+    "question": "¿En qué momentos de un reparto podría quedar sin cobertura con mi póliza actual?"
+  },
+  "business": {
+    "slug": "seguros-para-negocios",
+    "title": "Seguros para pequeños negocios",
+    "alt": "Una panadera sostiene una charola de conchas frente a su negocio",
+    "intro": "Antes de abrir un local, cuéntenos qué vende y cómo atiende a sus clientes. Una panadería con servicio de entrega tiene preguntas distintas a las de otra que solo vende en el mostrador.",
+    "description": "Consulte seguros para su negocio en Downey. Revise los requisitos del local, el valor de su equipo y las tareas que hacen sus empleados.",
+    "ready": [
+      "Actividad y ventas estimadas",
+      "Domicilios y equipo de trabajo",
+      "Requisitos de seguro del contrato"
+    ],
+    "question": "¿Qué debería revisar si empiezo a hacer entregas además de vender en mi local?"
+  },
+  "general-liability": {
+    "slug": "responsabilidad-civil-general",
+    "title": "Responsabilidad civil general",
+    "alt": "El dueño de un taller ajusta una bicicleta",
+    "intro": "Para revisar una propuesta, describa dónde trabaja y cómo interactúa con el público. Si también presta servicios en el domicilio de sus clientes, incluya un ejemplo de esas visitas.",
+    "description": "Revise los límites de responsabilidad civil general para su empresa. Compare el límite por incidente y el límite total con lo que pide su contrato.",
+    "ready": [
+      "Tipo de trabajo y lugares",
+      "Ventas anuales estimadas",
+      "Cláusula de seguro del cliente"
+    ],
+    "question": "¿Cómo se aplicaría la póliza si dañara un mueble al trabajar en casa de un cliente?"
+  },
+  "workers-comp": {
+    "slug": "compensacion-laboral",
+    "title": "Seguro de compensación laboral",
+    "alt": "Dos trabajadores miden madera en una obra residencial",
+    "intro": "Separe las tareas de oficina, almacén y campo. Si una persona realiza más de una función, explique cómo distribuye su jornada antes de revisar la propuesta.",
+    "description": "Prepare una cotización de compensación laboral. Agrupe la nómina por tareas y lugares de trabajo sin enviar expedientes médicos del personal.",
+    "ready": [
+      "Actividades de cada puesto",
+      "Nómina estimada por función",
+      "Lugares donde trabaja el personal"
+    ],
+    "question": "¿Qué información necesita si un empleado divide su tiempo entre el taller y la oficina?"
+  },
+  "business-package": {
+    "slug": "paquete-para-negocios",
+    "title": "Paquete de seguros para negocios",
+    "alt": "Una persona asea a un perro en una peluquería canina",
+    "intro": "Una peluquería canina puede tener sus propias herramientas y equipos rentados. Prepare dos listas y señale qué bienes salen del local durante la jornada.",
+    "description": "Compare un paquete para propietarios de negocios con pólizas separadas. Pida el desglose de responsabilidad, equipo, inventario y deducibles.",
+    "ready": [
+      "Inventario de equipo y mercancía",
+      "Bienes rentados o prestados",
+      "Requisitos de su arrendamiento"
+    ],
+    "question": "¿Qué equipo dejaría de estar cubierto si lo llevo a trabajar fuera del local?"
+  },
+  "commercial-insurance": {
+    "slug": "coberturas-comerciales",
+    "title": "Revisión de coberturas comerciales",
+    "alt": "Una persona atiende la ventanilla de un camión de comida",
+    "intro": "Si su empresa opera en más de un lugar, haga una lista de lo que ocurre en cada uno. Incluya bodegas, eventos temporales y trabajos en instalaciones del cliente.",
+    "description": "Organice los seguros de su empresa por actividad y ubicación. Pida a su agente que señale qué póliza corresponde a cada riesgo y dónde hay exclusiones.",
+    "ready": [
+      "Actividades en cada ubicación",
+      "Pólizas y fechas de vencimiento",
+      "Contratos nuevos o pendientes"
+    ],
+    "question": "¿Qué parte de mi operación queda fuera de las pólizas que tengo hoy?"
+  },
+  "professional": {
+    "slug": "responsabilidad-profesional",
+    "title": "Seguro de responsabilidad profesional",
+    "alt": "Una diseñadora revisa un plano con un cliente",
+    "intro": "Si entrega diseños, informes o recomendaciones, describa el servicio y cómo lo acepta el cliente. Lleve un ejemplo de contrato sin información confidencial.",
+    "description": "Consulte el seguro de errores y omisiones para su profesión. Pregunte cómo se tratan los trabajos anteriores y cuándo se debe reportar una reclamación.",
+    "ready": [
+      "Servicios y entregables",
+      "Cláusulas de responsabilidad",
+      "Fechas de pólizas anteriores"
+    ],
+    "question": "¿Cómo se evaluaría una reclamación por un proyecto que entregué el año pasado?"
+  },
+  "contractors": {
+    "slug": "seguro-para-contratistas",
+    "title": "Seguro para contratistas",
+    "alt": "Un contratista revisa los planos de una obra",
+    "intro": "Describa los oficios que realiza su cuadrilla y los que subcontrata. Señale si trabaja en casas habitadas, construcciones nuevas o locales comerciales.",
+    "description": "Prepare la revisión de su seguro de contratista antes de iniciar una obra. Compare las condiciones del contrato con los trabajos incluidos en la propuesta.",
+    "ready": [
+      "Oficios y tipos de obra",
+      "Trabajos que subcontrata",
+      "Requisitos del contratista principal"
+    ],
+    "question": "¿Hay tareas de esta obra que la aseguradora excluya expresamente?"
+  },
+  "restaurant": {
+    "slug": "seguro-para-restaurantes",
+    "title": "Seguro para restaurantes",
+    "alt": "El dueño de un restaurante prepara las mesas antes de abrir",
+    "intro": "Haga un recorrido por su cocina y comedor. Anote el tipo de cocción, el equipo de refrigeración y los servicios fuera del local, como banquetes o entregas.",
+    "description": "Revise su seguro de restaurante en español. Pregunte por el equipo de cocina, los alimentos refrigerados y los gastos si tuviera que cerrar temporalmente.",
+    "ready": [
+      "Equipo de cocina y refrigeración",
+      "Ventas por tipo de servicio",
+      "Características y horario del local"
+    ],
+    "question": "¿Qué pasaría con los alimentos si dejara de funcionar el refrigerador?"
+  },
+  "retail": {
+    "slug": "seguro-para-tiendas",
+    "title": "Seguro para tiendas",
+    "alt": "El dueño de una tienda de discos organiza sus álbumes",
+    "intro": "En una tienda, el valor de la mercancía cambia durante el año. Compare un mes normal con la temporada de mayor inventario y anote si también vende en ferias o por internet.",
+    "description": "Revise el seguro de su tienda antes de la temporada alta. Compare el límite para mercancía con el costo de reemplazar el inventario cuando más productos tiene.",
+    "ready": ["Inventario normal y máximo", "Muebles y exhibidores", "Otros lugares donde vende"],
+    "question": "¿Cómo podría ajustar el límite durante los meses de mayor inventario?"
+  },
+  "certificates": {
+    "slug": "certificado-de-seguro",
+    "title": "Certificado de seguro comercial",
+    "alt": "Una empresaria habla por teléfono desde su escritorio",
+    "intro": "Si un cliente necesita un certificado antes de darle acceso a una obra, copie el nombre legal y la dirección tal como aparecen en el contrato. Avísenos si pide algún texto especial.",
+    "description": "Solicite ayuda con un certificado de seguro comercial. Identifique al destinatario, la fecha límite y cualquier requisito de asegurado adicional.",
+    "ready": [
+      "Nombre y dirección del destinatario",
+      "Texto que exige el contrato",
+      "Fecha y forma de entrega"
+    ],
+    "question": "¿El requisito del cliente se puede acreditar con el certificado o hay que solicitar un cambio a la aseguradora?"
+  },
+  "business-quotes": {
+    "slug": "comparar-cotizaciones-comerciales",
+    "title": "Cotizaciones de seguro comercial",
+    "alt": "Una persona prepara una bandeja para entregar un pedido",
+    "intro": "Dos propuestas pueden usar cifras de ventas diferentes. Antes de comparar precios, verifique que ambas describan el mismo trabajo, las mismas ubicaciones y el mismo período.",
+    "description": "Compare cotizaciones comerciales con los mismos datos. Pida que le expliquen las diferencias de precio, límites, exclusiones y formas de pago.",
+    "ready": [
+      "Descripción de las operaciones",
+      "Ventas y nómina proyectadas",
+      "Límites solicitados por los clientes"
+    ],
+    "question": "¿Cuál de las diferencias de precio se explica por un límite menor o una exclusión?"
+  },
+  "business-renewal": {
+    "slug": "renovar-seguro-comercial",
+    "title": "Renovación del seguro comercial",
+    "alt": "Un empresario revisa cambios en su computadora",
+    "intro": "¿Compró maquinaria o empezó a vender en otra ciudad? Anote qué cambió desde la última renovación, cuánto invirtió y cuándo empezó la nueva actividad.",
+    "description": "Antes de renovar el seguro de su negocio, revise compras, contratos y cambios en las ventas. Pida una comparación con los términos del año pasado.",
+    "ready": [
+      "Aviso de renovación y póliza anterior",
+      "Equipo adquirido este año",
+      "Nuevas actividades y contratos"
+    ],
+    "question": "¿Qué cambios de mi negocio todavía no aparecen en la renovación?"
+  },
+  "life": {
+    "slug": "seguro-de-vida",
+    "title": "Seguro de vida",
+    "alt": "Un padre y su hija adulta en el porche",
+    "intro": "Empiece con una pregunta concreta. Si faltara su ingreso, ¿qué gastos seguiría pagando su familia cada mes? Separe los gastos de hoy de las obligaciones que terminarán dentro de algunos años.",
+    "description": "Hable con un agente de seguros de vida en Downey. Compare la duración de la protección, los pagos previstos y el presupuesto de su familia.",
+    "ready": [
+      "Personas que dependen de su ingreso",
+      "Gastos y deudas familiares",
+      "Protección que ya tiene"
+    ],
+    "question": "¿Cómo cambia el pago si mantengo el mismo monto de protección por más años?"
+  },
+  "term-life": {
+    "slug": "seguro-de-vida-a-termino",
+    "title": "Seguro de vida a término",
+    "alt": "Un padre abraza a su hijo en el jardín",
+    "intro": "Si busca protección mientras termina de pagar la casa o sus hijos estudian, anote cuándo espera que termine cada gasto. Compare las opciones usando el mismo monto de cobertura.",
+    "description": "Compare plazos de seguro de vida a término. Pregunte durante cuánto tiempo se mantiene la prima y qué opciones tendría al terminar el plazo.",
+    "ready": ["Años que desea cubrir", "Monto que desea comparar", "Presupuesto mensual"],
+    "question": "Si todavía necesito protección al final del plazo, ¿qué opciones tendría y a qué costo?"
+  },
+  "whole-life": {
+    "slug": "seguro-de-vida-entera",
+    "title": "Seguro de vida entera",
+    "alt": "Dos mujeres con un perro pequeño en casa",
+    "intro": "Pida una ilustración de la póliza y revísela año por año. Si aparecen varias columnas de valores, pregunte cuáles están garantizados en el contrato y de qué dependen los demás.",
+    "description": "Revise una propuesta de seguro de vida entera en español. Compare los años de pago, los valores garantizados y las condiciones para mantener la protección.",
+    "ready": [
+      "Ilustración de la póliza",
+      "Calendario de primas",
+      "Cantidad que puede pagar a largo plazo"
+    ],
+    "question": "Si dejo de pagar en el quinto año, ¿qué opciones indicaría mi contrato?"
+  },
+  "final-expense": {
+    "slug": "seguro-de-gastos-finales",
+    "title": "Seguro para gastos finales",
+    "alt": "Dos generaciones de una familia miran una foto enmarcada",
+    "intro": "Piense en los gastos que desea dejar previstos y en los recursos que su familia ya tendría disponibles. Si cuenta con un plan funerario, lleve el resumen para revisarlo por separado.",
+    "description": "Pregunte por un seguro para gastos finales. Revise el beneficio, el costo mensual y si se aplican períodos de espera o beneficios limitados al principio.",
+    "ready": [
+      "Gastos que desea prever",
+      "Ahorros y pólizas existentes",
+      "Presupuesto para los pagos"
+    ],
+    "question": "¿Cuánto recibiría mi beneficiario durante los primeros años según esta propuesta?"
+  },
+  "motorcycle": {
+    "slug": "seguro-de-moto",
+    "title": "Seguro de motocicleta",
+    "alt": "Motocicleta negra con alforjas de cuero cerca de la costa",
+    "intro": "Una moto para ir al trabajo y una que sale solo los domingos tienen usos distintos. Explique su recorrido habitual, dónde la guarda y si suele llevar pasajero.",
+    "description": "Compare seguros para su moto en Downey. Revise los deducibles, quién puede manejarla y cómo se consideran los accesorios instalados.",
+    "ready": [
+      "Marca, modelo y año de la moto",
+      "Uso semanal y lugar de resguardo",
+      "Accesorios y modificaciones"
+    ],
+    "question": "¿Cómo se calcularía el valor de mi moto si fuera una pérdida total?"
+  },
+  "riding-gear": {
+    "slug": "equipo-de-motociclista",
+    "title": "Equipo y accesorios de motocicleta",
+    "alt": "Detalle de una moto estacionada en el sur de California",
+    "intro": "Separe las piezas instaladas en la moto de los artículos que lleva puestos. Para cada grupo, anote lo que pagó y guarde las fotos o recibos que tenga.",
+    "description": "Pregunte cómo se tratan el casco, la ropa protectora y las piezas personalizadas en su seguro de moto. Revise límites y comprobantes necesarios.",
+    "ready": [
+      "Lista de equipo personal",
+      "Piezas añadidas a la moto",
+      "Recibos y fotos de los accesorios"
+    ],
+    "question": "¿El casco y las alforjas comparten el mismo límite o se consideran por separado?"
+  },
+  "rv": {
+    "slug": "seguro-de-casa-rodante",
+    "title": "Seguro de casa rodante",
+    "alt": "Casa rodante cerca del Pacífico al atardecer",
+    "intro": "Cuéntenos si usa su casa rodante para vacaciones, viajes largos o como vivienda habitual. Señale dónde la guarda entre viajes y qué equipo lleva en el interior.",
+    "description": "Revise las opciones de seguro para su casa rodante o remolque. Pregunte qué cambia cuando está de viaje, en un campamento o guardada.",
+    "ready": [
+      "Modelo y tipo de unidad",
+      "Días de uso durante el año",
+      "Lugar de estacionamiento habitual"
+    ],
+    "question": "¿Qué cobertura tendría para mis pertenencias mientras estoy en un campamento?"
+  },
+  "boat": {
+    "slug": "seguro-de-embarcaciones",
+    "title": "Seguro de embarcaciones",
+    "alt": "Lancha blanca y azul amarrada en una marina",
+    "intro": "Para cotizar una lancha, describa dónde navega y cómo llega al agua. Incluya el motor, el remolque y los accesorios que guarda en una ubicación distinta.",
+    "description": "Consulte opciones de seguro para su embarcación. Revise las zonas de navegación, el transporte en remolque y las condiciones de almacenamiento.",
+    "ready": [
+      "Datos de la lancha y el motor",
+      "Aguas donde suele navegar",
+      "Lugar de almacenamiento y remolque"
+    ],
+    "question": "¿Qué cambia en la cobertura cuando traslado la lancha por carretera?"
+  },
+  "sr22": {
+    "slug": "tramite-sr22",
+    "title": "Seguro de auto y trámite SR-22",
+    "alt": "Un conductor lee un aviso durante una llamada",
+    "intro": "Si su aviso menciona un SR-22, revise quién lo solicita y cuál es la fecha límite. Cuéntenos si tiene un vehículo propio o si maneja uno prestado para identificar las opciones que puede consultar.",
+    "description": "Reciba ayuda en español con un trámite SR-22 en Downey. Pregunte quién envía la constancia, cuándo se presenta y cómo confirmar la recepción.",
+    "ready": [
+      "Aviso que solicita el SR-22",
+      "Fecha límite del trámite",
+      "Información sobre el auto que usa"
+    ],
+    "question": "¿Cómo confirmo que se recibió el SR-22 y qué debo verificar directamente con el DMV?"
+  },
+  "foreign-license": {
+    "slug": "licencia-extranjera",
+    "title": "Seguro de auto con licencia extranjera",
+    "alt": "Una persona junto a un auto estacionado",
+    "intro": "Al llamar, indique el país que expidió su licencia, su vigencia y dónde manejará el vehículo. Si otra persona también usa el auto, incluya sus datos generales en la conversación.",
+    "description": "Consulte qué documentos acepta cada aseguradora al cotizar con una licencia extranjera. Confirme por separado con el DMV si puede conducir.",
+    "ready": [
+      "País de expedición y vigencia",
+      "Tiempo que lleva manejando",
+      "Vehículo y uso previsto"
+    ],
+    "question": "¿Qué comprobantes de mi experiencia al volante acepta esta aseguradora?"
+  },
+  "no-license": {
+    "slug": "propietario-sin-licencia",
+    "title": "Seguro para propietarios sin licencia",
+    "alt": "Llaves de un vehículo sobre una carpeta",
+    "intro": "Si es dueño de un auto que otra persona conduce, explique quién figura en el registro y quién se encarga de manejarlo. Indique si hay otros conductores en el hogar.",
+    "description": "Pregunte por opciones de seguro para un auto que usted posee y otra persona maneja. Verifique cómo aparecerán el titular y el conductor en la propuesta.",
+    "ready": [
+      "Nombre del propietario registrado",
+      "Conductor habitual y otros usuarios",
+      "Lugar donde se guarda el auto"
+    ],
+    "question": "¿Cómo se identifican el dueño y el conductor principal en esta cotización?"
+  },
+  "policy-review": {
+    "slug": "revision-de-poliza",
+    "title": "Revisión de su póliza",
+    "alt": "Dos personas revisan una póliza juntas",
+    "intro": "Si se mudó, cambió de trabajo o compró otro vehículo, anote las fechas. Tenga cerca el resumen de su póliza y marque cualquier dato que ya no corresponda a su situación.",
+    "description": "Pida una revisión de su póliza en español. Repase con la oficina los datos que cambiaron y confirme cuándo entraría en vigor cualquier modificación.",
+    "ready": [
+      "Resumen de su póliza",
+      "Cambios y fechas correspondientes",
+      "Preguntas sobre límites o pagos"
+    ],
+    "question": "¿Cómo puedo comprobar que la aseguradora ya aplicó el cambio que solicité?"
+  },
+  "proof": {
+    "slug": "comprobante-de-seguro",
+    "title": "Comprobante de seguro",
+    "alt": "Una persona con una carpeta revisa la hora",
+    "intro": "Antes de pedir una copia, revise qué documento necesita la persona que se lo solicita. Puede pedir datos de un vehículo específico o un período determinado de su póliza.",
+    "description": "Solicite ayuda con su comprobante de seguro. Revise el nombre, el vehículo y la vigencia antes de entregar una copia al destinatario.",
+    "ready": [
+      "Nombre del titular",
+      "Vehículo o propiedad que debe figurar",
+      "Fecha para la que necesita el documento"
+    ],
+    "question": "¿Puede confirmar la fecha y hora de inicio que figuran en mi póliza?"
+  },
+  "paperwork": {
+    "slug": "documentos-del-seguro",
+    "title": "Ayuda con documentos del seguro",
+    "alt": "Una familia revisa los documentos de su seguro",
+    "intro": "Si le llegó una carta que pide información, identifique quién la envió y qué acción solicita. Busque si hay otras páginas o anexos antes de llamar a la oficina.",
+    "description": "Repase con un agente una carta de la aseguradora. Confirme la fecha límite y pregunte cómo enviar los documentos de forma segura y verificar su recepción.",
+    "ready": [
+      "Nombre de la aseguradora",
+      "Lista de documentos solicitados",
+      "Fecha límite de respuesta"
+    ],
+    "question": "Después de entregar los documentos, ¿cómo sabré si falta algo?"
+  },
+  "registration": {
+    "slug": "seguro-y-registro-vehicular",
+    "title": "Seguro y registro del vehículo",
+    "alt": "Un sedán gris en una calle del sur de California",
+    "intro": "Si un aviso sobre el registro menciona su seguro, compare el número de identificación del vehículo (VIN) en ambos documentos. Anote cualquier diferencia, aunque sea de una sola letra.",
+    "description": "Revise con la oficina los datos del seguro que aparecen en su aviso. Consulte directamente al DMV sobre el estado y los trámites de su registro vehicular.",
+    "ready": [
+      "Aviso que recibió",
+      "VIN en el registro del vehículo",
+      "Comprobante de seguro vigente"
+    ],
+    "question": "¿Qué dato puede verificar la aseguradora y cuál debo consultar con el DMV?"
+  },
+  "notary": {
+    "slug": "servicio-notarial",
+    "title": "Servicio notarial en Downey",
+    "alt": "Documentos y bolígrafo sobre un escritorio",
+    "intro": "Antes de venir, pregunte a la entidad que recibirá el documento qué acto notarial necesita. Llame a la oficina con el número de personas que van a firmar para consultar horarios.",
+    "description": "Consulte la disponibilidad del servicio notarial en Downey. Confirme la tarifa, los requisitos de identificación y qué documentos llevar a la cita.",
+    "ready": ["Tipo de documento", "Número de firmantes", "Instrucciones de la entidad receptora"],
+    "question": "¿Qué debe llevar cada persona y en qué momento hay que firmar?"
+  },
+  "translation": {
+    "slug": "traduccion-de-documentos",
+    "title": "Traducción de documentos",
+    "alt": "Dos mujeres conversan sobre un documento",
+    "intro": "La institución que recibirá su documento puede tener instrucciones sobre la presentación de la traducción. Confirme los requisitos antes de encargar el trabajo y tenga a la mano la fecha de entrega.",
+    "description": "Consulte la disponibilidad para traducir un documento en Downey. Indique los idiomas, el número de páginas y si la institución exige una certificación.",
+    "ready": ["Idioma original y de destino", "Cantidad de páginas", "Formato y fecha de entrega"],
+    "question": "¿Pueden preparar el documento en el formato que me solicita la institución?"
+  }
+}

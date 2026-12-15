@@ -24,6 +24,7 @@ interface Props {
 }
 const { page } = Astro.props;
 const path = page.path;
+const spanishDirectory = path === '/es/servicios';
 const city = cities.find((c) => path === `/insurance/${c.slug}`);
 const service = coverage.find((c) => c.path === path);
 const label = city
@@ -34,6 +35,7 @@ const label = city
         '/about': 'Our story',
         '/team': 'Our team',
         '/services': 'Coverage & services',
+        '/es/servicios': 'Seguros y servicios',
         '/locations': 'Our Downey office',
         '/contact': 'Contact',
         '/faq': 'Questions & answers',
@@ -46,16 +48,22 @@ const label = city
   <BlogPage id={page.article} />
 ) : (
   <Base
+    lang={spanishDirectory ? 'es' : 'en'}
+    alternate={spanishDirectory ? '/services' : path === '/services' ? '/es/servicios' : undefined}
+    imageAlt={spanishDirectory ? 'Seguros y atención en español en Downey' : undefined}
     title={page.title}
     description={page.description}
     path={path}
     label={label}
-    editorial={!['/team', '/contact', '/locations', '/privacy', '/accessibility'].includes(path)}
+    editorial={
+      !spanishDirectory &&
+      !['/team', '/contact', '/locations', '/privacy', '/accessibility'].includes(path)
+    }
   >
     {path === '/about' && <AboutPage />}
     {path === '/team' && <TeamPage />}
     {path === '/contact' && <ContactPage />}
-    {path === '/services' && <ServicesPage />}
+    {(path === '/services' || spanishDirectory) && <ServicesPage spanish={spanishDirectory} />}
     {path === '/locations' && <LocationsPage />}
     {path === '/faq' && <FAQPage />}
     {['/privacy', '/accessibility'].includes(path) && <LegalPage page={page} />}

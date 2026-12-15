@@ -6,6 +6,7 @@ import '../styles/footer.css';
 interface Props {
   alternate?: string;
   productQuote?: string;
+  helpHref?: string;
 }
 const spanish = Astro.url.pathname === '/es' || Astro.url.pathname.startsWith('/es/');
 // Generate the office card from the same public contact details displayed on the page.
@@ -66,14 +67,17 @@ const companyLinks = [
         </div>
         <nav aria-label="Ayuda y contacto">
           <a href="/es/blog">Blog de seguros</a>
-          <a href="/es#opciones">Opciones de seguro</a>
+          <a href="/es/servicios">Seguros y servicios</a>
           <a href="/es#ayuda">Ayuda con su póliza</a>
           <a href="/team">Conozca al equipo (en inglés)</a>
           <a href={contact.maps} target="_blank" rel="noreferrer">
             Cómo llegar a la oficina
           </a>
-          <a href={Astro.props.productQuote ?? '/quote?lang=es'} data-quote>
-            Cotizar en español
+          <a
+            href={Astro.props.helpHref ?? Astro.props.productQuote ?? '/quote?lang=es'}
+            data-quote={Astro.props.helpHref ? undefined : true}
+          >
+            {Astro.props.helpHref ? 'Escribir a la oficina' : 'Cotizar en español'}
           </a>
           <a href={contact.googleProfile} target="_blank" rel="noreferrer">
             Reseñas en Google ↗
