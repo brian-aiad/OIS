@@ -187,10 +187,12 @@ const narrow = matchMedia('screen and (max-width: 760px)');
 for (const index of all('.footer-index')) {
   const controls = index.querySelector<HTMLElement>('.footer-sections')!;
   const buttons = all<HTMLButtonElement>('button', controls);
-  const menus = all('nav', index);
+  const menus = buttons.map((button) =>
+    document.getElementById(button.getAttribute('aria-controls')!)!,
+  );
   const language = index.querySelector<HTMLAnchorElement>('.footer-switch')!;
   const original = language.parentElement!;
-  const brand = index.querySelector<HTMLElement>('.footer-brand')!;
+  const legal = index.closest('footer')!.querySelector<HTMLElement>('.footer-legal > div')!;
   let selection = 0;
   function select(i: number) {
     selection = i;
@@ -202,7 +204,7 @@ for (const index of all('.footer-index')) {
   function adaptFooter() {
     const active = menus.findIndex((menu) => menu.contains(document.activeElement));
     controls.hidden = !narrow.matches;
-    if (narrow.matches) brand.after(language);
+    if (narrow.matches) legal.prepend(language);
     else original.append(language);
     select(active >= 0 ? active : selection);
   }

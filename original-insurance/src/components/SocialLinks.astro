@@ -50,7 +50,9 @@ const scope = footer ? 'footer' : 'office';
           aria-label={label}
           title={label}
         >
-          <NetworkIcon name={name} /> <span>{label}</span>
+          <NetworkIcon name={name} />
+          <span class="review-label">{label}</span>
+          {variant === 'reviews' && <span class="review-network">{name}</span>}
         </a>
       ))}
     </div>
@@ -85,6 +87,9 @@ const scope = footer ? 'footer' : 'office';
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
+  }
+  .review-network {
+    display: none;
   }
   .networks-footer {
     border-top: 1px solid #ffffff38;

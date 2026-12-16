@@ -365,18 +365,8 @@
     font-size: 12px;
   }
   .customer-stories .review-controls {
-    position: absolute;
-    right: 0;
-    top: 145px;
     margin: 0;
     gap: 10px;
-  }
-  .customer-stories .review-controls span {
-    font-size: 10px;
-  }
-  .customer-stories .review-controls .icon-button {
-    width: 36px;
-    height: 36px;
   }
   .story-botanical {
     width: 170px;
@@ -437,10 +427,6 @@
   .customer-stage blockquote {
     font-size: 26px;
   }
-  .customer-stories .review-controls {
-    position: static;
-    margin-top: 12px;
-  }
   .customer-stage {
     min-height: 320px;
   }
@@ -451,9 +437,6 @@
     width: 150px;
     right: -75px;
     top: -24px;
-  }
-  .customer-stories-actions {
-    padding-right: 85px;
   }
 }
 @media (max-width: 760px) {

@@ -168,7 +168,7 @@ const departments = es
     <img src={owner.photo.src} width="224" height="224" alt="" />
     <div>
       <h2>{owner.name}</h2>
-      <p class="role">{es ? 'Dirección y corretaje de seguros' : owner.role}</p>
+      <p class="role">{es ? 'Propietario y corredor principal' : owner.role}</p>
       <p class="owner-focus">
         {es
           ? 'Aiman dirige la agencia y trabaja directamente con las aseguradoras.'
@@ -281,6 +281,18 @@ const departments = es
   }
 />
 <style>
+  /* Both containers share the same four-column portrait grid, including the owner. */
+  :global(.page-hero.team-hero .container),
+  .directory {
+    container-type: inline-size;
+    --heading-width: max(196px, 24cqw);
+    --heading-gap: clamp(24px, 4.4vw, 70px);
+    --portrait-gap: clamp(14px, 2vw, 30px);
+    --portrait-size: min(
+      224px,
+      (100cqw - var(--heading-width) - var(--heading-gap) - 3 * var(--portrait-gap)) / 4
+    );
+  }
   :global(.page-hero.team-hero .page-hero-grid) {
     grid-template-columns: 1fr 1.08fr;
     gap: 6vw;
@@ -302,7 +314,8 @@ const departments = es
     object-fit: cover;
   }
   .team-owner img {
-    width: clamp(172px, 16vw, 224px);
+    width: var(--portrait-size);
+    border-radius: 8px;
     flex: none;
   }
   h2 {
@@ -376,8 +389,8 @@ const departments = es
   }
   .directory section {
     display: grid;
-    grid-template-columns: minmax(196px, 24%) 1fr;
-    gap: clamp(24px, 4.4vw, 70px);
+    grid-template-columns: var(--heading-width) 1fr;
+    gap: var(--heading-gap);
     padding-block: clamp(36px, 4.2vw, 70px);
     align-items: start;
     scroll-margin-top: 98px;
@@ -392,7 +405,6 @@ const departments = es
     margin-top: 14px;
   }
   .members {
-    --portrait-gap: clamp(14px, 2vw, 30px);
     display: flex;
     gap: var(--portrait-gap);
     list-style: none;
@@ -425,6 +437,7 @@ const departments = es
     margin-top: 5px;
     overflow-wrap: anywhere;
   }
+  .team-owner img,
   .members .department-manager img {
     box-shadow: 0 4px 0 #d8ab5e;
   }
@@ -504,8 +517,11 @@ const departments = es
     .department-route a :global(.down) {
       display: none;
     }
-  }
-  @media (max-width: 980px) {
+    :global(.page-hero.team-hero .container),
+    .directory {
+      --heading-width: 0px;
+      --heading-gap: 0px;
+    }
     :global(.page-hero.team-hero .page-hero-grid) {
       grid-template-columns: 1fr;
       padding-block: 0;
@@ -516,11 +532,14 @@ const departments = es
       padding-top: 24px;
       gap: 18px;
     }
-    .team-owner img {
-      width: clamp(100px, 28vw, 152px);
-    }
     .owner-focus {
       max-width: 52ch;
+    }
+  }
+  @media screen and (max-width: 760px) {
+    /* The office phone and hours follow immediately, with quote access in the fixed bar. */
+    .directory + :global(.conversion-cta) {
+      display: none;
     }
   }
   @media (max-width: 760px) {
@@ -558,6 +577,7 @@ const departments = es
       align-items: flex-start;
       gap: 16px;
     }
+    .team-owner img,
     .members img {
       width: clamp(80px, 24vw, 110px);
       flex: none;
@@ -578,8 +598,20 @@ const departments = es
     .members summary {
       padding-block: 7px;
     }
+    .team-owner {
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 13px 0;
+    }
     .team-owner h2 {
-      font-size: 24px;
+      font-size: 20px;
+      margin-top: 0;
+    }
+    .team-owner .role {
+      margin-top: 5px;
+      color: #255789;
+      font-weight: 700;
+      line-height: 1.45;
     }
     .team-owner .role,
     .owner-focus {
@@ -610,7 +642,7 @@ const departments = es
   @media (min-width: 761px) {
     /* Compare every department against the same four-column portrait size. */
     .members li {
-      flex: 0 1 calc((100% - 3 * var(--portrait-gap)) / 4);
+      flex: 0 1 var(--portrait-size);
       max-width: 224px;
     }
     .members h3 {
@@ -676,6 +708,10 @@ const departments = es
     }
   }
   @media (max-width: 360px) {
+    .team-owner {
+      padding-inline: 8px;
+      gap: 12px;
+    }
     .members .department-manager {
       padding: 14px 8px;
     }

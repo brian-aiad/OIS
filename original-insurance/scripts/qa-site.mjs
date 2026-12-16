@@ -243,17 +243,18 @@ try {
         /Example profile|Perfil de ejemplo/i,
       );
       const accents = await page
-        .locator('.members .department-manager img')
+        .locator('.team-owner img, .members .department-manager img')
         .evaluateAll((images) => images.map((image) => getComputedStyle(image).boxShadow));
-      assert.equal(accents.length, 4);
+      assert.equal(accents.length, 5);
       assert.notEqual(accents[0], 'none');
       assert.equal(new Set(accents).size, 1);
       const sizes = await page
-        .locator('.members img')
+        .locator('.team-owner img, .members img')
         .evaluateAll((images) => images.map((image) => image.offsetWidth));
+      assert.equal(sizes.length, 16);
       assert.ok(
         Math.min(...sizes) > 0 && Math.max(...sizes) - Math.min(...sizes) <= 1,
-        'All four departments use the same portrait widths',
+        'The owner and all four departments use the same portrait widths',
       );
     }
     if (item.path === '/team') {
@@ -532,17 +533,46 @@ try {
       const choices = page.locator('.footer-sections button');
       const language = page.locator('footer .footer-switch');
       await choices.first().waitFor();
-      for (const index of [1, 2, 0]) {
+      assert.equal(await choices.count(), 4);
+      assert(await page.locator('#footer-office').isVisible());
+      const reviews = page.locator('.customer-stories');
+      const controls = await reviews.locator('.review-controls').boundingBox();
+      const ratings = await reviews.locator('.ratings').boundingBox();
+      const heading = await reviews.locator('.customer-stories-heading').boundingBox();
+      assert(
+        controls.height >= 44 && controls.y + controls.height < heading.y + heading.height - 8,
+      );
+      assert(ratings.x + ratings.width <= controls.x - 6 && Math.abs(controls.y - ratings.y) <= 1);
+      const social = await page
+        .locator('footer [data-profile]')
+        .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().top));
+      assert.equal(social.length, 7);
+      assert.equal(new Set(social).size, 1);
+      assert(
+        await page
+          .locator('footer [data-profile]')
+          .evaluateAll((links) =>
+            links.every(
+              (link) =>
+                getComputedStyle(link).backgroundColor === 'rgba(0, 0, 0, 0)' &&
+                link.offsetWidth >= 38 &&
+                link.offsetHeight >= 44,
+            ),
+          ),
+      );
+      for (const index of [1, 2, 3, 0]) {
         await choices.nth(index).click();
-        assert.equal(await page.locator('.footer-index nav:visible').count(), 1);
+        const visible = page.locator('.footer-index > :is(nav,.footer-office):visible');
+        assert.equal(await visible.count(), 1);
         assert.equal(
-          await page.locator('.footer-index nav:visible').getAttribute('id'),
-          'footer-group-' + index,
+          await visible.getAttribute('id'),
+          await choices.nth(index).getAttribute('aria-controls'),
         );
+        assert.equal(await choices.nth(index).getAttribute('aria-pressed'), 'true');
         assert.equal(await language.getAttribute('href'), alternate);
         assert((await language.isVisible()) && (await language.innerText()).trim().length > 0);
       }
-      assert((await page.locator('.site-footer').boundingBox()).height < 850);
+      assert((await page.locator('.site-footer').boundingBox()).height < 540);
     }
     await page.setViewportSize({ width: 1024, height: 900 });
     await page.locator('.footer-sections').waitFor({ state: 'hidden' });

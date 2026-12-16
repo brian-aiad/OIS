@@ -22,6 +22,54 @@
     font-size: 13px;
     line-height: 1.5;
   }
+  main .product .crumb {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  main .product .crumb a,
+  main .page-hero .breadcrumbs a {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    min-height: 36px;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  main .personal-photos .photo-note {
+    padding: 14px;
+    gap: 6px 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  main .personal-photos .photo-note strong {
+    font-size: clamp(15px, 4.2vw, 18px);
+  }
+  main .personal-photos .photo-note a {
+    min-height: 44px;
+    font-size: 13px;
+    line-height: 1.45;
+    gap: 5px;
+    text-wrap: balance;
+  }
+  main .personal-photos .photo-note a svg,
+  main .city-ribbon a svg,
+  main .text-link svg,
+  main .button svg {
+    flex: none;
+  }
+  main .city-ribbon {
+    padding-block: 14px;
+  }
+  main .city-ribbon > .container {
+    gap: 4px 18px;
+  }
+  main .city-ribbon a {
+    display: inline-flex;
+    min-height: 44px;
+    gap: 6px;
+    align-items: center;
+  }
   main .page-hero .page-hero-grid {
     gap: 18px;
     padding-block: 0;
@@ -83,6 +131,13 @@
     min-height: 44px;
     gap: 7px;
     text-align: center;
+  }
+  body:has(.mobile-actions)
+    main:has(+ .site-footer)
+    > .conversion-cta:last-child
+    .cta-actions
+    a[href^='tel:'] {
+    display: none;
   }
   main .conversion-cta .cta-actions .button {
     padding: 9px 13px;
@@ -171,9 +226,88 @@
     gap: 8px;
     padding-top: 16px;
   }
+  main .team-hero .page-hero-copy .actions {
+    gap: 6px 10px;
+  }
+  main .team-hero .page-hero-copy .actions .button {
+    padding-inline: 11px;
+  }
+  @media (max-width: 375px) {
+    main .team-hero .page-hero-copy .actions .button {
+      width: 100%;
+    }
+    main .team-hero .page-hero-copy .actions .text-link {
+      margin-inline: auto;
+    }
+  }
   main .customer-stories .customer-stories-heading {
-    gap: 14px;
-    margin-bottom: 18px;
+    display: block;
+    padding-bottom: 16px;
+    margin-bottom: 0;
+  }
+  main .customer-stories .customer-stories-heading h2 {
+    max-width: none;
+    text-wrap: balance;
+  }
+  main .customer-stories .customer-stories-actions {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 0;
+  }
+  main .customer-stories .review-controls {
+    margin: 0;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  main .customer-stories .review-controls .icon-button {
+    width: 44px;
+    height: 44px;
+    color: #142b44;
+    border-color: #b3c7d9;
+  }
+  main .customer-stories .review-controls span {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  main .customer-stories .ratings {
+    gap: 8px;
+  }
+  main .customer-stories .ratings a {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  main .customer-stories .ratings .review-label {
+    display: none;
+  }
+  @media (min-width: 385px) {
+    main .customer-stories .ratings .review-network {
+      display: inline;
+    }
+  }
+  main .customer-stories .review-composition {
+    padding-top: 20px;
+    gap: 20px;
+  }
+  main .customer-stories .customer-stage {
+    padding: 0;
+    min-height: 0;
+  }
+  main .customer-stage figure + figure:not([hidden]) {
+    margin: 0;
+  }
+  main .customer-stage figcaption {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+  main .customer-stage figcaption strong {
+    font-size: 15px;
+  }
+  main .customer-stories .review-support {
+    display: none;
   }
   main .original-story {
     padding-block: 28px;
@@ -258,6 +392,25 @@
   }
   main .locations-visit .locations-practical {
     padding-block: 16px;
+  }
+  main .locations-visit .locations-practical h3 {
+    font-size: clamp(21px, 5.8vw, 25px);
+    text-wrap: balance;
+  }
+  @media (max-width: 359px) {
+    body .mobile-actions {
+      padding-inline: 8px;
+      grid-template-columns: 1fr 1fr 1.5fr;
+    }
+    body .mobile-actions a {
+      font-size: 13px;
+      gap: 5px;
+    }
+    body .mobile-actions a:not(.mobile-quote) {
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+    }
   }
   main .community {
     padding-block: 26px;

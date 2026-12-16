@@ -103,22 +103,24 @@
 .conversion-cta .cta-actions {
   flex-shrink: 0;
 }
-.site-footer .networks-footer .accounts a {
-  background-color: #f6f9fc;
-  border-color: #f6f9fc;
-}
-.site-footer
-  .networks-footer
-  .accounts
-  svg
-  [fill]:not([fill='none']):not([fill='white']):not([fill='#fff']) {
-  fill: #122c45;
-}
-.site-footer .networks-footer .accounts svg g[stroke] {
-  stroke: #122c45;
-}
-.site-footer .networks-footer .accounts a:is(:hover, :focus-visible) {
-  background: var(--ois-highlight);
+@media (min-width: 761px) {
+  .site-footer .networks-footer .accounts a {
+    background-color: #f6f9fc;
+    border-color: #f6f9fc;
+  }
+  .site-footer
+    .networks-footer
+    .accounts
+    svg
+    [fill]:not([fill='none']):not([fill='white']):not([fill='#fff']) {
+    fill: #122c45;
+  }
+  .site-footer .networks-footer .accounts svg g[stroke] {
+    stroke: #122c45;
+  }
+  .site-footer .networks-footer .accounts a:is(:hover, :focus-visible) {
+    background: var(--ois-highlight);
+  }
 }
 @media (min-width: 761px) {
   .home-hero .hero-proof > div:nth-child(2) strong {

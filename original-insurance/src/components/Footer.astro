@@ -125,7 +125,24 @@ const links = [
       </a>
     </div>
     <div class="footer-index">
-      <div class="footer-office">
+      <div
+        class="footer-sections"
+        role="group"
+        aria-label={es ? 'Enlaces por tema' : 'Links by topic'}
+        hidden
+      >
+        <button type="button" aria-controls="footer-office">
+          {es ? 'Oficina' : 'Office'}
+        </button>
+        {(es ? ['Seguros', 'Agencia', 'Ayuda'] : ['Coverage', 'Agency', 'Help']).map(
+          (title, index) => (
+            <button type="button" aria-controls={'footer-group-' + index}>
+              {title}
+            </button>
+          ),
+        )}
+      </div>
+      <div class="footer-office" id="footer-office">
         <p class="footer-brand">Original Insurance Services</p>
         <p>{es ? 'Agencia independiente desde 1999' : 'Independent since 1999'}</p>
         <a href={contact.maps} target="_blank" rel="noreferrer">
@@ -136,20 +153,6 @@ const links = [
         <a href={contact.emailHref}>{contact.email}</a>
         <p>{es ? 'Español, inglés y árabe' : 'English, Spanish and Arabic'}</p>
         <AgencyLicense spanish={es} />
-      </div>
-      <div
-        class="footer-sections"
-        role="group"
-        aria-label={es ? 'Enlaces por tema' : 'Links by topic'}
-        hidden
-      >
-        {(es ? ['Coberturas', 'Agencia', 'Ayuda'] : ['Coverage', 'Agency', 'Help']).map(
-          (title, index) => (
-            <button type="button" aria-controls={'footer-group-' + index}>
-              {title}
-            </button>
-          ),
-        )}
       </div>
       {links.map(([heading, items], i) => (
         <nav
@@ -202,7 +205,10 @@ const links = [
         <a href={es ? '/es/accesibilidad' : '/accessibility'}>
           {es ? 'Accesibilidad' : 'Accessibility'}
         </a>
-        <a href="#top">{es ? 'Volver arriba' : 'Back to top'} ↑</a>
+        <a href="#top" aria-label={es ? 'Volver arriba' : 'Back to top'}>
+          <span class="wide-label">{es ? 'Volver arriba' : 'Back to top'}</span>
+          <Icon name="arrow" size={17} class="footer-up" />
+        </a>
       </div>
     </div>
   </div>
