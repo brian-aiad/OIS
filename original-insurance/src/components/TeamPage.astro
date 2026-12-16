@@ -191,19 +191,18 @@ const departments = es
       ))}
     </svg>
     {departments.map(({ id, link, icon, members }) => {
-      const lead = members.find((member) => member.kind === 'lead');
+      const lead = members.find((member) => member.lead);
       return (
         <a href={'#' + id} data-dept={id}>
           <Icon name={icon} size={21} />
           <span>
             {link}
-            <small>
-              {lead
-                ? (es ? 'A cargo de ' : 'Led by ') + lead.name
-                : es
-                  ? 'Documentos y pagos'
-                  : 'Documents and billing'}
-            </small>
+            {lead && (
+              <small>
+                {es ? 'A cargo de ' : 'Led by '}
+                {lead.name}
+              </small>
+            )}
           </span>
           <Icon class="down" size={16} />
         </a>
@@ -241,7 +240,7 @@ const departments = es
       </div>
       <ul class="members">
         {members.map((person) => (
-          <li class:list={{ 'department-manager': person.kind === 'lead' }}>
+          <li class:list={{ 'department-manager': person.lead }}>
             <img
               width="192"
               height="192"
@@ -250,10 +249,7 @@ const departments = es
               decoding="async"
               alt=""
             />
-            <div class="bio" data-nosnippet={person.kind === 'example' ? true : undefined}>
-              {person.kind === 'example' && (
-                <span class="example-label">{es ? 'Perfil de ejemplo' : 'Example profile'}</span>
-              )}
+            <div class="bio">
               <h3>{person.name}</h3>
               <p class="role">{person.role}</p>
               <details name={'work-' + id}>
@@ -415,14 +411,6 @@ const departments = es
     max-width: 224px;
     border-radius: 8px;
   }
-  .example-label {
-    display: block;
-    font-size: 13px;
-    line-height: 1.4;
-    font-weight: 700;
-    color: #255789;
-    margin-bottom: 4px;
-  }
   .members h3 {
     font-size: clamp(17px, 1.38vw, 21px);
     letter-spacing: -0.025em;
@@ -437,7 +425,7 @@ const departments = es
     overflow-wrap: anywhere;
   }
   .members .department-manager img {
-    border-bottom: 4px solid #d9a550;
+    box-shadow: 0 4px 0 #d8ab5e;
   }
   .members .department-manager .role {
     font-weight: 700;
@@ -573,9 +561,6 @@ const departments = es
       width: clamp(80px, 24vw, 110px);
       flex: none;
     }
-    .members .department-manager img {
-      width: clamp(100px, 28vw, 132px);
-    }
     .members h3 {
       margin-top: 0;
       font-size: 19px;
@@ -622,10 +607,6 @@ const departments = es
     stroke: #92672a;
   }
   @media (min-width: 761px) {
-    .members .department-manager img {
-      border: 0;
-      box-shadow: 0 4px 0 #d8ab5e;
-    }
     .members li {
       max-width: 224px;
     }
@@ -635,24 +616,6 @@ const departments = es
     #operations .members li,
     #operations .members img {
       max-width: 280px;
-    }
-    .members .bio {
-      position: relative;
-      padding-top: 16px;
-    }
-    .members h3 {
-      margin-top: 0;
-    }
-    .example-label {
-      position: absolute;
-      bottom: 100%;
-      width: 100%;
-      margin: 0;
-      padding: 5px 4px;
-      border-radius: 0 0 8px 8px;
-      background: #112c47;
-      color: white;
-      text-align: center;
     }
     .members li:has(details[open]) img {
       outline: 2px solid #316b9d;
@@ -693,9 +656,6 @@ const departments = es
     }
     .members li .bio {
       min-width: 0;
-    }
-    .members .department-manager img {
-      width: clamp(84px, 25vw, 118px);
     }
     .members .department-manager h3 {
       font-size: 20px;

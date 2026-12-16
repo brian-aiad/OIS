@@ -28,7 +28,7 @@ interface Department {
   members: {
     photo: ImageMetadata;
     name: string;
-    kind?: 'lead' | 'example';
+    lead?: boolean;
     role: string;
     focus: string;
     question: string;
@@ -48,7 +48,7 @@ export const departments: Department[] = [
     members: [
       {
         photo: gabriel,
-        kind: 'lead',
+        lead: true,
         name: 'Gabriel Moreno',
         role: 'Personal Lines Manager',
         focus: 'Family policy reviews',
@@ -95,7 +95,7 @@ export const departments: Department[] = [
     members: [
       {
         photo: marcus,
-        kind: 'lead',
+        lead: true,
         name: 'Marcus Sullivan',
         role: 'Commercial Lines Manager',
         focus: 'Contracts and renewals',
@@ -143,7 +143,7 @@ export const departments: Department[] = [
       {
         photo: mariana,
         name: 'Mariana Torres',
-        kind: 'example',
+        lead: true,
         role: 'Client Service Manager',
         focus: 'Existing policy reviews',
         question: 'What should I have ready if my renewal price has changed?',
@@ -197,7 +197,7 @@ export const departments: Department[] = [
       },
       {
         photo: yolanda,
-        kind: 'lead',
+        lead: true,
         name: 'Yolanda Castillo',
         role: 'Agency Operations Manager',
         focus: 'Office visits',

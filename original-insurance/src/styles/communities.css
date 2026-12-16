@@ -130,7 +130,7 @@ main .city-hero .page-hero-copy h1 {
     svg {
     transform: translateX(4px);
   }
-  main :is(.members li, .journal-row):is(:hover, :focus-within) img {
+  main .journal-row:is(:hover, :focus-within) img {
     transform: scale(1.035);
   }
   :is(.ready-list, .journal-checklist) input:checked {

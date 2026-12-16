@@ -227,22 +227,33 @@ try {
         'Brian Aiad',
       ]);
       assert.match(await page.locator('[data-dept="operations"]').innerText(), /Yolanda Castillo/);
-      assert.doesNotMatch(await page.locator('[data-dept="service"]').innerText(), /Mariana/);
+      assert.match(await page.locator('[data-dept="service"]').innerText(), /Mariana Torres/);
       assert.equal(
         await page.locator('#operations .department-manager .role').textContent(),
         es ? 'Gerente de operaciones de la agencia' : 'Agency Operations Manager',
       );
-      const sample = page.locator('#service .bio[data-nosnippet]');
-      assert.equal(await sample.locator('h3').innerText(), 'Mariana Torres');
+      const serviceLead = page.locator('#service .department-manager');
+      assert.equal(await serviceLead.locator('h3').innerText(), 'Mariana Torres');
       assert.equal(
-        await sample.locator('.role').innerText(),
+        await serviceLead.locator('.role').innerText(),
         es ? 'Gerente de atención al cliente' : 'Client Service Manager',
       );
-      assert.equal(
-        await sample.locator('.example-label').innerText(),
-        es ? 'Perfil de ejemplo' : 'Example profile',
+      assert.doesNotMatch(
+        await page.locator('.directory').innerText(),
+        /Example profile|Perfil de ejemplo/i,
       );
-      assert.ok(await sample.locator('.example-label').isVisible());
+      const accents = await page
+        .locator('.members .department-manager img')
+        .evaluateAll((images) => images.map((image) => getComputedStyle(image).boxShadow));
+      assert.equal(accents.length, 4);
+      assert.notEqual(accents[0], 'none');
+      assert.equal(new Set(accents).size, 1);
+      for (const department of await page.locator('.members').all()) {
+        const sizes = await department
+          .locator('img')
+          .evaluateAll((images) => images.map((image) => image.offsetWidth));
+        assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1, 'Consistent portrait widths');
+      }
     }
     if (item.path === '/team') {
       assert.equal(
@@ -270,11 +281,11 @@ try {
           .filter({ has: page.getByRole('heading', { name, exact: true }) });
         assert.equal(await member.locator('.role').innerText(), role);
       }
-      assert.equal(await page.locator('.department-manager').count(), 3);
       assert.equal(new Set(await profiles.locator('.role').allTextContents()).size, 16);
       for (const [id, person, title] of [
         ['sales', 'Gabriel Moreno', 'Personal Lines Manager'],
         ['business', 'Marcus Sullivan', 'Commercial Lines Manager'],
+        ['service', 'Mariana Torres', 'Client Service Manager'],
         ['operations', 'Yolanda Castillo', 'Agency Operations Manager'],
       ]) {
         const lead = page.locator('#' + id + ' .department-manager');

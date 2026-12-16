@@ -193,9 +193,6 @@
     padding: 12px 0 0;
     gap: 12px;
   }
-  main .directory .members li:not(.department-manager) img {
-    width: clamp(68px, 20vw, 92px);
-  }
   main .directory .department-heading p {
     margin-block: 8px;
   }
