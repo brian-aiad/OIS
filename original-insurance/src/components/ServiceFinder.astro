@@ -7,8 +7,9 @@ import translations from '../data/guides-es.json';
 import { guidePath } from '../data/service-links';
 interface Props {
   spanish?: boolean;
+  compact?: boolean;
 }
-const { spanish: es = false } = Astro.props;
+const { spanish: es = false, compact = false } = Astro.props;
 const aliases: Partial<Record<(typeof catalog)[number]['id'], string>> = {
   auto: 'car vehicle personal coche carro automóvil auto autos سيارات سيارة السيارة عربيات',
   'used-car': 'preowned used vehicle carro usado سيارة مستعملة',
@@ -77,7 +78,13 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
     <Icon name="search" size={22} />
     <input
       id="find-insurance"
-      placeholder={es ? 'Pruebe con vida, camioneta o SR-22' : 'Try life, work van or SR-22'}
+      placeholder={
+        es
+          ? compact
+            ? 'Auto, vida o SR-22'
+            : 'Pruebe con vida, camioneta o SR-22'
+          : 'Try life, work van or SR-22'
+      }
       dir="auto"
       type="search"
       autocomplete="off"

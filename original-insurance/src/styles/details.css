@@ -139,28 +139,6 @@
   }
 }
 
-#browse-group a {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid #aec5d8;
-  border-radius: 6px;
-  text-decoration: none;
-}
-#browse-group a[aria-current],
-#browse-group a:hover {
-  color: white;
-  background: #163653;
-}
-#browse-group a span {
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-#browse-group {
-  gap: 8px;
-}
 .information-topics a[hidden] {
   display: none;
 }

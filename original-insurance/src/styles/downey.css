@@ -461,21 +461,6 @@ main .conversion-cta .button.button-ink:hover {
 main .conversion-cta .cta-actions .text-link:hover {
   color: var(--ois-highlight);
 }
-main .guide-intro .guide-finder {
-  max-width: 760px;
-  margin-block: 30px 0;
-}
-main .guide-intro .category-nav {
-  margin-top: 24px;
-  gap: 4px 25px;
-}
-main .guide-intro .category-nav a {
-  font-size: 14px;
-}
-main .directory-group .group-title h2 {
-  font-size: clamp(28px, 3vw, 39px);
-  letter-spacing: -0.038em;
-}
 main .coverage-deck .coverage-tile {
   border-radius: 9px;
   border-color: #d1dde6;
@@ -660,15 +645,6 @@ main .city-service-links a {
   }
   main .page-hero .page-hero-copy .lede {
     font-size: 16px;
-  }
-  main .guide-intro .category-nav {
-    gap: 0 18px;
-  }
-  main .guide-intro .category-nav a {
-    min-height: 42px;
-  }
-  main .guide-intro .intro-spread h1 {
-    font-size: clamp(36px, 9vw, 49px);
   }
   main .page-hero .page-hero-image,
   main .product .photo {

@@ -4,100 +4,115 @@ import ServiceFinder from './ServiceFinder.astro';
 import CoverageCards from './CoverageCards.astro';
 import CTA from './CTA.astro';
 import Icon from './Icon.astro';
-import { groupNames } from '../data/service-links';
+import Photo from './Photo.astro';
+import { groupNames, guidePath } from '../data/service-links';
 interface Props {
   spanish?: boolean;
 }
 const { spanish: es = false } = Astro.props;
 import { coverageGroups as groups, catalog } from '../data/coverage-catalog';
 
-const topics = {
-  personal: ['car', 'Auto', 'Auto'],
-  housing: ['home', 'Home & renters', 'Vivienda'],
-  work: ['briefcase', 'Business', 'Negocios'],
-  industries: ['shop', 'By industry', 'Por actividad'],
-  'business-help': ['file', 'Business help', 'Trámites de negocio'],
-  'commercial-vehicles': ['van', 'Commercial auto', 'Auto comercial'],
-  family: ['heart', 'Life', 'Vida'],
-  recreational: ['boat', 'Moto, RV & boat', 'Moto, RV y barco'],
-  drivers: ['idcard', 'SR-22 & licenses', 'SR-22 y licencias'],
-  'policy-help': ['shield', 'Policy help', 'Mi póliza'],
-  'office-services': ['pin', 'Office services', 'En la oficina'],
-} satisfies Record<(typeof groups)[number]['id'], [string, string, string]>;
+const topics = [
+  ['personal', 'car', 'Auto', 'Auto'],
+  ['housing', 'home', 'Home & renters', 'Vivienda'],
+  ['family', 'heart', 'Life', 'Vida'],
+  ['work', 'briefcase', 'Business', 'Negocios'],
+  ['commercial-vehicles', 'van', 'Commercial auto', 'Auto comercial'],
+  ['industries', 'shop', 'By industry', 'Por actividad'],
+  ['business-help', 'file', 'Business help', 'Trámites de negocio'],
+  ['recreational', 'boat', 'Moto, RV & boat', 'Moto, RV y barco'],
+  ['drivers', 'idcard', 'SR-22 & licenses', 'SR-22 y licencias'],
+  ['policy-help', 'shield', 'Policy help', 'Mi póliza'],
+  ['office-services', 'pin', 'Office services', 'En la oficina'],
+] as const satisfies readonly [(typeof groups)[number]['id'], string, string, string][];
+const featured = [
+  ['auto', 'Auto insurance', 'Seguro de auto'],
+  ['home', 'Home insurance', 'Seguro de casa'],
+  ['life', 'Life insurance', 'Seguro de vida'],
+  ['business', 'Business insurance', 'Seguro de negocio'],
+  ['renters', 'Renters insurance', 'Seguro de inquilinos'],
+  ['commercial', 'Commercial auto', 'Auto comercial'],
+] as const satisfies readonly [(typeof catalog)[number]['id'], string, string][];
 ---
 
-<section class="guide-intro" id="directory">
+<section class="guide-intro" id="directory" tabindex="-1">
   <div class="container">
-    <nav class="breadcrumbs" aria-label={es ? 'Ruta de navegación' : 'Breadcrumb'}>
-      <a href={es ? '/es' : '/'}>{es ? 'Inicio' : 'Home'}</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{es ? 'Seguros y servicios' : 'Coverage & services'}</span>
-    </nav>
-    <div class="intro-spread">
-      <div>
-        <p class="eyebrow">
-          {es ? 'Agencia independiente en Downey' : 'Independent insurance broker in Downey'}
-        </p>
-        <h1>{es ? 'Seguros y servicios en español' : 'Insurance and policy services'}</h1>
-      </div>
-      <div>
-        <p class="intro-text">
-          {es
-            ? 'Encuentre una guía para su auto, vivienda, familia o negocio. Prepare su llamada con una lista de tres puntos o solicite una cotización en español.'
-            : 'Compare coverage for your car, home, family or business. Our Downey team can help in English, Spanish or Arabic.'}
-        </p>
-        <div class="intro-links">
-          <a class="button button-ink" href={contact.phoneHref}>
-            <Icon name="phone" size={17} /> {es ? 'Llame al' : 'Call'} {contact.phone}
-          </a>
-          <a href={es ? '/services' : '/es/servicios'} lang={es ? 'en' : 'es'} class="text-link">
-            {es ? 'In English' : 'En español'} <Icon size={17} />
-          </a>
-        </div>
+    <div class="directory-copy">
+      <nav class="breadcrumbs" aria-label={es ? 'Ruta de navegación' : 'Breadcrumb'}>
+        <a href={es ? '/es' : '/'}>{es ? 'Inicio' : 'Home'}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{es ? 'Coberturas' : 'Coverage'}</span>
+      </nav>
+      <h1>{es ? 'Seguros y servicios' : 'Coverage & services'}</h1>
+      <div class="intro-links">
+        <a href={contact.phoneHref}>
+          <Icon name="phone" size={16} /> {es ? 'Llame al' : 'Call'} {contact.phone}
+        </a>
+        <a href={es ? '/services' : '/es/servicios'} lang={es ? 'en' : 'es'}>
+          {es ? 'In English' : 'En español'} <Icon size={16} />
+        </a>
       </div>
     </div>
-    <ServiceFinder spanish={es} />
-    <nav
-      class="category-nav"
-      id="browse-group"
-      aria-label={es ? 'Elija una categoría' : 'Choose a coverage category'}
-    >
-      {groups.map((g) => (
-        <a href={'#' + g.id}>
-          <Icon class="topic-icon" name={topics[g.id][0]} size={19} />
-          <span class="topic-full">{es ? groupNames[g.id] : g.label}</span>
-          <span class="topic-short">{topics[g.id][es ? 2 : 1]}</span>
-          <span class="topic-count">{g.items.length}</span>
+    <ServiceFinder spanish={es} compact />
+  </div>
+</section>
+<div class="container directory-layout">
+  <nav class="category-nav" id="browse-group" aria-label={es ? 'Categorías' : 'Categories'}>
+    <h2>{es ? 'Categorías' : 'Categories'}</h2>
+    <div class="topic-list">
+      {topics.map(([id, icon, en, spanish]) => (
+        <a href={'#' + id}>
+          <Icon name={icon} size={19} />
+          {es ? spanish : en}
         </a>
       ))}
       <a href="#more-insurance" class="browse-everything">
-        <Icon name="grid" size={19} />
-        {es ? 'Ver todos' : 'Browse all'} <span class="topic-count">{catalog.length}</span>
+        <Icon name="grid" size={18} />
+        {es ? 'Ver todos' : 'View all'} ({catalog.length})
       </a>
-    </nav>
-  </div>
-</section>
-<div id="more-insurance" tabindex="-1">
-  {groups.map((g) => (
-    <section class="directory-group" id={g.id} tabindex="-1" aria-labelledby={g.id + '-heading'}>
-      <div class="container">
-        <div class="group-title">
-          <h2 id={g.id + '-heading'}>{es ? groupNames[g.id] : g.label}</h2>
-          <a href="#directory" data-all-groups>
-            {es ? 'Todos los servicios' : 'All services'} ↑
+    </div>
+  </nav>
+  <div id="more-insurance" tabindex="-1">
+    <section class="service-highlights" hidden>
+      <h2>{es ? 'Explore las coberturas' : 'Explore coverage'}</h2>
+      <div class="highlight-grid">
+        {featured.map(([id, en, spanish]) => (
+          <a href={guidePath(id, es)} data-motion="item" data-featured={id}>
+            <Photo
+              src={catalog.find((item) => item.id === id)!.image}
+              alt=""
+              widths={[400, 720, 1080]}
+              sizes="(max-width: 1020px) 34vw, 24vw"
+            />
+            <span>
+              {es ? spanish : en}
+              <Icon size={19} />
+            </span>
           </a>
-        </div>
-        {g.id === 'office-services' && (
-          <p>
-            {es
-              ? 'Antes de venir, llame para confirmar la disponibilidad, las tarifas y los documentos que necesita.'
-              : 'Call before visiting to confirm availability, fees and what to bring.'}
-          </p>
-        )}
-        <CoverageCards ids={g.items} spanish={es} />
+        ))}
       </div>
     </section>
-  ))}
+    {groups.map((g) => (
+      <section class="directory-group" id={g.id} tabindex="-1" aria-labelledby={g.id + '-heading'}>
+        <div class="group-content">
+          <div class="group-title">
+            <h2 id={g.id + '-heading'}>{es ? groupNames[g.id] : g.label}</h2>
+            <a href="#directory" data-all-groups>
+              {es ? 'Categorías' : 'Categories'} <Icon name="arrow" size={16} />
+            </a>
+          </div>
+          {g.id === 'office-services' && (
+            <p>
+              {es
+                ? 'Antes de venir, llame para confirmar la disponibilidad, las tarifas y los documentos que necesita.'
+                : 'Call before visiting to confirm availability, fees and what to bring.'}
+            </p>
+          )}
+          <CoverageCards ids={g.items} spanish={es} />
+        </div>
+      </section>
+    ))}
+  </div>
 </div>
 <section class="catalog-office">
   <div class="container">
@@ -123,283 +138,328 @@ const topics = {
   <CTA />
 )}
 <style>
-  .guide-intro {
-    background: var(--color-surface-warm);
-    padding: 30px 0 25px;
+  /* The page already offsets anchor jumps for the fixed header. */
+  .directory-layout :global(.coverage-tile) {
+    scroll-margin-top: 8px;
+  }
+  .guide-intro > .container {
+    display: grid;
+    grid-template-columns: 1fr minmax(315px, 44%);
+    align-items: center;
+    gap: 32px;
+    padding-block: 24px 30px;
   }
   .guide-intro .breadcrumbs {
-    margin: 0 0 32px;
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 10px;
+    padding: 0;
+    margin: 0 0 14px;
+    min-height: 26px;
   }
-  .intro-spread {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: clamp(30px, 5vw, 80px);
-    align-items: center;
-  }
-  .intro-spread h1 {
-    font-size: clamp(40px, 5vw, 68px);
-    line-height: 1.02;
-    letter-spacing: -0.052em;
-    max-width: 17ch;
-    margin: 12px 0 0;
-  }
-  .intro-text {
-    font-size: 18px;
-    max-width: 44ch;
-    line-height: 1.5;
+  .guide-intro h1 {
     margin: 0;
+    font-size: clamp(36px, 4vw, 54px);
+    letter-spacing: -0.046em;
+    line-height: 1.08;
   }
   .intro-links,
-  .category-nav {
+  .intro-links a {
     display: flex;
     align-items: center;
-    gap: 13px 22px;
     flex-wrap: wrap;
+    gap: 8px;
   }
   .intro-links {
-    margin-top: 20px;
+    gap: 0 24px;
+    margin-top: 8px;
   }
-  .category-nav {
-    border-top: 1px solid var(--color-border);
-    margin-top: 32px;
-    padding-top: 18px;
-    gap: 6px 26px;
-  }
-  .category-nav a,
-  .group-title a {
-    color: var(--color-brand-blue);
+  .intro-links a {
+    color: var(--ois-action);
+    font-weight: 640;
+    min-height: 38px;
     font-size: 15px;
-    font-weight: 680;
-    min-height: 42px;
-    display: inline-flex;
-    align-items: center;
+  }
+  .intro-links a:hover {
     text-decoration: underline;
-    text-underline-offset: 5px;
+    text-underline-offset: 4px;
   }
-  .directory-group,
-  #office-services,
-  #directory,
-  #more-insurance {
-    scroll-margin-top: 105px;
+  .guide-intro :global(.guide-finder) {
+    align-self: start;
+    padding-top: 28px;
   }
-  .directory-group {
-    padding: clamp(40px, 4.5vw, 66px) 0;
-    background: #fff;
+  .guide-intro :global(.guide-finder label) {
+    font-weight: 620;
   }
-  .directory-group:nth-child(even) {
-    background: var(--color-surface-soft);
+  .guide-intro :global(.finder-field) {
+    border-color: #8098af;
+    border-radius: 6px;
+  }
+  .directory-layout {
+    display: grid;
+    grid-template-columns: clamp(210px, 21vw, 276px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(32px, 4vw, 64px);
+    padding-block: clamp(30px, 3.3vw, 48px);
+  }
+  #browse-group h2,
+  .service-highlights h2,
+  .group-title h2 {
+    margin: 0;
+    font-size: clamp(25px, 2.25vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  #browse-group h2 {
+    display: flex;
+    align-items: center;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    font-weight: 670;
+    min-height: clamp(30px, 2.7vw, 41px);
+  }
+  .topic-list,
+  .highlight-grid {
+    margin-top: 19px;
+  }
+  .topic-list {
+    border-top: 1px solid var(--line);
+  }
+  .topic-list a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 47px;
+    padding: 9px 6px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 560;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .topic-list :global(svg),
+  .highlight-grid :global(svg) {
+    color: var(--ois-action);
+    flex: none;
+  }
+  .topic-list a:is(:hover, :focus-visible) {
+    background: #edf4fa;
+  }
+  .topic-list a.browse-everything {
+    font-weight: 680;
+    color: var(--ois-action);
+  }
+  .topic-list a[aria-current] {
+    background: var(--ois-night);
+    color: #fff;
+    border-color: var(--ois-night);
+    box-shadow: inset 3px 0 var(--ois-highlight);
+  }
+  .topic-list a[aria-current] :global(svg) {
+    color: var(--ois-highlight);
+  }
+  .highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+  .highlight-grid a {
+    color: var(--ink);
+    text-decoration: none;
+    min-width: 0;
+  }
+  .highlight-grid :global(picture) {
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+  .highlight-grid :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.58;
+    object-fit: cover;
+    object-position: 50% 34%;
+    border-radius: 8px;
+  }
+  .highlight-grid [data-featured='renters'] :global(img) {
+    object-position: 50% 8%;
+  }
+  .highlight-grid span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    gap: 9px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(16px, 1.32vw, 20px);
+    line-height: 1.28;
+    font-weight: 630;
+    letter-spacing: -0.018em;
+  }
+  .highlight-grid a:is(:hover, :focus-visible) span {
+    color: var(--ois-action);
+    border-color: var(--ois-action);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .highlight-grid :global(img),
+    .highlight-grid :global(svg) {
+      transition: transform 0.36s var(--ease-out);
+    }
+    .highlight-grid a:is(:hover, :focus-visible) :global(img) {
+      transform: scale(1.03);
+    }
+    .highlight-grid a:is(:hover, :focus-visible) :global(svg) {
+      transform: translateX(3px);
+    }
   }
   .group-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 24px;
-  }
-  .group-title h2 {
-    font-size: clamp(28px, 3vw, 40px);
-    line-height: 1.12;
-    letter-spacing: -0.04em;
-    margin: 0;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-bottom: 18px;
   }
   .group-title a {
-    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ois-action);
+    font-size: 14px;
+    font-weight: 640;
+    min-height: 38px;
+  }
+  .group-title :global(svg) {
+    transform: rotate(-90deg);
+  }
+  .directory-group:not([hidden]) ~ .directory-group {
+    margin-top: 48px;
+  }
+  .group-title + p {
+    margin: 0 0 16px;
   }
   .policy-note {
-    font-size: 14px;
-    margin: 22px 0 0;
+    border-top: 1px solid var(--line);
+    padding: 21px 0;
+    margin: 0;
     color: #435668;
+    font-size: 14px;
   }
-  @media (max-width: 850px) {
-    .intro-spread {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
+  @media (min-width: 761px) and (min-height: 850px) {
     .category-nav {
-      gap: 2px 17px;
+      position: sticky;
+      top: 104px;
     }
-    .intro-spread .eyebrow {
-      line-height: 1.5;
+  }
+  @media (min-width: 761px) {
+    .directory-group :global(.coverage-deck) {
+      gap: 18px;
     }
-    .category-nav a {
+    .directory-group :global(.coverage-info) {
+      padding: 18px;
+    }
+    .directory-group :global(.coverage-info h3) {
+      font-size: clamp(20px, 1.6vw, 24px);
+    }
+    .directory-group :global(.coverage-info p) {
+      font-size: 15px;
+    }
+    .directory-group :global(.coverage-links a) {
       font-size: 14px;
     }
-    .group-title {
-      flex-wrap: wrap;
-      gap: 0 12px;
+  }
+  @media (min-width: 761px) and (max-width: 1130px) {
+    .directory-group :global(.coverage-deck),
+    .highlight-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .intro-links {
-      gap: 9px 15px;
+  }
+  @media (max-width: 760px) {
+    #more-insurance,
+    .directory-group {
+      scroll-margin-top: -16px;
+    }
+    .guide-intro > .container {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-block: 16px 22px;
     }
     .guide-intro .breadcrumbs {
-      margin-bottom: 25px;
+      margin-bottom: 10px;
     }
-  }
-  #browse-group .topic-full {
-    font-size: inherit;
-  }
-  #browse-group .topic-short,
-  #browse-group :global(.topic-icon),
-  #browse-group .browse-everything {
-    display: none;
-  }
-  @media screen and (max-width: 760px) {
-    :global(main) .guide-intro {
-      padding: 18px 0 20px;
-    }
-    :global(main) .guide-intro .breadcrumbs {
-      margin-bottom: 15px;
-      gap: 8px;
-    }
-    :global(main) .guide-intro .intro-spread {
-      gap: 10px;
-    }
-    :global(main) .guide-intro .intro-spread .eyebrow {
-      display: none;
-    }
-    :global(main) .guide-intro .intro-spread h1 {
-      margin: 0;
-      font-size: clamp(29px, 7.8vw, 38px);
-      max-width: 22ch;
-      line-height: 1.09;
-    }
-    :global(main) .guide-intro .container .breadcrumbs {
-      margin: 0 0 12px;
-      padding: 0;
-      min-height: 26px;
-    }
-    .intro-text {
-      font-size: 15px;
-      line-height: 1.45;
-      max-width: none;
+    .guide-intro h1 {
+      font-size: clamp(29px, 7.9vw, 38px);
     }
     .intro-links {
-      margin-top: 8px;
+      margin: 3px 0 0;
+      column-gap: 18px;
     }
-    .intro-links .button {
+    .intro-links a {
+      font-size: 14px;
       min-height: 44px;
-      padding: 9px 12px;
-      font-size: 14px;
+      gap: 6px;
     }
-    .intro-links .text-link {
-      min-height: 42px;
-      font-size: 14px;
+    .guide-intro :global(.guide-finder) {
+      padding: 0;
     }
-    :global(main) .guide-intro :global(.guide-finder) {
-      margin: 14px 0 0;
-    }
-    :global(main) .guide-intro :global(.guide-finder label) {
-      font-size: 16px;
-      margin-bottom: 7px;
-    }
-    :global(main) .guide-intro :global(.guide-finder input) {
+    .guide-intro :global(.guide-finder input) {
       height: 46px;
     }
-    :global(main) .guide-intro :global(.guide-finder [role='status']:empty) {
-      display: none;
+    .directory-layout {
+      display: block;
+      padding: 22px 0 28px;
     }
-    :global(main) #browse-group.category-nav {
+    #browse-group h2 {
+      font-size: 21px;
+    }
+    .topic-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
-      border: none;
-      margin: 14px 0 0;
-      padding: 0;
-      scroll-margin-top: 90px;
+      margin-top: 10px;
+      column-gap: 14px;
+      border-top: none;
     }
-    :global(main) #browse-group.category-nav a {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      min-height: 54px;
-      gap: 7px;
-      padding: 8px 9px;
-      line-height: 1.25;
-      border: 1px solid #cad9e5;
-      color: #132f4c;
-      border-radius: 8px;
-      background: white;
-      font-weight: 620;
-    }
-    #browse-group .topic-full {
-      display: none;
-    }
-    :global(main) #browse-group .topic-short,
-    :global(main) #browse-group :global(.topic-icon) {
-      display: block;
+    .topic-list a {
+      min-height: 52px;
+      gap: 8px;
+      padding: 9px 4px;
       font-size: 14px;
     }
-    :global(main) #browse-group :global(svg) {
-      color: #195a94;
+    #more-insurance {
+      display: flow-root;
     }
-    :global(main) #browse-group .topic-count {
-      color: #3e556c;
-      font-size: 12px;
-      font-weight: 550;
+    .directory-group {
+      padding-top: 18px;
     }
-    :global(main) #browse-group.category-nav a:is([aria-current], :focus-visible, :active) {
-      background: #133451;
-      border-color: #133451;
-      color: white;
+    .group-title {
+      margin-bottom: 12px;
     }
-    :global(main)
-      #browse-group.category-nav
-      a:is([aria-current], :focus-visible, :active)
-      :is(.topic-count, :global(svg)) {
-      color: #ffda93;
-    }
-    :global(main) #browse-group.category-nav .browse-everything {
-      background: #daeaf7;
-      border-color: #b9d1e6;
-    }
-    :global(main) #more-insurance .directory-group {
-      padding: 22px 0;
-      scroll-margin-top: 82px;
-    }
-    :global(main) .directory-group .group-title {
-      margin: 0 0 10px;
-      align-items: center;
-    }
-    :global(main) .directory-group .group-title h2 {
+    .group-title h2 {
       font-size: 24px;
     }
-    :global(main) .directory-group .group-title a {
-      font-size: 14px;
-    }
-    #office-services .group-title + p {
-      margin: 0 0 15px;
-      font-size: 15px;
-    }
-    .catalog-office .policy-note {
-      margin: 16px auto 20px;
-      line-height: 1.5;
-    }
   }
-  @media screen and (min-width: 520px) and (max-width: 760px) {
-    :global(main) #browse-group.category-nav {
+  @media (min-width: 520px) and (max-width: 760px) {
+    .topic-list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  @media screen and (max-width: 359px) {
-    :global(main) #browse-group.category-nav a {
-      padding-inline: 6px;
-      gap: 5px;
+  @media (max-width: 365px) {
+    .topic-list {
+      column-gap: 9px;
     }
-    :global(main) #browse-group :global(svg) {
-      width: 16px;
-    }
-    .intro-links {
-      column-gap: 10px;
-    }
-    .intro-links .button {
-      padding-inline: 8px;
+    .topic-list a {
       font-size: 13px;
       gap: 5px;
     }
-    .intro-links .text-link {
-      gap: 5px;
+    .topic-list :global(svg) {
+      width: 16px;
+    }
+    .intro-links a {
       font-size: 13px;
     }
   }

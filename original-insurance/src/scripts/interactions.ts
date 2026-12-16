@@ -217,26 +217,33 @@ const category = document.querySelector<HTMLElement>('#browse-group');
 if (category) {
   const groups = all('.directory-group');
   const phone = narrow;
+  const highlights = document.querySelector<HTMLElement>('.service-highlights');
   // Leave all guides in the HTML for ordinary anchor navigation without JavaScript.
   function showCategory(scroll: boolean) {
     const anchor = document.getElementById(location.hash.slice(1));
     const target = anchor?.closest('.directory-group');
     const showAll = anchor?.id === 'more-insurance';
-    for (const group of groups)
-      group.hidden = target ? target !== group : phone.matches && !showAll;
+    if (highlights) highlights.hidden = !!target || showAll || phone.matches;
+    for (const group of groups) group.hidden = target ? target !== group : !showAll;
     for (const link of all<HTMLAnchorElement>('a', category!)) {
       if (link.hash === (target ? '#' + target.id : showAll ? '#more-insurance' : ''))
         link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
     // A previously hidden hash target has no position until its group opens.
-    if (scroll && anchor && (target || showAll)) {
-      const destination = anchor.closest<HTMLElement>('.coverage-tile') ?? anchor;
-      if (phone.matches) {
-        destination.tabIndex = -1;
-        destination.focus({ preventScroll: true });
+    const alternate = document.querySelector<HTMLAnchorElement>('#directory .intro-links a[lang]');
+    if (alternate) alternate.hash = target || showAll ? location.hash : '';
+    if (scroll && anchor && (target || showAll || anchor.id === 'directory')) {
+      const input = document.querySelector<HTMLInputElement>('#directory #find-insurance');
+      if (input?.value) {
+        input.value = '';
+        input.dispatchEvent(new Event('input'));
       }
-      destination.scrollIntoView({ block: 'start' });
+      const destination = anchor.closest<HTMLElement>('.coverage-tile') ?? anchor;
+      destination.tabIndex = -1;
+      destination.focus({ preventScroll: true });
+      // Finish the jump before a second category tap. Only the new content animates.
+      destination.scrollIntoView({ block: 'start', behavior: 'instant' });
       if (target && !reduced.matches) {
         all('.coverage-info', target)
           .slice(0, 3)
@@ -257,6 +264,19 @@ if (category) {
       }
     }
   }
+  category.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a');
+    if (
+      link?.hash === location.hash &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey
+    ) {
+      event.preventDefault();
+      showCategory(true);
+    }
+  });
   window.addEventListener('hashchange', () => showCategory(true));
   phone.addEventListener('change', () => showCategory(false));
   showCategory(true);
