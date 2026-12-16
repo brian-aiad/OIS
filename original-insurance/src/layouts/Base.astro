@@ -4,7 +4,7 @@ import MobileActions from '../components/MobileActions.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import EditorialTrust from '../components/EditorialTrust.astro';
-import { intentRoutes } from '../intake/context';
+import { intentRoutes, quoteHref } from '../intake/context';
 import entrance from '../assets/photos/downey-entrance.webp';
 import { pageImages } from '../data/photography';
 import { getPage } from '../data/content';
@@ -215,6 +215,7 @@ const community =
   path.startsWith('/insurance/') || path.startsWith('/es/seguros/')
     ? cities.find((c) => c.slug === path.split('/').at(-1))
     : undefined;
+const navigationQuote = productQuote ?? (community ? quoteHref(path, lang) : undefined);
 const service = community
   ? { name: getPage(path)?.h1, description }
   : serviceGuide ||
@@ -361,13 +362,13 @@ if (path !== '/' && !noindex)
     <Analytics />
   </head>
   <body>
-    <Navigation helpHref={helpHref} productQuote={productQuote} alternate={translation} />
+    <Navigation helpHref={helpHref} productQuote={navigationQuote} alternate={translation} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     {editorial && <EditorialTrust />}
-    <Footer helpHref={helpHref} alternate={translation} productQuote={productQuote} />
-    {!noindex && <MobileActions helpHref={helpHref} lang={lang} productQuote={productQuote} />}
+    <Footer helpHref={helpHref} alternate={translation} productQuote={navigationQuote} />
+    {!noindex && <MobileActions helpHref={helpHref} lang={lang} productQuote={navigationQuote} />}
 
     <script src="../scripts/site.ts"></script>
   </body>

@@ -37,20 +37,9 @@ const focuses = [
   ['motorcycle', 'motorcycle', 'Motorcycle', 'Moto'],
   ['sr22', 'auto&need=sr22', 'SR-22', 'SR-22'],
 ];
-const quoteParams = new URL(quote, 'https://originalinsurance.net').searchParams;
-const category = quoteParams.get('need') ?? quoteParams.get('type');
-const quoteName = focuses.find(([key]) => key === category);
-// Offer the other use case directly without creating a second city URL.
-const secondary: Record<string, string> = {
-  lakewood: 'auto',
-  paramount: 'renters',
-  'south-gate': 'auto',
-  montebello: 'auto',
-  bellflower: 'auto',
-  whittier: 'auto',
-  'pico-rivera': 'renters',
-};
-const other = focuses.find(([key]) => key === secondary[slug]);
+const quick = ['auto', 'home', 'life', 'business'] as const;
+const icons = ['car', 'home', 'heart', 'briefcase'];
+const options = focuses.filter(([key]) => !quick.some((id) => id === key));
 const credit =
   'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(city.source.replaceAll(' ', '_'));
 const license =
@@ -92,41 +81,29 @@ const nearby: Record<string, string[]> = {
   imageCaption={t.caption}
   alt={t.caption}
   variant="city-hero"
-  callFirst
   quoteTo={quote}
-  quoteText={
-    quoteName
-      ? (es
-          ? 'Cotizar · ' + quoteName[3]
-          : 'Get a ' + quoteName[2].toLowerCase() + ' quote'
-        ).replace('a auto', 'an auto')
-      : es
-        ? 'Pedir una cotización'
-        : 'Get a quote'
-  }
+  quoteText={es ? 'Pedir cotización' : 'Get a quote'}
 >
-  <p slot="overline" class="place-name" data-place={city.name}>
-    OIS <span aria-hidden="true">/</span> {city.name} · CA
-  </p>
-  {other && (
-    <a
-      class="text-link secondary-quote"
-      data-quote
-      data-secondary={other[0]}
-      href={contextHref('/quote?type=' + other[1], { city: slug, language })}
-    >
-      {other[0] === 'renters'
-        ? es
-          ? 'Cotizar para inquilinos'
-          : 'Get a renters quote'
-        : es
-          ? 'Cotizar seguro de auto'
-          : 'Get an auto quote'}{' '}
-      <Icon size={17} />
-    </a>
-  )}
+  <nav class="city-choices" aria-label={es ? 'Cotizar por tipo de seguro' : 'Quote by coverage'}>
+    <p>{es ? '¿Qué desea asegurar?' : 'What would you like to insure?'}</p>
+    <div>
+      {quick.map((key, i) => {
+        const [, params, en, spanish] = focuses.find(([id]) => id === key)!;
+        return (
+          <a
+            data-focus={key}
+            data-quote
+            href={contextHref('/quote?type=' + params, { city: slug, language })}
+          >
+            <Icon name={icons[i]} size={22} />
+            {es ? spanish : en}
+          </a>
+        );
+      })}
+    </div>
+  </nav>
 </PageHero>
-<div class="city-ribbon">
+<div class="city-ribbon" data-place={city.name}>
   <div class="container">
     <p>
       <Icon name="pin" size={17} />{' '}
@@ -190,14 +167,13 @@ const nearby: Record<string, string[]> = {
   </aside>
 </section>
 <div class="container">
-  <details class="more-local">
-    <summary>
+  <section class="more-local">
+    <h2>
       {es ? 'Más opciones para cotizar en ' : 'More quote options in '}
       {city.name}
-      <Icon name="plus" size={20} />
-    </summary>
+    </h2>
     <div>
-      {focuses.map(([key, params, en, spanish]) => (
+      {options.map(([key, params, en, spanish]) => (
         <a
           class="place-guide"
           data-focus={key}
@@ -209,7 +185,7 @@ const nearby: Record<string, string[]> = {
         </a>
       ))}
     </div>
-  </details>
+  </section>
   <nav class="neighbor" aria-label={es ? 'Ciudades cercanas' : 'Nearby areas'}>
     <a href={directory + '#service-areas'}>
       <Icon name="pin" size={19} />
@@ -242,12 +218,11 @@ const nearby: Record<string, string[]> = {
   );
   if (choice) {
     const es = document.documentElement.lang === 'es';
-    const place = document.querySelector<HTMLElement>('[data-place]')!.dataset.place;
-    const secondary = document.querySelector<HTMLElement>('[data-secondary]');
-    if (secondary && secondary.dataset.secondary === choice.dataset.focus) secondary.hidden = true;
+    const place = document.querySelector<HTMLElement>('.city-ribbon')!.dataset.place;
+    choice.setAttribute('aria-current', 'true');
     const title = document.querySelector<HTMLElement>('.city-hero h1')!;
     const name = choice.textContent!.trim();
-    const cta = document.querySelector<HTMLElement>('.city-hero [data-quote]');
+    const cta = document.querySelector<HTMLElement>('.city-hero .actions [data-quote]');
     if (cta?.firstChild?.nodeType === Node.TEXT_NODE)
       cta.firstChild.textContent = es ? 'Cotizar · ' + name + ' ' : 'Get a quote ';
     title.textContent = es ? 'Seguros en ' + place + ' · ' + name : name + ' insurance in ' + place;
@@ -258,11 +233,9 @@ const nearby: Record<string, string[]> = {
       : 'Request a quote for ' +
         place +
         ' or call the Downey team to compare options. We can review your current limits and when you need coverage to start.';
-    document
-      .querySelectorAll<HTMLAnchorElement>('a[data-quote]:not([data-focus],[data-secondary])')
-      .forEach((a) => {
-        a.href = choice.href;
-      });
+    document.querySelectorAll<HTMLAnchorElement>('a[data-quote]:not([data-focus])').forEach((a) => {
+      a.href = choice.href;
+    });
     document
       .querySelectorAll<HTMLAnchorElement>(
         'a[lang]:is([href^="/insurance/"],[href^="/es/seguros/"])',
@@ -275,18 +248,62 @@ const nearby: Record<string, string[]> = {
   }
 </script>
 <style>
-  .secondary-quote:not([hidden]) {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    margin-top: 8px;
-    color: #165487;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .city-choices {
+    margin-top: 24px;
+    max-width: 530px;
   }
-  .secondary-quote[hidden] {
-    display: none;
+  .city-choices p {
+    font-size: 15px;
+    font-weight: 650;
+    margin-bottom: 10px;
+  }
+  .city-choices div {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .city-choices a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 2px;
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 650;
+    border: 1px solid #b8cada;
+    background: white;
+    color: #153552;
+    border-radius: 8px;
+  }
+  .city-choices a :global(svg) {
+    color: #205993;
+  }
+  .city-choices a:is(:hover, :focus-visible, [aria-current]) {
+    border-color: #205993;
+    background: #e2effb;
+  }
+  @media (max-width: 760px) {
+    .city-choices {
+      margin-top: 16px;
+    }
+    .city-choices a {
+      font-size: 13px;
+      padding: 9px 1px;
+    }
+    .city-choices div {
+      gap: 6px;
+    }
+  }
+  @media (max-width: 359px) {
+    .city-choices div {
+      grid-template-columns: 1fr 1fr;
+    }
+    .city-choices a {
+      flex-direction: row;
+      min-height: 46px;
+    }
   }
   .local-ref {
     margin: -8px 0 26px;
@@ -297,41 +314,18 @@ const nearby: Record<string, string[]> = {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .place-name {
-    font-weight: 750;
-    font-size: 0.8rem;
-    letter-spacing: 0.115em;
-    text-transform: uppercase;
-    color: #175286;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 16px;
-  }
-  .place-name span {
-    color: #8a6308;
-  }
   .more-local {
     border-top: 1px solid #b8cada;
+    padding-top: 22px;
   }
-  .more-local summary {
-    display: flex;
-    cursor: pointer;
-    align-items: center;
-    justify-content: space-between;
-    font-weight: 700;
-    min-height: 66px;
-    gap: 14px;
-  }
-  .more-local summary::-webkit-details-marker {
-    display: none;
-  }
-  .more-local[open] summary :global(svg) {
-    transform: rotate(45deg);
+  .more-local h2 {
+    font-size: clamp(21px, 2vw, 28px);
+    margin-bottom: 16px;
+    text-wrap: balance;
   }
   .more-local div {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0 32px;
     padding: 0 0 22px;
   }
@@ -426,6 +420,15 @@ const nearby: Record<string, string[]> = {
     text-underline-offset: 3px;
   }
   @media (max-width: 800px) {
+    .more-local div {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16px;
+    }
+    .more-local .place-guide {
+      font-size: 14px;
+      min-height: 48px;
+      gap: 5px;
+    }
     .community {
       grid-template-columns: 1fr;
       gap: 32px;

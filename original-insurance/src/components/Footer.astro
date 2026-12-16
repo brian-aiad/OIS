@@ -1,6 +1,6 @@
 ---
 import SocialLinks from './SocialLinks.astro';
-import { contact, coverageMenu, origin } from '../data/site';
+import { agencyLicense, contact, coverageMenu, origin } from '../data/site';
 import Icon from './Icon.astro';
 import AgencyLicense from './AgencyLicense.astro';
 import '../styles/footer.css';
@@ -30,6 +30,7 @@ const card = [
 const downloadCard = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(card);
 
 const es = spanish;
+const homepage = Astro.url.pathname === '/' || Astro.url.pathname === '/es';
 const spanishCoverage: Record<string, [string, string]> = {
   auto: ['/es/seguro-de-auto-downey', 'Auto'],
   home: ['/es/seguro-de-vivienda-downey', 'Vivienda e inquilinos'],
@@ -142,10 +143,20 @@ const links = [
           ),
         )}
       </div>
-      <div class="footer-office" id="footer-office">
+      <div class:list={['footer-office', { 'home-disclosure': homepage }]} id="footer-office">
         <p class="footer-brand">Original Insurance Services</p>
-        <p>{es ? 'Agencia independiente desde 1999' : 'Independent since 1999'}</p>
+        {homepage ? (
+          <p class="licensee">{agencyLicense.name} · California</p>
+        ) : (
+          <p>{es ? 'Agencia independiente desde 1999' : 'Independent since 1999'}</p>
+        )}
         <a href={contact.maps} target="_blank" rel="noreferrer">
+          {homepage && (
+            <span class="office-label">
+              {es ? 'Oficina principal' : 'Principal office'}
+              <br />
+            </span>
+          )}
           {contact.street}
           <br />
           <span class="phone-label">, </span>Downey, CA 90240 <Icon name="diagonal" size={14} />

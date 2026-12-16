@@ -560,6 +560,14 @@ try {
             ),
           ),
       );
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+        await new Promise(requestAnimationFrame);
+      });
+      const footerStart = (await page.locator('footer').boundingBox()).height;
       for (const index of [1, 2, 3, 0]) {
         await choices.nth(index).click();
         const visible = page.locator('.footer-index > :is(nav,.footer-office):visible');
@@ -569,6 +577,11 @@ try {
           await choices.nth(index).getAttribute('aria-controls'),
         );
         assert.equal(await choices.nth(index).getAttribute('aria-pressed'), 'true');
+        const menu = await page.locator('footer').boundingBox();
+        const legal = await page.locator('.footer-legal').boundingBox();
+        const dock = await page.locator('.mobile-actions').boundingBox();
+        assert(Math.abs(menu.height - footerStart) <= 1, 'Footer topics should stay in place');
+        assert(legal.y + legal.height <= dock.y, 'The contact bar must clear the legal links');
         assert.equal(await language.getAttribute('href'), alternate);
         assert((await language.isVisible()) && (await language.innerText()).trim().length > 0);
       }
@@ -619,6 +632,8 @@ try {
       await page.locator('.visit-at-a-glance address').innerText(),
       /9907 Paramount Blvd/,
     );
+    assert.equal(await page.locator('.office-map iframe').getAttribute('src'), null);
+    await page.locator('[data-load-map]').click();
     assert.ok(
       (await page.locator('.office-map iframe').getAttribute('src')).endsWith(
         'hl=' + (path === '/locations' ? 'en' : 'es'),

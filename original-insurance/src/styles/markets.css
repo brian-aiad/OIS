@@ -197,6 +197,15 @@
   max-height: 54px;
   max-width: min(130px, 100%);
 }
+.carrier-logo[data-company^='ISC '] img {
+  max-height: 56px;
+}
+.carrier-logo[data-company='CRC Tapco'] img {
+  max-height: 49px;
+}
+.carrier-logo[data-company='King Insurance'] img {
+  max-height: 44px;
+}
 .market-footnote {
   display: flex;
   align-items: center;
@@ -231,7 +240,7 @@
   max-width: var(--container-reading);
 }
 @media (min-width: 1200px) {
-  [data-market-group='property'] .carrier-line {
+  [data-market-group='commercial'] .carrier-line {
     --logo-width: 20%;
   }
 }

@@ -118,8 +118,26 @@ try {
     (p) => p.path.startsWith('/insurance/') || p.path.startsWith('/es/seguros/'),
   );
   assert.equal(local.length, 40);
-  let secondaryLinks = 0;
+
   for (const { path, alternate } of local) {
+    await page.goto(base + path);
+    const generic = await page
+      .locator('a[data-quote]:not([data-focus])')
+      .evaluateAll((nodes) => nodes.map((a) => a.href));
+    assert(generic.length >= 3);
+    assert.equal(await page.locator('.mobile-quote[data-quote]').count(), 1, path);
+    for (const link of generic) {
+      const params = new URL(link).searchParams;
+      assert.equal(params.get('city'), path.split('/').pop());
+      assert.equal(params.get('lang'), path.startsWith('/es/') ? 'es' : null);
+      assert(!params.has('type') && !params.has('need'), 'City must not preselect a policy');
+    }
+    assert.deepEqual(
+      await page
+        .locator('.city-choices a')
+        .evaluateAll((nodes) => nodes.map((a) => a.dataset.focus)),
+      ['auto', 'home', 'life', 'business'],
+    );
     await page.goto(base + path + '?coverage=life&email=test123');
     const es = path.startsWith('/es/');
     const city = path.split('/').pop();
@@ -152,25 +170,15 @@ try {
     assert.equal(clicks[0].parameters.source_page, path);
     assert.equal(clicks[0].parameters.coverage, 'life');
     assert.ok(!JSON.stringify(clicks).includes('test123'));
-    const second = page.locator('[data-secondary]');
-    if (await second.count()) {
-      secondaryLinks++;
-      const href = await second.getAttribute('href');
-      checkUrl(href);
-      const q = new URL(href, base).searchParams;
-      assert.equal(q.get('city'), city);
-      assert.equal(q.get('lang'), es ? 'es' : null);
-      assert.equal(q.get('need') || q.get('type'), await second.getAttribute('data-secondary'));
-    }
     const guides = await page
       .locator('.community aside .place-guide')
       .evaluateAll((nodes) => nodes.map((a) => a.href));
     assert.equal(guides.length, 3);
     assert.ok(guides.every((url) => new URL(url).searchParams.get('city') === city));
   }
-  assert.equal(secondaryLinks, 14);
+
   console.log(
-    'City photos, language switches, 440 campaign paths and 14 alternate quote links verified.',
+    'City photos, language switches, 40 general city pages and 440 campaign links verified.',
   );
   const articles = pages.filter((p) => p.article && p.article !== 'index');
   for (const item of articles) {
@@ -320,32 +328,7 @@ try {
   };
   for (const route of pages.filter((p) => p.path.startsWith('/insurance/'))) {
     const city = route.path.split('/')[2];
-    const home = ['la-mirada', 'lakewood', 'fullerton', 'bellflower', 'huntington-beach'];
-    const business = [
-      'whittier',
-      'paramount',
-      'anaheim',
-      'garden-grove',
-      'santa-fe-springs',
-      'santa-ana',
-    ];
-    cases[route.path] = business.includes(city)
-      ? ['other', 'business', city]
-      : home.includes(city)
-        ? [
-            'home',
-            city === 'huntington-beach'
-              ? 'condo'
-              : ['fullerton', 'bellflower'].includes(city)
-                ? 'renters'
-                : null,
-            city,
-          ]
-        : [
-            { 'long-beach': 'boat', montebello: 'life', commerce: 'commercial' }[city] ?? 'auto',
-            null,
-            city,
-          ];
+    cases[route.path] = [null, null, city];
   }
   for (const [path, [type, need, city]] of Object.entries(cases)) {
     await page.goto(base + '/es?from=' + encodeURIComponent(path));

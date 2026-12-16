@@ -5,9 +5,13 @@ import { injectSpeedInsights } from '@vercel/speed-insights';
 const hostedSite =
   /^(?:www\.)?originalinsurance\.net$/.test(location.hostname) ||
   location.hostname.endsWith('.vercel.app');
-if (import.meta.env.PROD && hostedSite) {
-  inject();
-  injectSpeedInsights();
+if (import.meta.env.PROD && hostedSite && !document.documentElement.dataset.measurement) {
+  const beforeSend = <T extends { url: string }>(event: T) => ({
+    ...event,
+    url: event.url.split(/[?#]/)[0],
+  });
+  inject({ beforeSend });
+  injectSpeedInsights({ beforeSend });
 }
 
 import { trackAction } from './analytics';

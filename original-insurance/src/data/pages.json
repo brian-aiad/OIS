@@ -191,6 +191,19 @@
           "Contact us to ask about information you submitted through this website or to request a correction. We may need to verify your identity before discussing policy or personal information.",
           "For policy documents or identity information, call us first so we can direct you to the appropriate submission method."
         ]
+      },
+      {
+        "title": "Privacy in this browser",
+        "subheads": [
+          "Effective date and changes",
+          "Service providers and browsing data",
+          "Your choices"
+        ],
+        "paragraphs": [
+          "This notice takes effect December 15, 2026. We will post material changes on this page with a new effective date.",
+          "Quote links open a form hosted by Quotzal. The link may include a city, language or coverage selection. Analytics providers may receive browser identifiers, an IP address, pages viewed and device information. Loading the office map sends a request from your browser to Google. Third parties may link activity across websites over time under their own privacy policies.",
+          "When your browser sends Global Privacy Control or Do Not Track through its browser settings, these pages skip Google Analytics, Vercel Analytics and Speed Insights. You can also turn off analytics below. We store that preference in this browser. It takes effect on reload and future visits. It does not erase earlier data or change settings on other sites."
+        ]
       }
     ],
     "faq": [],
@@ -223,6 +236,13 @@
         "subheads": [],
         "paragraphs": [
           "If you encounter an accessibility barrier, tell us which page or task caused the problem and what device or assistive technology you were using. We will provide the information through another channel and use the report to improve the site."
+        ]
+      },
+      {
+        "title": "Quotes and directions",
+        "subheads": [],
+        "paragraphs": [
+          "We use WCAG 2.2 Level AA as a design goal. Our quote form opens on Quotzal. You can read our address and hours without loading Google Maps. If you have trouble with either service, call us or request another format."
         ]
       }
     ],
@@ -570,123 +590,123 @@
   },
   {
     "path": "/insurance/downey",
-    "title": "Downey Insurance Agency | Auto, Home & Business Quotes",
-    "description": "Bring your renewal to Suite B on Paramount Boulevard. We can put the old and new limits side by side, including what changed for each car.",
+    "title": "Insurance in Downey, CA | Original Insurance",
+    "description": "Visit us on Paramount Boulevard or get a quote by phone. Compare auto, home, life and business coverage with a Downey broker.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/downey",
-    "h1": "Independent insurance broker in Downey, CA",
-    "intro": "Bring your renewal to Suite B on Paramount Boulevard. We can put the old and new limits side by side, including what changed for each car."
+    "h1": "Insurance in Downey, CA",
+    "intro": "Visit us on Paramount Boulevard or get a quote by phone. Compare auto, home, life and business coverage with a Downey broker."
   },
   {
     "path": "/insurance/norwalk",
-    "title": "Car Insurance Quotes in Norwalk, CA | Original Insurance",
-    "description": "If you leave your car near the Norwalk transit station most weekdays, compare your actual annual mileage with the estimate on your renewal.",
+    "title": "Insurance in Norwalk, CA | Original Insurance",
+    "description": "Moving to Norwalk or renewing a policy? Start with the car, home, family or business you want to protect. We can walk through the costs with you.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/norwalk",
-    "h1": "Car insurance quotes for Norwalk drivers",
-    "intro": "If you leave your car near the Norwalk transit station most weekdays, compare your actual annual mileage with the estimate on your renewal."
+    "h1": "Insurance in Norwalk, CA",
+    "intro": "Moving to Norwalk or renewing a policy? Start with the car, home, family or business you want to protect. We can walk through the costs with you."
   },
   {
     "path": "/insurance/bellflower",
-    "title": "Auto and renters insurance in Bellflower | Original Insurance",
-    "description": "Moving into a shared apartment near Bellflower Boulevard? Update the overnight address for your car and ask whose name needs to be on the renters policy.",
+    "title": "Insurance in Bellflower, CA | Original Insurance",
+    "description": "Compare quotes in Bellflower for your car, the place you own or rent, life insurance or your business. See what changes when you adjust a deductible.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/bellflower",
-    "h1": "Auto and renters insurance in Bellflower",
-    "intro": "Moving into a shared apartment near Bellflower Boulevard? Update the overnight address for your car and ask whose name needs to be on the renters policy."
+    "h1": "Insurance in Bellflower, CA",
+    "intro": "Compare quotes in Bellflower for your car, the place you own or rent, life insurance or your business. See what changes when you adjust a deductible."
   },
   {
     "path": "/insurance/lynwood",
-    "title": "Car Insurance in Lynwood, CA | Original Insurance",
-    "description": "Buying a used car in Lynwood? Get the vehicle details before pickup so you can ask when coverage could start and what proof the seller will accept.",
+    "title": "Insurance in Lynwood, CA | Original Insurance",
+    "description": "Get a quote in Lynwood for auto, home, life or business insurance. Have a renewal notice? We can compare the new offer with what you have now.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/lynwood",
-    "h1": "Auto insurance in Lynwood, CA",
-    "intro": "Buying a used car in Lynwood? Get the vehicle details before pickup so you can ask when coverage could start and what proof the seller will accept."
+    "h1": "Insurance in Lynwood, CA",
+    "intro": "Get a quote in Lynwood for auto, home, life or business insurance. Have a renewal notice? We can compare the new offer with what you have now."
   },
   {
     "path": "/insurance/cerritos",
-    "title": "Auto & Household Coverage in Cerritos | Original",
-    "description": "Choosing between two vehicles at the Cerritos Auto Square? Request a comparison for each car with the same drivers, limits and deductibles.",
+    "title": "Insurance in Cerritos, CA | Original Insurance",
+    "description": "Whether you’re buying a car or reviewing coverage for your home, family or business in Cerritos, compare your options before choosing a policy.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/cerritos",
-    "h1": "Buying or leasing a car in Cerritos",
-    "intro": "Choosing between two vehicles at the Cerritos Auto Square? Request a comparison for each car with the same drivers, limits and deductibles."
+    "h1": "Insurance in Cerritos, CA",
+    "intro": "Whether you’re buying a car or reviewing coverage for your home, family or business in Cerritos, compare your options before choosing a policy."
   },
   {
     "path": "/insurance/whittier",
-    "title": "Auto and small business insurance in Whittier | Original Insurance",
-    "description": "When does a personal trip turn into a delivery? If you drive to your shop on Greenleaf Avenue and take orders to customers on your way home, describe both trips.",
+    "title": "Insurance in Whittier, CA | Original Insurance",
+    "description": "Compare auto, home, life and business insurance in Whittier. Tell us what changed since your last renewal so we can look for gaps in coverage.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/whittier",
-    "h1": "Auto and small business insurance in Whittier",
-    "intro": "When does a personal trip turn into a delivery? If you drive to your shop on Greenleaf Avenue and take orders to customers on your way home, describe both trips."
+    "h1": "Insurance in Whittier, CA",
+    "intro": "Compare auto, home, life and business insurance in Whittier. Tell us what changed since your last renewal so we can look for gaps in coverage."
   },
   {
     "path": "/insurance/lakewood",
-    "title": "Auto and home insurance in Lakewood | Original Insurance",
-    "description": "Compare auto quotes using the miles you drive and where you park overnight. If you’re converting a garage, ask about the new parking arrangement and the remodel together.",
+    "title": "Insurance in Lakewood, CA | Original Insurance",
+    "description": "Shopping for insurance in Lakewood? Choose a quote for your vehicle, home, family or business. We can help you compare limits and deductibles.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/lakewood",
-    "h1": "Auto and home insurance in Lakewood",
-    "intro": "Compare auto quotes using the miles you drive and where you park overnight. If you’re converting a garage, ask about the new parking arrangement and the remodel together."
+    "h1": "Insurance in Lakewood, CA",
+    "intro": "Shopping for insurance in Lakewood? Choose a quote for your vehicle, home, family or business. We can help you compare limits and deductibles."
   },
   {
     "path": "/insurance/paramount",
-    "title": "Renters and business insurance in Paramount | Original Insurance",
-    "description": "Does your lease require proof of renters insurance? Bring the required limit and move-in date. If you keep work tools at home or in a truck, list them separately.",
+    "title": "Insurance in Paramount, CA | Original Insurance",
+    "description": "A new address, car or business in Paramount can change your insurance needs. Ask us about auto, home, renters, life and business policies.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/paramount",
-    "h1": "Renters and business insurance in Paramount",
-    "intro": "Does your lease require proof of renters insurance? Bring the required limit and move-in date. If you keep work tools at home or in a truck, list them separately."
+    "h1": "Insurance in Paramount, CA",
+    "intro": "A new address, car or business in Paramount can change your insurance needs. Ask us about auto, home, renters, life and business policies."
   },
   {
     "path": "/insurance/south-gate",
-    "title": "Car insurance for South Gate drivers | Original Insurance",
-    "description": "Use the same limits to compare quotes for your daily commute. If you also deliver food, tell us who owns the car and how often you make paid trips.",
+    "title": "Insurance in South Gate, CA | Original Insurance",
+    "description": "Start a South Gate quote for your car, home, life insurance or business. We can help you compare the total cost beyond the first payment.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/south-gate",
-    "h1": "Car insurance for South Gate drivers",
-    "intro": "Use the same limits to compare quotes for your daily commute. If you also deliver food, tell us who owns the car and how often you make paid trips."
+    "h1": "Insurance in South Gate, CA",
+    "intro": "Start a South Gate quote for your car, home, life insurance or business. We can help you compare the total cost beyond the first payment."
   },
   {
     "path": "/insurance/pico-rivera",
-    "title": "Auto and renters insurance in Pico Rivera, CA | Original Insurance",
-    "description": "Moving to Pico Rivera? Bring the liability limit from your lease, your move-in date and the address where you’ll park. We can compare renters and auto quotes for the same start date.",
+    "title": "Insurance in Pico Rivera, CA | Original Insurance",
+    "description": "Get help choosing coverage in Pico Rivera for a vehicle, a home you own or rent, your family or a business. We’ll explain what each option covers.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/pico-rivera",
-    "h1": "Auto and renters insurance in Pico Rivera, CA",
-    "intro": "Moving to Pico Rivera? Bring the liability limit from your lease, your move-in date and the address where you’ll park. We can compare renters and auto quotes for the same start date."
+    "h1": "Insurance in Pico Rivera, CA",
+    "intro": "Get help choosing coverage in Pico Rivera for a vehicle, a home you own or rent, your family or a business. We’ll explain what each option covers."
   },
   {
     "path": "/insurance/montebello",
-    "title": "Car and life insurance in Montebello | Original Insurance",
-    "description": "Comparing quotes for the family car? List everyone who drives it, including a parent who shares school pickups. We can also help you plan for the income your family depends on.",
+    "title": "Insurance in Montebello, CA | Original Insurance",
+    "description": "Compare insurance in Montebello for your car, home, family or business. We’ll help you weigh monthly cost against what you might pay after a claim.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/montebello",
-    "h1": "Car and life insurance in Montebello",
-    "intro": "Comparing quotes for the family car? List everyone who drives it, including a parent who shares school pickups. We can also help you plan for the income your family depends on."
+    "h1": "Insurance in Montebello, CA",
+    "intro": "Compare insurance in Montebello for your car, home, family or business. We’ll help you weigh monthly cost against what you might pay after a claim."
   },
   {
     "path": "/insurance/commerce",
-    "title": "Auto & Commercial Insurance in Commerce, CA | Original",
-    "description": "Do your drivers pick up freight in Commerce and deliver across the county? Build the quote around a typical week and the occasional longer run.",
+    "title": "Insurance in Commerce, CA | Original Insurance",
+    "description": "Need personal or business insurance in Commerce? Start with your car, home, life insurance or company. We can review how you use a vehicle for work.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/commerce",
-    "h1": "Commercial vehicle insurance in Commerce",
-    "intro": "Do your drivers pick up freight in Commerce and deliver across the county? Build the quote around a typical week and the occasional longer run."
+    "h1": "Insurance in Commerce, CA",
+    "intro": "Need personal or business insurance in Commerce? Start with your car, home, life insurance or company. We can review how you use a vehicle for work."
   },
   {
     "path": "/insurance-markets",
@@ -899,200 +919,200 @@
     "sections": [],
     "faq": [],
     "alternate": "/insurance/downey",
-    "title": "Seguros en Downey con atención en persona | Original Insurance",
-    "description": "Traiga su renovación a la oficina de Paramount Boulevard, suite B. Podemos comparar los límites anteriores y nuevos de cada auto.",
-    "h1": "Seguros en Downey con atención en persona",
-    "intro": "Traiga su renovación a la oficina de Paramount Boulevard, suite B. Podemos comparar los límites anteriores y nuevos de cada auto."
+    "title": "Seguros en Downey, CA | Original Insurance",
+    "description": "Visítenos en Paramount Boulevard o llámenos. Compare seguros de auto, vivienda, vida y negocios con un agente en Downey.",
+    "h1": "Seguros en Downey, CA",
+    "intro": "Visítenos en Paramount Boulevard o llámenos. Compare seguros de auto, vivienda, vida y negocios con un agente en Downey."
   },
   {
     "path": "/es/seguros/norwalk",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/norwalk",
-    "title": "Seguro de auto para conductores de Norwalk | Original Insurance",
-    "description": "Si deja el auto cerca de la estación de Norwalk entre semana, compare las millas que realmente recorre al año con la cifra de la renovación.",
-    "h1": "Seguro de auto para conductores de Norwalk",
-    "intro": "Si deja el auto cerca de la estación de Norwalk entre semana, compare las millas que realmente recorre al año con la cifra de la renovación."
+    "title": "Seguros en Norwalk, CA | Original Insurance",
+    "description": "¿Se muda a Norwalk o va a renovar su póliza? Podemos comparar precios y coberturas para su auto, vivienda, familia o negocio.",
+    "h1": "Seguros en Norwalk, CA",
+    "intro": "¿Se muda a Norwalk o va a renovar su póliza? Podemos comparar precios y coberturas para su auto, vivienda, familia o negocio."
   },
   {
     "path": "/es/seguros/bellflower",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/bellflower",
-    "title": "Seguros de auto e inquilinos en Bellflower | Original Insurance",
-    "description": "¿Va a compartir un departamento cerca de Bellflower Boulevard? Actualice la dirección donde deja el auto de noche y revise qué nombres deben figurar en la póliza de inquilinos.",
-    "h1": "Seguros de auto e inquilinos en Bellflower",
-    "intro": "¿Va a compartir un departamento cerca de Bellflower Boulevard? Actualice la dirección donde deja el auto de noche y revise qué nombres deben figurar en la póliza de inquilinos."
+    "title": "Seguros en Bellflower, CA | Original Insurance",
+    "description": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Bellflower. Le explicamos cómo cambia el precio al ajustar el deducible.",
+    "h1": "Seguros en Bellflower, CA",
+    "intro": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Bellflower. Le explicamos cómo cambia el precio al ajustar el deducible."
   },
   {
     "path": "/es/seguros/lynwood",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/lynwood",
-    "title": "Seguro de auto en Lynwood, California | Original Insurance",
-    "description": "¿Va a comprar un auto usado en Lynwood? Pida los datos antes de recogerlo para saber cuándo podría comenzar el seguro y qué comprobante acepta el vendedor.",
-    "h1": "Seguro de auto en Lynwood, California",
-    "intro": "¿Va a comprar un auto usado en Lynwood? Pida los datos antes de recogerlo para saber cuándo podría comenzar el seguro y qué comprobante acepta el vendedor."
+    "title": "Seguros en Lynwood, CA | Original Insurance",
+    "description": "Pida una cotización en Lynwood para su auto, vivienda, seguro de vida o negocio. Si va a renovar, podemos revisar su póliza actual con usted.",
+    "h1": "Seguros en Lynwood, CA",
+    "intro": "Pida una cotización en Lynwood para su auto, vivienda, seguro de vida o negocio. Si va a renovar, podemos revisar su póliza actual con usted."
   },
   {
     "path": "/es/seguros/cerritos",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/cerritos",
-    "title": "Comprar o arrendar un auto en Cerritos | Original Insurance",
-    "description": "¿Está eligiendo entre dos vehículos en Cerritos Auto Square? Pida una comparación con los mismos conductores, límites y deducibles para ambos.",
-    "h1": "Comprar o arrendar un auto en Cerritos",
-    "intro": "¿Está eligiendo entre dos vehículos en Cerritos Auto Square? Pida una comparación con los mismos conductores, límites y deducibles para ambos."
+    "title": "Seguros en Cerritos, CA | Original Insurance",
+    "description": "¿Va a comprar un auto o revisar su seguro en Cerritos? Compare opciones para su vivienda, su familia, su vehículo o su negocio antes de decidir.",
+    "h1": "Seguros en Cerritos, CA",
+    "intro": "¿Va a comprar un auto o revisar su seguro en Cerritos? Compare opciones para su vivienda, su familia, su vehículo o su negocio antes de decidir."
   },
   {
     "path": "/es/seguros/whittier",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/whittier",
-    "title": "Seguros de auto y negocios en Whittier | Original Insurance",
-    "description": "Si maneja a su tienda en Greenleaf Avenue y entrega pedidos al volver a casa, describa ambos trayectos. Pregunte qué uso permite su póliza de auto.",
-    "h1": "Seguros de auto y negocios en Whittier",
-    "intro": "Si maneja a su tienda en Greenleaf Avenue y entrega pedidos al volver a casa, describa ambos trayectos. Pregunte qué uso permite su póliza de auto."
+    "title": "Seguros en Whittier, CA | Original Insurance",
+    "description": "Compare seguros de auto, vivienda, vida y negocios en Whittier. Cuéntenos qué ha cambiado desde su última renovación para revisar su cobertura.",
+    "h1": "Seguros en Whittier, CA",
+    "intro": "Compare seguros de auto, vivienda, vida y negocios en Whittier. Cuéntenos qué ha cambiado desde su última renovación para revisar su cobertura."
   },
   {
     "path": "/es/seguros/lakewood",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/lakewood",
-    "title": "Seguros de auto y vivienda en Lakewood | Original Insurance",
-    "description": "Para comparar cotizaciones de auto, indique cuántas millas maneja y dónde se estaciona de noche. Si va a convertir el garaje en vivienda, revise también los cambios en su póliza de casa.",
-    "h1": "Seguros de auto y vivienda en Lakewood",
-    "intro": "Para comparar cotizaciones de auto, indique cuántas millas maneja y dónde se estaciona de noche. Si va a convertir el garaje en vivienda, revise también los cambios en su póliza de casa."
+    "title": "Seguros en Lakewood, CA | Original Insurance",
+    "description": "¿Busca seguro en Lakewood? Elija una cotización para su auto, vivienda, familia o negocio. Le ayudamos a comparar límites y deducibles.",
+    "h1": "Seguros en Lakewood, CA",
+    "intro": "¿Busca seguro en Lakewood? Elija una cotización para su auto, vivienda, familia o negocio. Le ayudamos a comparar límites y deducibles."
   },
   {
     "path": "/es/seguros/paramount",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/paramount",
-    "title": "Seguros para inquilinos y negocios en Paramount | Original Insurance",
-    "description": "¿Le piden un comprobante de seguro para rentar? Tenga a mano el límite que pide el contrato y la fecha de mudanza. Anote por separado las herramientas de trabajo que guarda en casa o en su camioneta.",
-    "h1": "Seguros para inquilinos y negocios en Paramount",
-    "intro": "¿Le piden un comprobante de seguro para rentar? Tenga a mano el límite que pide el contrato y la fecha de mudanza. Anote por separado las herramientas de trabajo que guarda en casa o en su camioneta."
+    "title": "Seguros en Paramount, CA | Original Insurance",
+    "description": "Si cambió de domicilio o de auto en Paramount, revise qué necesita asegurar. Cotice seguros de auto, vivienda, inquilinos, vida o negocios.",
+    "h1": "Seguros en Paramount, CA",
+    "intro": "Si cambió de domicilio o de auto en Paramount, revise qué necesita asegurar. Cotice seguros de auto, vivienda, inquilinos, vida o negocios."
   },
   {
     "path": "/es/seguros/south-gate",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/south-gate",
-    "title": "Seguro de auto en South Gate | Original Insurance",
-    "description": "Compare cotizaciones con los mismos límites para sus viajes diarios. Si también reparte comida, indique de quién es el auto y cuántas entregas hace por semana.",
-    "h1": "Seguro de auto en South Gate",
-    "intro": "Compare cotizaciones con los mismos límites para sus viajes diarios. Si también reparte comida, indique de quién es el auto y cuántas entregas hace por semana."
+    "title": "Seguros en South Gate, CA | Original Insurance",
+    "description": "Cotice en South Gate un seguro de auto, vivienda, vida o negocios. Le ayudamos a comparar el costo total de la póliza, incluido el pago inicial.",
+    "h1": "Seguros en South Gate, CA",
+    "intro": "Cotice en South Gate un seguro de auto, vivienda, vida o negocios. Le ayudamos a comparar el costo total de la póliza, incluido el pago inicial."
   },
   {
     "path": "/es/seguros/pico-rivera",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/pico-rivera",
-    "title": "Seguros de auto e inquilinos en Pico Rivera | Original Insurance",
-    "description": "¿Se muda a Pico Rivera? Anote el límite de responsabilidad que exige el contrato, la fecha de mudanza y dónde va a estacionar el auto. Podemos comparar ambas cotizaciones para la misma fecha.",
-    "h1": "Seguros de auto e inquilinos en Pico Rivera",
-    "intro": "¿Se muda a Pico Rivera? Anote el límite de responsabilidad que exige el contrato, la fecha de mudanza y dónde va a estacionar el auto. Podemos comparar ambas cotizaciones para la misma fecha."
+    "title": "Seguros en Pico Rivera, CA | Original Insurance",
+    "description": "Elija qué desea proteger en Pico Rivera. Le explicamos las opciones de seguro para su auto, la vivienda que compra o alquila, su familia o su negocio.",
+    "h1": "Seguros en Pico Rivera, CA",
+    "intro": "Elija qué desea proteger en Pico Rivera. Le explicamos las opciones de seguro para su auto, la vivienda que compra o alquila, su familia o su negocio."
   },
   {
     "path": "/es/seguros/montebello",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/montebello",
-    "title": "Seguros de auto y vida en Montebello | Original Insurance",
-    "description": "¿Comparte el auto con un familiar para llevar a los niños a la escuela? Anote quién lo maneja para comparar cotizaciones. También podemos revisar los ingresos que su familia necesitaría reemplazar.",
-    "h1": "Seguros de auto y vida en Montebello",
-    "intro": "¿Comparte el auto con un familiar para llevar a los niños a la escuela? Anote quién lo maneja para comparar cotizaciones. También podemos revisar los ingresos que su familia necesitaría reemplazar."
+    "title": "Seguros en Montebello, CA | Original Insurance",
+    "description": "Compare seguros para su auto, vivienda, familia o negocio en Montebello. Revise el costo mensual y cuánto tendría que pagar en caso de un siniestro.",
+    "h1": "Seguros en Montebello, CA",
+    "intro": "Compare seguros para su auto, vivienda, familia o negocio en Montebello. Revise el costo mensual y cuánto tendría que pagar en caso de un siniestro."
   },
   {
     "path": "/es/seguros/commerce",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/commerce",
-    "title": "Seguro de vehículos comerciales en Commerce | Original Insurance",
-    "description": "¿Sus conductores recogen carga en Commerce y reparten por el condado? Describa una semana típica y los viajes largos que hacen de vez en cuando.",
-    "h1": "Seguro de vehículos comerciales en Commerce",
-    "intro": "¿Sus conductores recogen carga en Commerce y reparten por el condado? Describa una semana típica y los viajes largos que hacen de vez en cuando."
+    "title": "Seguros en Commerce, CA | Original Insurance",
+    "description": "¿Busca un seguro personal o comercial en Commerce? Cotice su auto, vivienda, seguro de vida o negocio. También revisamos el uso de vehículos para el trabajo.",
+    "h1": "Seguros en Commerce, CA",
+    "intro": "¿Busca un seguro personal o comercial en Commerce? Cotice su auto, vivienda, seguro de vida o negocio. También revisamos el uso de vehículos para el trabajo."
   },
   {
     "path": "/insurance/long-beach",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/long-beach",
-    "title": "Insurance for Long Beach boaters and residents | Original Insurance",
-    "description": "Moving a boat into a slip at Alamitos Bay? Bring the marina agreement. We can also help you compare condo or renters coverage for your home ashore.",
-    "h1": "Insurance for Long Beach boaters and residents",
-    "intro": "Moving a boat into a slip at Alamitos Bay? Bring the marina agreement. We can also help you compare condo or renters coverage for your home ashore."
+    "title": "Insurance in Long Beach, CA | Original Insurance",
+    "description": "Compare auto, home, renters, life and business insurance in Long Beach. Choose what you want to protect or tell us about several policies at once.",
+    "h1": "Insurance in Long Beach, CA",
+    "intro": "Compare auto, home, renters, life and business insurance in Long Beach. Choose what you want to protect or tell us about several policies at once."
   },
   {
     "path": "/es/seguros/long-beach",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/long-beach",
-    "title": "Seguros para embarcaciones y hogares en Long Beach | Original Insurance",
-    "description": "¿Va a atracar su embarcación en Alamitos Bay? Tenga a mano el contrato de la marina. También puede comparar seguros para su condominio o vivienda alquilada.",
-    "h1": "Seguros para embarcaciones y hogares en Long Beach",
-    "intro": "¿Va a atracar su embarcación en Alamitos Bay? Tenga a mano el contrato de la marina. También puede comparar seguros para su condominio o vivienda alquilada."
+    "title": "Seguros en Long Beach, CA | Original Insurance",
+    "description": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Long Beach. Elija qué quiere proteger o consúltenos sobre varias pólizas a la vez.",
+    "h1": "Seguros en Long Beach, CA",
+    "intro": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Long Beach. Elija qué quiere proteger o consúltenos sobre varias pólizas a la vez."
   },
   {
     "path": "/insurance/santa-fe-springs",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/santa-fe-springs",
-    "title": "Warehouse insurance in Santa Fe Springs | Original Insurance",
-    "description": "A new warehouse lease in Santa Fe Springs can change what you need to insure before the first shipment arrives. Start with the space, equipment and stock.",
-    "h1": "Warehouse insurance in Santa Fe Springs",
-    "intro": "A new warehouse lease in Santa Fe Springs can change what you need to insure before the first shipment arrives. Start with the space, equipment and stock."
+    "title": "Insurance in Santa Fe Springs, CA | Original Insurance",
+    "description": "Get a quote for your vehicle, home, family or business in Santa Fe Springs. If you have a deadline, let the team know when coverage needs to start.",
+    "h1": "Insurance in Santa Fe Springs, CA",
+    "intro": "Get a quote for your vehicle, home, family or business in Santa Fe Springs. If you have a deadline, let the team know when coverage needs to start."
   },
   {
     "path": "/es/seguros/santa-fe-springs",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/santa-fe-springs",
-    "title": "Seguros para almacenes en Santa Fe Springs | Original Insurance",
-    "description": "Un almacén nuevo en Santa Fe Springs puede cambiar sus necesidades de seguro antes del primer envío. Empiece por el local, el equipo y la mercancía.",
-    "h1": "Seguros para almacenes en Santa Fe Springs",
-    "intro": "Un almacén nuevo en Santa Fe Springs puede cambiar sus necesidades de seguro antes del primer envío. Empiece por el local, el equipo y la mercancía."
+    "title": "Seguros en Santa Fe Springs, CA | Original Insurance",
+    "description": "Cotice un seguro para su auto, vivienda, familia o negocio en Santa Fe Springs. Si tiene una fecha límite, díganos cuándo necesita que empiece la cobertura.",
+    "h1": "Seguros en Santa Fe Springs, CA",
+    "intro": "Cotice un seguro para su auto, vivienda, familia o negocio en Santa Fe Springs. Si tiene una fecha límite, díganos cuándo necesita que empiece la cobertura."
   },
   {
     "path": "/insurance/la-mirada",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/la-mirada",
-    "title": "Insurance for La Mirada homes and rentals | Original Insurance",
-    "description": "Keeping your La Mirada house after a move? Ask what changes when you move out, especially if repairs come before a tenant moves in.",
-    "h1": "Insurance for La Mirada homes and rentals",
-    "intro": "Keeping your La Mirada house after a move? Ask what changes when you move out, especially if repairs come before a tenant moves in."
+    "title": "Insurance in La Mirada, CA | Original Insurance",
+    "description": "Compare insurance options in La Mirada for auto, home, life and business. Review what’s included and what you’d pay out of pocket before you decide.",
+    "h1": "Insurance in La Mirada, CA",
+    "intro": "Compare insurance options in La Mirada for auto, home, life and business. Review what’s included and what you’d pay out of pocket before you decide."
   },
   {
     "path": "/es/seguros/la-mirada",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/la-mirada",
-    "title": "Seguros para casas y alquileres en La Mirada | Original Insurance",
-    "description": "¿Conservará su casa en La Mirada después de mudarse? Consulte qué cambia cuando deja la vivienda, sobre todo si hará reparaciones antes de alquilarla.",
-    "h1": "Seguros para casas y alquileres en La Mirada",
-    "intro": "¿Conservará su casa en La Mirada después de mudarse? Consulte qué cambia cuando deja la vivienda, sobre todo si hará reparaciones antes de alquilarla."
+    "title": "Seguros en La Mirada, CA | Original Insurance",
+    "description": "Compare seguros de auto, vivienda, vida y negocios en La Mirada. Revise qué incluye cada opción y cuánto pagaría de su bolsillo antes de decidir.",
+    "h1": "Seguros en La Mirada, CA",
+    "intro": "Compare seguros de auto, vivienda, vida y negocios en La Mirada. Revise qué incluye cada opción y cuánto pagaría de su bolsillo antes de decidir."
   },
   {
     "path": "/insurance/garden-grove",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/garden-grove",
-    "title": "Business insurance for Garden Grove vendors | Original Insurance",
-    "description": "Taking your Garden Grove business to a street fair? A booth application may ask for more than a copy of your usual insurance certificate.",
-    "h1": "Business insurance for Garden Grove vendors",
-    "intro": "Taking your Garden Grove business to a street fair? A booth application may ask for more than a copy of your usual insurance certificate."
+    "title": "Insurance in Garden Grove, CA | Original Insurance",
+    "description": "Looking for coverage in Garden Grove? Compare car, home, life and business insurance. We can also review policies for an apartment or a small shop.",
+    "h1": "Insurance in Garden Grove, CA",
+    "intro": "Looking for coverage in Garden Grove? Compare car, home, life and business insurance. We can also review policies for an apartment or a small shop."
   },
   {
     "path": "/es/seguros/garden-grove",
     "sections": [],
     "faq": [],
     "alternate": "/insurance/garden-grove",
-    "title": "Seguros para comerciantes de Garden Grove | Original Insurance",
-    "description": "¿Llevará su negocio de Garden Grove a una feria? La solicitud del puesto puede pedir algo más que una copia del certificado de seguro habitual.",
-    "h1": "Seguros para comerciantes de Garden Grove",
-    "intro": "¿Llevará su negocio de Garden Grove a una feria? La solicitud del puesto puede pedir algo más que una copia del certificado de seguro habitual."
+    "title": "Seguros en Garden Grove, CA | Original Insurance",
+    "description": "¿Busca cobertura en Garden Grove? Compare seguros de auto, vivienda, vida y negocios. También podemos revisar opciones para su departamento o local.",
+    "h1": "Seguros en Garden Grove, CA",
+    "intro": "¿Busca cobertura en Garden Grove? Compare seguros de auto, vivienda, vida y negocios. También podemos revisar opciones para su departamento o local."
   },
   {
     "path": "/es/nosotros",
@@ -1244,6 +1264,19 @@
           "Contáctenos para preguntar por sus datos o solicitar una corrección. Es posible que debamos verificar su identidad antes de hablar de su póliza o información personal."
         ],
         "subheads": []
+      },
+      {
+        "title": "Privacidad en este navegador",
+        "subheads": [
+          "Fecha y cambios",
+          "Proveedores y datos de navegación",
+          "Sus opciones"
+        ],
+        "paragraphs": [
+          "Este aviso entra en vigor el 15 de diciembre de 2026. Publicaremos los cambios importantes en esta página con la nueva fecha de vigencia.",
+          "Para cotizar, se abre el formulario de Quotzal. Si selecciona una ciudad, idioma o tipo de cobertura, esa información puede acompañar la solicitud. Los proveedores de medición pueden recibir identificadores del navegador, la dirección IP, las páginas visitadas y datos del dispositivo. Si carga el mapa, Google recibe una solicitud desde su navegador. Los servicios de terceros pueden relacionar su actividad en distintos sitios a lo largo del tiempo según sus propias políticas.",
+          "Si su navegador activa Global Privacy Control o Do Not Track, no cargamos Google Analytics, Vercel Analytics ni Speed Insights en estas páginas. También puede desactivar la medición aquí. Guardamos esa preferencia en este navegador. Se aplica al recargar la página y en visitas futuras, pero no elimina datos anteriores ni cambia la configuración de sitios externos."
+        ]
       }
     ],
     "faq": []
@@ -1276,6 +1309,13 @@
           "Puede llamar, escribir o visitar la oficina para recibir ayuda en español, inglés o árabe. Si un formulario le resulta difícil, le ayudaremos a revisar las opciones por teléfono."
         ],
         "subheads": []
+      },
+      {
+        "title": "Cotizaciones y mapas",
+        "subheads": [],
+        "paragraphs": [
+          "Trabajamos con las pautas WCAG 2.2 de nivel AA como objetivo de diseño. La cotización se abre en Quotzal. Puede consultar la dirección y el horario sin cargar el mapa de Google. Si necesita ayuda con cualquiera de estos servicios, llámenos o pida otro formato."
+        ]
       }
     ],
     "faq": []
@@ -1443,80 +1483,80 @@
   {
     "path": "/insurance/anaheim",
     "alternate": "/es/seguros/anaheim",
-    "title": "Restaurant and small business insurance in Anaheim | Original Insurance",
-    "description": "Opening a counter near the Packing District? Check the lease for who insures the cooking equipment, then walk through what happens when an order leaves the kitchen.",
-    "h1": "Restaurant and small business insurance in Anaheim",
-    "intro": "Opening a counter near the Packing District? Check the lease for who insures the cooking equipment, then walk through what happens when an order leaves the kitchen.",
+    "title": "Insurance in Anaheim, CA | Original Insurance",
+    "description": "Compare auto, home, renters, life and business insurance in Anaheim. Start a quote or call us for help comparing prices and coverage.",
+    "h1": "Insurance in Anaheim, CA",
+    "intro": "Compare auto, home, renters, life and business insurance in Anaheim. Start a quote or call us for help comparing prices and coverage.",
     "sections": [],
     "faq": []
   },
   {
     "path": "/es/seguros/anaheim",
     "alternate": "/insurance/anaheim",
-    "title": "Seguros para restaurantes y negocios en Anaheim | Original Insurance",
-    "description": "¿Abrirá un puesto cerca del Packing District? Revise quién asegura el equipo y explique qué pasa cuando un pedido sale de la cocina.",
-    "h1": "Seguros para restaurantes y negocios en Anaheim",
-    "intro": "¿Abrirá un puesto cerca del Packing District? Revise quién asegura el equipo y explique qué pasa cuando un pedido sale de la cocina.",
+    "title": "Seguros en Anaheim, CA | Original Insurance",
+    "description": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Anaheim. Pida una cotización o llámenos para comparar precios y coberturas.",
+    "h1": "Seguros en Anaheim, CA",
+    "intro": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Anaheim. Pida una cotización o llámenos para comparar precios y coberturas.",
     "sections": [],
     "faq": []
   },
   {
     "path": "/insurance/fullerton",
     "alternate": "/es/seguros/fullerton",
-    "title": "Renters and auto insurance in Fullerton | Original Insurance",
-    "description": "Sharing an apartment near campus and taking the train from downtown Fullerton? A new lease can change both the address on your policy and how often you drive.",
-    "h1": "Renters and auto insurance in Fullerton",
-    "intro": "Sharing an apartment near campus and taking the train from downtown Fullerton? A new lease can change both the address on your policy and how often you drive.",
+    "title": "Insurance in Fullerton, CA | Original Insurance",
+    "description": "From a first car or apartment to a family home or a business, explore insurance in Fullerton. Ask about life coverage or review a renewal with us.",
+    "h1": "Insurance in Fullerton, CA",
+    "intro": "From a first car or apartment to a family home or a business, explore insurance in Fullerton. Ask about life coverage or review a renewal with us.",
     "sections": [],
     "faq": []
   },
   {
     "path": "/es/seguros/fullerton",
     "alternate": "/insurance/fullerton",
-    "title": "Seguro de auto y de inquilinos en Fullerton | Original Insurance",
-    "description": "¿Comparte apartamento cerca de la universidad y toma el tren en el centro de Fullerton? Al mudarse pueden cambiar su dirección y las millas que maneja.",
-    "h1": "Seguro de auto y de inquilinos en Fullerton",
-    "intro": "¿Comparte apartamento cerca de la universidad y toma el tren en el centro de Fullerton? Al mudarse pueden cambiar su dirección y las millas que maneja.",
+    "title": "Seguros en Fullerton, CA | Original Insurance",
+    "description": "Desde su primer auto o departamento hasta su casa o negocio, compare seguros en Fullerton. También puede consultar sobre seguro de vida o una renovación.",
+    "h1": "Seguros en Fullerton, CA",
+    "intro": "Desde su primer auto o departamento hasta su casa o negocio, compare seguros en Fullerton. También puede consultar sobre seguro de vida o una renovación.",
     "sections": [],
     "faq": []
   },
   {
     "path": "/insurance/huntington-beach",
     "alternate": "/es/seguros/huntington-beach",
-    "title": "Condo insurance in Huntington Beach | Original Insurance",
-    "description": "Before closing on a condo near Pacific Coast Highway, get the association’s insurance summary. Put the unit description next to the list of finishes in your new place.",
-    "h1": "Condo insurance in Huntington Beach",
-    "intro": "Before closing on a condo near Pacific Coast Highway, get the association’s insurance summary. Put the unit description next to the list of finishes in your new place.",
+    "title": "Insurance in Huntington Beach, CA | Original Insurance",
+    "description": "Get an insurance quote in Huntington Beach for your auto, home, condo, life or business. We’ll help you check which limits fit your needs.",
+    "h1": "Insurance in Huntington Beach, CA",
+    "intro": "Get an insurance quote in Huntington Beach for your auto, home, condo, life or business. We’ll help you check which limits fit your needs.",
     "sections": [],
     "faq": []
   },
   {
     "path": "/es/seguros/huntington-beach",
     "alternate": "/insurance/huntington-beach",
-    "title": "Seguro de condominio en Huntington Beach | Original Insurance",
-    "description": "Antes de cerrar la compra de un condominio cerca de Pacific Coast Highway, compare el resumen del seguro de la asociación con los acabados de la unidad.",
-    "h1": "Seguro de condominio en Huntington Beach",
-    "intro": "Antes de cerrar la compra de un condominio cerca de Pacific Coast Highway, compare el resumen del seguro de la asociación con los acabados de la unidad.",
+    "title": "Seguros en Huntington Beach, CA | Original Insurance",
+    "description": "Pida una cotización en Huntington Beach para su auto, casa, condominio, seguro de vida o negocio. Revisemos qué límites de cobertura le convienen.",
+    "h1": "Seguros en Huntington Beach, CA",
+    "intro": "Pida una cotización en Huntington Beach para su auto, casa, condominio, seguro de vida o negocio. Revisemos qué límites de cobertura le convienen.",
     "sections": [],
     "faq": []
   },
   {
     "path": "/insurance/santa-ana",
     "alternate": "/es/seguros/santa-ana",
-    "title": "Business insurance for Santa Ana professionals | Original Insurance",
-    "description": "Signing a first office lease in downtown Santa Ana? The landlord’s insurance request can be very different from the one in a client’s contract. Bring both.",
-    "h1": "Business insurance for Santa Ana professionals",
-    "intro": "Signing a first office lease in downtown Santa Ana? The landlord’s insurance request can be very different from the one in a client’s contract. Bring both.",
+    "title": "Insurance in Santa Ana, CA | Original Insurance",
+    "description": "Protect your car, home, family or business in Santa Ana. Compare quotes for a new policy or ask us to review the coverage you already have.",
+    "h1": "Insurance in Santa Ana, CA",
+    "intro": "Protect your car, home, family or business in Santa Ana. Compare quotes for a new policy or ask us to review the coverage you already have.",
     "sections": [],
     "faq": []
   },
   {
     "path": "/es/seguros/santa-ana",
     "alternate": "/insurance/santa-ana",
-    "title": "Seguros para profesionales en Santa Ana | Original Insurance",
-    "description": "¿Va a alquilar una oficina en el centro de Santa Ana? Las condiciones de seguro del propietario pueden ser muy distintas a las de sus clientes. Traiga ambos contratos.",
-    "h1": "Seguros para profesionales en Santa Ana",
-    "intro": "¿Va a alquilar una oficina en el centro de Santa Ana? Las condiciones de seguro del propietario pueden ser muy distintas a las de sus clientes. Traiga ambos contratos.",
+    "title": "Seguros en Santa Ana, CA | Original Insurance",
+    "description": "Proteja su auto, vivienda, familia o negocio en Santa Ana. Compare cotizaciones para una póliza nueva o pida una revisión de su cobertura actual.",
+    "h1": "Seguros en Santa Ana, CA",
+    "intro": "Proteja su auto, vivienda, familia o negocio en Santa Ana. Compare cotizaciones para una póliza nueva o pida una revisión de su cobertura actual.",
     "sections": [],
     "faq": []
   },

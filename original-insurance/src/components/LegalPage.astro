@@ -87,18 +87,36 @@ const title = es ? 'Comuníquese con la oficina' : 'Contact our office';
           ))}
         </section>
       ))}
+      {privacy && (
+        <div class="privacy-setting">
+          <h2>{es ? 'Su preferencia de medición' : 'Your analytics preference'}</h2>
+          <p data-privacy-status role="status">
+            {es
+              ? 'La medición opcional requiere JavaScript.'
+              : 'Optional analytics require JavaScript.'}
+          </p>
+          <button type="button" hidden data-privacy-change class="button button-ink"></button>
+        </div>
+      )}
       <section id="information-contact">
         <header class="information-group-heading">
           <span aria-hidden="true">0{page.sections.length + 1}</span>
           <h2>{title}</h2>
         </header>
-        <p>
-          <a href={contact.emailHref}>{contact.email}</a>
-          <br />
-          <a href={contact.phoneHref}>{contact.phone}</a>
-          <br />
-          {contact.address}
-        </p>
+        <div class="assistance-links">
+          <a href={contact.emailHref}>
+            <Icon name="mail" size={18} />
+            {contact.email}
+          </a>
+          <a href={contact.phoneHref}>
+            <Icon name="phone" size={18} />
+            {contact.phone}
+          </a>
+          <a href={contact.maps} rel="noreferrer">
+            <Icon name="pin" size={18} />
+            {contact.address}
+          </a>
+        </div>
         {es ? (
           <p>
             {privacy
@@ -121,3 +139,82 @@ const title = es ? 'Comuníquese con la oficina' : 'Contact our office';
     </div>
   </div>
 </section>
+
+<style>
+  .assistance-links {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+  }
+  .assistance-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .assistance-links :global(svg) {
+    flex: none;
+  }
+  .privacy-setting {
+    background: #eff5fa;
+    padding: clamp(16px, 3vw, 28px);
+    margin-block: 26px;
+    border-radius: 8px;
+  }
+  .privacy-setting h2 {
+    font-size: clamp(21px, 2vw, 26px);
+  }
+  .privacy-setting .button[hidden] {
+    display: none;
+  }
+  .privacy-setting .button {
+    white-space: normal;
+    min-height: 44px;
+    cursor: pointer;
+  }
+</style>
+<script>
+  const change = document.querySelector<HTMLButtonElement>('[data-privacy-change]');
+  const status = document.querySelector<HTMLElement>('[data-privacy-status]');
+  if (change && status) {
+    const es = document.documentElement.lang === 'es';
+    const mode = document.documentElement.dataset.measurement;
+    if (mode === 'browser') {
+      status.textContent = es
+        ? 'Su navegador pide que no se haga seguimiento. La medición opcional está desactivada.'
+        : 'Your browser requested no tracking. Optional analytics are off.';
+    } else {
+      const disabled = mode === 'off';
+      status.textContent = disabled
+        ? es
+          ? 'La medición opcional está desactivada en este navegador.'
+          : 'Optional analytics are off in this browser.'
+        : es
+          ? 'La medición opcional está permitida en este navegador.'
+          : 'Optional analytics are allowed in this browser.';
+      change.hidden = false;
+      change.textContent = disabled
+        ? es
+          ? 'Permitir la medición'
+          : 'Allow analytics'
+        : es
+          ? 'Desactivar la medición'
+          : 'Turn off analytics';
+      change.addEventListener('click', () => {
+        try {
+          if (disabled) localStorage.removeItem('ois-measurement');
+          else localStorage.setItem('ois-measurement', 'off');
+          location.reload();
+        } catch {
+          status.textContent = es
+            ? 'No se pudo guardar su preferencia. Puede activar el Control Global de Privacidad en su navegador.'
+            : 'Your preference could not be saved. You can enable Global Privacy Control in your browser.';
+        }
+      });
+    }
+  }
+</script>

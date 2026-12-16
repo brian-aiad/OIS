@@ -198,7 +198,7 @@ for (const index of all('.footer-index')) {
     selection = i;
     buttons.forEach((button, j) => {
       button.setAttribute('aria-pressed', String(j === i));
-      menus[j].hidden = narrow.matches && j !== i;
+      menus[j].inert = narrow.matches && j !== i;
     });
   }
   function adaptFooter() {

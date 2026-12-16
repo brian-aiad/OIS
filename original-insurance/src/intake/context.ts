@@ -50,29 +50,8 @@ export function quoteHref(path: string, language?: string) {
   if (intent) {
     q.set('type', intent.type);
     if (intent.need) q.set('need', intent.need);
-  } else if (city && citySlugs.includes(city)) {
-    const defaults: Record<string, string> = {
-      anaheim: 'other',
-      fullerton: 'home',
-      'santa-ana': 'other',
-      'huntington-beach': 'home',
-      'long-beach': 'boat',
-      montebello: 'life',
-      commerce: 'commercial',
-      lakewood: 'home',
-      'la-mirada': 'home',
-      bellflower: 'home',
-      whittier: 'other',
-      paramount: 'other',
-      'garden-grove': 'other',
-      'santa-fe-springs': 'other',
-    };
-    const type = defaults[city] ?? 'auto';
-    q.set('type', type);
-    if (type === 'other') q.set('need', 'business');
-    if (city === 'huntington-beach') q.set('need', 'condo');
-    if (city === 'bellflower' || city === 'fullerton') q.set('need', 'renters');
   }
+  // A service area tells us where, not what the visitor wants to insure.
   if (city && citySlugs.includes(city)) q.set('city', city);
   if (language === 'es') q.set('lang', 'es');
   return '/quote' + (q.size ? '?' + q.toString() : '');

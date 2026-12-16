@@ -26,6 +26,10 @@ const officialLogos: Record<string, string> = {
   'Bristol West': 'bristol-west' + '.png',
   Foremost: 'foremost' + '.png',
   Chubb: 'chubb' + '.png',
+  'ISC · Integrated Specialty Coverages': 'isc.png',
+  'King Insurance': 'king.png',
+  Amwins: 'amwins.png',
+  'CRC Tapco': 'crc-tapco.png',
 };
 export const markets: {
   id: MarketCategory;
@@ -69,6 +73,7 @@ export const markets: {
       'Delos',
       'Lightspeed',
       'California FAIR Plan',
+      'King Insurance',
     ].map((name) => ({
       name,
       ...(officialLogos[name] ? { logo: officialLogos[name] } : {}),
@@ -88,6 +93,8 @@ export const markets: {
       'Attune',
       'Blitz',
       'ISC · Integrated Specialty Coverages',
+      'Amwins',
+      'CRC Tapco',
     ].map((name) => ({
       name,
       ...(officialLogos[name] ? { logo: officialLogos[name] } : {}),

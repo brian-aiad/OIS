@@ -134,8 +134,7 @@
   display: inline-block;
   vertical-align: middle;
 }
-.footer-sections[hidden],
-footer.site-footer .footer-index > [hidden] {
+.footer-sections[hidden] {
   display: none;
 }
 @media screen and (max-width: 760px) {
@@ -233,7 +232,7 @@ footer.site-footer .footer-index > [hidden] {
     margin: 0 0 4px;
   }
   .site-footer .footer-index .footer-coverage,
-  .site-footer .footer-sections:not([hidden]) ~ nav:not([hidden]) {
+  .site-footer .footer-sections:not([hidden]) ~ nav {
     grid-column: 1/-1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 14px;
@@ -273,6 +272,16 @@ footer.site-footer .footer-index > [hidden] {
   .footer-sections button:focus-visible {
     outline: 2px solid #ffda93;
     outline-offset: -3px;
+  }
+  /* Stack the panels in one grid cell so switching topics never moves the controls.
+     Inactive panels size the row but cannot be seen, focused, or tapped. */
+  .site-footer .footer-sections:not([hidden]) ~ :is(nav, .footer-office) {
+    grid-row: 2;
+    align-content: space-evenly;
+  }
+  .site-footer .footer-index > [inert] {
+    visibility: hidden;
+    pointer-events: none;
   }
   .site-footer .footer-sections:not([hidden]) ~ nav h2 {
     display: none;
@@ -369,7 +378,7 @@ footer.site-footer .footer-index > [hidden] {
   }
 }
 @media screen and (min-width: 520px) and (max-width: 760px) {
-  .site-footer .footer-sections:not([hidden]) ~ nav:not([hidden]) {
+  .site-footer .footer-sections:not([hidden]) ~ nav {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .site-footer .footer-index .footer-office {
@@ -383,5 +392,44 @@ footer.site-footer .footer-index > [hidden] {
   .site-footer .footer-index .footer-office .agency-license {
     grid-column: 2;
     justify-self: end;
+  }
+}
+
+/* Keep agency identification, state, business address and license together at one size. */
+.site-footer
+  .footer-index
+  .home-disclosure
+  :is(.footer-brand, .licensee, a.agency-license, a:has(.office-label)) {
+  font-size: 15px;
+}
+.site-footer .footer-index .home-disclosure .licensee {
+  display: block;
+}
+.site-footer .home-disclosure .office-label {
+  display: block;
+  font-weight: 600;
+}
+@media screen and (max-width: 760px) {
+  .site-footer .footer-index .home-disclosure {
+    padding-block: 12px;
+  }
+  .site-footer
+    .footer-index
+    .home-disclosure
+    :is(.footer-brand, .licensee, a.agency-license, a:has(.office-label)) {
+    font-size: 14px;
+  }
+  .site-footer .footer-index .home-disclosure .footer-brand {
+    margin: 0;
+  }
+  .site-footer .home-disclosure .licensee {
+    grid-column: 1/-1;
+  }
+  .site-footer .home-disclosure a:has(.office-label) {
+    grid-column: 1/-1;
+    line-height: 1.35;
+  }
+  .site-footer .home-disclosure .office-label br {
+    display: none;
   }
 }

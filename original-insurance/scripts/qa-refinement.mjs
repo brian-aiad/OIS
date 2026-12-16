@@ -38,8 +38,8 @@ try {
   const section = page.locator('[data-markets]');
   for (const [category, count, type] of [
     ['auto', 8, 'auto'],
-    ['property', 10, 'home'],
-    ['commercial', 8, 'other'],
+    ['property', 11, 'home'],
+    ['commercial', 10, 'other'],
   ]) {
     const button = section.locator(`[data-market="${category}"]`);
     await button.focus();
@@ -53,6 +53,19 @@ try {
     assert.equal(href.searchParams.get('lang'), 'es');
   }
   await section.locator('[data-market="all"]').click();
+  for (const company of [
+    'ISC · Integrated Specialty Coverages',
+    'Amwins',
+    'CRC Tapco',
+    'King Insurance',
+  ]) {
+    const logo = section.locator('[data-company="' + company + '"] img');
+    assert.equal(await logo.getAttribute('alt'), company);
+    await logo.evaluate(async (image) => {
+      image.loading = 'eager';
+      await image.decode();
+    });
+  }
   assert.equal(await section.locator('[data-market-group]:visible').count(), 3);
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -97,7 +110,7 @@ try {
   }
   const nojs = await browser.newPage({ javaScriptEnabled: false });
   await nojs.goto(base + '/');
-  assert.equal(await nojs.locator('.carrier-logo:visible').count(), 26);
+  assert.equal(await nojs.locator('.carrier-logo:visible').count(), 29);
   assert.equal(await nojs.locator('.market-quote:visible').count(), 3);
   await nojs.close();
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -112,7 +125,7 @@ try {
   assert.deepEqual(errors, []);
   writeFileSync(`${out}/measurements.json`, JSON.stringify(rows, null, 2));
   console.log(
-    'PASS: 30 layouts, 12 axe scans, 26 markets, all category quote contexts, keyboard filters, no-JS, reduced motion, no page errors.',
+    'PASS: 30 layouts, 12 axe scans, 29 markets, all category quote contexts, keyboard filters, no-JS, reduced motion, no page errors.',
   );
 } finally {
   await browser.close();
