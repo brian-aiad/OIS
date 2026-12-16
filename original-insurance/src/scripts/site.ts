@@ -147,6 +147,7 @@ const setupMotion = () => {
         '.locations-hours',
         '.locations-practical',
         '.contact-quote-note',
+        '.contact-channels > a',
         '.guide-preparation',
         '.community .place-guide',
         '.area-city-links a',

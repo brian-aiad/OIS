@@ -180,27 +180,6 @@
 #oficina .spanish-office-visual {
   margin: 20px 0;
 }
-.contact-office-image {
-  overflow: visible;
-  margin: 24px 0 14px;
-}
-.contact-office-image picture {
-  display: block;
-  overflow: hidden;
-  border-radius: 9px;
-}
-.contact-office-image picture img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.65;
-  object-fit: cover;
-  object-position: center;
-}
-.contact-office-image figcaption {
-  padding-top: 10px;
-  font-size: 14px;
-  color: #405a72;
-}
 .service-area-map .map-canvas {
   background: #f7fbff;
   border-radius: 12px;

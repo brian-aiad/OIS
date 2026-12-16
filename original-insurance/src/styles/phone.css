@@ -329,13 +329,6 @@
   main .spanish-help {
     gap: 24px;
   }
-  main .contact-direct .contact-office-image {
-    margin-block: 18px;
-  }
-  main .contact-direct .contact-office-image img {
-    aspect-ratio: 2;
-    object-fit: cover;
-  }
   main .contact-direct .networks-profiles {
     margin-top: 12px;
     padding-top: 12px;

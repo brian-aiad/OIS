@@ -447,9 +447,6 @@
 .personal-copy h2 {
   font-size: clamp(37px, 4vw, 54px);
 }
-.contact-office-image img {
-  aspect-ratio: 2.5;
-}
 .text-hero .page-hero-copy h1 {
   max-width: 900px;
   font-size: clamp(40px, 4.5vw, 62px);

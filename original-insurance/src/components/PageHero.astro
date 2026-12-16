@@ -31,21 +31,17 @@ const {
   callFirst = false,
   quoteText = es ? 'Pedir cotización' : quoteLabel(Astro.url.pathname),
 } = Astro.props;
-const officeView = image === officeViews.entrance || image === officeViews.workspace;
-const viewLabel =
-  image === officeViews.workspace
-    ? es
-      ? 'Imagen ilustrativa'
-      : 'Illustrative view'
-    : es
-      ? 'Imagen retocada'
-      : 'Enhanced view';
+const officeView =
+  image === officeViews.entrance ||
+  image === officeViews.workspace ||
+  image === officeViews.consultation;
 ---
 
 <section
   class:list={[
     'page-hero',
     officeView && 'office-view',
+    image === officeViews.consultation && 'contact-intro',
     variant,
     image || Astro.slots.has('visual') ? 'has-image' : 'text-hero',
   ]}
@@ -94,10 +90,12 @@ const viewLabel =
       {image && (
         <figure class="page-hero-image">
           <Photo src={image} alt={alt} eager />
-          <figcaption>
-            <span>{officeView ? viewLabel : 'Original Insurance Services'}</span>
-            <span>{imageCaption}</span>
-          </figcaption>
+          {!officeView && (
+            <figcaption>
+              <span>Original Insurance Services</span>
+              <span>{imageCaption}</span>
+            </figcaption>
+          )}
         </figure>
       )}
     </div>
@@ -108,8 +106,8 @@ const viewLabel =
   :global(main) .page-hero.office-view .page-hero-image {
     margin: 0;
     max-height: none;
-    overflow: visible;
-    border-radius: 0;
+    overflow: hidden;
+    border-radius: 10px;
   }
   :global(main) .page-hero.office-view .page-hero-image :global(picture),
   :global(main) .page-hero.office-view .page-hero-image :global(img) {
@@ -119,31 +117,20 @@ const viewLabel =
     aspect-ratio: 3 / 2;
     border-radius: 10px;
   }
-  :global(main) .page-hero.office-view .page-hero-image figcaption {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    column-gap: 12px;
-    row-gap: 4px;
-    background: none;
-    color: #405a72;
-    padding: 10px 0;
-    margin: 0;
-    max-width: none;
-    font-size: 13px;
-    border-bottom: 1px solid var(--line);
-  }
-  :global(main) .page-hero.office-view .page-hero-image figcaption span {
-    display: block;
-    color: inherit;
-    text-align: left;
-  }
   @media (min-width: 1000px) {
     :global(main) .page-hero.office-view .page-hero-grid {
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       gap: clamp(36px, 4vw, 64px);
+    }
+    :global(main) .page-hero.contact-intro .page-hero-grid {
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    }
+  }
+  @media (max-width: 760px) {
+    :global(main) .page-hero.contact-intro .page-hero-image :global(picture),
+    :global(main) .page-hero.contact-intro .page-hero-image :global(img) {
+      aspect-ratio: 1.85;
+      object-fit: cover;
     }
   }
 </style>

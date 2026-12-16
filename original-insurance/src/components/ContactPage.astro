@@ -3,7 +3,7 @@ import { officeViews } from '../data/photography';
 import SocialLinks from './SocialLinks.astro';
 import OfficeMessage from './OfficeMessage.astro';
 import PageHero from './PageHero.astro';
-import Photo from './Photo.astro';
+import ContactTopics from './ContactTopics.astro';
 import TeamLink from './TeamLink.astro';
 import LineMotif from './LineMotif.astro';
 import Icon from './Icon.astro';
@@ -16,13 +16,15 @@ const quoteUrl = quoteHref(Astro.url.pathname);
   label="Contact & support"
   title="How can we help?"
   text="Call our Downey office for help with documents, policy changes or renewals. For a new policy, request a quote online."
+  image={officeViews.consultation}
+  alt="An advisor reviewing insurance options with a visitor"
   quote={false}
 >
   <div class="actions contact-intro-actions">
     <a href={contact.phoneHref} class="button button-ink">
       <Icon name="phone" /> Call {contact.phone}
     </a>
-    <a href="#contact-form" class="text-link">
+    <a href="#office-message" class="text-link">
       Send a message <Icon />
     </a>
     <a href={quoteUrl} data-quote class="text-link">
@@ -68,6 +70,7 @@ const quoteUrl = quoteHref(Astro.url.pathname);
           </span>
         </a>
       </div>
+      <ContactTopics />
       <div class="contact-quote-note">
         <div>
           <p class="eyebrow">Shopping for coverage?</p>
@@ -82,13 +85,6 @@ const quoteUrl = quoteHref(Astro.url.pathname);
         </div>
         <LineMotif kind="document" />
       </div>
-      <figure class="contact-office-image">
-        <Photo
-          src={officeViews.consultation}
-          alt="An advisor reviewing insurance options with a visitor"
-        />
-        <figcaption>A consultation in Downey · Illustrative image</figcaption>
-      </figure>
       <SocialLinks variant="profiles" />
     </div>
     <OfficeMessage />

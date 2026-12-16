@@ -1400,14 +1400,6 @@ summary::-webkit-details-marker {
   display: block;
   margin-bottom: 5px;
 }
-.contact-office-image {
-  margin-top: 30px;
-}
-.contact-office-image img {
-  width: 100%;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-}
 .form-panel {
   background: var(--white);
   padding: 36px;

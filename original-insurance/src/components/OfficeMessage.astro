@@ -1,25 +1,23 @@
 ---
 import { contact } from '../data/site';
 import Icon from './Icon.astro';
+import { topics } from '../data/contact-topics';
 
 interface Props {
   spanish?: boolean;
 }
 const es = Astro.props.spanish;
 const copy = (en: string, spanish: string) => (es ? spanish : en);
-const topics = [
-  ['Question about my policy', 'Pregunta sobre mi póliza'],
-  ['Proof of insurance or documents', 'Comprobante de seguro o documentos'],
-  ['Request a policy change', 'Solicitar un cambio de póliza'],
-  ['Help with a claim', 'Ayuda con un reclamo'],
-  ['Coverage question', 'Pregunta sobre cobertura'],
-  ['Billing question', 'Pregunta sobre pagos'],
-  ['General question', 'Pregunta general'],
-  ['Something else', 'Otro asunto'],
-];
 ---
 
-<div class="form-panel" lang={es ? 'es' : 'en'} id="office-message">
+<div
+  class="form-panel"
+  lang={es ? 'es' : 'en'}
+  id="office-message"
+  tabindex="-1"
+  aria-labelledby="message-heading"
+  role="region"
+>
   <div class="contact-form-heading">
     <p class="eyebrow">Original Insurance Services · Downey</p>
     <h2 id="message-heading">{copy('Send a message', 'Envíenos un mensaje')}</h2>
@@ -29,7 +27,11 @@ const topics = [
         'Atendemos mensajes de lunes a viernes, de 10 a. m. a 5:30 p. m., hora del Pacífico.',
       )}
     </p>
-    {!es && (
+    {es ? (
+      <a href="/contact#office-message" lang="en">
+        Write in English
+      </a>
+    ) : (
       <a href="/es/contacto#office-message" lang="es" data-spanish>
         Escribir en español
       </a>

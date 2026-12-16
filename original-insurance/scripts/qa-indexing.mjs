@@ -72,6 +72,11 @@ for (const [url, html] of pages) {
   const primary = nodes.find((n) => n['@id'] === url + '#webpage')?.primaryImageOfPage?.url;
   assert.equal(leads.get(url), primary, 'Sitemap and page disagree at ' + url);
   const main = html.split('<main')[1].split('</main>')[0];
+  assert.doesNotMatch(
+    main,
+    /illustrative (image|view)|photos (are illustrative|illustrate)|enhanced view|imagen (ilustrativa|retocada)|fotos son ilustrativas/i,
+    url,
+  );
   if (primary) {
     const asset = new URL(primary);
     assert.equal(asset.origin, origin);
@@ -83,7 +88,7 @@ for (const [url, html] of pages) {
     // Contact pages can have small team portraits before the main consultation photo.
     const contact = pathname === '/contact' || pathname === '/es/contacto';
     const lead = contact
-      ? main.match(/<figure class="contact-office-image"[^>]*>[^]*?<img\b[^>]*>/)?.[0]
+      ? main.match(/<figure class="page-hero-image"[^>]*>[^]*?<img\b[^>]*>/)?.[0]
       : main.match(/<img\b[^>]*>/)?.[0];
     if (contact) assert.match(expected, /\/downey-consultation\./, url);
     assert.ok(lead?.includes(expected), 'Wrong lead at ' + url);

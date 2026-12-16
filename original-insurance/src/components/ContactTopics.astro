@@ -1,0 +1,66 @@
+---
+import { topics } from '../data/contact-topics';
+import Icon from './Icon.astro';
+interface Props {
+  spanish?: boolean;
+}
+const { spanish } = Astro.props;
+---
+
+<nav aria-labelledby="policy-tasks" class="policy-tasks">
+  <h3 id="policy-tasks">{spanish ? 'Ayuda con su póliza' : 'Help with an existing policy'}</h3>
+  {topics.map(
+    ([key, , en, es, icon]) =>
+      en && (
+        <a href="#office-message" data-help-topic={key}>
+          <Icon name={icon} size={19} /> {spanish ? es : en}
+          <Icon size={18} />
+        </a>
+      ),
+  )}
+</nav>
+<style>
+  .policy-tasks {
+    margin: 24px 0;
+    text-align: left;
+  }
+  .policy-tasks h3 {
+    margin: 0 0 10px;
+    font-size: 21px;
+    letter-spacing: -0.025em;
+  }
+  .policy-tasks a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-brand-blue);
+    border-top: 1px solid var(--line);
+  }
+  .policy-tasks a :global(svg:last-child) {
+    margin-left: auto;
+  }
+  .policy-tasks a:is(:hover, :focus-visible, [aria-current]) {
+    background: var(--color-surface-soft);
+    color: var(--ink);
+  }
+  .policy-tasks a[aria-current] {
+    box-shadow: inset 3px 0 var(--gold);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .policy-tasks a {
+      transition:
+        background-color 180ms,
+        color 180ms;
+    }
+    .policy-tasks a :global(svg:last-child) {
+      transition: transform 240ms var(--ease-out);
+    }
+    .policy-tasks a:is(:hover, :focus-visible) :global(svg:last-child) {
+      transform: translateX(4px);
+    }
+  }
+</style>

@@ -4,15 +4,19 @@ import aiman from '../assets/team/aiman.webp';
 import yolanda from '../assets/team/yolanda.webp';
 import gabriel from '../assets/team/gabriel-moreno.webp';
 import Icon from './Icon.astro';
+interface Props {
+  spanish?: boolean;
+}
+const { spanish } = Astro.props;
 ---
 
-<a class="team-link" href="/team">
+<a class="team-link" href={spanish ? '/es/equipo' : '/team'}>
   <span aria-hidden="true">
     {[aiman, yolanda, gabriel].map((photo) => (
       <Image src={photo} alt="" width={80} height={80} loading="eager" />
     ))}
   </span>
-  Meet our team <Icon size={17} />
+  {spanish ? 'Conozca al equipo' : 'Meet our team'} <Icon size={17} />
 </a>
 
 <style>

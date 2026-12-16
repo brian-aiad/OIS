@@ -51,15 +51,15 @@ const lead = city
         ? {
             image: officeViews.workspace,
             alt: es
-              ? 'Vista ilustrativa del área de atención en Downey'
-              : 'Illustrative view of the Downey office',
+              ? 'Escritorios y área de atención al cliente en la oficina'
+              : 'Desks and seating in the customer service area',
           }
         : originalPath === '/contact'
           ? {
               image: officeViews.consultation,
               alt: es
-                ? 'Ejemplo de una consulta de seguros en Downey'
-                : 'Illustration of an insurance consultation in Downey',
+                ? 'Una asesora revisa las opciones de seguro con un cliente'
+                : 'An advisor reviewing insurance options with a visitor',
             }
           : undefined;
 const cityQuote = city ? quoteHref(path, es ? 'es' : undefined) : undefined;

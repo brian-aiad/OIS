@@ -235,6 +235,24 @@ if (category) {
         destination.focus({ preventScroll: true });
       }
       destination.scrollIntoView({ block: 'start' });
+      if (target && !reduced.matches) {
+        all('.coverage-info', target)
+          .slice(0, 3)
+          .forEach((item, i) => {
+            item.animate(
+              [
+                { opacity: 0.7, transform: 'translateY(9px)' },
+                { opacity: 1, transform: 'none' },
+              ],
+              {
+                duration: 350,
+                delay: i * 55,
+                easing: 'cubic-bezier(.22,1,.36,1)',
+                fill: 'backwards',
+              },
+            );
+          });
+      }
     }
   }
   window.addEventListener('hashchange', () => showCategory(true));
@@ -316,12 +334,43 @@ if (topic) {
           'Something else':
             'Briefly describe your request. We’ll help you find the right department.',
         };
+  const links = all<HTMLAnchorElement>('[data-help-topic]');
+  const heading = document.getElementById('message-heading')!;
+  const defaultHeading = heading.textContent;
   const update = () => {
+    const current = links.find((link) => link.dataset.helpTopic === topic.value);
+    for (const link of links) {
+      if (link === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    heading.textContent = current?.textContent?.trim() || defaultHeading;
     note.textContent = hints[topic.value] ?? '';
   };
   topic.addEventListener('change', update);
+  for (const link of links) {
+    link.addEventListener('click', (event) => {
+      if (
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      topic.value = link.dataset.helpTopic!;
+      topic.dispatchEvent(new Event('change', { bubbles: true }));
+      if (!reduced.matches)
+        heading.animate(
+          [
+            { transform: 'translateX(-6px)', opacity: 0.65 },
+            { transform: 'none', opacity: 1 },
+          ],
+          { duration: 400, easing: 'ease-out' },
+        );
+    });
+  }
   topic.form?.addEventListener('reset', () => {
-    note.textContent = '';
+    queueMicrotask(update);
   });
   update();
 }

@@ -679,6 +679,29 @@ try {
     );
     await review.locator('[data-review-next]').click();
   }
+  // Shortcuts should change the topic without losing unfinished text or sending a message.
+  for (const path of ['/contact', '/es/contacto']) {
+    await page.goto(base + path);
+    const choices = page.locator('[data-help-topic]');
+    assert.equal(await choices.count(), 3);
+    await page.locator('#message').fill('Unsent draft');
+    for (const choice of await choices.all()) {
+      await choice.click();
+      assert.equal(
+        await page.locator('#topic').inputValue(),
+        await choice.getAttribute('data-help-topic'),
+      );
+      assert.equal(await page.locator('#message').inputValue(), 'Unsent draft');
+      assert.equal(
+        await page.locator('#message-heading').innerText(),
+        (await choice.innerText()).trim(),
+      );
+      assert.equal(await page.locator('[data-help-topic][aria-current]').count(), 1);
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'office-message');
+    }
+    await page.locator('#topic').selectOption('General question');
+    assert.equal(await page.locator('[data-help-topic][aria-current]').count(), 0);
+  }
   // Form validation, mocked success/failure. No real customer messages are sent.
   await page.goto(base + '/contact');
   await page.locator('button[type="submit"]').click();

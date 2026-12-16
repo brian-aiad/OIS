@@ -1,3 +1,24 @@
+.contact-intro .page-hero-copy {
+  container-type: inline-size;
+}
+@container (max-width: 610px) {
+  main .page-hero .contact-intro-actions {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 8px 16px;
+    justify-content: start;
+    justify-items: start;
+  }
+  .contact-intro-actions .button {
+    grid-column: 1 / -1;
+  }
+}
+@container (max-width: 330px) {
+  main .page-hero .contact-intro-actions .text-link {
+    font-size: 13px;
+    gap: 4px;
+  }
+}
 .contact-team-link {
   margin-top: 16px;
 }
@@ -60,20 +81,6 @@
   width: 100%;
   height: auto;
   object-fit: contain;
-}
-.contact-workspace .contact-office-image {
-  margin-top: 25px;
-}
-.contact-workspace .contact-office-image img {
-  aspect-ratio: 2;
-  object-fit: cover;
-  object-position: center;
-}
-.contact-workspace .contact-office-image figcaption {
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--muted);
-  margin-top: 10px;
 }
 .contact-workspace .form-panel {
   padding: clamp(24px, 3vw, 42px);

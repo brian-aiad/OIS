@@ -1,5 +1,5 @@
 ---
-import { officeViews } from '../data/photography';
+import ContactTopics from './ContactTopics.astro';
 import NetworkIcon from './NetworkIcon.astro';
 import SocialLinks from './SocialLinks.astro';
 import type { PageData } from '../data/content';
@@ -9,7 +9,7 @@ import PreparationChecklist from './PreparationChecklist.astro';
 import Reviews from './Reviews.astro';
 import CTA from './CTA.astro';
 import Process from './Process.astro';
-import Photo from './Photo.astro';
+import TeamLink from './TeamLink.astro';
 import { catalog } from '../data/coverage-catalog';
 import translations from '../data/guides-es.json';
 import { guidePath } from '../data/service-links';
@@ -66,30 +66,38 @@ const links = about
   label={product ? translations[product.id].title : page.h1}
   title={page.h1}
   text={page.description}
-  image={support ? undefined : lead?.image}
-  alt={support ? undefined : lead?.alt}
+  image={lead?.image}
+  alt={lead?.alt}
   imageCaption={about ? 'Oficina de Downey' : product ? translations[product.id].title : undefined}
   callFirst
   quote={!support}
   quoteTo={quoteHref(path, 'es')}
 >
   {support && (
-    <div class="actions">
-      <a class="button button-ink" href={contact.phoneHref}>
-        <Icon name="phone" size={18} />
-        Llame al {contact.phone}
-      </a>
-      <a class="text-link" href="#office-message">
-        Enviar mensaje
-        <Icon size={17} />
-      </a>
-    </div>
+    <>
+      <div class="actions contact-intro-actions">
+        <a class="button button-ink" href={contact.phoneHref}>
+          <Icon name="phone" size={18} />
+          Llame al {contact.phone}
+        </a>
+        <a class="text-link" href="#office-message">
+          Enviar mensaje
+          <Icon size={17} />
+        </a>
+        <a href={quoteHref(path, 'es')} data-quote class="text-link">
+          Pedir cotización <Icon />
+        </a>
+      </div>
+      <div class="contact-team-link">
+        <TeamLink spanish />
+      </div>
+    </>
   )}
 </PageHero>
 {page.kind === 'markets' ? (
   <CarrierMarkets spanish full explain />
 ) : (
-  <div class="container spanish-information">
+  <div class:list={['container', 'spanish-information', support && 'contact-workspace']}>
     <div>
       {support && (
         <section>
@@ -114,6 +122,7 @@ const links = about
           <a href={contact.emailHref} class="text-link">
             <Icon name="mail" size={18} /> {contact.email}
           </a>
+          <ContactTopics spanish />
           <SocialLinks spanish variant="profiles" />
         </section>
       )}
@@ -131,15 +140,6 @@ const links = about
           items={[...translations[product.id].ready]}
           kind={product.id === 'home' ? 'home' : product.id === 'business' ? 'business' : 'policy'}
         />
-      )}
-      {support && (
-        <figure class="contact-office-image">
-          <Photo
-            src={officeViews.consultation}
-            alt="Una asesora revisa las opciones de seguro con un cliente"
-          />
-          <figcaption>Consulta en Downey · Imagen ilustrativa</figcaption>
-        </figure>
       )}
       {about && (
         <a href="/es/equipo" class="text-link">
@@ -243,6 +243,13 @@ const links = about
     align-items: start;
     gap: clamp(30px, 6vw, 100px);
     padding-block: clamp(40px, 6vw, 90px);
+  }
+  @media (min-width: 801px) {
+    .spanish-information.contact-workspace {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: clamp(30px, 5vw, 70px);
+      padding-top: 48px;
+    }
   }
   .spanish-information h2 {
     font-size: clamp(25px, 2.5vw, 36px);
