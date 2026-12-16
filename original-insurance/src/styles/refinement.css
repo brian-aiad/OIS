@@ -484,9 +484,12 @@ h2 em {
 .page-hero .page-hero-image img {
   border-radius: var(--radius-medium);
 }
+.page-hero:not(.city-hero) .page-hero-image figcaption {
+  padding-inline: 4px 18px;
+}
 .page-hero .page-hero-image figcaption {
   text-transform: none;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0;
 }
 .service-hero .page-hero-image::before {

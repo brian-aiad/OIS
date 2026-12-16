@@ -36,6 +36,8 @@ try {
   }
   await page.goto(base + '/?city=norwalk&lang=es');
   const section = page.locator('[data-markets]');
+  assert.equal(await section.locator('.market-filters').getAttribute('role'), 'group');
+  assert.equal(await page.locator('.explorer-tabs').getAttribute('role'), 'tablist');
   for (const [category, count, type] of [
     ['auto', 8, 'auto'],
     ['property', 11, 'home'],

@@ -157,7 +157,11 @@ const anchors: Record<string, number[][]> = {
 const spots = anchors[type] ?? anchors.auto;
 ---
 
-<div class="coverage-diagram" aria-label={labels.join(', ')}>
+<div
+  class="coverage-diagram"
+  role="group"
+  aria-label={es ? 'Puntos de la ilustración' : 'Diagram details'}
+>
   <div class="diagram-top">
     <span class="eyebrow">
       {es

@@ -90,6 +90,9 @@ try {
       const privacy = form?.querySelector('a[href$="privacidad"],a[href$="privacy"]');
       const profiles = [...doc.querySelectorAll('footer .networks a[data-profile]')];
       const templateProblems = [
+        doc.querySelector(':is(div,span)[aria-label]:not([role],[hidden])')
+          ? 'generic container with unsupported accessible name'
+          : '',
         profiles.length !== 7 ||
         new Set(profiles.map((a) => a.href)).size !== 7 ||
         profiles.some(
