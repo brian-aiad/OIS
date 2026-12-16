@@ -101,25 +101,13 @@ main .city-hero .page-hero-copy h1 {
       transform: scale(1);
     }
   }
-  main :is(.page-hero-copy, .journal-feature, .hero-copy h1) {
+  main .journal-feature {
     animation: ois-arrive 0.44s var(--ease-out) both;
   }
   main .city-hero .page-hero-image.reveal-enter {
     animation: ois-frame 0.62s var(--ease-out) both;
   }
-  main
-    :is(
-      .place-guide,
-      .area-city-links a,
-      .members > li,
-      .journal-row,
-      .field-note,
-      .takealong,
-      .spanish-information section,
-      .compare-tool .sheet
-    ).reveal-enter {
-    animation: ois-arrive 0.43s var(--ease-out) var(--motion-delay, 0ms) backwards;
-  }
+
   main
     :is(.area-city-links a, .neighbor a, .journal-row, .members li, .journal-year, .place-guide)
     :is(img, svg) {

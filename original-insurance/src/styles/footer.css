@@ -433,3 +433,12 @@
     display: none;
   }
 }
+
+@media screen and (min-width: 761px) {
+  .site-footer .footer-legal a,
+  .site-footer .footer-office a[href^='mailto:'] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+  }
+}

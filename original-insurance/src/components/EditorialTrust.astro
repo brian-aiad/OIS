@@ -26,7 +26,7 @@ const labels = [
     <div class="resource-links">
       {resources.map((r, i) => (
         <a href={r.url} target="_blank" rel="noreferrer">
-          {es ? labels[i] : r.name} ↗
+          <span>{es ? labels[i] : r.name}</span><span aria-hidden="true">↗</span>
         </a>
       ))}
     </div>

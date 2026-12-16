@@ -1,0 +1,50 @@
+/* Keep the resting state in normal flow. Never set a pre-scroll hidden state. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :where([data-motion-kind]).reveal-enter {
+    --arrival-distance: 12px;
+    --arrival-curve: var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+  [data-motion-kind='heading'].reveal-enter,
+  [data-motion-kind='copy'].reveal-enter,
+  [data-motion-kind='item'].reveal-enter {
+    animation: section-settle 520ms var(--arrival-curve) var(--motion-delay, 0ms) backwards;
+  }
+  [data-motion-kind='copy'].reveal-enter {
+    --arrival-distance: 8px;
+    animation-delay: 65ms;
+  }
+  [data-motion-kind='item'].reveal-enter {
+    --arrival-distance: 9px;
+    animation-duration: 430ms;
+  }
+  [data-motion-kind='photo'].reveal-enter {
+    animation: section-photo 740ms var(--arrival-curve) backwards;
+  }
+  [data-motion-kind].reveal-enter:is(:focus-within, :target) {
+    animation: none;
+  }
+  @media (max-width: 760px) {
+    [data-motion-kind].reveal-enter {
+      --arrival-distance: 6px;
+      animation-duration: 380ms;
+    }
+    [data-motion-kind='photo'].reveal-enter {
+      animation-duration: 520ms;
+    }
+  }
+}
+@keyframes section-settle {
+  from {
+    translate: 0 var(--arrival-distance);
+    opacity: 0.77;
+  }
+}
+@keyframes section-photo {
+  from {
+    clip-path: inset(0 0 6% 0 round 8px);
+    opacity: 0.88;
+  }
+  to {
+    clip-path: inset(0 round 0);
+  }
+}

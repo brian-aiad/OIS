@@ -1,4 +1,5 @@
 import './interactions';
+import { installSectionMotion } from './section-motion';
 import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 
@@ -104,86 +105,75 @@ document.querySelectorAll<HTMLDialogElement>('dialog').forEach((dialog) =>
   }),
 );
 
-// Content is always visible. These finite arrivals enhance the first visit to a section.
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let motionObserver: IntersectionObserver | undefined;
-const setupMotion = () => {
-  motionObserver?.disconnect();
-  if (reducedMotion.matches) {
-    document.querySelectorAll('.reveal-enter').forEach((el) => el.classList.remove('reveal-enter'));
-    return;
-  }
-  if (!('IntersectionObserver' in window)) return;
-  const motionGroups = [
-    '.coverage-feature-grid > a',
-    '.broker-steps > li',
+// One shared language-neutral map covers every public template. Components own their
+// interactive state and illustrations. Only non-positioning elements move on entry.
+installSectionMotion({
+  scene: [
+    '[data-reveal]',
+    '.coverage-explorer',
+    '.coverage-diagram',
+    '.customer-stories-heading',
+    '.guide-preparation',
     '.original-history-line > li',
-    '.place-guide',
-    '.members > li',
-    '.journal-row',
-    '.area-city-links a',
-    '.additional-services > article',
+    '.broker-steps > li',
+  ].join(','),
+  art: [
+    '.page-hero-image',
+    '.broker-policy-art',
+    '.information-help-art',
+    '.guide-preparation-heading figure',
+    '.contact-quote-note figure',
+    '[data-motion="art"]',
+  ].join(','),
+  photo:
+    '.product .opening .photo, .journal-lead > picture, .journal-lead > img, .contact-workspace figure:has(img), [data-motion="photo"]',
+  item: [
+    '.quote-start a',
+    '.city-choices a',
+    '.coverage-feature-grid > a',
+    '.coverage-tile',
     '.service-related-options > a',
-    '.coverage-directory > div',
+    '.area-city-links a',
+    '.members > li',
+    '.place-guide',
+    '.journal-row',
+    '.journal-year',
     '.contact-channels > a',
-  ];
-  motionGroups.forEach((selector) =>
-    document.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
-      el.style.setProperty('--motion-delay', `${Math.min(i % 4, 3) * 55}ms`);
-    }),
-  );
-  const artSelector =
-    '.page-hero-image,.broker-policy-art,.information-help-art,.guide-preparation-heading figure,.contact-quote-note figure,[data-motion="art"]';
-  const targets = new Set<Element>(
-    document.querySelectorAll(
-      [
-        '[data-reveal]',
-        '[data-motion]',
-        '.coverage-explorer',
-        '.footer-opening',
-        '.coverage-diagram',
-        '.broker-steps > li',
-        '.customer-stories-heading',
-        '.original-story-heading',
-        '.original-history-line > li',
-        '.information-help',
-        '.locations-prepare',
-        '.locations-hours',
-        '.locations-practical',
-        '.contact-quote-note',
-        '.contact-channels > a',
-        '.guide-preparation',
-        '.community .place-guide',
-        '.area-city-links a',
-        '.members > li',
-        '.journal-row',
-        '.field-note',
-        '.takealong',
-        '.spanish-information section',
-        '.compare-tool .sheet',
-        artSelector,
-      ].join(','),
-    ),
-  );
-  motionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('reveal-enter');
-        motionObserver?.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.06, rootMargin: '0px 0px -20px 0px' },
-  );
-  targets.forEach((el) => {
-    const target = el as HTMLElement;
-    target.dataset.motionKind = el.matches(artSelector) ? 'art' : 'content';
-    // Unobserving after entry keeps scrolling back through the page quiet.
-    if (!el.classList.contains('reveal-enter')) motionObserver?.observe(el);
-  });
-};
-setupMotion();
-reducedMotion.addEventListener('change', setupMotion);
+    '.ready-list > li',
+    '.journal-checklist > li',
+    '.related .actions > a',
+    '.additional-services > article',
+    '.coverage-directory > div',
+    '.guide-chapter > summary',
+    '.faq-group details > summary',
+    '.directory-group article',
+    '.carrier-line > *',
+    '[data-motion="item"]',
+  ].join(','),
+  heading:
+    'main h1:not(.home-hero h1), main h2:not(.sr-only, details h2, .coverage-tile h2, .journal-row h2), [data-motion="heading"]',
+  copy: [
+    '.product .opening .intro',
+    '.guide-finder > label',
+    '.catalog-office .policy-note',
+    '.journal-deck',
+    '.journal-credit',
+    '.cta-actions',
+    '.field-note',
+    '.takealong',
+    '.compare-tool .sheet',
+    '.footer-opening',
+    '.local-office',
+    '.information-help > p',
+    '.locations-prepare > p',
+    '.locations-hours > p',
+    '.locations-practical > p',
+    '.original-story-heading > p',
+    '.contact-quote-note > p',
+    '.product .reading',
+    '[data-motion="copy"]',
+  ].join(','),
+});
 
 const form = document.querySelector<HTMLFormElement>('#contact-form');
 if (form) {

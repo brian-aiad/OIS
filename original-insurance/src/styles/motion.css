@@ -1,15 +1,12 @@
+@import './arrivals.css';
+
 /* Finite, restrained arrivals. Nothing is hidden while waiting for JavaScript. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-motion-kind='content'].reveal-enter {
-    animation: none;
-  }
   [data-motion-kind='art'].reveal-enter {
     animation: original-art-arrive var(--duration-slow) var(--ease-out) var(--motion-delay, 0ms)
       both;
   }
-  [data-motion-kind='scene'].reveal-enter {
-    animation: none;
-  }
+
   .broker-steps > li {
     position: relative;
   }
@@ -54,23 +51,20 @@
 }
 @keyframes original-content-arrive {
   from {
-    opacity: 1;
-    transform: none;
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    opacity: 0.8;
+    translate: 0 5px;
   }
 }
 @keyframes original-art-arrive {
   from {
     opacity: 1;
-    clip-path: inset(0 0 10% 0);
-    transform: scale(1.01);
+    clip-path: inset(0 0 6% 0);
+    translate: 0 5px;
   }
   to {
     opacity: 1;
-    transform: none;
+    clip-path: inset(0);
+    translate: none;
   }
 }
 @keyframes original-rule-arrive {
@@ -120,19 +114,14 @@
   }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  [data-motion-kind='content'].reveal-enter {
-    animation-duration: 460ms;
-  }
   [data-motion-kind='art'].reveal-enter {
     animation-duration: 650ms;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-motion-kind],
   .guide-preparation-list li,
   .original-history-marker {
     animation: none !important;
-    transform: none !important;
   }
 }
 
@@ -142,9 +131,6 @@
   }
   .coverage-selected .explorer-detail {
     animation: coverage-detail-enter var(--duration-standard) var(--ease-out) both;
-  }
-  .footer-opening.reveal-enter {
-    animation: original-content-arrive var(--duration-slow) var(--ease-out) both;
   }
 }
 @keyframes coverage-image-enter {
@@ -278,5 +264,96 @@
   }
   100% {
     box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* Draw the existing connectors without replacing the centering transform on the pins. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .home-hero .street a {
+    --pin-delay: 160ms;
+  }
+  .home-hero .street [data-scene='home'] {
+    --pin-delay: 260ms;
+  }
+  .home-hero .street [data-scene='business'] {
+    --pin-delay: 360ms;
+  }
+  .home-hero .street a::before {
+    animation: pin-stem 360ms var(--ease-out) var(--pin-delay) backwards;
+  }
+  .home-hero .street a::after {
+    animation: pin-land 340ms var(--ease-standard) calc(var(--pin-delay) + 170ms) backwards;
+  }
+  .home-hero .street a:is(:hover, :focus-visible)::before,
+  .home-hero .street a:is(:hover, :focus-visible)::after {
+    animation: none;
+  }
+
+  .review-tally strong,
+  .footer-opening {
+    position: relative;
+  }
+  .customer-stories-heading.reveal-enter .review-tally strong::after,
+  .footer-opening.reveal-enter::after,
+  .conversion-cta.reveal-enter::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset-inline-start: 0;
+    width: 100%;
+    transform-origin: left;
+    animation: original-rule-arrive 680ms var(--ease-out) 80ms backwards;
+  }
+  .customer-stories-heading.reveal-enter .review-tally strong::after {
+    bottom: -4px;
+    height: 4px;
+    background: #e5b461;
+  }
+  .customer-stories-heading.reveal-enter .review-tally strong {
+    border-color: transparent;
+  }
+  .footer-opening.reveal-enter::after {
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, #edbe72, transparent);
+  }
+  .conversion-cta.reveal-enter::before {
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #e5b461, #e5b461 20%, transparent 80%);
+  }
+  .personal-photos.reveal-enter img,
+  .product .opening .photo.reveal-enter img {
+    animation: settle-lens 820ms var(--ease-out) backwards;
+  }
+  .quote-start a svg,
+  .city-choices a svg,
+  .footer-opening svg {
+    transition: translate var(--duration-standard) var(--ease-out);
+  }
+  :is(.quote-start, .city-choices, .footer-opening) a:is(:hover, :focus-visible) svg {
+    translate: 0 -2px;
+  }
+}
+@keyframes settle-lens {
+  from {
+    scale: 1.035;
+  }
+}
+@keyframes pin-stem {
+  from {
+    scale: 1 0.12;
+  }
+}
+@keyframes pin-land {
+  from {
+    scale: 0.65;
+    opacity: 0.55;
+  }
+  55% {
+    scale: 1.18;
+  }
+  to {
+    scale: 1;
   }
 }
