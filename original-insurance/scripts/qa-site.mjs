@@ -248,12 +248,13 @@ try {
       assert.equal(accents.length, 4);
       assert.notEqual(accents[0], 'none');
       assert.equal(new Set(accents).size, 1);
-      for (const department of await page.locator('.members').all()) {
-        const sizes = await department
-          .locator('img')
-          .evaluateAll((images) => images.map((image) => image.offsetWidth));
-        assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1, 'Consistent portrait widths');
-      }
+      const sizes = await page
+        .locator('.members img')
+        .evaluateAll((images) => images.map((image) => image.offsetWidth));
+      assert.ok(
+        Math.min(...sizes) > 0 && Math.max(...sizes) - Math.min(...sizes) <= 1,
+        'All four departments use the same portrait widths',
+      );
     }
     if (item.path === '/team') {
       assert.equal(
