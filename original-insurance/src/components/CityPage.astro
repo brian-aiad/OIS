@@ -8,7 +8,7 @@ import { guidePath } from '../data/service-links';
 import translations from '../data/guides-es.json';
 import { contact } from '../data/site';
 import { contextHref, quoteHref } from '../intake/context';
-import PageHero from './PageHero.astro';
+import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 interface Props {
   page: PageData;
@@ -20,6 +20,19 @@ const city = communities.find((c) => c.slug === slug)!;
 const t = es ? city.es : city.en;
 const office = slug === 'downey';
 const photo = cityPhoto(slug);
+// Keep signs, rooftops and skylines in view above the mobile caption.
+const phoneFocus: Record<string, number> = {
+  downey: 24,
+  'la-mirada': 20,
+  'huntington-beach': 24,
+  'santa-ana': 23,
+  fullerton: 28,
+  cerritos: 24,
+  'long-beach': 32,
+  lynwood: 84,
+  montebello: 78,
+  whittier: 68,
+};
 const services = city.products.map((id) => catalog.find((x) => x.id === id)!);
 const directory = es ? '/es/ubicacion' : '/locations';
 const language = es ? 'es' : undefined;
@@ -73,36 +86,68 @@ const nearby: Record<string, string[]> = {
 };
 ---
 
-<PageHero
-  label={city.name + ', California'}
-  title={t.title}
-  text={t.intro}
-  image={photo}
-  imageCaption={t.caption}
-  alt={t.caption}
-  variant="city-hero"
-  quoteTo={quote}
-  quoteText={es ? 'Pedir cotización' : 'Get a quote'}
->
-  <nav class="city-choices" aria-label={es ? 'Cotizar por tipo de seguro' : 'Quote by coverage'}>
-    <p>{es ? '¿Qué desea asegurar?' : 'What would you like to insure?'}</p>
-    <div>
-      {quick.map((key, i) => {
-        const [, params, en, spanish] = focuses.find(([id]) => id === key)!;
-        return (
-          <a
-            data-focus={key}
-            data-quote
-            href={contextHref('/quote?type=' + params, { city: slug, language })}
-          >
-            <Icon name={icons[i]} size={22} />
-            {es ? spanish : en}
-          </a>
-        );
-      })}
+<section class="guide-intro city-hero">
+  <div class="container city-opening">
+    <div class="city-heading">
+      <nav class="city-trail" aria-label={es ? 'Navegación local' : 'Local navigation'}>
+        <a href={directory + '#service-areas'}>
+          <Icon name="pin" size={16} />
+          {es ? 'Ciudades atendidas' : 'Service areas'}
+        </a>
+        <a
+          href={(es ? '/insurance/' : '/es/seguros/') + slug}
+          lang={es ? 'en' : 'es'}
+          data-spanish={!es || undefined}
+        >
+          {es ? 'English' : 'Español'} <Icon size={16} />
+        </a>
+      </nav>
+      <h1>{t.title}</h1>
     </div>
-  </nav>
-</PageHero>
+    <figure data-motion="photo" style={{ '--city-focus': (phoneFocus[slug] ?? 50) + '%' }}>
+      <Photo
+        src={photo}
+        alt={t.caption}
+        sizes="(max-width:800px) 94vw, (max-width:1360px) 44vw, 600px"
+        eager
+      />
+      <figcaption>{t.caption}</figcaption>
+    </figure>
+    <div class="city-copy">
+      <p class="lede">{t.intro}</p>
+      <div class="actions">
+        <a class="button button-ink" data-quote href={quote}>
+          {es ? 'Cotizar' : 'Get a quote'} <Icon size={17} />
+        </a>
+        <a class="call" href={contact.phoneHref}>
+          <Icon name="phone" size={17} />
+          {contact.phone}
+        </a>
+      </div>
+      <nav
+        class="city-choices"
+        aria-label={es ? 'Cotizar por tipo de seguro' : 'Quote by coverage'}
+      >
+        <p>{es ? '¿Qué desea asegurar?' : 'What would you like to insure?'}</p>
+        <div>
+          {quick.map((key, i) => {
+            const [, params, en, spanish] = focuses.find(([id]) => id === key)!;
+            return (
+              <a
+                data-focus={key}
+                data-quote
+                href={contextHref('/quote?type=' + params, { city: slug, language })}
+              >
+                <Icon name={icons[i]} size={22} />
+                {es ? spanish : en}
+              </a>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
+  </div>
+</section>
 <div class="city-ribbon" data-place={city.name}>
   <div class="container">
     <p>
@@ -137,9 +182,12 @@ const nearby: Record<string, string[]> = {
     </div>
     <p class="local-ref">
       <a href={city.resource.url}>
-        {es ? city.resource.es : city.resource.en} <Icon name="diagonal" size={14} />
+        <span>
+          {es ? city.resource.es : city.resource.en}
+          {es && <small> (en inglés)</small>}
+        </span>
+        <Icon name="diagonal" size={16} />
       </a>
-      {es && <small> (en inglés)</small>}
     </p>
     <div class="actions">
       <a
@@ -151,9 +199,10 @@ const nearby: Record<string, string[]> = {
     </div>
   </div>
   <aside>
-    <h2>{es ? 'Guías para ' + city.name : 'Guides for ' + city.name}</h2>
+    <h2>{es ? 'Guías de seguros' : 'Coverage guides'}</h2>
     {services.map((product) => (
       <a class="place-guide" href={contextHref(guidePath(product.id, es), { city: slug })}>
+        <Photo src={product.image} alt="" widths={[96, 160]} sizes="68px" />
         <span>{es ? translations[product.id].title : product.title}</span>
         <Icon size={20} />
       </a>
@@ -166,12 +215,9 @@ const nearby: Record<string, string[]> = {
     </div>
   </aside>
 </section>
-<div class="container">
+<div class="container city-links">
   <section class="more-local">
-    <h2>
-      {es ? 'Más opciones para cotizar en ' : 'More quote options in '}
-      {city.name}
-    </h2>
+    <h2>{es ? 'Más opciones para cotizar' : 'More quote options'}</h2>
     <div>
       {options.map(([key, params, en, spanish]) => (
         <a
@@ -207,9 +253,6 @@ const nearby: Record<string, string[]> = {
         : ''}
     </small>
   )}
-  <p class="local-office">
-    {contact.address} · <a href={contact.phoneHref}>{contact.phone}</a>
-  </p>
 </div>
 <script>
   const key = new URLSearchParams(location.search).get('coverage');
@@ -222,9 +265,6 @@ const nearby: Record<string, string[]> = {
     choice.setAttribute('aria-current', 'true');
     const title = document.querySelector<HTMLElement>('.city-hero h1')!;
     const name = choice.textContent!.trim();
-    const cta = document.querySelector<HTMLElement>('.city-hero .actions [data-quote]');
-    if (cta?.firstChild?.nodeType === Node.TEXT_NODE)
-      cta.firstChild.textContent = es ? 'Cotizar · ' + name + ' ' : 'Get a quote ';
     title.textContent = es ? 'Seguros en ' + place + ' · ' + name : name + ' insurance in ' + place;
     document.querySelector('.city-hero .lede')!.textContent = es
       ? 'Pida una cotización en español o llame a la oficina de Downey para comparar opciones en ' +
@@ -248,9 +288,110 @@ const nearby: Record<string, string[]> = {
   }
 </script>
 <style>
+  .city-opening,
+  .community {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 5vw, 72px);
+  }
+  .city-opening {
+    padding-block: clamp(26px, 3vw, 42px);
+    align-items: center;
+  }
+  .city-heading {
+    align-self: end;
+  }
+  .city-copy {
+    align-self: start;
+  }
+  .city-trail,
+  .city-trail a,
+  .city-opening .actions,
+  .call,
+  .city-ribbon :is(a, p),
+  .neighbor a,
+  .place-guide,
+  .takealong {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .city-trail,
+  .city-opening .actions {
+    flex-wrap: wrap;
+    color: var(--ois-action);
+  }
+  .city-trail {
+    font-size: 14px;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .city-trail a,
+  .call,
+  .neighbor a,
+  .city-ribbon a {
+    font-weight: 650;
+    min-height: 44px;
+  }
+  .city-trail a:hover,
+  .call:hover,
+  .neighbor a:hover,
+  .place-guide:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  h1,
+  h2 {
+    color: var(--ink);
+    text-wrap: balance;
+    margin: 0;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  h1 {
+    font-size: clamp(36px, 4vw, 54px);
+    letter-spacing: -0.046em;
+  }
+  .city-opening figure {
+    grid-area: 1/2/3/3;
+    position: relative;
+    overflow: hidden;
+    border-radius: 9px;
+    margin: 0;
+    background: var(--ois-light);
+  }
+  .city-opening figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.5;
+    object-fit: cover;
+  }
+  figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    color: white;
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 44px 18px 14px;
+    background: linear-gradient(transparent, rgba(4, 19, 35, 0.77) 44px, rgba(4, 19, 35, 0.9));
+  }
+  .city-copy .lede {
+    font-size: clamp(17px, 1.35vw, 19px);
+    line-height: 1.55;
+    margin: 16px 0 22px;
+    max-width: 55ch;
+    color: var(--color-text);
+  }
+  .city-opening .actions {
+    gap: 6px 24px;
+    margin: 0;
+  }
+  .call {
+    white-space: nowrap;
+  }
   .city-choices {
-    margin-top: 24px;
-    max-width: 530px;
+    margin-top: 22px;
   }
   .city-choices p {
     font-size: 15px;
@@ -265,10 +406,10 @@ const nearby: Record<string, string[]> = {
   .city-choices a {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
     align-items: center;
     justify-content: center;
-    padding: 12px 2px;
+    padding: 11px 2px;
     font-size: 14px;
     line-height: 1.35;
     font-weight: 650;
@@ -284,19 +425,274 @@ const nearby: Record<string, string[]> = {
     border-color: #205993;
     background: #e2effb;
   }
-  @media (max-width: 760px) {
-    .city-choices {
+  :global(main) .city-ribbon {
+    padding-block: 7px;
+  }
+  :global(main) .city-ribbon > .container {
+    gap: 0 18px;
+    flex-wrap: wrap;
+    flex-direction: row;
+  }
+  .city-ribbon :global(svg),
+  .place-guide :global(svg),
+  .takealong :global(svg) {
+    flex: none;
+  }
+  .community {
+    padding-block: clamp(32px, 4vw, 58px);
+    align-items: start;
+  }
+  .community h2,
+  .more-local h2 {
+    font-size: clamp(26px, 2.5vw, 36px);
+    margin-bottom: 18px;
+  }
+  .community .eyebrow {
+    margin-bottom: 10px;
+  }
+  .community p:not(.eyebrow) {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .takealong {
+    background: var(--ois-light);
+    border-left: 3px solid var(--gold);
+    padding: 18px;
+    gap: 12px;
+    align-items: start;
+    margin: 20px 0;
+  }
+  .takealong :global(svg) {
+    color: #18568b;
+  }
+  .takealong strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .local-ref a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    line-height: 1.45;
+  }
+  .local-ref :global(svg) {
+    flex: none;
+  }
+  .local-ref a,
+  .place-credit a {
+    font-weight: 600;
+    color: var(--ois-action);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .community .actions {
+    margin: 20px 0 0;
+  }
+  :global(main) .community aside {
+    padding: 0;
+  }
+  .place-guide,
+  .neighbor a {
+    font-weight: 650;
+    justify-content: space-between;
+    border-top: 1px solid #c5d4e1;
+    min-height: 52px;
+    padding: 12px 0;
+    line-height: 1.4;
+  }
+  .community .place-guide {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr) auto;
+    gap: 14px;
+    font-size: 17px;
+  }
+  .place-guide :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.26;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .community aside .text-link {
+    min-height: 44px;
+    margin-top: 4px;
+  }
+  .local-feedback {
+    margin-top: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #bdcddb;
+  }
+  .city-links {
+    padding-bottom: 26px;
+  }
+  .more-local div,
+  :global(main) .neighbor {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 32px;
+  }
+  .more-local a[aria-current] {
+    color: var(--ois-action);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  :global(main) .neighbor {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 18px 0 0;
+  }
+  .neighbor a:first-child {
+    justify-content: flex-start;
+    color: var(--ois-action);
+  }
+  .place-credit {
+    font-size: 13px;
+    color: #40566d;
+    display: block;
+    line-height: 1.65;
+    margin-top: 12px;
+  }
+  @media (min-width: 801px) and (max-width: 1040px) {
+    .city-opening figure :global(img) {
+      aspect-ratio: 1.02;
+    }
+  }
+  @media (max-width: 800px) {
+    .city-opening,
+    .community {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .city-opening {
+      padding-block: 6px 22px;
+    }
+    .city-opening figure {
+      grid-area: auto;
       margin-top: 16px;
+    }
+    .city-opening figure :global(img) {
+      aspect-ratio: 2.1;
+      object-position: 50% var(--city-focus);
+      max-height: 265px;
+    }
+    figcaption {
+      font-size: 12px;
+      padding: 32px 12px 10px;
+      background: linear-gradient(transparent, rgba(4, 19, 35, 0.78) 32px, rgba(4, 19, 35, 0.9));
+    }
+    .city-trail {
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: clamp(29px, 8.2vw, 39px);
+    }
+    .city-copy .lede {
+      font-size: 16px;
+      line-height: 1.5;
+      margin: 14px 0 16px;
+    }
+    .city-opening .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 15px;
+    }
+    .city-opening .actions a {
+      justify-content: center;
+      min-height: 46px;
+      gap: 7px;
+    }
+    .city-opening .actions .button {
+      padding: 11px 6px;
+      font-size: 15px;
+    }
+    .city-choices {
+      margin-top: 18px;
+    }
+    .city-choices div {
+      gap: 6px;
     }
     .city-choices a {
       font-size: 13px;
       padding: 9px 1px;
     }
-    .city-choices div {
+    :global(main) .city-ribbon {
+      padding: 12px 0 2px;
+    }
+    .city-ribbon p {
+      font-size: 14px;
+    }
+    :global(main) .city-ribbon a {
+      margin-left: 25px;
+    }
+    :global(main) .community {
+      padding-block: 26px;
+      row-gap: 28px;
+    }
+    .community h2,
+    .more-local h2 {
+      font-size: clamp(23px, 6.25vw, 28px);
+      margin-bottom: 14px;
+    }
+    .community p:not(.eyebrow) {
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .takealong {
+      padding: 14px;
+      gap: 10px;
+    }
+    .community .place-guide {
+      font-size: 16px;
+      gap: 12px;
+    }
+    .more-local div,
+    :global(main) .neighbor {
+      grid-template-columns: 1fr 1fr;
+      gap: 0 20px;
+    }
+    .more-local .place-guide,
+    .neighbor a {
+      font-size: 14px;
+      gap: 5px;
+      min-height: 48px;
+    }
+    .neighbor a:first-child {
       gap: 6px;
     }
   }
+  @media (max-width: 600px) {
+    .local-feedback :global(.ratings) {
+      display: grid;
+      width: 100%;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .local-feedback :global(.networks .ratings a) {
+      padding: 8px 4px;
+      gap: 5px;
+      text-align: center;
+      justify-content: center;
+      white-space: normal;
+      line-height: 1.25;
+    }
+    .local-feedback :global(.ratings svg) {
+      flex: none;
+    }
+    :global(main) .city-ribbon > .container {
+      display: block;
+    }
+    .city-ribbon p {
+      min-height: 22px;
+    }
+  }
   @media (max-width: 359px) {
+    .city-opening .actions,
+    .city-opening .actions .button {
+      font-size: 14px;
+      gap: 5px;
+    }
     .city-choices div {
       grid-template-columns: 1fr 1fr;
     }
@@ -304,141 +700,9 @@ const nearby: Record<string, string[]> = {
       flex-direction: row;
       min-height: 46px;
     }
-  }
-  .local-ref {
-    margin: -8px 0 26px;
-  }
-  .local-ref a {
-    font-weight: 650;
-    color: #165487;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .more-local {
-    border-top: 1px solid #b8cada;
-    padding-top: 22px;
-  }
-  .more-local h2 {
-    font-size: clamp(21px, 2vw, 28px);
-    margin-bottom: 16px;
-    text-wrap: balance;
-  }
-  .more-local div {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 32px;
-    padding: 0 0 22px;
-  }
-
-  .city-ribbon :is(p, a),
-  .neighbor,
-  .neighbor a,
-  .place-guide,
-  .takealong {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-  }
-  .community {
-    display: grid;
-    grid-template-columns: 1.45fr 1fr;
-    gap: clamp(32px, 7vw, 110px);
-    padding-block: clamp(42px, 6vw, 88px);
-    align-items: start;
-  }
-  .community h2 {
-    font-size: clamp(30px, 3vw, 44px);
-    margin: 12px 0 18px;
-    line-height: 1.12;
-    text-wrap: balance;
-  }
-  .community p:not(.eyebrow) {
-    font-size: 17px;
-    line-height: 1.65;
-  }
-  .takealong {
-    align-items: start;
-    padding: 20px 0;
-    margin: 18px 0;
-    border-top: 1px solid #c5d4e1;
-  }
-  .takealong :global(svg) {
-    color: #18568b;
-    flex-shrink: 0;
-  }
-  .community aside {
-    background: #eff5fa;
-    padding: clamp(21px, 3vw, 38px);
-    border-radius: 8px 8px 36px 8px;
-  }
-  .local-feedback {
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid #bdcddb;
-  }
-  .community aside h2 {
-    font-size: 26px;
-    margin-top: 0;
-  }
-  .place-guide {
-    font-size: 17px;
-    min-height: 56px;
-    font-weight: 650;
-    justify-content: space-between;
-    border-top: 1px solid #bdcddb;
-    padding: 14px 0;
-  }
-  .place-guide :global(svg) {
-    flex-shrink: 0;
-  }
-  .community aside .text-link {
-    margin-top: 20px;
-  }
-  .neighbor {
-    border-top: 1px solid #b8cada;
-    padding: 22px 0;
-    flex-wrap: wrap;
-    gap: 4px 32px;
-  }
-  .neighbor a {
-    min-height: 44px;
-    font-weight: 650;
-  }
-  .place-credit,
-  .local-office {
-    font-size: 14px;
-    color: #40566d;
-    display: block;
-    line-height: 1.7;
-  }
-  .local-office {
-    margin: 10px 0 42px;
-  }
-  .place-credit a,
-  .local-office a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  @media (max-width: 800px) {
-    .more-local div {
-      grid-template-columns: 1fr 1fr;
-      column-gap: 16px;
-    }
-    .more-local .place-guide {
-      font-size: 14px;
-      min-height: 48px;
-      gap: 5px;
-    }
-    .community {
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-    .neighbor {
-      align-items: start;
-      flex-direction: column;
-    }
-    .city-ribbon p {
-      font-size: 14px;
+    .more-local div,
+    :global(main) .neighbor {
+      column-gap: 12px;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -446,7 +710,7 @@ const nearby: Record<string, string[]> = {
       transition: transform 0.22s ease;
     }
     .place-guide:is(:hover, :focus-visible) :global(svg) {
-      transform: translateX(5px);
+      transform: translateX(3px);
     }
   }
 </style>

@@ -138,6 +138,22 @@ try {
         .evaluateAll((nodes) => nodes.map((a) => a.dataset.focus)),
       ['auto', 'home', 'life', 'business'],
     );
+    // The city and language should be obvious before the photo, even on a small phone.
+    await page.evaluate(() => document.fonts.ready);
+    const cityLayout = await page.locator('.city-hero').evaluate((hero) => {
+      const box = (selector) => hero.querySelector(selector).getBoundingClientRect();
+      return {
+        alternate: hero.querySelector('.city-trail a[lang]').pathname,
+        titleFirst: box('h1').bottom <= box('img').top,
+        aligned: Math.abs(box('[data-quote]').top - box('.call').top) < 5,
+        overflow: document.documentElement.scrollWidth > window.innerWidth,
+      };
+    });
+    assert.deepEqual(
+      cityLayout,
+      { alternate, titleFirst: true, aligned: true, overflow: false },
+      path,
+    );
     await page.goto(base + path + '?coverage=life&email=test123');
     const es = path.startsWith('/es/');
     const city = path.split('/').pop();

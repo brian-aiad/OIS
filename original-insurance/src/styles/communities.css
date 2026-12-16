@@ -35,22 +35,6 @@ main :is(a, button, summary):focus-visible {
   outline: 3px solid #2976ba;
   outline-offset: 4px;
 }
-main .city-hero .page-hero-image {
-  isolation: isolate;
-  position: relative;
-}
-main .city-hero .page-hero-image figcaption {
-  font-size: 14px;
-  line-height: 1.45;
-  max-width: calc(100% - 36px);
-  text-wrap: balance;
-}
-main .city-hero .page-hero-copy h1 {
-  font-size: clamp(35px, 4.25vw, 64px);
-  text-wrap: balance;
-  line-height: 1.045;
-  letter-spacing: -0.045em;
-}
 @media (max-width: 600px) {
   .service-area-map .area-office text {
     font-size: 52px;
@@ -104,9 +88,6 @@ main .city-hero .page-hero-copy h1 {
   main .journal-feature {
     animation: ois-arrive 0.44s var(--ease-out) both;
   }
-  main .city-hero .page-hero-image.reveal-enter {
-    animation: ois-frame 0.62s var(--ease-out) both;
-  }
 
   main
     :is(.area-city-links a, .neighbor a, .journal-row, .members li, .journal-year, .place-guide)
@@ -142,68 +123,4 @@ main .city-hero .page-hero-copy h1 {
 }
 .assistance-options .es-topic:is(:hover, :focus-visible) {
   text-decoration: underline;
-}
-@media (max-width: 740px) {
-  main .page-hero.city-hero .page-hero-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: stretch;
-  }
-  main .page-hero.city-hero .page-hero-image {
-    order: -1;
-    width: 100%;
-    margin: 0;
-    min-height: 0;
-    max-height: none;
-    aspect-ratio: auto;
-    border-radius: 9px 9px 28px 9px;
-  }
-  main .city-hero .page-hero-image picture,
-  main .city-hero .page-hero-image img {
-    display: block;
-    width: 100%;
-    height: clamp(146px, 43vw, 250px);
-    object-fit: cover;
-    object-position: center;
-  }
-  main .city-hero .page-hero-image figcaption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    max-width: none;
-    margin: 0;
-    padding: 36px 22px 12px 14px;
-    border: 0;
-    color: #fff;
-    font-size: 12px;
-    background: linear-gradient(transparent, rgba(4, 19, 35, 0.72) 35px, rgba(4, 19, 35, 0.91));
-    display: block;
-  }
-  main .city-hero .page-hero-image figcaption span:first-child {
-    display: none;
-  }
-  main .city-hero .page-hero-image figcaption span:last-child {
-    display: block;
-    color: white;
-    text-align: left;
-  }
-  main .city-hero .breadcrumbs {
-    margin-bottom: 16px;
-  }
-  main .city-hero .page-hero-copy h1 {
-    font-size: clamp(28px, 8vw, 41px);
-    line-height: 1.08;
-    letter-spacing: -0.035em;
-  }
-  main .city-hero .page-hero-copy .lede {
-    font-size: 16px;
-    line-height: 1.5;
-    margin: 15px 0 20px;
-  }
-  main .city-hero .page-hero-copy .place-name {
-    font-size: 11px;
-    margin-bottom: 10px;
-  }
 }
