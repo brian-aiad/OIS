@@ -82,7 +82,7 @@ const people: Record<string, string[]> = {
     '¿Cómo describo las tareas de mi primer empleado?',
     'Ver datos de nómina',
   ],
-  'Yolanda Castillo': [
+  'Mariana Torres': [
     'Gerente de atención al cliente',
     'Revisión de pólizas',
     'Cambió el precio de mi renovación. ¿Qué debo tener a mano?',
@@ -106,13 +106,13 @@ const people: Record<string, string[]> = {
     '¿A quién llamo en mi aseguradora si ya tengo un reclamo?',
     'Ver formas de contacto',
   ],
-  'Denise Walker': [
-    'Gerente de operaciones',
+  'Yolanda Castillo': [
+    'Gerente de operaciones de la agencia',
     'Visitas a la oficina',
     '¿Qué debo llevar a la oficina de Downey?',
     'Planear mi visita',
   ],
-  Amira: [
+  'Amira Aiad': [
     'Directora de mercadotecnia',
     'Eventos locales',
     '¿Con quién puedo hablar de un evento de la comunidad?',
@@ -190,18 +190,25 @@ const departments = es
         />
       ))}
     </svg>
-    {departments.map(({ id, link, icon, members }) => (
-      <a href={'#' + id} data-dept={id}>
-        <Icon name={icon} size={21} />
-        <span>
-          {link}
-          <small>
-            {es ? 'A cargo de' : 'Led by'} {members[0].name}
-          </small>
-        </span>
-        <Icon class="down" size={16} />
-      </a>
-    ))}
+    {departments.map(({ id, link, icon, members }) => {
+      const lead = members.find((member) => member.kind === 'lead');
+      return (
+        <a href={'#' + id} data-dept={id}>
+          <Icon name={icon} size={21} />
+          <span>
+            {link}
+            <small>
+              {lead
+                ? (es ? 'A cargo de ' : 'Led by ') + lead.name
+                : es
+                  ? 'Documentos y pagos'
+                  : 'Documents and billing'}
+            </small>
+          </span>
+          <Icon class="down" size={16} />
+        </a>
+      );
+    })}
   </nav>
   {departments.map(({ id, name, description, members }) => (
     <section id={id} aria-labelledby={id + '-title'}>
@@ -233,8 +240,8 @@ const departments = es
         )}
       </div>
       <ul class="members">
-        {members.map((person, i) => (
-          <li class:list={[{ 'department-manager': i === 0 }]}>
+        {members.map((person) => (
+          <li class:list={{ 'department-manager': person.kind === 'lead' }}>
             <img
               width="192"
               height="192"
@@ -243,7 +250,10 @@ const departments = es
               decoding="async"
               alt=""
             />
-            <div class="bio">
+            <div class="bio" data-nosnippet={person.kind === 'example' ? true : undefined}>
+              {person.kind === 'example' && (
+                <span class="example-label">{es ? 'Perfil de ejemplo' : 'Example profile'}</span>
+              )}
               <h3>{person.name}</h3>
               <p class="role">{person.role}</p>
               <details name={'work-' + id}>
@@ -400,9 +410,18 @@ const departments = es
   }
 
   .members img {
+    display: block;
     width: 100%;
     max-width: 224px;
     border-radius: 8px;
+  }
+  .example-label {
+    display: block;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #255789;
+    margin-bottom: 4px;
   }
   .members h3 {
     font-size: clamp(17px, 1.38vw, 21px);
@@ -612,6 +631,28 @@ const departments = es
     }
     .members h3 {
       font-size: clamp(17px, 1.34vw, 21px);
+    }
+    #operations .members li,
+    #operations .members img {
+      max-width: 280px;
+    }
+    .members .bio {
+      position: relative;
+      padding-top: 16px;
+    }
+    .members h3 {
+      margin-top: 0;
+    }
+    .example-label {
+      position: absolute;
+      bottom: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 5px 4px;
+      border-radius: 0 0 8px 8px;
+      background: #112c47;
+      color: white;
+      text-align: center;
     }
     .members li:has(details[open]) img {
       outline: 2px solid #316b9d;

@@ -13,13 +13,31 @@ import yolanda from '../assets/team/yolanda.webp';
 import rosa from '../assets/team/rosa-cabrera.webp';
 import isabel from '../assets/team/isabel-navarro.webp';
 import luis from '../assets/team/luis-cardenas.webp';
-import denise from '../assets/team/denise-walker.webp';
+import mariana from '../assets/team/mariana-torres.webp';
 import amira from '../assets/team/amira.webp';
 import brian from '../assets/team/brian-aiad.webp';
 
 export const owner = { photo: aiman, name: 'Aiman Makrum', role: 'Owner & Principal Broker' };
 
-export const departments = [
+interface Department {
+  id: string;
+  name: string;
+  link: string;
+  description: string;
+  icon: string;
+  members: {
+    photo: ImageMetadata;
+    name: string;
+    kind?: 'lead' | 'example';
+    role: string;
+    focus: string;
+    question: string;
+    path: string;
+    action: string;
+  }[];
+}
+
+export const departments: Department[] = [
   {
     id: 'sales',
     name: 'Personal lines',
@@ -30,6 +48,7 @@ export const departments = [
     members: [
       {
         photo: gabriel,
+        kind: 'lead',
         name: 'Gabriel Moreno',
         role: 'Personal Lines Manager',
         focus: 'Family policy reviews',
@@ -76,6 +95,7 @@ export const departments = [
     members: [
       {
         photo: marcus,
+        kind: 'lead',
         name: 'Marcus Sullivan',
         role: 'Commercial Lines Manager',
         focus: 'Contracts and renewals',
@@ -121,8 +141,9 @@ export const departments = [
     icon: 'file',
     members: [
       {
-        photo: yolanda,
-        name: 'Yolanda Castillo',
+        photo: mariana,
+        name: 'Mariana Torres',
+        kind: 'example',
         role: 'Client Service Manager',
         focus: 'Existing policy reviews',
         question: 'What should I have ready if my renewal price has changed?',
@@ -166,22 +187,23 @@ export const departments = [
     icon: 'pin',
     members: [
       {
-        photo: denise,
-        name: 'Denise Walker',
-        role: 'Agency Operations Manager',
-        focus: 'Office visits',
-        question: 'What should I bring when I come to the Downey office?',
-        path: '/locations',
-        action: 'Plan a visit',
-      },
-      {
         photo: amira,
-        name: 'Amira',
+        name: 'Amira Aiad',
         role: 'Head of Marketing',
         focus: 'Community inquiries',
         question: 'Who do I contact about a local event or a community partnership?',
         path: '/contact',
         action: 'Contact the office',
+      },
+      {
+        photo: yolanda,
+        kind: 'lead',
+        name: 'Yolanda Castillo',
+        role: 'Agency Operations Manager',
+        focus: 'Office visits',
+        question: 'What should I bring when I come to the Downey office?',
+        path: '/locations',
+        action: 'Plan a visit',
       },
       {
         photo: brian,

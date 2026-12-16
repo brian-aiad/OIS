@@ -219,6 +219,31 @@ try {
         assert.equal(await page.locator('[data-copy]').isVisible(), true);
       }
     }
+    if (item.path === '/team' || item.path === '/es/equipo') {
+      const es = item.path.startsWith('/es/');
+      assert.deepEqual(await page.locator('#operations h3').allTextContents(), [
+        'Amira Aiad',
+        'Yolanda Castillo',
+        'Brian Aiad',
+      ]);
+      assert.match(await page.locator('[data-dept="operations"]').innerText(), /Yolanda Castillo/);
+      assert.doesNotMatch(await page.locator('[data-dept="service"]').innerText(), /Mariana/);
+      assert.equal(
+        await page.locator('#operations .department-manager .role').textContent(),
+        es ? 'Gerente de operaciones de la agencia' : 'Agency Operations Manager',
+      );
+      const sample = page.locator('#service .bio[data-nosnippet]');
+      assert.equal(await sample.locator('h3').innerText(), 'Mariana Torres');
+      assert.equal(
+        await sample.locator('.role').innerText(),
+        es ? 'Gerente de atención al cliente' : 'Client Service Manager',
+      );
+      assert.equal(
+        await sample.locator('.example-label').innerText(),
+        es ? 'Perfil de ejemplo' : 'Example profile',
+      );
+      assert.ok(await sample.locator('.example-label').isVisible());
+    }
     if (item.path === '/team') {
       assert.equal(
         await page.locator('.team-hero a[href^="tel:"]').getAttribute('href'),
@@ -237,7 +262,7 @@ try {
       assert.equal(await profiles.filter({ hasText: 'Head of Marketing' }).count(), 1);
       for (const [section, name, role] of [
         ['.team-owner', 'Aiman Makrum', 'Owner & Principal Broker'],
-        ['#operations li', 'Amira', 'Head of Marketing'],
+        ['#operations li', 'Amira Aiad', 'Head of Marketing'],
         ['#operations li', 'Brian Aiad', 'Head of IT'],
       ]) {
         const member = page
@@ -245,13 +270,12 @@ try {
           .filter({ has: page.getByRole('heading', { name, exact: true }) });
         assert.equal(await member.locator('.role').innerText(), role);
       }
-      assert.equal(await page.locator('.department-manager').count(), 4);
+      assert.equal(await page.locator('.department-manager').count(), 3);
       assert.equal(new Set(await profiles.locator('.role').allTextContents()).size, 16);
       for (const [id, person, title] of [
         ['sales', 'Gabriel Moreno', 'Personal Lines Manager'],
         ['business', 'Marcus Sullivan', 'Commercial Lines Manager'],
-        ['service', 'Yolanda Castillo', 'Client Service Manager'],
-        ['operations', 'Denise Walker', 'Agency Operations Manager'],
+        ['operations', 'Yolanda Castillo', 'Agency Operations Manager'],
       ]) {
         const lead = page.locator('#' + id + ' .department-manager');
         assert.equal(await lead.locator('h3').innerText(), person);
