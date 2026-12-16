@@ -423,7 +423,6 @@ main .page-hero .page-hero-copy .lede {
   margin-block: 18px 0;
 }
 main .page-hero .page-hero-image,
-main .product .photo,
 main .personal-photos > picture {
   border-radius: 9px 9px 40px 9px;
   overflow: hidden;
@@ -512,12 +511,6 @@ main .original-history .original-history-line a {
   color: var(--ois-action);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-main .product .preparation {
-  border-top: 1px solid var(--line);
-}
-main .product .related a {
-  text-wrap: pretty;
 }
 main .office-map {
   border-radius: 10px;
@@ -646,8 +639,7 @@ main .city-service-links a {
   main .page-hero .page-hero-copy .lede {
     font-size: 16px;
   }
-  main .page-hero .page-hero-image,
-  main .product .photo {
+  main .page-hero .page-hero-image {
     border-bottom-right-radius: 24px;
   }
   .site-header .nav-quote {

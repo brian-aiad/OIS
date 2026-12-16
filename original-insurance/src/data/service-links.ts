@@ -11,6 +11,20 @@ export function productLink(product: Product, spanish = false) {
   return '/quote?type=' + product.intent + (spanish ? '&lang=es' : '');
 }
 
+export const topics = [
+  ['personal', 'car', 'Auto', 'Auto'],
+  ['housing', 'home', 'Home & renters', 'Vivienda'],
+  ['family', 'heart', 'Life', 'Vida'],
+  ['work', 'briefcase', 'Business', 'Negocios'],
+  ['commercial-vehicles', 'van', 'Commercial auto', 'Auto comercial'],
+  ['industries', 'shop', 'By industry', 'Por actividad'],
+  ['business-help', 'file', 'Business help', 'Trámites de negocio'],
+  ['recreational', 'boat', 'Moto, RV & boat', 'Moto, RV y barco'],
+  ['drivers', 'idcard', 'SR-22 & licenses', 'SR-22 y licencias'],
+  ['policy-help', 'shield', 'Policy help', 'Mi póliza'],
+  ['office-services', 'pin', 'Office services', 'En la oficina'],
+] as const satisfies readonly [(typeof coverageGroups)[number]['id'], string, string, string][];
+
 export const groupNames = {
   personal: 'Seguros de auto',
   housing: 'Vivienda y pertenencias',

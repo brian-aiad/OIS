@@ -143,14 +143,10 @@ for (const meter of all('.ready-meter')) {
   const fields = all<HTMLInputElement>('input[type="checkbox"]', meter.previousElementSibling!);
   if (!fields.length) continue;
   const reset = meter.querySelector<HTMLButtonElement>('[data-reset-list]')!;
-  const actions = meter.closest('.preparation')?.querySelector<HTMLElement>('.guide-actions');
-  const status =
-    meter.querySelector('[role="status"]') ?? actions?.querySelector('[role="status"]');
+  const status = meter.querySelector('[role="status"]');
   const spanish = document.documentElement.lang === 'es';
-  if (actions) {
-    actions.hidden = false;
-    actions.querySelector('button')?.addEventListener('click', () => window.print());
-  }
+  const print = meter.querySelector('.print-list');
+  print?.addEventListener('click', () => window.print());
   const next = meter.closest('.preparation')?.querySelector('[data-pending]');
   function sync() {
     const left = fields.filter((f) => !f.checked);
@@ -159,15 +155,22 @@ for (const meter of all('.ready-meter')) {
     meter.style.setProperty('--fraction', String(count / fields.length));
     if (status)
       status.textContent = spanish
-        ? count + ' de ' + fields.length + ' puntos listos'
+        ? count + ' de ' + fields.length + (print ? ' listos' : ' puntos listos')
         : count + ' of ' + fields.length + ' ready';
-    if (next)
-      next.textContent = left.length
-        ? (spanish ? 'Le falta preparar ' : 'Still on your list — ') +
-          left.map((f) => f.nextElementSibling?.textContent?.trim()).join(' · ')
-        : spanish
-          ? 'Su lista está completa. Téngala a la mano cuando llame.'
-          : 'Your checklist is complete. Have it nearby when you call.';
+    if (!next) return;
+    if (!left.length) {
+      next.textContent = spanish
+        ? 'Su lista está completa. Téngala a la mano cuando llame.'
+        : 'Your checklist is complete. Have it nearby when you call.';
+      return;
+    }
+    const list = document.createElement('ul');
+    for (const field of left) {
+      const item = document.createElement('li');
+      item.textContent = field.nextElementSibling?.textContent?.trim() ?? '';
+      list.append(item);
+    }
+    next.replaceChildren(spanish ? 'Le falta preparar' : 'Still on your list', list);
   }
   meter.hidden = false;
   reset.addEventListener('click', () => {

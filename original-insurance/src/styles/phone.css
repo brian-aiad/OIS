@@ -14,21 +14,13 @@
   main .page-hero {
     padding-block: 18px 26px;
   }
-  main .page-hero .breadcrumbs,
-  main .product .crumb {
+  main .page-hero .breadcrumbs {
     margin: 0 0 16px;
     min-height: 24px;
     padding-block: 0;
     font-size: 13px;
     line-height: 1.5;
   }
-  main .product .crumb {
-    display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  main .product .crumb a,
   main .page-hero .breadcrumbs a {
     display: inline-flex;
     width: fit-content;
@@ -83,7 +75,7 @@
     margin-top: 10px;
     line-height: 1.5;
   }
-  main :is(.page-hero, .product .related, .community) .actions {
+  main :is(.page-hero, .community) .actions {
     gap: 6px 15px;
     margin-top: 16px;
     align-items: center;
@@ -143,34 +135,6 @@
     padding: 9px 13px;
   }
 
-  /* Keep the phone checklist, next question and related guides together. */
-  main .product {
-    padding-block: 18px 24px;
-  }
-  main .product .opening {
-    gap: 16px;
-    padding-bottom: 22px;
-  }
-  main .product .preparation {
-    margin-block: 0;
-    padding-block: 24px;
-    gap: 22px;
-  }
-  main .product .question {
-    padding: 20px;
-  }
-  main .product .related {
-    padding-block: 18px;
-  }
-  main .product .related .actions {
-    margin-top: 10px;
-  }
-  main .product .related a {
-    min-height: 40px;
-  }
-  main .product .guide-actions {
-    gap: 6px 14px;
-  }
   main .guide-choices h2 {
     margin-bottom: 16px;
   }

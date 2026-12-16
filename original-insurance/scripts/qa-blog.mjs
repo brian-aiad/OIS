@@ -241,13 +241,45 @@ try {
   await page.locator('#browse-group a[aria-current]').waitFor({ state: 'attached' });
   assert.equal(await page.locator('.directory-group:visible').count(), 1);
   assert.equal(await page.locator('.directory-group:visible').getAttribute('id'), 'family');
+  // Exercise both versions at the narrowest supported layout, including the
+  // extra space required by the Spanish labels and checklist controls.
+  const checkGuideLayout = async (route) => {
+    await page.waitForLoadState('load');
+    await page.locator('.guide-actions').waitFor({ state: 'visible' });
+    const issues = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const failures = [];
+      const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+      const center = (rect) => rect.top + rect.height / 2;
+      if (document.documentElement.scrollWidth > innerWidth + 1) failures.push('overflow');
+      if (box('h1').bottom > box('.opening .photo').top) failures.push('heading order');
+      for (const row of ['.guide-trail', '.opening .actions', '.guide-actions']) {
+        const children = Array.from(document.querySelector(row).children);
+        if (
+          children.some((el) => Math.abs(center(el.getBoundingClientRect()) - center(box(row))) > 3)
+        )
+          failures.push(row + ' wrapped');
+      }
+      for (const link of document.querySelectorAll('.related a, .reading a')) {
+        const arrow = link.querySelector('svg').getBoundingClientRect();
+        const row = link.getBoundingClientRect();
+        if (Math.abs(row.right - arrow.right) > 2 || Math.abs(center(row) - center(arrow)) > 2)
+          failures.push('misaligned link arrow');
+      }
+      return failures;
+    });
+    assert.deepEqual(issues, [], route);
+  };
+  await page.setViewportSize({ width: 320, height: 640 });
   for (const route of productPaths) {
     const translation = translations[route.split('/').pop()];
     const translated = '/es/servicios/' + translation.slug;
     await page.goto(base + route);
+    await checkGuideLayout(route);
     assert.equal(await page.locator('.language-switch').getAttribute('href'), translated, route);
     assert.equal(await page.locator('.read-guide').getAttribute('href'), translated, route);
-    const es = page.locator('.language a:not(.read-guide)');
+    assert.equal(await page.locator('.language a[href^="tel:"]').count(), 1);
+    const es = page.locator('.language a[lang="es"]');
     assert.equal(await es.count(), 1);
     const spanishUrl = await es.getAttribute('href');
     const primary = page.locator('#overview .actions [data-quote]');
@@ -261,6 +293,7 @@ try {
     }
     await page.locator('.read-guide').click();
     assert.equal(new URL(page.url()).pathname, translated);
+    await checkGuideLayout(translated);
     assert.equal(await page.locator('.language-switch').getAttribute('href'), route);
     assert.equal(await page.locator('h1').innerText(), translation.title);
     const quoteLinks = await page
@@ -286,7 +319,18 @@ try {
       pending.includes(translation.ready[1]) && !pending.includes(translation.ready[0]),
       translated,
     );
+    await fields.nth(1).check();
+    await fields.nth(2).check();
+    assert.match(await page.locator('[data-pending]').innerText(), /lista está completa/);
+    await page.evaluate(() => {
+      window.print = () => {
+        window.printRequested = true;
+      };
+    });
+    await page.locator('.print-list').click();
+    assert.ok(await page.evaluate(() => window.printRequested), translated);
     await page.locator('[data-reset-list]').click();
+    assert.ok(await fields.first().evaluate((field) => field === document.activeElement));
     assert.equal(await page.locator('.ready-list input:checked').count(), 0);
     assert.match(await page.locator('.guide-actions [role=status]').innerText(), /0 de 3/);
     assert.ok(
@@ -294,6 +338,7 @@ try {
       translated + ' overflow',
     );
   }
+  await page.setViewportSize({ width: 390, height: 844 });
   const staticPage = await browser.newPage({ javaScriptEnabled: false });
   await staticPage.route('**/*', (route) =>
     route
