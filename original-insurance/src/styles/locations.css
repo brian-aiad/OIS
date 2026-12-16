@@ -28,37 +28,17 @@
   display: none;
 }
 .locations-visit .office-map {
-  position: relative;
   height: 340px;
   margin-top: 26px;
   border: 1px solid #142b4430;
   background: var(--sand);
 }
-.locations-visit .locations-map-fallback {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 8px;
-  padding: 20px;
-  text-align: center;
-  color: var(--ink);
-}
-.locations-visit .locations-map-fallback span {
-  font-family: var(--display);
-  font-size: 25px;
-}
-.locations-visit .office-map iframe {
-  position: relative;
-  z-index: 1;
-}
 .locations-visit .locations-map-external {
   display: inline-flex;
   gap: 9px;
   align-items: center;
-  min-height: 38px;
-  font-size: 12px;
+  min-height: 44px;
+  font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 4px;
 }

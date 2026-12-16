@@ -94,7 +94,16 @@
   animation: copy-rise 800ms 140ms var(--ease) both;
 }
 .home-hero-copy .actions {
-  animation: copy-rise 800ms 210ms var(--ease) both;
+  animation: hero-actions-enter 800ms 210ms var(--ease) both;
+}
+/* Keep the quote and call buttons at their full contrast during entry. */
+@keyframes hero-actions-enter {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: none;
+  }
 }
 .home-hero-art {
   animation: art-enter 1000ms 100ms var(--ease) both;

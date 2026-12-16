@@ -25,8 +25,10 @@
   }
   .street a[data-scene='auto'] {
     --dx: 0.045;
-    --tail: clamp(20px, 11cqh, 82px);
-    top: min(calc(100% - 46px), calc(59% + 0.053 * var(--frame) + var(--tail)));
+    /* Aim at the lower half of the door and leave room below the tires. */
+    --dy: 0.074;
+    --tail: clamp(20px, 12.5cqh, 92px);
+    top: min(calc(100% - 46px), calc(59% + var(--dy) * var(--frame) + var(--tail)));
     bottom: auto;
   }
 }
@@ -72,13 +74,17 @@
   .downey-intro .home-hero-art {
     height: 198px;
   }
+  /* Make room for the label below the tires on short screens. */
+  .downey-intro .home-hero-art img {
+    object-position: 50% 82%;
+  }
 }
 @media (max-width: 760px) {
   .street a[data-scene] {
     --tail: clamp(15px, 7cqh, 35px);
   }
   .street a[data-scene='auto'] {
-    --tail: clamp(17px, 8cqh, 34px);
+    --tail: clamp(17px, 11cqh, 42px);
   }
 }
 .conversion-cta .cta-inner {
@@ -278,7 +284,7 @@
     margin: 8px 0;
   }
   .downey-intro .home-hero-art {
-    height: 176px;
+    height: 180px;
     margin-top: 4px;
   }
   .street a[data-scene='auto'] {

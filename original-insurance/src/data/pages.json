@@ -201,7 +201,7 @@
         ],
         "paragraphs": [
           "This notice takes effect December 15, 2026. We will post material changes on this page with a new effective date.",
-          "Quote links open a form hosted by Quotzal. The link may include a city, language or coverage selection. Analytics providers may receive browser identifiers, an IP address, pages viewed and device information. Loading the office map sends a request from your browser to Google. Third parties may link activity across websites over time under their own privacy policies.",
+          "Quote links open a form hosted by Quotzal. The link may include a city, language or coverage selection. Analytics providers may receive browser identifiers, an IP address, pages viewed and device information. When you open our office location page, your browser automatically requests the map from Google. Third parties may link activity across websites over time under their own privacy policies.",
           "When your browser sends Global Privacy Control or Do Not Track through its browser settings, these pages skip Google Analytics, Vercel Analytics and Speed Insights. You can also turn off analytics below. We store that preference in this browser. It takes effect on reload and future visits. It does not erase earlier data or change settings on other sites."
         ]
       }
@@ -242,7 +242,7 @@
         "title": "Quotes and directions",
         "subheads": [],
         "paragraphs": [
-          "We use WCAG 2.2 Level AA as a design goal. Our quote form opens on Quotzal. You can read our address and hours without loading Google Maps. If you have trouble with either service, call us or request another format."
+          "We use WCAG 2.2 Level AA as a design goal. Our quote form opens on Quotzal. Our address and hours are also available as text if Google Maps is unavailable. If you have trouble with either service, call us or request another format."
         ]
       }
     ],
@@ -1274,7 +1274,7 @@
         ],
         "paragraphs": [
           "Este aviso entra en vigor el 15 de diciembre de 2026. Publicaremos los cambios importantes en esta página con la nueva fecha de vigencia.",
-          "Para cotizar, se abre el formulario de Quotzal. Si selecciona una ciudad, idioma o tipo de cobertura, esa información puede acompañar la solicitud. Los proveedores de medición pueden recibir identificadores del navegador, la dirección IP, las páginas visitadas y datos del dispositivo. Si carga el mapa, Google recibe una solicitud desde su navegador. Los servicios de terceros pueden relacionar su actividad en distintos sitios a lo largo del tiempo según sus propias políticas.",
+          "Para cotizar, se abre el formulario de Quotzal. Si selecciona una ciudad, idioma o tipo de cobertura, esa información puede acompañar la solicitud. Los proveedores de medición pueden recibir identificadores del navegador, la dirección IP, las páginas visitadas y datos del dispositivo. Al abrir la página de nuestra oficina, su navegador solicita automáticamente el mapa a Google. Los servicios de terceros pueden relacionar su actividad en distintos sitios a lo largo del tiempo según sus propias políticas.",
           "Si su navegador activa Global Privacy Control o Do Not Track, no cargamos Google Analytics, Vercel Analytics ni Speed Insights en estas páginas. También puede desactivar la medición aquí. Guardamos esa preferencia en este navegador. Se aplica al recargar la página y en visitas futuras, pero no elimina datos anteriores ni cambia la configuración de sitios externos."
         ]
       }
@@ -1314,7 +1314,7 @@
         "title": "Cotizaciones y mapas",
         "subheads": [],
         "paragraphs": [
-          "Trabajamos con las pautas WCAG 2.2 de nivel AA como objetivo de diseño. La cotización se abre en Quotzal. Puede consultar la dirección y el horario sin cargar el mapa de Google. Si necesita ayuda con cualquiera de estos servicios, llámenos o pida otro formato."
+          "Trabajamos con las pautas WCAG 2.2 de nivel AA como objetivo de diseño. La cotización se abre en Quotzal. La dirección y el horario también aparecen en texto por si el mapa de Google no está disponible. Si necesita ayuda con cualquiera de estos servicios, llámenos o pida otro formato."
         ]
       }
     ],

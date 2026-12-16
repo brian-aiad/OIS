@@ -632,13 +632,19 @@ try {
       await page.locator('.visit-at-a-glance address').innerText(),
       /9907 Paramount Blvd/,
     );
-    assert.equal(await page.locator('.office-map iframe').getAttribute('src'), null);
-    await page.locator('[data-load-map]').click();
-    assert.ok(
-      (await page.locator('.office-map iframe').getAttribute('src')).endsWith(
-        'hl=' + (path === '/locations' ? 'en' : 'es'),
-      ),
-    );
+    const map = page.locator('.office-map iframe');
+    assert.ok(await map.isVisible(), path);
+    assert.equal(await map.getAttribute('loading'), 'eager');
+    assert.equal(await map.getAttribute('referrerpolicy'), 'no-referrer');
+    assert.equal(await page.locator('[data-load-map]').count(), 0);
+    const src = new URL(await map.getAttribute('src'));
+    assert.equal(src.origin + src.pathname, 'https://www.google.com/maps');
+    assert.equal(src.searchParams.get('output'), 'embed');
+    assert.equal(src.searchParams.get('hl'), path === '/locations' ? 'en' : 'es');
+    const address = await page.locator('.visit-at-a-glance address').innerText();
+    assert.equal(src.searchParams.get('q'), address);
+    assert.equal((await page.locator('.locations-map-caption').innerText()).trim(), address);
+    assert.ok(await page.locator('.locations-map-external').isVisible());
     await page.evaluate(() =>
       Object.defineProperty(navigator, 'clipboard', {
         configurable: true,

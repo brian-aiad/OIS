@@ -64,28 +64,19 @@ import { agencyLicense, contact, officeVisit } from '../data/site';
       </button>
       <p id="copy-status" role="status" class="form-note"></p>
       <div class="office-map">
-        <div class="locations-map-fallback">
-          <Icon name="pin" size={35} />
-          <span>Original Insurance Services</span>
-          <small>{contact.street} · Downey</small>
-          <button type="button" class="button button-ink" data-load-map hidden>
-            {es ? 'Cargar mapa de Google' : 'Load Google map'}
-          </button>
-        </div>
         <iframe
           title={
             es
               ? 'Mapa de la oficina de Original Insurance en Downey'
               : `Map showing Original Insurance Services at ${contact.address}`
           }
-          hidden
-          data-map-src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed&hl=${es ? 'es' : 'en'}`}
-          loading="lazy"
+          src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed&hl=${es ? 'es' : 'en'}`}
+          loading="eager"
           referrerpolicy="no-referrer"
         ></iframe>
       </div>
       <p class="locations-map-caption">
-        <Icon name="pin" size={17} /> Original Insurance Services · Downey, California
+        <Icon name="pin" size={17} /> {contact.address}
       </p>
       <a class="locations-map-external" href={contact.maps} target="_blank" rel="noreferrer">
         <NetworkIcon name="Maps" size={21} /> {es ? 'Abrir en Google Maps' : 'Open in Google Maps'}{' '}
@@ -183,31 +174,3 @@ import { agencyLicense, contact, officeVisit } from '../data/site';
   </div>
 </section>
 <AreaLinks spanish={es} />
-
-<style>
-  .office-map [hidden] {
-    display: none;
-  }
-  .office-map button {
-    cursor: pointer;
-    min-height: 44px;
-    margin-top: 6px;
-  }
-</style>
-<script>
-  const button = document.querySelector<HTMLButtonElement>('[data-load-map]');
-  const frame = document.querySelector<HTMLIFrameElement>('[data-map-src]');
-  if (button && frame?.dataset.mapSrc) {
-    button.hidden = false;
-    button.addEventListener(
-      'click',
-      () => {
-        frame.src = frame.dataset.mapSrc!;
-        frame.hidden = false;
-        frame.focus();
-        button.parentElement!.hidden = true;
-      },
-      { once: true },
-    );
-  }
-</script>
