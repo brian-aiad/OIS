@@ -1,4 +1,5 @@
 ---
+import { officeViews } from '../data/photography';
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { contact } from '../data/site';
@@ -30,11 +31,21 @@ const {
   callFirst = false,
   quoteText = es ? 'Pedir cotización' : quoteLabel(Astro.url.pathname),
 } = Astro.props;
+const officeView = image === officeViews.entrance || image === officeViews.workspace;
+const viewLabel =
+  image === officeViews.workspace
+    ? es
+      ? 'Imagen ilustrativa'
+      : 'Illustrative view'
+    : es
+      ? 'Imagen retocada'
+      : 'Enhanced view';
 ---
 
 <section
   class:list={[
     'page-hero',
+    officeView && 'office-view',
     variant,
     image || Astro.slots.has('visual') ? 'has-image' : 'text-hero',
   ]}
@@ -84,7 +95,7 @@ const {
         <figure class="page-hero-image">
           <Photo src={image} alt={alt} eager />
           <figcaption>
-            <span>Original Insurance Services</span>
+            <span>{officeView ? viewLabel : 'Original Insurance Services'}</span>
             <span>{imageCaption}</span>
           </figcaption>
         </figure>
@@ -92,3 +103,47 @@ const {
     </div>
   </div>
 </section>
+<style>
+  /* Keep both the high storefront sign and the entrance visible on narrow screens. */
+  :global(main) .page-hero.office-view .page-hero-image {
+    margin: 0;
+    max-height: none;
+    overflow: visible;
+    border-radius: 0;
+  }
+  :global(main) .page-hero.office-view .page-hero-image :global(picture),
+  :global(main) .page-hero.office-view .page-hero-image :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: 10px;
+  }
+  :global(main) .page-hero.office-view .page-hero-image figcaption {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 12px;
+    row-gap: 4px;
+    background: none;
+    color: #405a72;
+    padding: 10px 0;
+    margin: 0;
+    max-width: none;
+    font-size: 13px;
+    border-bottom: 1px solid var(--line);
+  }
+  :global(main) .page-hero.office-view .page-hero-image figcaption span {
+    display: block;
+    color: inherit;
+    text-align: left;
+  }
+  @media (min-width: 1000px) {
+    :global(main) .page-hero.office-view .page-hero-grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(36px, 4vw, 64px);
+    }
+  }
+</style>

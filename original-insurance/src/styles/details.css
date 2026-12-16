@@ -181,7 +181,7 @@
   margin: 20px 0;
 }
 .contact-office-image {
-  overflow: hidden;
+  overflow: visible;
   margin: 24px 0 14px;
 }
 .contact-office-image picture {
@@ -194,8 +194,7 @@
   height: auto;
   aspect-ratio: 1.65;
   object-fit: cover;
-  object-position: 44% 76%;
-  filter: brightness(1.19) contrast(1.04) saturate(0.92);
+  object-position: center;
 }
 .contact-office-image figcaption {
   padding-top: 10px;

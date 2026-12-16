@@ -5,6 +5,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import EditorialTrust from '../components/EditorialTrust.astro';
 import { intentRoutes } from '../intake/context';
+import entrance from '../assets/photos/downey-entrance.webp';
 import { pageImages } from '../data/photography';
 import { getPage } from '../data/content';
 import { agencyLicense, origin, contact, cities, coverage } from '../data/site';
@@ -96,10 +97,13 @@ const agency =
     '/es',
     '/insurance-markets',
   ].includes(path);
+const contentPath = lang === 'es' ? translation : path;
+const pageType =
+  contentPath === '/about' ? 'AboutPage' : contentPath === '/contact' ? 'ContactPage' : 'WebPage';
 const schemas: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
-    '@type': path === '/about' ? 'AboutPage' : path === '/contact' ? 'ContactPage' : 'WebPage',
+    '@type': pageType,
     '@id': canonical + '#webpage',
     url: canonical,
     name: title,
@@ -109,7 +113,7 @@ const schemas: Record<string, unknown>[] = [
       isPartOf: { '@id': origin + '/#website' },
       publisher: { '@id': origin + '/#agency' },
     }),
-    ...(['/about', '/team', '/locations', '/contact'].includes(path) && {
+    ...(['/about', '/team', '/locations', '/contact'].includes(contentPath ?? '') && {
       about: { '@id': origin + '/#agency' },
     }),
     ...(primary
@@ -170,7 +174,7 @@ if (agency && !noindex) {
     telephone,
     hasMap: mapsProfile,
     foundingDate: '1999',
-    image: [origin + '/images/ois-storefront-real.jpg'],
+    image: [origin + entrance.src],
     logo: origin + '/logo.png',
     address: {
       '@type': 'PostalAddress',

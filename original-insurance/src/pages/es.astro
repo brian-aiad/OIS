@@ -1,4 +1,5 @@
 ---
+import { officeViews } from '../data/photography';
 import Reviews from '../components/Reviews.astro';
 import AgencyLicense from '../components/AgencyLicense.astro';
 import ServiceFinder from '../components/ServiceFinder.astro';
@@ -168,7 +169,7 @@ const options = [
         </p>
         <figure class="spanish-office-visual" data-motion="art">
           <Photo
-            src="ois-storefront-real.jpg"
+            src={officeViews.entrance}
             alt="Nuestra oficina de Original Insurance Services en Paramount Boulevard, Downey"
             sizes="(max-width: 760px) 92vw, 42vw"
           />

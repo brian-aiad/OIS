@@ -2332,9 +2332,6 @@ dialog[open] {
   .contact-channels > a:nth-child(3) {
     grid-column: 1/-1;
   }
-  .contact-office-image {
-    display: none;
-  }
   .form-panel {
     padding: 26px;
   }

@@ -80,7 +80,13 @@ for (const [url, html] of pages) {
       pathname === '/' || pathname === '/es'
         ? 'southern-california-auto-home-business-v3'
         : asset.pathname;
-    assert.ok(main.match(/<img\b[^>]*>/)?.[0].includes(expected), 'Wrong lead at ' + url);
+    // Contact pages can have small team portraits before the main consultation photo.
+    const contact = pathname === '/contact' || pathname === '/es/contacto';
+    const lead = contact
+      ? main.match(/<figure class="contact-office-image"[^>]*>[^]*?<img\b[^>]*>/)?.[0]
+      : main.match(/<img\b[^>]*>/)?.[0];
+    if (contact) assert.match(expected, /\/downey-consultation\./, url);
+    assert.ok(lead?.includes(expected), 'Wrong lead at ' + url);
   }
   if (/^\/(?:services|blog|insurance)\//.test(pathname) || pathname.includes('-downey')) {
     assert.ok(primary, 'Missing topical photograph at ' + url);

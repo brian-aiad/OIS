@@ -124,7 +124,7 @@ try {
     const es = path.startsWith('/es/');
     const city = path.split('/').pop();
     const photo = await page.locator('.city-hero img').getAttribute('src');
-    assert.ok(photo.includes(city === 'downey' ? 'ois-storefront-real' : 'place-' + city), path);
+    assert.ok(photo.includes(city === 'downey' ? 'downey-entrance' : 'place-' + city), path);
     assert.match(await page.locator('h1').innerText(), es ? /Vida/ : /Life/);
     assert.equal(
       new URL(await page.locator('.language-switch').evaluate((a) => a.href)).pathname,

@@ -1,4 +1,5 @@
 ---
+import { officeViews } from '../data/photography';
 import NetworkIcon from './NetworkIcon.astro';
 import SocialLinks from './SocialLinks.astro';
 import VisitPlan from './VisitPlan.astro';
@@ -23,7 +24,7 @@ import { agencyLicense, contact, officeVisit } from '../data/site';
       ? 'Busque el letrero rojo de INSURANCE sobre la entrada de la oficina B en Paramount Boulevard. Puede venir a cotizar o llamarnos para comparar opciones de seguro.'
       : 'Look for the red INSURANCE sign above Suite B on Paramount Boulevard. Stop by for a quote or call us to compare auto, home or business coverage.'
   }
-  image="ois-storefront-real.jpg"
+  image={officeViews.entrance}
   alt={
     es
       ? 'Entrada de Original Insurance Services bajo el toldo rojo en Downey'

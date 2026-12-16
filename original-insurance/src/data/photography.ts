@@ -3,8 +3,13 @@ import type { ImageMetadata } from 'astro';
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*', { eager: true });
 export const photoByName = (name: string) => photos['../assets/photos/' + name]?.default;
+export const officeViews = {
+  entrance: 'downey-entrance.webp',
+  workspace: 'downey-office.webp',
+  consultation: 'downey-consultation.webp',
+};
 export const cityPhoto = (slug: string) =>
-  slug === 'downey' ? 'ois-storefront-real.jpg' : 'place-' + slug + '.webp';
+  slug === 'downey' ? officeViews.entrance : 'place-' + slug + '.webp';
 
 // Preserve the full scene for search. Share previews use a separate landscape crop.
 export async function pageImages(name: string, maxWidth: number) {

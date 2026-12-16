@@ -12,7 +12,7 @@ import FAQPage from '../components/FAQPage.astro';
 import LegalPage from '../components/LegalPage.astro';
 import ServicePage from '../components/ServicePage.astro';
 import SpanishPage from '../components/SpanishPage.astro';
-import { cityPhoto } from '../data/photography';
+import { cityPhoto, officeViews } from '../data/photography';
 import { quoteHref } from '../intake/context';
 import communities from '../data/communities.json';
 import CityPage from '../components/CityPage.astro';
@@ -42,19 +42,26 @@ const lead = city
       }
     : originalPath === '/locations'
       ? {
-          image: 'ois-storefront-real.jpg',
+          image: officeViews.entrance,
           alt: es
             ? 'Entrada de la oficina de Original Insurance en Downey'
             : 'Original Insurance office entrance in Downey',
         }
       : originalPath === '/about'
         ? {
-            image: 'ois-office-interior-real.jpg',
+            image: officeViews.workspace,
             alt: es
-              ? 'Interior de la oficina de Original Insurance en Downey'
-              : 'Inside the Original Insurance office in Downey',
+              ? 'Vista ilustrativa del área de atención en Downey'
+              : 'Illustrative view of the Downey office',
           }
-        : undefined;
+        : originalPath === '/contact'
+          ? {
+              image: officeViews.consultation,
+              alt: es
+                ? 'Ejemplo de una consulta de seguros en Downey'
+                : 'Illustration of an insurance consultation in Downey',
+            }
+          : undefined;
 const cityQuote = city ? quoteHref(path, es ? 'es' : undefined) : undefined;
 const handoff = cityQuote ?? (es && page.alternate ? quoteHref(page.alternate, 'es') : undefined);
 const service = coverage.find((c) => c.path === path);

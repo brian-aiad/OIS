@@ -1,4 +1,5 @@
 ---
+import { officeViews } from '../data/photography';
 import NetworkIcon from './NetworkIcon.astro';
 import VisitPlan from './VisitPlan.astro';
 import PageHero from './PageHero.astro';
@@ -14,8 +15,8 @@ import { agencyLicense, contact, reviewMilestone } from '../data/site';
   label="Our story"
   title="Independent insurance since 1999"
   text="At our Downey office, you can sit down with a broker, bring in a renewal notice and compare what different policies would cover."
-  image="ois-office-interior-real.jpg"
-  alt="Inside the Original Insurance office, with teal walls and wood floors"
+  image={officeViews.workspace}
+  alt="Illustration of the Downey office with a broker at the back desk"
   quote={false}
 >
   <a href="/team" class="text-link">
@@ -115,7 +116,7 @@ import { agencyLicense, contact, reviewMilestone } from '../data/site';
 <section class="section about-visit">
   <div class="container about-office">
     <Photo
-      src="ois-storefront-real.jpg"
+      src={officeViews.entrance}
       alt={`Original Insurance Services storefront at ${contact.street} in Downey`}
     />
     <div>

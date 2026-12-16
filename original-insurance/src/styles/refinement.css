@@ -314,7 +314,7 @@ h2 em {
   background: var(--white);
   border-left: 3px solid var(--color-brand-blue);
   min-width: 0;
-  margin: -32px 24px 0;
+  margin: -14px 18px 0;
 }
 .photo-note > span {
   grid-column: 1/-1;

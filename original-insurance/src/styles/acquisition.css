@@ -308,10 +308,6 @@
   .visit-at-a-glance .actions {
     gap: 16px;
   }
-  .page-hero:has(.visit-at-a-glance) .page-hero-image {
-    max-height: 240px;
-    overflow: hidden;
-  }
 }
 @media (max-height: 500px) and (max-width: 900px) {
   .mobile-actions {
@@ -440,7 +436,7 @@
 }
 .spanish-office-visual img {
   width: 100%;
-  aspect-ratio: 16/9;
+  aspect-ratio: 3/2;
   object-fit: cover;
 }
 .spanish-office-visual figcaption {

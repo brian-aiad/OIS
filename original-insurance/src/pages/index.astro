@@ -1,4 +1,5 @@
 ---
+import { officeViews } from '../data/photography';
 import QuoteComparison from '../components/QuoteComparison.astro';
 import NetworkIcon from '../components/NetworkIcon.astro';
 import HomeIntro from '../components/HomeIntro.astro';
@@ -108,8 +109,8 @@ import { additional, contact, reviewMilestone } from '../data/site';
     <div class="container personal-grid">
       <div class="personal-photos" data-reveal>
         <Photo
-          src="ois-storefront-real.jpg"
-          alt="The real Original Insurance Services storefront on Paramount Boulevard in Downey"
+          src={officeViews.entrance}
+          alt="The red INSURANCE sign above the entrance to Suite B in Downey"
         />
         <div class="photo-note">
           <span>Our Downey office</span>

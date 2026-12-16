@@ -1,4 +1,5 @@
 ---
+import { officeViews } from '../data/photography';
 import NetworkIcon from './NetworkIcon.astro';
 import SocialLinks from './SocialLinks.astro';
 import type { PageData } from '../data/content';
@@ -65,8 +66,8 @@ const links = about
   label={product ? translations[product.id].title : page.h1}
   title={page.h1}
   text={page.description}
-  image={lead?.image}
-  alt={lead?.alt}
+  image={support ? undefined : lead?.image}
+  alt={support ? undefined : lead?.alt}
   imageCaption={about ? 'Oficina de Downey' : product ? translations[product.id].title : undefined}
   callFirst
   quote={!support}
@@ -134,10 +135,10 @@ const links = about
       {support && (
         <figure class="contact-office-image">
           <Photo
-            src="ois-consultation-room-real.jpg"
-            alt="Escritorio y sillas de la oficina de Downey"
+            src={officeViews.consultation}
+            alt="Una asesora revisa las opciones de seguro con un cliente"
           />
-          <figcaption>Sala de consultas en Downey</figcaption>
+          <figcaption>Consulta en Downey · Imagen ilustrativa</figcaption>
         </figure>
       )}
       {about && (
