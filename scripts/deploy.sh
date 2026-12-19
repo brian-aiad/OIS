@@ -73,8 +73,11 @@ else
   else
     # Check the published OIS inbox and staff email configuration before taking the HTML snapshot.
     cd "$REPO_ROOT"
-    vercel env run --environment production -- npm --prefix original-insurance run build:production \
+    # Use the same public form settings for static quote links and the redirect.
+    quote_env=(OIS_QUOTZAL_PUBLIC_FORM_ENABLED=true OIS_QUOTZAL_AGENCY=original-insurance OIS_QUOTZAL_ORIGIN=https://quotzal.com)
+    env "${quote_env[@]}" vercel env run --environment production -- npm --prefix original-insurance run build:production \
       || fail "Production build or contact configuration check failed"
+    grep -q 'data-direct-quotes="enabled"' "$APP_DIR/dist/index.html" || fail "Public quote navigation is missing"
   fi
   cd "$APP_DIR"
   mkdir -p "$REPO_ROOT/output/release-readiness"
@@ -175,7 +178,9 @@ if $PREVIEW; then
   ok "Protected preview deployed. Run the authenticated hosted journey checks before accepting it."
   exit 0
 fi
-DEPLOY_OUTPUT=$(vercel deploy --prebuilt --prod --yes --json --env OIS_QUOTZAL_PUBLIC_FORM_ENABLED=true --env OIS_QUOTZAL_STAFF_REDIRECT_ENABLED=true --env OIS_QUOTZAL_LEGACY_WRITES_PAUSED=true --env OIS_QUOTZAL_AGENCY=original-insurance --env OIS_QUOTZAL_ORIGIN=https://quotzal.com) || fail "Vercel production deployment failed"
+quote_args=()
+for setting in "${quote_env[@]}"; do quote_args+=(--env "$setting"); done
+DEPLOY_OUTPUT=$(vercel deploy --prebuilt --prod --yes --json "${quote_args[@]}" --env OIS_QUOTZAL_STAFF_REDIRECT_ENABLED=true --env OIS_QUOTZAL_LEGACY_WRITES_PAUSED=true) || fail "Vercel production deployment failed"
 mkdir -p "$REPO_ROOT/output/release-readiness"
 DEPLOY_RECEIPT="$REPO_ROOT/output/release-readiness/ois-production-deploy.json"
 printf '%s\n' "$DEPLOY_OUTPUT" > "$DEPLOY_RECEIPT"

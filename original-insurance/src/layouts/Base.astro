@@ -45,6 +45,16 @@ const {
     : 'Insurance coverage and personal service from Original Insurance in Downey',
   leadPhoto,
 } = Astro.props;
+// Emit only the switch, never deployment settings. Local, preview and legacy
+// builds keep the middleware route. The destination itself is fixed in site.ts.
+const directQuotes =
+  import.meta.env.PROD &&
+  process.env.OIS_QUOTZAL_PUBLIC_FORM_ENABLED === 'true' &&
+  process.env.OIS_QUOTZAL_AGENCY === 'original-insurance' &&
+  (!process.env.OIS_QUOTZAL_ORIGIN || process.env.OIS_QUOTZAL_ORIGIN === 'https://quotzal.com') &&
+  !process.env.OIS_QUOTZAL_PREVIEW_AGENCY &&
+  process.env.VERCEL_ENV !== 'preview' &&
+  process.env.INTAKE_LOCAL_MODE !== 'true';
 const canonical = origin + (path === '/' ? '/' : path.replace(/\/$/, ''));
 const intent = intentRoutes[path];
 const socialKey = lang === 'es' ? 'es' : intent?.need || intent?.type || 'original-insurance';
@@ -296,7 +306,12 @@ if (path !== '/' && !noindex)
 ---
 
 <!doctype html>
-<html lang={lang} id="top" data-public-path={noindex ? undefined : path}>
+<html
+  lang={lang}
+  id="top"
+  data-direct-quotes={directQuotes ? 'enabled' : undefined}
+  data-public-path={noindex ? undefined : path}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

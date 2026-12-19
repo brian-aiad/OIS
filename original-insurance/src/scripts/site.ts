@@ -1,4 +1,5 @@
 import './interactions';
+import { publicQuoteParams } from '../quote-navigation.js';
 import { installSectionMotion } from './section-motion';
 import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
@@ -87,6 +88,24 @@ document.addEventListener('click', (event) => {
                     ? 'hero'
                     : 'content',
   });
+
+  // Keep the native link (including new tabs, copy and no-JS fallback). Only
+  // expedite a real navigation, after city and campaign choices have settled.
+  if (
+    event.defaultPrevented ||
+    document.documentElement.dataset.directQuotes !== 'enabled' ||
+    location.origin !== 'https://originalinsurance.net' ||
+    link.hasAttribute('download')
+  )
+    return;
+  const destination = new URL('https://quotzal.com/f/original-insurance');
+  destination.search = publicQuoteParams(new URL(link.href).searchParams).toString();
+  const original = link.getAttribute('href')!;
+  link.referrerPolicy = 'no-referrer';
+  link.href = destination.href;
+  window.setTimeout(() => {
+    if (link.href === destination.href) link.setAttribute('href', original);
+  }, 0);
 });
 window.addEventListener('openQuoteModal', () => {
   location.assign('/quote');

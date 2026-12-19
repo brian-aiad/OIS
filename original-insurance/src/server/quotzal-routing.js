@@ -1,3 +1,5 @@
+import { publicQuoteParams } from '../quote-navigation.js';
+
 export const quotzalLocal = () => process.env.INTAKE_LOCAL_MODE === 'true' && !process.env.VERCEL && process.env.NODE_ENV !== 'production';
 // Pause the old writer independently before enabling new intake or staff routing.
 export const quotzalLegacyWritesPaused = () => process.env.OIS_QUOTZAL_LEGACY_WRITES_PAUSED === 'true' || process.env.OIS_QUOTZAL_STAFF_REDIRECT_ENABLED === 'true';
@@ -21,19 +23,7 @@ export function quotzalPublicQuoteRedirect(req) {
   if (!['GET', 'HEAD'].includes(req.method || 'GET')) return new Response('Method not allowed', {status:405, headers:{Allow:'GET, HEAD','Cache-Control':'no-store'}});
   try {
     const destination = new URL('/f/' + quotzalAgencySlug(), quotzalTargetOrigin());
-    // Only known public navigation values cross domains. No answers, arbitrary
-    // campaign text, email addresses, return URLs or agency selectors are forwarded.
-    const allowed = {
-      type: ['auto','home','commercial','motorcycle','rv','boat','life','other'],
-      need: ['sr22','license','homeowners','renters','condo','business','general-liability','workers-comp','business-package'],
-      city: ['downey','norwalk','bellflower','lynwood','cerritos','whittier','lakewood','paramount','south-gate','pico-rivera','montebello','commerce','long-beach','santa-fe-springs','garden-grove','la-mirada','anaheim','fullerton','santa-ana','huntington-beach'],
-      lang: ['es'],
-      article: ['sr22-checklist-downey','weekend-work-truck-bellflower','home-renewal-bell-gardens'],
-    };
-    for (const [key, values] of Object.entries(allowed)) {
-      const value = input.searchParams.get(key);
-      if (value && values.includes(value)) destination.searchParams.set(key, value);
-    }
+    destination.search = publicQuoteParams(input.searchParams).toString();
     return new Response(null, {status:307, headers:{Location:destination.href,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'}});
   } catch { return new Response('The quote form is temporarily unavailable. Call Original Insurance at (310) 538-8666.', {status:503, headers:{'Cache-Control':'no-store'}}); }
 }

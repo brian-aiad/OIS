@@ -52,7 +52,12 @@ for (const id of [
   assistance.set('/es/servicios/' + translations[id].slug, '/es#office-message');
 }
 for (const route of assistance.keys()) assert.ok(guides.includes(route), route);
-const paths = [...new Set([...pages, ...guides])];
+// Include every published route, even when a blog or city is generated separately.
+const paths = [
+  ...readFileSync(resolve(dist, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g),
+].map(([, href]) => new URL(href).pathname);
+assert.equal(new Set(paths).size, paths.length);
+for (const route of [...pages, ...guides]) assert.ok(paths.includes(route), route);
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css',

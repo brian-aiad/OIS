@@ -48,7 +48,7 @@ const copy = (en: string, spanish: string) => (es ? spanish : en);
     method="POST"
   >
     <div class="honeypot" aria-hidden="true">
-      <label for="botcheck">Leave this blank</label>
+      <label for="botcheck">{copy('Leave this blank', 'Deje este campo en blanco')}</label>
       <input id="botcheck" type="text" name="botcheck" tabindex="-1" autocomplete="off" />
     </div>
     <div class="field">

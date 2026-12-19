@@ -26,23 +26,15 @@ const policyHelp =
   </a>
   <a
     class="mobile-quote"
-    href={
-      policyHelp
-        ? policyHelp
-        : lang === 'es' && !Astro.props.productQuote
-          ? '/es#opciones'
-          : (Astro.props.productQuote ?? quoteHref(Astro.url.pathname))
-    }
-    data-quote={(lang === 'es' && !Astro.props.productQuote) || policyHelp ? undefined : true}
+    href={policyHelp ?? Astro.props.productQuote ?? quoteHref(Astro.url.pathname, lang)}
+    data-quote={policyHelp ? undefined : true}
   >
     {policyHelp
       ? lang === 'es'
         ? 'Ayuda'
         : 'Get help'
       : lang === 'es'
-        ? Astro.props.productQuote
-          ? 'Cotizar'
-          : 'Opciones'
+        ? 'Cotizar'
         : 'Get a quote'}
     <Icon size={18} />
   </a>

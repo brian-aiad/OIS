@@ -1,11 +1,9 @@
-// Exercise the exact inline tag with a local stub. No network requests or customer data.
+// Exercise the bundled measurement source with a local stub. No network requests or customer data.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
-const source = readFileSync(new URL('../src/components/Analytics.astro', import.meta.url), 'utf8');
-const inline = source.match(/<script[^>]*>([\s\S]*?)<\/script>/)?.[1];
-assert.ok(inline);
+const measurement = readFileSync(new URL('../src/scripts/measurement.js', import.meta.url), 'utf8');
 const cases = [
   ['?utm_source=linkedin&utm_medium=organic_social&utm_campaign=downey_office&utm_content=renewal_check', 'downey_office'],
   ['?utm_source=linkedin&utm_campaign=untrusted', 'linkedin_page'],
@@ -24,9 +22,10 @@ for (const [query, campaign] of cases) {
   const loaded = [];
   const pageLocation = 'https://originalinsurance.net/locations';
   const scope = {
-    URL, URLSearchParams, pageLocation,
+    URL, URLSearchParams,
     location: { hostname: 'originalinsurance.net', search: query + (query ? '&' : '?') + 'secret=untrusted' },
     document: {
+      querySelector: (selector) => selector === 'link[rel="canonical"]' ? {href:pageLocation} : null,
       referrer: 'https://example.org/untrusted?secret=untrusted',
       readyState: 'complete',
       createElement: () => ({}),
@@ -34,7 +33,7 @@ for (const [query, campaign] of cases) {
     },
   };
   scope.window = scope;
-  runInNewContext(inline, scope);
+  runInNewContext(measurement, scope);
   for (const event of ['phone_click', 'directions_click']) scope.gtag('event', event, { source_page: '/locations' });
   const queue = scope.dataLayer;
   assert.equal(loaded.length, 1);
