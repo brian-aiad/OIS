@@ -1,7 +1,8 @@
 import { coverageRedirect } from './src/server/coverage-routing.js';
 import { quotzalStaffRedirect, quotzalPublicQuoteRedirect } from './src/server/quotzal-routing.js';
 export const config = {
-  matcher: ["/((?!api|assets|images|favicon.ico|robots.txt|sitemap.xml).*)"],
+  // Content-hashed Astro bundles are static assets, like /assets and /images.
+  matcher: ["/((?!api|assets|_astro/|images|favicon.ico|robots.txt|sitemap.xml).*)"],
 };
 
 export default function middleware(request) {

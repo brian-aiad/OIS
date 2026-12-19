@@ -1,5 +1,6 @@
 ---
 import Analytics from '../components/Analytics.astro';
+import QuoteRecovery from '../components/QuoteRecovery.astro';
 import MobileActions from '../components/MobileActions.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
@@ -385,6 +386,7 @@ if (path !== '/' && !noindex)
     <Footer helpHref={helpHref} alternate={translation} productQuote={navigationQuote} />
     {!noindex && <MobileActions helpHref={helpHref} lang={lang} productQuote={navigationQuote} />}
 
+    <QuoteRecovery lang={lang} />
     <script src="../scripts/site.ts"></script>
   </body>
 </html>

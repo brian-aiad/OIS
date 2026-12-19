@@ -63,6 +63,60 @@ menu?.addEventListener('close', () => {
 });
 menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.close()));
 
+const recovery = document.querySelector<HTMLElement>('#quote-recovery')!;
+const status = recovery.querySelector<HTMLElement>('[data-quote-status]')!;
+const retry = recovery.querySelector<HTMLAnchorElement>('[data-quote-retry]')!;
+let quoteTimer: number | undefined;
+let lastQuoteLink: HTMLAnchorElement | null = null;
+
+function hideQuoteRecovery() {
+  window.clearTimeout(quoteTimer);
+  quoteTimer = undefined;
+  recovery.hidden = true;
+  retry.removeAttribute('href');
+}
+
+function showQuoteRecovery(offline: boolean) {
+  status.textContent = offline ? status.dataset.offline! : status.dataset.slow!;
+  recovery.hidden = false;
+  if (
+    offline ||
+    document.activeElement === lastQuoteLink ||
+    document.activeElement === document.body
+  )
+    status.focus();
+}
+
+function startQuoteNavigation(destination: string, link: HTMLAnchorElement | null) {
+  hideQuoteRecovery();
+  lastQuoteLink = link;
+  retry.href = destination;
+  if (!navigator.onLine) {
+    showQuoteRecovery(true);
+    return false;
+  }
+  quoteTimer = window.setTimeout(() => showQuoteRecovery(false), 4000);
+  return true;
+}
+
+retry.addEventListener('click', (event) => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+    return;
+  if (!startQuoteNavigation(retry.href, lastQuoteLink)) event.preventDefault();
+});
+recovery.querySelector('[data-quote-dismiss]')!.addEventListener('click', () => {
+  hideQuoteRecovery();
+  if (lastQuoteLink?.getClientRects().length) lastQuoteLink.focus();
+  else menuButton?.focus();
+});
+window.addEventListener('offline', () => {
+  if (quoteTimer !== undefined || !recovery.hidden) {
+    window.clearTimeout(quoteTimer);
+    showQuoteRecovery(true);
+  }
+});
+window.addEventListener('pageshow', hideQuoteRecovery);
+window.addEventListener('pagehide', hideQuoteRecovery);
 // Campaign pages can change the target after load. Read the final link on click.
 document.addEventListener('click', (event) => {
   const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
@@ -89,26 +143,48 @@ document.addEventListener('click', (event) => {
                     : 'content',
   });
 
-  // Keep the native link (including new tabs, copy and no-JS fallback). Only
-  // expedite a real navigation, after city and campaign choices have settled.
+  // Keep other activation modes and the no-JS link native. Read the final campaign
+  // choice once, and only accelerate the same-tab navigation on the public OIS site.
   if (
     event.defaultPrevented ||
-    document.documentElement.dataset.directQuotes !== 'enabled' ||
-    location.origin !== 'https://originalinsurance.net' ||
-    link.hasAttribute('download')
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey ||
+    (link.target && link.target !== '_self') ||
+    link.hasAttribute('download') ||
+    link.hasAttribute('data-quote-retry')
   )
     return;
-  const destination = new URL('https://quotzal.com/f/original-insurance');
-  destination.search = publicQuoteParams(new URL(link.href).searchParams).toString();
+
+  const direct =
+    document.documentElement.dataset.directQuotes === 'enabled' &&
+    location.origin === 'https://originalinsurance.net';
+  const destination = direct
+    ? new URL('https://quotzal.com/f/original-insurance')
+    : new URL(link.href);
+  if (direct) destination.search = publicQuoteParams(new URL(link.href).searchParams).toString();
+  if (!startQuoteNavigation(destination.href, link)) {
+    event.preventDefault();
+    return;
+  }
+  if (!direct) return;
+
   const original = link.getAttribute('href')!;
+  const originalPolicy = link.getAttribute('referrerpolicy');
   link.referrerPolicy = 'no-referrer';
   link.href = destination.href;
   window.setTimeout(() => {
-    if (link.href === destination.href) link.setAttribute('href', original);
+    if (link.href !== destination.href) return;
+    link.setAttribute('href', original);
+    if (originalPolicy === null) link.removeAttribute('referrerpolicy');
+    else link.setAttribute('referrerpolicy', originalPolicy);
   }, 0);
 });
 window.addEventListener('openQuoteModal', () => {
-  location.assign('/quote');
+  if (startQuoteNavigation(new URL('/quote', location.origin).href, null))
+    location.assign('/quote');
 });
 document.querySelectorAll<HTMLDialogElement>('dialog').forEach((dialog) =>
   dialog.addEventListener('click', (event) => {

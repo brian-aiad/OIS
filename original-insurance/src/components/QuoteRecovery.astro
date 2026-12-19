@@ -1,0 +1,77 @@
+---
+import { contact } from '../data/site';
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+---
+
+<aside
+  class="quote-recovery"
+  id="quote-recovery"
+  aria-label={es ? 'Ayuda con la cotización' : 'Quote assistance'}
+  hidden
+>
+  <p
+    data-quote-status
+    role="status"
+    tabindex="-1"
+    data-offline={
+      es
+        ? 'No tiene conexión a internet. Vuelva a conectarse para solicitar una cotización.'
+        : 'You are offline. Reconnect to request a quote.'
+    }
+    data-slow={
+      es
+        ? 'La cotización está tardando en abrir. Puede volver a intentarlo o llamarnos.'
+        : 'The quote form is taking a while to open. Try again or give us a call.'
+    }
+  ></p>
+  <div class="quote-recovery-actions">
+    <a class="button button-ink" data-quote-retry referrerpolicy="no-referrer">
+      {es ? 'Volver a intentar' : 'Try again'}
+    </a>
+    <a class="text-link" href={contact.phoneHref}>
+      {es ? 'Llame al' : 'Call'} {contact.phone}
+    </a>
+    <button type="button" class="text-link" data-quote-dismiss>
+      {es ? 'Cerrar' : 'Dismiss'}
+    </button>
+  </div>
+</aside>
+
+<style>
+  .quote-recovery {
+    position: fixed;
+    z-index: 90;
+    inset-inline-end: 16px;
+    inset-block-end: max(90px, calc(env(safe-area-inset-bottom) + 72px));
+    width: min(440px, calc(100% - 32px));
+    padding: 20px;
+    max-height: calc(100dvh - max(106px, calc(env(safe-area-inset-bottom) + 88px)));
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-medium);
+    color: var(--color-brand-navy);
+  }
+  .quote-recovery[hidden] {
+    display: none;
+  }
+  [data-quote-status] {
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+  .quote-recovery-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+  [data-quote-dismiss] {
+    border: 0;
+    background: transparent;
+    min-height: 44px;
+    cursor: pointer;
+    padding: 0;
+  }
+</style>
