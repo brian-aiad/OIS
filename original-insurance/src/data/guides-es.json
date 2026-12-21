@@ -481,7 +481,7 @@
     "slug": "propietario-sin-licencia",
     "title": "Seguro para propietarios sin licencia",
     "alt": "Llaves de un vehículo sobre una carpeta",
-    "intro": "Si es dueño de un auto que otra persona conduce, explique quién figura en el registro y quién se encarga de manejarlo. Indique si hay otros conductores en el hogar.",
+    "intro": "Si es dueño de un auto que otra persona conduce, explique quién figura en el registro y quién se encarga de manejarlo. Indique si hay otros conductores en el hogar. La elegibilidad depende de la aseguradora. Tener seguro no autoriza a conducir sin la licencia correspondiente.",
     "description": "Pregunte por opciones de seguro para un auto que usted posee y otra persona maneja. Verifique cómo aparecerán el titular y el conductor en la propuesta.",
     "ready": [
       "Nombre del propietario registrado",
