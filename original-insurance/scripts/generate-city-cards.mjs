@@ -22,7 +22,7 @@ for (const [slug, city] of [
       <text x="62" y="393" fill="#f3ce85" font-size="38">California</text>
       <text x="62" y="553" font-size="28">originalinsurance.net</text>
     </g>
-    ${slug === 'commerce' ? '<text x="907" y="512" text-anchor="middle" fill="#dbe7f1" font-family="Arial, sans-serif" font-size="18">Photo © Hikki Nagasaki · CC BY-SA 4.0</text>' : ''}
+    ${slug === 'commerce' ? '<text x="907" y="512" text-anchor="middle" fill="#dbe7f1" font-family="Arial, sans-serif" font-size="18">Photo: Hikki Nagasaki · Public domain</text>' : ''}
   </svg>`;
   await sharp(Buffer.from(card))
     .composite([

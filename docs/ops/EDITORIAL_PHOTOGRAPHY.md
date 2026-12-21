@@ -25,7 +25,7 @@ December 15, 2026. These illustrative photographs come from the free collection 
 
 The delivery article retains the brokerage site's existing florist photograph to match its example. The Downey vehicle and home pages reuse the existing editorial collection. The office and city images retain their separate sources and credits. See `src/data/communities.json` for the location photographs.
 
-The Commerce preview uses [Hikki Nagasaki’s photograph](https://commons.wikimedia.org/wiki/File:Facing_west_at_Commerce_station,_February_2022.jpg), resized into a sharing card under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Santa Fe Springs page and card use [Northwalker’s farmers market photograph](https://commons.wikimedia.org/wiki/File:Santa_Fe_Springs_Farmers_Market_at_City_Hall.jpg) under CC0. Recreate both cards from the app directory with `node scripts/generate-city-cards.mjs`.
+The Commerce preview uses [Hikki Nagasaki’s photograph](https://commons.wikimedia.org/wiki/File:Facing_west_at_Commerce_station,_February_2022.jpg), resized into a sharing card. The source lists the photograph as public domain. The Santa Fe Springs page and card use [Northwalker’s farmers market photograph](https://commons.wikimedia.org/wiki/File:Santa_Fe_Springs_Farmers_Market_at_City_Hall.jpg) under CC0. Recreate both cards from the app directory with `node scripts/generate-city-cards.mjs`.
 
 ## December 20, 2026
 

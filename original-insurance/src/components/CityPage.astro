@@ -57,7 +57,9 @@ const options = focuses.filter(([key]) => !quick.some((id) => id === key));
 const credit =
   'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(city.source.replaceAll(' ', '_'));
 const license =
-  city.license === 'CC0'
+  city.license === 'Public domain'
+    ? 'https://commons.wikimedia.org/wiki/File:Facing_west_at_Commerce_station,_February_2022.jpg'
+    : city.license === 'CC0'
     ? 'https://creativecommons.org/publicdomain/zero/1.0/'
     : 'https://creativecommons.org/licenses/' +
       (city.license.includes('SA') ? 'by-sa/' : 'by/') +
@@ -266,7 +268,7 @@ const nearby: Record<string, string[]> = {
   {!office && (
     <small class="place-credit">
       {es ? 'Foto' : 'Photo'} · <a href={credit}>{city.author}</a> ·{' '}
-      <a href={license}>{city.license}</a> ·{' '}
+      <a href={license}>{city.license === 'Public domain' && es ? 'Dominio público' : city.license}</a> ·{' '}
       {es ? 'Tamaño y encuadre adaptados' : 'Resized and cropped'}
       {city.license.includes('SA')
         ? ' · ' + (es ? 'Imagen bajo la misma licencia' : 'Image under the same license')
