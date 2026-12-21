@@ -238,6 +238,8 @@ try {
       ' articles: translation, checklist, canonical sharing, event isolation, matching quote intent and Quotzal redirects passed.',
   );
   const translations = JSON.parse(readFileSync('src/data/guides-es.json'));
+  const examples = JSON.parse(readFileSync('src/data/guide-examples.json'));
+  assert.deepEqual(new Set(productPaths), new Set(Object.keys(examples).map((id) => '/services/' + id)));
   let quoted = 0;
   page.setDefaultTimeout(6500);
   await page.goto(base + '/es/servicios');
@@ -259,9 +261,13 @@ try {
   assert.equal(await page.locator('.directory-group:visible').getAttribute('id'), 'family');
   // Exercise both versions at the narrowest supported layout, including the
   // extra space required by the Spanish labels and checklist controls.
-  const checkGuideLayout = async (route) => {
+  const checkGuideLayout = async (route, example) => {
     await page.waitForLoadState('load');
     await page.locator('.guide-actions').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('.guide-example h2:visible').innerText(), example.heading, route);
+    assert.deepEqual(await page.locator('.guide-example li:visible').allInnerTexts(), example.points, route);
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    assert.ok(!(await page.locator('.call-notes').textContent()).includes(description), route);
     const issues = await page.evaluate(async () => {
       await document.fonts.ready;
       const failures = [];
@@ -287,11 +293,34 @@ try {
     assert.deepEqual(issues, [], route);
   };
   await page.setViewportSize({ width: 320, height: 640 });
+  for (const [path, guide] of [
+    ['/accessibility', '/services/renters'],
+    ['/es/accesibilidad', '/es/servicios/' + translations.renters.slug],
+  ]) {
+    await page.goto(base + path);
+    const instructions = await page.locator('#information-1').innerText();
+    await page.keyboard.press('Tab');
+    assert.ok(await page.locator('.skip-link:focus').count(), path);
+    assert.ok(instructions.includes((await page.locator('.skip-link').innerText()).trim()), path);
+    await page.keyboard.press('Enter');
+    await page.waitForURL(base + path + '#main-content');
+    assert.equal(await page.locator('#main-content').count(), 1);
+    assert.equal(await page.locator('#information-contact a[href^="tel:"]').count(), 1);
+    await page.goto(base + guide);
+    const item = page.locator('.ready-list input').first();
+    await item.press('Space');
+    assert.ok(await item.isChecked(), guide);
+    const notes = page.locator('.call-notes summary');
+    assert.ok(instructions.includes((await notes.innerText()).trim()), guide);
+    await notes.press('Enter');
+    assert.ok(await page.locator('.call-notes[open]').count(), guide);
+  }
   for (const route of productPaths) {
     const translation = translations[route.split('/').pop()];
+    const example = examples[route.split('/').pop()];
     const translated = '/es/servicios/' + translation.slug;
     await page.goto(base + route);
-    await checkGuideLayout(route);
+    await checkGuideLayout(route, example.en);
     assert.equal(await page.locator('.language-switch').getAttribute('href'), translated, route);
     assert.equal(await page.locator('.read-guide').getAttribute('href'), translated, route);
     assert.equal(await page.locator('.language a[href^="tel:"]').count(), 1);
@@ -309,7 +338,7 @@ try {
     }
     await page.locator('.read-guide').click();
     assert.equal(new URL(page.url()).pathname, translated);
-    await checkGuideLayout(translated);
+    await checkGuideLayout(translated, example.es);
     assert.equal(await page.locator('.language-switch').getAttribute('href'), route);
     assert.equal(await page.locator('h1').innerText(), translation.title);
     const quoteLinks = await page

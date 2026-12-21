@@ -7,6 +7,7 @@ import Photo from './Photo.astro';
 import { catalog, coverageGroups } from '../data/coverage-catalog';
 import { articles } from '../data/blog';
 import summaries from '../data/service-seo.json';
+import examples from '../data/guide-examples.json';
 import { productGuides } from '../data/product-guides';
 import { contact } from '../data/site';
 
@@ -39,6 +40,7 @@ const helpLink = office
 const helpLabel = office ? (es ? 'Cómo llegar' : 'Plan a visit') : es ? 'Escríbanos' : 'Message us';
 const guide = es ? localized : productGuides[product.id];
 const summary = es ? localized : summaries[product.id];
+const example = examples[product.id][lang];
 const quote = productLink(product, es);
 // Keep faces and vehicles inside the wider phone crop. Both translations share one photo.
 const mobileFocus: Partial<Record<(typeof catalog)[number]['id'], number>> = {
@@ -185,7 +187,6 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
               {es ? 'Preparar mi llamada' : 'Plan my call'} <Icon name="plus" size={18} />
             </summary>
             <div>
-              <p>{summary.description}</p>
               <div data-pending>
                 {es ? 'Tenga su lista a la mano.' : 'Have your checklist nearby.'}
               </div>
@@ -208,6 +209,14 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
           </details>
         </div>
       </div>
+      <section class="guide-example" aria-labelledby="example-title">
+        <h2 id="example-title">{example.heading}</h2>
+        <ul>
+          {example.points.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      </section>
       {product.id === 'business' && <CoverageDiagram type="business" />}
       {article && (
         <aside class="reading">
@@ -457,6 +466,23 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
   }
   .call-notes :global(li) {
     margin: 4px 0;
+  }
+  .guide-example {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(24px, 3vw, 36px);
+    break-inside: avoid;
+  }
+  .guide-example ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 34ch), 1fr));
+    gap: 14px clamp(32px, 5vw, 72px);
+    padding-left: 1.2em;
+    margin: 16px 0 0;
+    line-height: 1.55;
+    list-style: disc;
+  }
+  .guide-example li::marker {
+    color: var(--ois-action);
   }
   .reading a,
   .related a {

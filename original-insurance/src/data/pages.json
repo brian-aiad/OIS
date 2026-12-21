@@ -214,28 +214,22 @@
     "title": "Accessibility | Original Insurance",
     "description": "Original Insurance provides accessible online and offline ways to request insurance help in English, Spanish, and Arabic.",
     "h1": "Insurance help should be easy to reach.",
-    "intro": "We are working to make our digital experience usable across devices and abilities, with direct human assistance whenever the website is not the best channel.",
+    "intro": "Need help reading a guide or requesting a quote? Use the keyboard tips below or contact our Downey office by phone, by email or in person.",
     "sections": [
       {
-        "title": "Our accessibility approach",
-        "subheads": [
-          "Keyboard access",
-          "Readable structure",
-          "Responsive layouts",
-          "Human help"
-        ],
+        "title": "How to navigate",
+        "subheads": ["Keyboard access", "Guide checklists", "Reading and motion"],
         "paragraphs": [
-          "Navigation and interactive controls are designed to remain usable without a mouse.",
-          "Pages use descriptive headings, labels, link text, and image alternatives to support assistive technology.",
-          "Content is designed for phones, tablets, desktops, zoom, and reduced-motion preferences.",
-          "Our team can assist by phone, by email, or in person in English, Spanish, and Arabic."
+          "At the top of a page, press Tab to reach “Skip to content” and Enter to move past the navigation. Use Tab to move forward and Shift + Tab to go back.",
+          "On a coverage guide, use Tab to reach a checklist item. Press Space to check or uncheck it. Use Enter on “Plan my call” to open or close the call notes.",
+          "Use your browser’s zoom controls to enlarge the text. You can also turn on reduced motion in your device’s accessibility settings."
         ]
       },
       {
         "title": "Tell us what is not working",
         "subheads": [],
         "paragraphs": [
-          "If you encounter an accessibility barrier, tell us which page or task caused the problem and what device or assistive technology you were using. We will provide the information through another channel and use the report to improve the site."
+          "Describe the last step you could complete and the label of the link or field that caused difficulty. For example, “I can open the renters guide but cannot print the checklist.” Tell us if a plain text copy or a phone walkthrough would help. Leave out policy numbers and personal documents."
         ]
       },
       {
@@ -1292,14 +1286,16 @@
       {
         "title": "Cómo navegar",
         "paragraphs": [
-          "Use la tecla Tab para recorrer los enlaces y controles. El primer enlace le permite saltar al contenido. Puede ampliar el texto y activar la opción de reducir movimiento en su dispositivo."
+          "Al principio de la página, pulse Tab hasta llegar a “Ir al contenido” y luego Enter para saltar la navegación. Use Tab para avanzar y Mayús + Tab para retroceder.",
+          "En una guía de cobertura, use Tab para llegar a una casilla de la lista. Pulse la barra espaciadora para marcarla o desmarcarla. Pulse Enter en “Preparar mi llamada” para abrir o cerrar las notas.",
+          "Use el zoom del navegador para ampliar el texto. También puede activar la opción de reducir movimiento en los ajustes de accesibilidad de su dispositivo."
         ],
-        "subheads": []
+        "subheads": ["Uso del teclado", "Listas de las guías", "Lectura y movimiento"]
       },
       {
         "title": "Si algo no funciona",
         "paragraphs": [
-          "Indique la página, el navegador, el dispositivo y la tarea que intentaba completar. Díganos en qué formato desea recibir la información. No incluya datos privados de la póliza."
+          "Indique el último paso que pudo completar y el nombre del enlace o campo que le causó dificultad. Por ejemplo, “Puedo abrir la guía de seguro de inquilinos, pero no puedo imprimir la lista”. Díganos si le serviría una copia en texto sencillo o una explicación por teléfono. Omita números de póliza y documentos personales."
         ],
         "subheads": []
       },

@@ -69,6 +69,22 @@ assert.deepEqual(new Set(pages.map((p) => p.path)), new Set(expected), 'Route in
 assert.equal(pages.length, expected.length);
 const summaries = JSON.parse(read('src/data/service-seo.json'));
 const guidesEs = JSON.parse(read('src/data/guides-es.json'));
+const examples = JSON.parse(read('src/data/guide-examples.json'));
+assert.deepEqual(new Set(Object.keys(examples)), new Set(Object.keys(summaries)));
+const exampleCopy = new Set();
+for (const [id, pair] of Object.entries(examples)) {
+  for (const lang of ['en', 'es']) {
+    const { heading, points } = pair[lang];
+    assert.equal(points.length, 2, id + ' ' + lang);
+    for (const text of [heading, ...points]) {
+      assert.ok(text.trim(), id + ' ' + lang);
+      assert.ok(!exampleCopy.has(text), 'Repeated guide copy for ' + id + ' ' + lang);
+      assert.notEqual(text, summaries[id].description);
+      assert.notEqual(text, guidesEs[id].description);
+      exampleCopy.add(text);
+    }
+  }
+}
 assert.deepEqual(new Set(Object.keys(guidesEs)), new Set(Object.keys(summaries)));
 const spanishPaths = Object.values(guidesEs).map((guide) => {
   assert.match(guide.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);

@@ -1,0 +1,722 @@
+{
+  "auto": {
+    "en": {
+      "heading": "Compare two repair bills",
+      "points": [
+        "Ask what you would pay if you backed into a post. Compare the collision deductible on each quote using the same repair estimate.",
+        "Then try a broken windshield. Ask which deductible would apply to a repair and whether replacing the glass would cost you more."
+      ]
+    },
+    "es": {
+      "heading": "Compare dos gastos de reparación",
+      "points": [
+        "Pregunte cuánto pagaría si chocara contra un poste al dar marcha atrás. Compare los deducibles por colisión usando el mismo presupuesto de reparación.",
+        "Ahora piense en un parabrisas roto. Pregunte qué deducible se aplicaría a una reparación y cuánto pagaría si hubiera que cambiar el vidrio."
+      ]
+    }
+  },
+  "used-car": {
+    "en": {
+      "heading": "Before you pick up the keys",
+      "points": [
+        "If you are trading in a car, tell the broker when you will hand it over. Check the end time for the old car against the start time for the new one.",
+        "Ask your lender for any deductible limits in writing. Check both collision and comprehensive deductibles against those limits before choosing a quote."
+      ]
+    },
+    "es": {
+      "heading": "Antes de recoger las llaves",
+      "points": [
+        "Si va a entregar su auto a cambio de otro, indique a qué hora lo hará. Compare cuándo termina el seguro del auto anterior con cuándo empieza el del nuevo.",
+        "Pida al prestamista por escrito los deducibles máximos que acepta. Verifique los de colisión y cobertura amplia antes de elegir una cotización."
+      ]
+    }
+  },
+  "non-owner": {
+    "en": {
+      "heading": "What if you damage a borrowed car?",
+      "points": [
+        "Describe two possible bills after a crash, one for the car you borrowed and one for the other driver’s car. Ask which policy, if any, would pay each bill.",
+        "If you also rent cars, ask how the answer changes for a weekend rental. Check which vehicles the proposal excludes before you book."
+      ]
+    },
+    "es": {
+      "heading": "¿Y si daña un auto prestado?",
+      "points": [
+        "Piense en dos facturas después de un choque, una por el auto prestado y otra por el del otro conductor. Pregunte si alguna póliza pagaría cada factura.",
+        "Si también renta autos, pregunte qué cambiaría al rentar uno por un fin de semana. Revise qué vehículos excluye la propuesta antes de reservar."
+      ]
+    }
+  },
+  "auto-review": {
+    "en": {
+      "heading": "Find what changed at renewal",
+      "points": [
+        "Look for a car that is now paid off or a driver who moved out. Ask how the insurer recorded each change and when it took effect.",
+        "Compare optional benefits line by line. For example, check both the daily allowance and the total limit for a rental car during repairs."
+      ]
+    },
+    "es": {
+      "heading": "Qué cambió al renovar",
+      "points": [
+        "Busque un auto que ya terminó de pagar o un conductor que se mudó. Pregunte cómo registró la aseguradora cada cambio y desde cuándo se aplica.",
+        "Compare las coberturas opcionales una por una. Por ejemplo, revise el monto diario y el límite total para rentar un auto durante una reparación."
+      ]
+    }
+  },
+  "auto-payments": {
+    "en": {
+      "heading": "Check the first two payment dates",
+      "points": [
+        "Mark the initial payment and the first installment on a calendar. Would both fall before your next paycheck? Ask whether you can choose a different due date.",
+        "Add the payments and fees for the entire term, counting the initial payment only once. Compare that sum with the price for paying in full."
+      ]
+    },
+    "es": {
+      "heading": "Revise las primeras dos fechas de pago",
+      "points": [
+        "Marque el pago inicial y la primera cuota en el calendario. Si ambos vencen antes de que cobre su sueldo, pregunte si puede elegir otra fecha.",
+        "Sume todos los pagos y cargos del período, contando el pago inicial una sola vez. Compare esa suma con el precio de pagar todo de una vez."
+      ]
+    }
+  },
+  "lapse": {
+    "en": {
+      "heading": "Check the gap between policies",
+      "points": [
+        "Ask the previous insurer for the exact time coverage ended. Put that time next to the proposed start time, even if both dates are the same.",
+        "If you made a late payment, ask for written confirmation of whether the insurer reinstated the policy and whether any hours or days remain uncovered."
+      ]
+    },
+    "es": {
+      "heading": "Revise el intervalo entre pólizas",
+      "points": [
+        "Pida a la aseguradora anterior la hora exacta en que terminó la cobertura. Compárela con la hora de inicio propuesta, aunque las fechas coincidan.",
+        "Si pagó tarde, pida que le confirmen por escrito si se reactivó la póliza y si quedó algún día o alguna hora sin cobertura."
+      ]
+    }
+  },
+  "home": {
+    "en": {
+      "heading": "Check the rebuilding estimate",
+      "points": [
+        "Look for a garage conversion, a room addition or custom cabinets on the estimate. Ask how correcting a missing detail would change the dwelling limit.",
+        "If repairs took several months, where would you stay? Compare the dollar limit and time limit for temporary housing under each offer."
+      ]
+    },
+    "es": {
+      "heading": "Revise el cálculo de reconstrucción",
+      "points": [
+        "Busque en el cálculo si se tomó en cuenta una cochera convertida en habitación, una ampliación o gabinetes a medida. Pregunte cómo cambiaría el límite de la vivienda al corregir una omisión.",
+        "Si las reparaciones duraran varios meses, ¿dónde se quedaría? Compare el monto máximo y el plazo para alojamiento temporal en cada oferta."
+      ]
+    }
+  },
+  "condo": {
+    "en": {
+      "heading": "Trace a leak through your unit",
+      "points": [
+        "Imagine water damages a shared wall, your new floor and a sofa. Ask the association and your broker to identify where each repair or replacement appears in the policies.",
+        "If the association bills owners for part of a loss, ask which assessments your proposal covers and what limit applies to your share."
+      ]
+    },
+    "es": {
+      "heading": "Qué revisar si hay una fuga",
+      "points": [
+        "Imagine que el agua daña una pared común, su piso nuevo y un sofá. Pida a la asociación y a su agente que le muestren dónde se contempla cada daño en las pólizas.",
+        "Si la asociación cobra a los propietarios parte de una pérdida, pregunte qué cuotas extraordinarias cubriría su póliza y hasta qué monto."
+      ]
+    }
+  },
+  "renters": {
+    "en": {
+      "heading": "Estimate what it would cost to start over",
+      "points": [
+        "Price a few items you use every day, like a bed, laptop and work clothes. Ask how each quote accounts for age and wear when paying a claim.",
+        "If you share the apartment, check whose belongings appear in the proposal. Ask how a roommate would insure their own things."
+      ]
+    },
+    "es": {
+      "heading": "Calcule cuánto costaría volver a equipar su hogar",
+      "points": [
+        "Busque el precio de artículos de uso diario como una cama, una computadora y ropa de trabajo. Pregunte cómo se consideran la antigüedad y el desgaste al calcular un pago.",
+        "Si comparte el apartamento, revise de quién son los bienes incluidos en la propuesta. Pregunte cómo podría asegurar sus cosas la otra persona."
+      ]
+    }
+  },
+  "landlord": {
+    "en": {
+      "heading": "Plan for time between tenants",
+      "points": [
+        "Compare a routine two-week vacancy with a longer renovation. Ask when the insurer needs notice and which protections might change during the work.",
+        "If a covered repair keeps a unit off the rental market, ask how the insurer would calculate lost rent and what records it would need."
+      ]
+    },
+    "es": {
+      "heading": "Planifique el tiempo entre inquilinos",
+      "points": [
+        "Compare dos semanas sin inquilinos con una remodelación prolongada. Pregunte cuándo debe avisar a la aseguradora y qué coberturas podrían cambiar durante la obra.",
+        "Si una reparación cubierta impide alquilar la unidad, pregunte cómo se calcularía la renta perdida y qué comprobantes se necesitarían."
+      ]
+    }
+  },
+  "property": {
+    "en": {
+      "heading": "Map out who will use the home",
+      "points": [
+        "Put the closing date, renovation period and move-in date on one timeline. Ask which policy would apply if a pipe burst during each stage.",
+        "If you plan to rent a room or let a relative live there, explain who owns the furniture and who pays rent. Ask how that arrangement affects the proposal."
+      ]
+    },
+    "es": {
+      "heading": "Aclare quién usará la vivienda",
+      "points": [
+        "Anote en orden la fecha de cierre de la compra, el período de obras y la mudanza. Pregunte qué póliza se aplicaría si se rompiera una tubería en cada etapa.",
+        "Si va a alquilar un cuarto o dejar que viva allí un familiar, explique de quién son los muebles y quién paga renta. Pregunte cómo afectaría ese acuerdo a la propuesta."
+      ]
+    }
+  },
+  "earthquake": {
+    "en": {
+      "heading": "Compare two earthquake scenarios",
+      "points": [
+        "Ask for an example where only furniture and electronics are damaged. Check how much you would pay before any benefit for belongings applies.",
+        "Then add structural damage and a month away from home. Ask how the deductibles interact and what help would be available for temporary lodging."
+      ]
+    },
+    "es": {
+      "heading": "Compare dos casos de daños por terremoto",
+      "points": [
+        "Pida un ejemplo en el que solo se dañen muebles y aparatos electrónicos. Revise cuánto tendría que pagar antes de recibir una indemnización por sus pertenencias.",
+        "Añada daños a la estructura y un mes fuera de casa. Pregunte cómo se combinarían los deducibles y qué ayuda habría para alojamiento temporal."
+      ]
+    }
+  },
+  "flood": {
+    "en": {
+      "heading": "Match the policy to the property",
+      "points": [
+        "List built-in cabinets, major appliances and loose furniture separately. Ask whether each item falls under building or contents coverage and which deductible would apply.",
+        "If a lender set a deadline, compare it with the earliest confirmed start date. Ask whether a waiting period applies to your purchase."
+      ]
+    },
+    "es": {
+      "heading": "Revise qué partes de la propiedad se asegurarían",
+      "points": [
+        "Anote por separado los gabinetes empotrados, los electrodomésticos grandes y los muebles. Pregunte qué artículos corresponden al edificio o al contenido y qué deducible se aplicaría.",
+        "Si el banco fijó una fecha límite, compárela con la primera fecha de inicio que la aseguradora pueda confirmar. Pregunte si hay un período de espera."
+      ]
+    }
+  },
+  "umbrella": {
+    "en": {
+      "heading": "Check where the extra coverage starts",
+      "points": [
+        "Ask the broker to walk through a claim larger than your auto liability limit. Identify the amount each policy would pay and any gap you would owe.",
+        "Repeat the example for an injury at a rental property you own. Verify that the address and activity are included in the proposal."
+      ]
+    },
+    "es": {
+      "heading": "Cuándo empezaría la protección adicional",
+      "points": [
+        "Pida un ejemplo de una reclamación que supere el límite de responsabilidad civil de su auto. Identifique cuánto pagaría cada póliza y qué diferencia quedaría a su cargo.",
+        "Repita el ejercicio con una lesión en un inmueble que alquila a otra persona. Verifique que la propuesta incluya esa dirección y ese uso."
+      ]
+    }
+  },
+  "commercial": {
+    "en": {
+      "heading": "Check what happens away from the shop",
+      "points": [
+        "If a work van breaks down, would a rented replacement qualify? Ask who can drive it and whether damage to the rental itself is included.",
+        "If employees use their own cars for errands, describe a typical trip. Ask how the business would be protected if a customer made a claim after a crash."
+      ]
+    },
+    "es": {
+      "heading": "Qué pasa fuera del negocio",
+      "points": [
+        "Si se descompone una camioneta de trabajo, ¿qué cobertura tendría una de renta? Pregunte quién podría manejarla y si se incluyen los daños a la camioneta rentada.",
+        "Si sus empleados usan sus propios autos para hacer mandados, describa un viaje habitual. Pregunte cómo se protegería al negocio ante una reclamación de un cliente por un choque."
+      ]
+    }
+  },
+  "delivery": {
+    "en": {
+      "heading": "Follow one order from start to finish",
+      "points": [
+        "Compare the app’s insurance terms with your own policy while you wait, drive to pickup and carry an order. Ask who would handle a crash at each stage.",
+        "If a collision damages both the vehicle and the goods, ask about each loss separately. Check whether the answer changes for deliveries you arrange directly."
+      ]
+    },
+    "es": {
+      "heading": "Siga el recorrido de un pedido",
+      "points": [
+        "Compare el seguro de la aplicación con su póliza mientras espera, va a recoger el pedido y lo transporta. Pregunte quién atendería un choque en cada etapa.",
+        "Si un choque daña el vehículo y la mercancía, pregunte por cada pérdida por separado. Averigüe si algo cambia cuando usted organiza la entrega sin usar la aplicación."
+      ]
+    }
+  },
+  "business": {
+    "en": {
+      "heading": "Before you open the doors",
+      "points": [
+        "Use your opening calendar to compare the day you get the keys, the day equipment arrives and the first day customers enter. Ask when each protection should start.",
+        "Mark who owns the counters, signs and improvements in your lease. Ask which items you would be responsible for replacing after a loss."
+      ]
+    },
+    "es": {
+      "heading": "Antes de abrir al público",
+      "points": [
+        "Compare el día en que recibe las llaves, la llegada del equipo y la primera visita de clientes. Pregunte desde cuándo necesitaría cada cobertura.",
+        "Revise en el contrato de alquiler de quién son los mostradores, los letreros y las mejoras. Pregunte qué tendría que reponer usted en caso de una pérdida."
+      ]
+    }
+  },
+  "general-liability": {
+    "en": {
+      "heading": "Compare a single claim with several claims",
+      "points": [
+        "Ask what limit applies to one customer injury. Then ask how much would remain if a second customer filed a separate claim later in the policy year.",
+        "Have the broker show you the exclusion that would matter most for your work. Try an example involving something a customer left in your care."
+      ]
+    },
+    "es": {
+      "heading": "Compare una reclamación con varias",
+      "points": [
+        "Pregunte qué límite se aplicaría a la lesión de un cliente. Después revise cuánto quedaría si otro cliente presentara una reclamación distinta durante el mismo año de la póliza.",
+        "Pida que le muestren una exclusión que pueda afectar su trabajo. Use como ejemplo un objeto que un cliente dejó a su cuidado."
+      ]
+    }
+  },
+  "workers-comp": {
+    "en": {
+      "heading": "Prepare for changes in payroll",
+      "points": [
+        "Show how a typical shift breaks down for someone who packs orders and drives a truck. Ask what time records the insurer would need to review those duties.",
+        "If you hire extra help each summer, compare a normal month with your busiest month. Ask how the insurer would reconcile estimated payroll with actual wages at audit."
+      ]
+    },
+    "es": {
+      "heading": "Cómo prever cambios en la nómina",
+      "points": [
+        "Describa el turno de una persona que empaca pedidos y maneja un camión. Pregunte qué registros de horas necesitaría la aseguradora para revisar esas tareas.",
+        "Si contrata personal adicional en verano, compare un mes normal con el de mayor actividad. Pregunte cómo se ajustaría la nómina estimada a los salarios reales durante una auditoría."
+      ]
+    }
+  },
+  "business-package": {
+    "en": {
+      "heading": "Compare a package with separate policies",
+      "points": [
+        "Match each existing policy to a section of the package. Flag any protection you cannot locate, especially for rented equipment or stock kept elsewhere.",
+        "Use a fire that damages equipment and closes the shop as an example. Ask which limits, deductibles and waiting periods would apply to repairs and lost income."
+      ]
+    },
+    "es": {
+      "heading": "Compare un paquete con pólizas por separado",
+      "points": [
+        "Busque en el paquete la sección que corresponde a cada póliza actual. Marque lo que no encuentre, en especial el equipo rentado o la mercancía guardada fuera del local.",
+        "Imagine un incendio que daña el equipo y obliga a cerrar. Pregunte qué límites, deducibles y períodos de espera se aplicarían a las reparaciones y a los ingresos perdidos."
+      ]
+    }
+  },
+  "commercial-insurance": {
+    "en": {
+      "heading": "Follow your equipment between locations",
+      "points": [
+        "Pick your most expensive portable tool. Trace it from storage to the vehicle to a customer’s site, and ask which policy would respond to theft at each stop.",
+        "If you work at temporary events, check the address and dates on the event agreement. Ask whether setup and cleanup days are included."
+      ]
+    },
+    "es": {
+      "heading": "Siga el recorrido de su equipo",
+      "points": [
+        "Elija su herramienta portátil más costosa. Siga su recorrido desde la bodega hasta el vehículo y el local del cliente. Pregunte qué póliza respondería por robo en cada lugar.",
+        "Si trabaja en eventos temporales, revise la dirección y las fechas del contrato. Pregunte si se incluyen los días de montaje y desmontaje."
+      ]
+    }
+  },
+  "professional": {
+    "en": {
+      "heading": "Check the dates on a client project",
+      "points": [
+        "Mark when you started a project, delivered the work and first heard about a possible error. Ask how a retroactive date, if any, affects that example.",
+        "If you switch insurers, ask whom to notify about a concern raised before the switch and how long you have to report it."
+      ]
+    },
+    "es": {
+      "heading": "Revise las fechas de un proyecto",
+      "points": [
+        "Anote cuándo empezó el proyecto, cuándo entregó el trabajo y cuándo supo de un posible error. Pregunte cómo influiría una fecha retroactiva, si la hay.",
+        "Si cambia de aseguradora, pregunte a quién avisar sobre un problema que el cliente señaló antes del cambio y cuánto tiempo tiene para reportarlo."
+      ]
+    }
+  },
+  "contractors": {
+    "en": {
+      "heading": "Check the job against the proposal",
+      "points": [
+        "Choose the most demanding part of the job, such as work on a roof. Ask whether the proposal restricts that task, the height or the type of building.",
+        "For work you hire out, ask what proof the insurer expects from each subcontractor. Check when those policies expire against your project schedule."
+      ]
+    },
+    "es": {
+      "heading": "Compare la obra con la propuesta",
+      "points": [
+        "Elija la tarea más exigente, como trabajar en un techo. Pregunte si la propuesta impone restricciones según la tarea, la altura o el tipo de edificio.",
+        "Para los trabajos que subcontrata, pregunte qué comprobantes exige la aseguradora a cada subcontratista. Compare el vencimiento de sus pólizas con el calendario de la obra."
+      ]
+    }
+  },
+  "restaurant": {
+    "en": {
+      "heading": "What if the kitchen loses power?",
+      "points": [
+        "Estimate the value of food in the coolers after a large delivery. Ask whether the answer for spoilage differs between a neighborhood outage and a broken compressor.",
+        "If you need to close for repairs, check when any income benefit would begin. Ask what sales records would help document a busy weekend you missed."
+      ]
+    },
+    "es": {
+      "heading": "¿Y si la cocina se queda sin luz?",
+      "points": [
+        "Calcule el valor de los alimentos refrigerados justo después de una entrega grande. Pregunte si la cobertura por alimentos echados a perder cambia según haya un apagón en la zona o falle el compresor.",
+        "Si tiene que cerrar por reparaciones, pregunte desde cuándo se cubrirían los ingresos perdidos y con qué registros de ventas podría demostrar lo que suele vender un fin de semana."
+      ]
+    }
+  },
+  "retail": {
+    "en": {
+      "heading": "Check inventory beyond the sales floor",
+      "points": [
+        "Take a delivery that arrives before a holiday sale. Compare the value of the shipment plus the stock already on hand with the limit at that location.",
+        "If you sell at pop-up markets, ask what happens to goods in transit or at the booth. Check whether a separate limit applies away from the store."
+      ]
+    },
+    "es": {
+      "heading": "Revise también la mercancía fuera de la tienda",
+      "points": [
+        "Piense en una entrega que llega antes de una venta de temporada. Sume su valor al del inventario existente y compare el total con el límite de ese local.",
+        "Si vende en mercados temporales, pregunte qué pasa con los productos durante el traslado y en el puesto. Revise si hay otro límite fuera de la tienda."
+      ]
+    }
+  },
+  "certificates": {
+    "en": {
+      "heading": "Check what the client expects to receive",
+      "points": [
+        "Look for a request to add the client as an additional insured. Ask whether the insurer needs to issue an endorsement and whether the client wants a copy.",
+        "Compare the project dates with the policy expiration date. If work continues beyond renewal, ask when the client will need an updated certificate."
+      ]
+    },
+    "es": {
+      "heading": "Confirme qué espera recibir el cliente",
+      "points": [
+        "Revise si el cliente pide figurar como asegurado adicional. Pregunte si la aseguradora tendría que emitir un endoso y si el cliente necesita una copia.",
+        "Compare las fechas del proyecto con el vencimiento de la póliza. Si la obra continúa después de la renovación, pregunte cuándo se necesitará un certificado actualizado."
+      ]
+    }
+  },
+  "business-quotes": {
+    "en": {
+      "heading": "Test both quotes with the same loss",
+      "points": [
+        "Choose a loss that would disrupt your business, such as theft of a key machine. Ask each broker to show the limit, deductible and any exclusion for that machine.",
+        "If one price depends on estimated sales or payroll, ask how the final cost could change if you finish the year above or below that estimate."
+      ]
+    },
+    "es": {
+      "heading": "Pruebe ambas cotizaciones con la misma pérdida",
+      "points": [
+        "Elija un caso que interrumpiría su trabajo, como el robo de una máquina esencial. Pida que le muestren el límite, el deducible y cualquier exclusión para esa máquina en ambas ofertas.",
+        "Si el precio depende de una estimación de ventas o nómina, pregunte cómo cambiaría el costo final al cerrar el año por encima o por debajo de esa cifra."
+      ]
+    }
+  },
+  "business-renewal": {
+    "en": {
+      "heading": "Look for changes in the renewal documents",
+      "points": [
+        "Compare this year’s list of endorsements with last year’s. Ask for an example of how a new restriction could affect a job you already booked.",
+        "Check any equipment you sold as well as what you bought. Verify that the renewal lists the right values at each location after a move."
+      ]
+    },
+    "es": {
+      "heading": "Busque cambios en los documentos de renovación",
+      "points": [
+        "Compare la lista de endosos de este año con la anterior. Pida un ejemplo de cómo afectaría una restricción nueva a un trabajo que ya aceptó.",
+        "Revise tanto el equipo que vendió como el que compró. Si se mudó, compruebe que los valores correspondan al equipo que hay ahora en cada local."
+      ]
+    }
+  },
+  "life": {
+    "en": {
+      "heading": "Build a timeline for family expenses",
+      "points": [
+        "Put monthly expenses on a timeline and mark when each one ends. For example, childcare may end years before the last mortgage payment.",
+        "Compare that timeline with the duration of any coverage through work. Ask your employer what happens to that benefit if you change jobs."
+      ]
+    },
+    "es": {
+      "heading": "Organice los gastos familiares por año",
+      "points": [
+        "Anote los gastos mensuales y el año en que terminaría cada uno. Por ejemplo, quizá deje de pagar la guardería varios años antes de liquidar la hipoteca.",
+        "Compare esas fechas con la duración de cualquier seguro de vida de su trabajo. Pregunte a su empleador qué pasaría con ese beneficio si cambia de empleo."
+      ]
+    }
+  },
+  "term-life": {
+    "en": {
+      "heading": "Compare a shorter and a longer term",
+      "points": [
+        "Line up the end of each term with the year you expect to finish paying your mortgage. Count the years of payments left after each policy would end.",
+        "Ask for the premium in the first year after the initial term, if renewal is available. Check whether there is a separate deadline to convert to permanent coverage."
+      ]
+    },
+    "es": {
+      "heading": "Compare un plazo corto con uno más largo",
+      "points": [
+        "Compare el final de cada plazo con el año en que espera liquidar la hipoteca. Cuente cuántos años de pagos quedarían al terminar cada póliza.",
+        "Si puede renovar, pregunte cuál sería la prima el primer año después del plazo inicial. Revise si hay otra fecha límite para convertir la póliza en un seguro permanente."
+      ]
+    }
+  },
+  "whole-life": {
+    "en": {
+      "heading": "Read one year of the illustration",
+      "points": [
+        "Pick a year, such as year ten. Compare the total premiums paid by then with the guaranteed amount you would receive if you gave up the policy that year.",
+        "If the illustration shows dividends, ask for an example without them. Check what you would need to pay and what your beneficiary would receive in that example."
+      ]
+    },
+    "es": {
+      "heading": "Cómo leer un año de la ilustración",
+      "points": [
+        "Elija un año, por ejemplo el décimo. Compare el total de primas pagadas hasta entonces con el monto garantizado que recibiría si cancelara la póliza ese año.",
+        "Si la ilustración muestra dividendos, pida un ejemplo sin ellos. Revise cuánto tendría que pagar y qué recibiría su beneficiario en ese caso."
+      ]
+    }
+  },
+  "final-expense": {
+    "en": {
+      "heading": "Check what your family would receive",
+      "points": [
+        "Ask for a written example of the payment for death from illness in the first year and again after any waiting period. Compare both amounts with your expected expenses.",
+        "If you already prepaid for funeral services, mark the items included in that agreement. Check which costs your family would still need to pay separately."
+      ]
+    },
+    "es": {
+      "heading": "Confirme cuánto recibiría su familia",
+      "points": [
+        "Pida un ejemplo por escrito del pago por fallecimiento debido a una enfermedad durante el primer año y después de cualquier período de espera. Compare ambos montos con los gastos previstos.",
+        "Si ya pagó servicios funerarios por adelantado, marque lo que incluye ese contrato. Revise qué gastos tendría que cubrir su familia por separado."
+      ]
+    }
+  },
+  "motorcycle": {
+    "en": {
+      "heading": "Check passenger protection and custom parts",
+      "points": [
+        "If you carry a passenger, ask which coverage could apply if that person were hurt. Compare the applicable limits across quotes.",
+        "For a customized motorcycle, ask how the insurer would value the bike after a total loss. Check whether the estimate includes the cost of installing custom parts."
+      ]
+    },
+    "es": {
+      "heading": "Revise la protección para pasajeros y piezas especiales",
+      "points": [
+        "Si suele llevar a un pasajero, pregunte qué cobertura podría aplicarse si esa persona se lesionara. Compare los límites de cada oferta.",
+        "Si modificó la moto, pregunte cómo se calcularía su valor en caso de pérdida total. Revise si el cálculo incluye el costo de instalar las piezas especiales."
+      ]
+    }
+  },
+  "riding-gear": {
+    "en": {
+      "heading": "Price a full set of riding gear",
+      "points": [
+        "Add up the cost of replacing your helmet, jacket, boots and gloves after one crash. Ask how any per-item limit compares with the limit for all your gear.",
+        "If you leave gear in a locked saddlebag, ask how a theft claim would differ from a crash claim. Check what proof of ownership the insurer would accept."
+      ]
+    },
+    "es": {
+      "heading": "Calcule el costo de reponer todo su equipo",
+      "points": [
+        "Sume lo que costaría reponer casco, chaqueta, botas y guantes después de un choque. Compare el límite por artículo con el límite para todo el equipo.",
+        "Si deja el equipo en una alforja cerrada con llave, pregunte qué cambiaría en caso de robo en vez de choque. Averigüe cómo podría demostrar que el equipo es suyo."
+      ]
+    }
+  },
+  "rv": {
+    "en": {
+      "heading": "Compare the road with the campsite",
+      "points": [
+        "For a travel trailer, ask which policy would apply if it damaged another vehicle while hitched. Then ask what changes once you unhitch it at the campsite.",
+        "If a guest trips on the steps while you are parked, ask which liability protection might apply and whether the length of your stay matters."
+      ]
+    },
+    "es": {
+      "heading": "Compare el viaje con la estancia en el campamento",
+      "points": [
+        "Si lleva un remolque, pregunte qué póliza se aplicaría si dañara otro vehículo mientras está enganchado. Luego pregunte qué cambiaría al desengancharlo en el campamento.",
+        "Si una visita tropieza en los escalones mientras está estacionado, pregunte qué cobertura de responsabilidad civil podría aplicarse y si influye la duración de la estancia."
+      ]
+    }
+  },
+  "boat": {
+    "en": {
+      "heading": "Check the route before launching",
+      "points": [
+        "Find your usual launch point and farthest destination on a map. Ask the broker to show where any navigation limits fall along that route.",
+        "Compare two kinds of towing, one after a breakdown on the water and one after trailer trouble on the highway. Ask which costs each option includes."
+      ]
+    },
+    "es": {
+      "heading": "Revise la ruta antes de salir a navegar",
+      "points": [
+        "Ubique en un mapa la rampa que usa y su destino más lejano. Pida que le señalen dónde se aplicarían los límites de navegación a lo largo del recorrido.",
+        "Compare el costo de un remolque en el agua por falla del motor con el de una grúa en carretera por avería del remolque. Pregunte qué gastos incluye cada opción."
+      ]
+    }
+  },
+  "sr22": {
+    "en": {
+      "heading": "Keep track of the filing and your license",
+      "points": [
+        "Ask the insurer how you can get a record of when and where it sent the SR-22. Keep that confirmation with the notice that requested it.",
+        "Check directly with the DMV about your license status and any steps still pending before driving. If you change insurers, ask how to coordinate the filing dates."
+      ]
+    },
+    "es": {
+      "heading": "Dé seguimiento al trámite y al estado de su licencia",
+      "points": [
+        "Pregunte a la aseguradora cómo obtener constancia de cuándo y adónde envió el SR-22. Guarde la confirmación junto con el aviso que lo solicitó.",
+        "Antes de manejar, consulte con el DMV el estado de su licencia y si quedan trámites pendientes. Si cambia de aseguradora, pregunte cómo coordinar las fechas de envío del SR-22."
+      ]
+    }
+  },
+  "foreign-license": {
+    "en": {
+      "heading": "Before you pay for a translation",
+      "points": [
+        "Ask whether the insurer needs a translation of your license or driving record. Confirm the format and whether it accepts documents issued electronically.",
+        "If your name appears differently on the license and vehicle registration, ask how to document the difference. Check driving privileges separately with the DMV."
+      ]
+    },
+    "es": {
+      "heading": "Antes de pagar por una traducción",
+      "points": [
+        "Pregunte si la aseguradora necesita una traducción de su licencia o historial de manejo. Confirme el formato y si acepta documentos emitidos en línea.",
+        "Si su nombre aparece de manera distinta en la licencia y el registro del auto, pregunte cómo aclarar la diferencia. Consulte por separado con el DMV si puede manejar."
+      ]
+    }
+  },
+  "no-license": {
+    "en": {
+      "heading": "Review who is listed to drive",
+      "points": [
+        "Ask the broker to point out the registered owner, primary driver and any excluded drivers on the proposal. Check how an exclusion would affect a claim.",
+        "If the usual driver moves away, ask what the insurer would need before someone else takes over. Confirm any change in writing before that person uses the car."
+      ]
+    },
+    "es": {
+      "heading": "Revise quién figura como conductor",
+      "points": [
+        "Pida que le señalen en la propuesta al propietario registrado, al conductor principal y a los conductores excluidos. Pregunte cómo afectaría una exclusión a una reclamación.",
+        "Si el conductor habitual se muda, pregunte qué necesitaría la aseguradora para cambiar de conductor. Confirme el cambio por escrito antes de que la otra persona use el auto."
+      ]
+    }
+  },
+  "policy-review": {
+    "en": {
+      "heading": "Follow a change through your paperwork",
+      "points": [
+        "Choose one recent request, like a change of address. Compare the date you requested with the effective date on the updated policy document.",
+        "Look at the next bill for a charge or credit related to the change. Ask which part applies to the current term and what to expect at renewal."
+      ]
+    },
+    "es": {
+      "heading": "Siga el cambio en sus documentos",
+      "points": [
+        "Elija una solicitud reciente, como un cambio de domicilio. Compare la fecha que solicitó con la fecha en que entró en vigor el cambio según la póliza actualizada.",
+        "Busque en la siguiente factura un cargo o saldo a favor por el cambio. Pregunte qué parte corresponde al período actual y qué esperar al renovar."
+      ]
+    }
+  },
+  "proof": {
+    "en": {
+      "heading": "Check the document before sharing it",
+      "points": [
+        "Ask whether the recipient needs an insurance card, a policy summary or another form. Compare the name, address or vehicle number with the original request.",
+        "Confirm the delivery method with the recipient. If the document is rejected, ask which field needs attention so the insurer can review it."
+      ]
+    },
+    "es": {
+      "heading": "Revise el comprobante antes de compartirlo",
+      "points": [
+        "Pregunte si el destinatario necesita una tarjeta de seguro, un resumen de la póliza u otro documento. Compare el nombre, la dirección o el número del vehículo con la solicitud original.",
+        "Confirme cómo debe entregarlo. Si lo rechazan, pregunte qué dato se debe revisar para pedir a la aseguradora que lo verifique."
+      ]
+    }
+  },
+  "paperwork": {
+    "en": {
+      "heading": "Turn the notice into a short task list",
+      "points": [
+        "Underline each document the insurer requests. Next to each one, note who can provide it and whether the deadline is for sending it or for the insurer to receive it.",
+        "Confirm the delivery channel with your insurer before sharing personal records. Keep a dated receipt and ask how to check for any outstanding items."
+      ]
+    },
+    "es": {
+      "heading": "Organice lo que pide el aviso",
+      "points": [
+        "Subraye cada documento que pide la aseguradora. Anote quién puede proporcionarlo y si la fecha límite corresponde al envío o a la recepción.",
+        "Confirme con la aseguradora cómo entregar los documentos antes de compartir datos personales. Guarde un comprobante con fecha y pregunte cómo verificar si algo sigue pendiente."
+      ]
+    }
+  },
+  "registration": {
+    "en": {
+      "heading": "If the DMV still needs proof",
+      "points": [
+        "Ask the insurer which vehicle identification number it reported and when. Compare that number with the registration notice, especially if you recently replaced a car.",
+        "After any correction, check your registration status directly with the DMV. Ask whether you still need to submit proof or complete another step."
+      ]
+    },
+    "es": {
+      "heading": "Si el DMV aún pide un comprobante",
+      "points": [
+        "Pregunte qué número de identificación del vehículo reportó la aseguradora y en qué fecha. Compárelo con el del aviso de registro, sobre todo si cambió de auto recientemente.",
+        "Después de una corrección, consulte el estado de su registro directamente con el DMV. Pregunte si todavía debe entregar un comprobante o completar otro trámite."
+      ]
+    }
+  },
+  "notary": {
+    "en": {
+      "heading": "Coordinate the visit with each signer",
+      "points": [
+        "Ask the organization receiving the document to specify the notarial act and any witness instructions. Check whether it expects an original or multiple signed copies.",
+        "Tell the office if signers plan to arrive at different times. Confirm how to schedule the visit, when to sign and what the total fee would be for the requested work."
+      ]
+    },
+    "es": {
+      "heading": "Coordine la visita con cada firmante",
+      "points": [
+        "Pida a la institución que recibirá el documento que especifique el acto notarial y las instrucciones sobre testigos. Confirme si necesita un original o varios ejemplares firmados.",
+        "Avise a la oficina si los firmantes planean llegar a distintas horas. Confirme cómo programar la visita, en qué momento firmar y cuánto costaría el servicio completo."
+      ]
+    }
+  },
+  "translation": {
+    "en": {
+      "heading": "Check exactly what needs translating",
+      "points": [
+        "Ask the recipient whether to include stamps, handwritten notes and text on the back of each page. Count those pages when requesting a price and delivery date.",
+        "Confirm how names should appear if two documents use different spellings. Ask whether a digital copy is acceptable or a signed paper copy is needed."
+      ]
+    },
+    "es": {
+      "heading": "Aclare qué partes hay que traducir",
+      "points": [
+        "Pregunte al destinatario si se deben incluir sellos, notas a mano y texto al reverso de cada hoja. Cuente esas páginas al pedir el precio y la fecha de entrega.",
+        "Confirme cómo deben aparecer los nombres si están escritos de forma distinta en dos documentos. Pregunte si se acepta una copia digital o si hace falta una copia firmada en papel."
+      ]
+    }
+  }
+}
