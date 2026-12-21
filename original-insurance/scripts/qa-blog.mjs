@@ -119,17 +119,45 @@ try {
   );
   assert.equal(local.length, 40);
 
+  const localQuotes = {
+    downey: 'type=auto',
+    norwalk: 'type=auto',
+    bellflower: 'type=home&need=renters',
+    lynwood: 'type=auto',
+    cerritos: 'type=auto',
+    whittier: 'type=other&need=business',
+    lakewood: 'type=home&need=homeowners',
+    'pico-rivera': 'type=home&need=renters',
+    montebello: 'type=life',
+    commerce: 'type=commercial',
+    'long-beach': 'type=boat',
+    'santa-fe-springs': 'type=other&need=business-package',
+    'garden-grove': 'type=other&need=general-liability',
+    anaheim: 'type=other&need=business',
+    fullerton: 'type=auto',
+    'huntington-beach': 'type=home&need=condo',
+    'santa-ana': 'type=other&need=business',
+  };
+  let localExamples = 0;
   for (const { path, alternate } of local) {
     await page.goto(base + path);
     const example = page.locator('.takealong a[data-quote][data-focus]');
     const slug = path.split('/').pop();
-    const exampleParams = { lynwood: 'type=auto', 'pico-rivera': 'type=home&need=renters' }[slug];
+    const exampleParams = localQuotes[slug];
+    const directory = path.startsWith('/es/') ? '/es/servicios' : '/services';
+    assert.equal(
+      await page.locator('.community aside a.text-link').getAttribute('href'),
+      directory + '?city=' + slug,
+      path,
+    );
     const target =
       '/quote?' + exampleParams + '&city=' + slug + (path.startsWith('/es/') ? '&lang=es' : '');
     assert.equal(await example.count(), exampleParams ? 1 : 0, path);
     if (exampleParams) {
       assert.equal(await example.getAttribute('href'), target, path);
+      assert.match(await example.innerText(), path.startsWith('/es/') ? /^Cotizar / : /^Get /);
       checkUrl(target);
+      localExamples++;
     }
     const generic = await page
       .locator('a[data-quote]:not([data-focus])')
@@ -205,7 +233,7 @@ try {
   }
 
   console.log(
-    'City photos, language switches, 40 general city pages and 440 campaign links plus 4 local example quotes verified.',
+    `City photos, language switches, 40 general city pages and 440 campaign links plus ${localExamples} local example quotes verified.`,
   );
   const articles = pages.filter((p) => p.article && p.article !== 'index');
   for (const item of articles) {
@@ -249,6 +277,27 @@ try {
       ' articles: translation, checklist, canonical sharing, event isolation, matching quote intent and Quotzal redirects passed.',
   );
   const translations = JSON.parse(readFileSync('src/data/guides-es.json'));
+  // Follow both directories through an actual guide, including a language change.
+  for (const es of [false, true]) {
+    const directory = es ? '/es/servicios' : '/services';
+    await page.goto(base + directory + '?city=montebello&private=test123');
+    await page.locator('[data-featured="life"]').click();
+    for (const spanish of [es, !es]) {
+      await page.waitForLoadState('load');
+      const expected = spanish ? '/es/servicios/' + translations.life.slug : '/services/life';
+      assert.equal(page.url(), base + expected + '?city=montebello');
+      const link = new URL(
+        await page.locator('#overview .actions [data-quote]').getAttribute('href'),
+        base,
+      );
+      assert.deepEqual(Object.fromEntries(link.searchParams), {
+        type: 'life',
+        city: 'montebello',
+        ...(spanish ? { lang: 'es' } : {}),
+      });
+      if (spanish === es) await page.locator('.read-guide').click();
+    }
+  }
   const examples = JSON.parse(readFileSync('src/data/guide-examples.json'));
   assert.deepEqual(new Set(productPaths), new Set(Object.keys(examples).map((id) => '/services/' + id)));
   let quoted = 0;

@@ -16,7 +16,8 @@
       "intro": "Visit us on Paramount Boulevard or get a quote by phone. Compare auto, home, life and business coverage with a Downey broker.",
       "subject": "Two cars, one renewal",
       "example": "A family adds a second car just before renewal. Separate the cost of adding the car from any change to the rate on the first one. Then check whether the new driver has been listed on the right vehicle.",
-      "tip": "Bring both declarations pages and the date you added the car."
+      "tip": "Bring both declarations pages and the date you added the car.",
+      "quoteLabel": "Get an auto quote"
     },
     "es": {
       "caption": "Nuestra oficina en Paramount Boulevard",
@@ -24,13 +25,15 @@
       "intro": "Visítenos en Paramount Boulevard o llámenos. Compare seguros de auto, vivienda, vida y negocios con un agente en Downey.",
       "subject": "Dos autos en una renovación",
       "example": "Una familia agrega un segundo auto justo antes de renovar. Separe el costo del auto nuevo de cualquier cambio de tarifa en el primero. Confirme también a qué vehículo se asignó al nuevo conductor.",
-      "tip": "Traiga las dos páginas de declaraciones y la fecha en que agregó el auto."
+      "tip": "Traiga las dos páginas de declaraciones y la fecha en que agregó el auto.",
+      "quoteLabel": "Cotizar seguro de auto"
     },
     "resource": {
       "en": "Downey emergency preparedness training",
       "es": "Capacitación de Downey para emergencias",
       "url": "https://www.downeyca.org/our-city/departments/emergency-preparedness/c-e-r-t"
-    }
+    },
+    "exampleProduct": "auto-review"
   },
   {
     "slug": "norwalk",
@@ -49,7 +52,8 @@
       "intro": "Moving to Norwalk or renewing a policy? Start with the car, home, family or business you want to protect. We can walk through the costs with you.",
       "subject": "When your commute changes",
       "example": "A driver switches to transit three days a week. The weekend drive to see family still counts. Two dated service receipts can help reconstruct a year of use without guessing.",
-      "tip": "Check the odometer readings on two oil change receipts."
+      "tip": "Check the odometer readings on two oil change receipts.",
+      "quoteLabel": "Get an auto quote"
     },
     "es": {
       "caption": "Ayuntamiento de Norwalk",
@@ -57,13 +61,15 @@
       "intro": "¿Se muda a Norwalk o va a renovar su póliza? Podemos comparar precios y coberturas para su auto, vivienda, familia o negocio.",
       "subject": "Cuando cambia su recorrido",
       "example": "Un conductor empieza a usar el transporte público tres días por semana. Los viajes del fin de semana también cuentan. Dos recibos de mantenimiento con fecha le ayudan a calcular el uso anual.",
-      "tip": "Busque las lecturas del odómetro en dos recibos de cambio de aceite."
+      "tip": "Busque las lecturas del odómetro en dos recibos de cambio de aceite.",
+      "quoteLabel": "Cotizar seguro de auto"
     },
     "resource": {
       "en": "Metro station parking by line",
       "es": "Estacionamiento de Metro por línea",
       "url": "https://www.metro.net/riding/parking/lotsbyline/"
-    }
+    },
+    "exampleProduct": "auto"
   },
   {
     "slug": "bellflower",
@@ -82,7 +88,8 @@
       "intro": "Compare quotes in Bellflower for your car, the place you own or rent, life insurance or your business. See what changes when you adjust a deductible.",
       "subject": "One lease, two roommates",
       "example": "One roommate bought the living room furniture. The other owns a camera and computer. List what belongs to each person and ask whether they need separate policies before sending proof to the landlord.",
-      "tip": "Have the insurance paragraph of the lease ready."
+      "tip": "Have the insurance paragraph of the lease ready.",
+      "quoteLabel": "Get a renters quote"
     },
     "es": {
       "caption": "Ayuntamiento de Bellflower",
@@ -90,13 +97,15 @@
       "intro": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Bellflower. Le explicamos cómo cambia el precio al ajustar el deducible.",
       "subject": "Un contrato y dos compañeros",
       "example": "Una persona compró los muebles de la sala y la otra tiene una cámara y una computadora. Anoten de quién es cada cosa y pregunten si necesitan pólizas separadas antes de entregar el comprobante.",
-      "tip": "Tenga a mano la cláusula de seguro del contrato."
+      "tip": "Tenga a mano la cláusula de seguro del contrato.",
+      "quoteLabel": "Cotizar seguro para inquilinos"
     },
     "resource": {
       "en": "California’s guide to renting a home",
       "es": "Guía de alquiler de California",
       "url": "https://dre.ca.gov/Publications/ResourceGuidebook/index.html"
-    }
+    },
+    "exampleProduct": "renters"
   },
   {
     "slug": "lynwood",
@@ -151,7 +160,8 @@
       "intro": "Whether you’re buying a car or reviewing coverage for your home, family or business in Cerritos, compare your options before choosing a policy.",
       "subject": "Compare the car along with the payment",
       "example": "Two leases may have a similar monthly payment but different requirements for deductibles. Write down the maximum deductible in each agreement and use it when requesting quotes.",
-      "tip": "Keep the two vehicle identification numbers separate."
+      "tip": "Keep the two vehicle identification numbers separate.",
+      "quoteLabel": "Get an auto quote"
     },
     "es": {
       "caption": "Biblioteca de Cerritos",
@@ -159,13 +169,15 @@
       "intro": "¿Va a comprar un auto o revisar su seguro en Cerritos? Compare opciones para su vivienda, su familia, su vehículo o su negocio antes de decidir.",
       "subject": "Compare el auto además del pago mensual",
       "example": "Dos contratos pueden tener pagos similares y requisitos distintos para el deducible. Anote el deducible máximo de cada contrato y úselo al pedir las cotizaciones.",
-      "tip": "Anote por separado los números de identificación de los dos vehículos."
+      "tip": "Anote por separado los números de identificación de los dos vehículos.",
+      "quoteLabel": "Cotizar seguro de auto"
     },
     "resource": {
       "en": "Cerritos Auto Square dealer directory",
       "es": "Directorio de agencias de Cerritos Auto Square",
       "url": "https://www.cerritosautosquare.com/dealers/"
-    }
+    },
+    "exampleProduct": "auto"
   },
   {
     "slug": "whittier",
@@ -184,7 +196,8 @@
       "intro": "Compare auto, home, life and business insurance in Whittier. Tell us what changed since your last renewal so we can look for gaps in coverage.",
       "subject": "When a pop-up becomes a regular stop",
       "example": "A retailer takes stock to a weekend market. Ask how the policy treats a display at the event, inventory in the van overnight and goods kept back at the store. The answers may differ.",
-      "tip": "Estimate the largest load you take to a single event."
+      "tip": "Estimate the largest load you take to a single event.",
+      "quoteLabel": "Get a business quote"
     },
     "es": {
       "caption": "Greenleaf Avenue en Uptown Whittier",
@@ -192,13 +205,15 @@
       "intro": "Compare seguros de auto, vivienda, vida y negocios en Whittier. Cuéntenos qué ha cambiado desde su última renovación para revisar su cobertura.",
       "subject": "Cuando la feria se vuelve habitual",
       "example": "Una comerciante lleva productos a una feria. Pregunte por el exhibidor en el evento, la mercancía que queda en la camioneta por la noche y los artículos en la tienda. Las respuestas pueden ser distintas.",
-      "tip": "Calcule el valor máximo de lo que lleva a un evento."
+      "tip": "Calcule el valor máximo de lo que lleva a un evento.",
+      "quoteLabel": "Cotizar seguro de negocio"
     },
     "resource": {
       "en": "Whittier business licenses",
       "es": "Licencias comerciales de Whittier",
       "url": "https://www.cityofwhittier.org/government/finance/business-license"
-    }
+    },
+    "exampleProduct": "retail"
   },
   {
     "slug": "lakewood",
@@ -217,7 +232,8 @@
       "intro": "Shopping for insurance in Lakewood? Choose a quote for your vehicle, home, family or business. We can help you compare limits and deductibles.",
       "subject": "A garage gains a kitchen",
       "example": "A homeowner plans a separate entrance and a small kitchen for a parent. Explain whether the space will be rented out and who will live there. Ask how the work affects the rebuild estimate.",
-      "tip": "Note the new square footage and expected completion date."
+      "tip": "Note the new square footage and expected completion date.",
+      "quoteLabel": "Get a home quote"
     },
     "es": {
       "caption": "Una calle residencial de Lakewood",
@@ -225,13 +241,15 @@
       "intro": "¿Busca seguro en Lakewood? Elija una cotización para su auto, vivienda, familia o negocio. Le ayudamos a comparar límites y deducibles.",
       "subject": "Una cocina en el antiguo garaje",
       "example": "Una familia planea una entrada independiente y una cocina para un familiar. Explique quién vivirá allí y si se cobrará renta. Pregunte cómo afecta la obra al costo estimado de reconstrucción.",
-      "tip": "Anote la superficie añadida y la fecha de terminación prevista."
+      "tip": "Anote la superficie añadida y la fecha de terminación prevista.",
+      "quoteLabel": "Cotizar seguro de casa"
     },
     "resource": {
       "en": "Lakewood residential development manual (PDF)",
       "es": "Manual de construcción residencial de Lakewood (PDF)",
       "url": "https://www.lakewoodca.gov/files/assets/public/v/8/building-amp-planning/reference-amp-spec-sheets/administrative-manual-for-residential-development-rem.pdf#page=45"
-    }
+    },
+    "exampleProduct": "home"
   },
   {
     "slug": "paramount",
@@ -352,7 +370,8 @@
       "intro": "Compare insurance in Montebello for your car, home, family or business. We’ll help you weigh monthly cost against what you might pay after a claim.",
       "subject": "One family, two timelines",
       "example": "Child care might end in three years while a mortgage continues for twenty. Compare what the same death benefit costs over two terms. Ask separately what happens to the premium at the end of each term.",
-      "tip": "Estimate the years remaining on each major expense."
+      "tip": "Estimate the years remaining on each major expense.",
+      "quoteLabel": "Get a life insurance quote"
     },
     "es": {
       "caption": "Garfield Avenue en Montebello",
@@ -360,13 +379,15 @@
       "intro": "Compare seguros para su auto, vivienda, familia o negocio en Montebello. Revise el costo mensual y cuánto tendría que pagar en caso de un siniestro.",
       "subject": "Una familia con dos plazos",
       "example": "El cuidado infantil puede terminar en tres años y la hipoteca continuar por veinte. Compare el costo del mismo beneficio por fallecimiento a dos plazos. Pregunte qué pasa con la prima al final de cada uno.",
-      "tip": "Calcule los años que le quedan a cada gasto importante."
+      "tip": "Calcule los años que le quedan a cada gasto importante.",
+      "quoteLabel": "Cotizar seguro de vida"
     },
     "resource": {
       "en": "Household spending worksheet from the CFPB",
       "es": "Guía del CFPB para calcular gastos familiares",
       "url": "https://www.consumerfinance.gov/owning-a-home/prepare/assess-your-spending/"
-    }
+    },
+    "exampleProduct": "life"
   },
   {
     "slug": "commerce",
@@ -385,7 +406,8 @@
       "intro": "Need personal or business insurance in Commerce? Start with your car, home, life insurance or company. We can review how you use a vehicle for work.",
       "subject": "Whose goods are in the van?",
       "example": "A wholesaler uses its own van on weekdays and helps a neighboring supplier on Saturdays. Tell the broker who owns the goods and whether the driver receives a delivery fee. Ask about cargo separately.",
-      "tip": "Bring a sample route and the contract’s insurance section."
+      "tip": "Bring a sample route and the contract’s insurance section.",
+      "quoteLabel": "Get a commercial auto quote"
     },
     "es": {
       "caption": "El andén de la estación de Commerce",
@@ -393,13 +415,15 @@
       "intro": "¿Busca un seguro personal o comercial en Commerce? Cotice su auto, vivienda, seguro de vida o negocio. También revisamos el uso de vehículos para el trabajo.",
       "subject": "¿De quién es la mercancía?",
       "example": "Un mayorista usa su camioneta entre semana y ayuda a otro proveedor los sábados. Indique de quién es la mercancía y si cobra por el reparto. Pregunte por separado por la carga.",
-      "tip": "Tenga una ruta de ejemplo y la cláusula de seguros del contrato."
+      "tip": "Tenga una ruta de ejemplo y la cláusula de seguros del contrato.",
+      "quoteLabel": "Cotizar seguro de auto comercial"
     },
     "resource": {
       "en": "Caltrans truck network maps",
       "es": "Mapas de rutas para camiones de Caltrans",
       "url": "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/truck-network-map"
-    }
+    },
+    "exampleProduct": "commercial"
   },
   {
     "slug": "long-beach",
@@ -418,7 +442,8 @@
       "intro": "Compare auto, home, renters, life and business insurance in Long Beach. Choose what you want to protect or tell us about several policies at once.",
       "subject": "From a trailer to a marina slip",
       "example": "A Long Beach family kept a boat on a trailer and now plans to leave it in the water. Ask how the storage change affects the policy, whether the trailer is listed separately and what proof the marina needs before move-in.",
-      "tip": "Note the hull ID, engine details, slip location and start date."
+      "tip": "Note the hull ID, engine details, slip location and start date.",
+      "quoteLabel": "Get a boat quote"
     },
     "es": {
       "caption": "Reflejos del centro de Long Beach en el puerto",
@@ -426,13 +451,15 @@
       "intro": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Long Beach. Elija qué quiere proteger o consúltenos sobre varias pólizas a la vez.",
       "subject": "Del remolque al muelle",
       "example": "Una familia de Long Beach guardaba su lancha en un remolque y ahora la dejará en el agua. Pregunte cómo cambia la póliza, si el remolque aparece por separado y qué comprobante exige la marina antes de ocupar el espacio.",
-      "tip": "Anote la identificación del casco, los datos del motor, el atracadero y la fecha de inicio."
+      "tip": "Anote la identificación del casco, los datos del motor, el atracadero y la fecha de inicio.",
+      "quoteLabel": "Cotizar seguro de barco"
     },
     "resource": {
       "en": "Alamitos Bay Marina information",
       "es": "Información de la marina de Alamitos Bay",
       "url": "https://www.longbeach.gov/park/marine/marinas/alamitos-bay-marina/"
-    }
+    },
+    "exampleProduct": "boat"
   },
   {
     "slug": "santa-fe-springs",
@@ -451,7 +478,8 @@
       "intro": "Get a quote for your vehicle, home, family or business in Santa Fe Springs. If you have a deadline, let the team know when coverage needs to start.",
       "subject": "A bigger order before the holidays",
       "example": "If stock doubles for just six weeks, the value on a quiet day may tell only half the story. Check how the policy handles seasonal peaks and goods kept temporarily at a second address.",
-      "tip": "Compare a normal month’s inventory with the busiest month."
+      "tip": "Compare a normal month’s inventory with the busiest month.",
+      "quoteLabel": "Get a business package quote"
     },
     "es": {
       "caption": "Locomotora histórica en Heritage Park",
@@ -459,13 +487,15 @@
       "intro": "Cotice un seguro para su auto, vivienda, familia o negocio en Santa Fe Springs. Si tiene una fecha límite, díganos cuándo necesita que empiece la cobertura.",
       "subject": "Un pedido grande antes de las fiestas",
       "example": "Si el inventario se duplica por seis semanas, el valor de un día tranquilo puede quedarse corto. Pregunte cómo trata la póliza los aumentos de temporada y la mercancía temporal en otro domicilio.",
-      "tip": "Compare el inventario de un mes normal con el mes de mayor actividad."
+      "tip": "Compare el inventario de un mes normal con el mes de mayor actividad.",
+      "quoteLabel": "Cotizar un paquete para negocios"
     },
     "resource": {
       "en": "Santa Fe Springs business licenses",
       "es": "Licencias comerciales de Santa Fe Springs",
       "url": "https://www.santafesprings.gov/473/Business-Licenses"
-    }
+    },
+    "exampleProduct": "business-package"
   },
   {
     "slug": "la-mirada",
@@ -517,7 +547,8 @@
       "intro": "Looking for coverage in Garden Grove? Compare car, home, life and business insurance. We can also review policies for an apartment or a small shop.",
       "subject": "Read the vendor packet first",
       "example": "An organizer asks a vendor to add a specific organization as an additional insured. Give the exact wording to your broker. Ask whether a policy change is required and how long the insurer needs to review it.",
-      "tip": "Keep the application deadline and the organizer’s legal name handy."
+      "tip": "Keep the application deadline and the organizer’s legal name handy.",
+      "quoteLabel": "Get a liability quote"
     },
     "es": {
       "caption": "Main Street en Garden Grove",
@@ -525,13 +556,15 @@
       "intro": "¿Busca cobertura en Garden Grove? Compare seguros de auto, vivienda, vida y negocios. También podemos revisar opciones para su departamento o local.",
       "subject": "Lea primero los requisitos de la feria",
       "example": "El organizador pide que se incluya a una entidad como asegurada adicional. Entregue el texto exacto a su agente. Pregunte si hace falta modificar la póliza y cuánto tarda la aseguradora en revisarlo.",
-      "tip": "Tenga a mano la fecha límite y el nombre legal del organizador."
+      "tip": "Tenga a mano la fecha límite y el nombre legal del organizador.",
+      "quoteLabel": "Cotizar responsabilidad civil"
     },
     "resource": {
       "en": "Garden Grove Strawberry Festival booths",
       "es": "Puestos del Festival de la Fresa de Garden Grove",
       "url": "https://strawberryfestival.org/vendor-booths/"
-    }
+    },
+    "exampleProduct": "general-liability"
   },
   {
     "slug": "anaheim",
@@ -550,7 +583,8 @@
       "intro": "Compare auto, home, renters, life and business insurance in Anaheim. Start a quote or call us for help comparing prices and coverage.",
       "subject": "The oven stays. Who insures it?",
       "example": "Imagine taking over a space with a built-in oven and buying your own refrigerated case. The lease may put maintenance on you even though the landlord owns the oven. Ask separately about repairs, spoiled inventory and income lost if the shop closes.",
-      "tip": "Mark the equipment clause in the lease and list what you own, rent or borrow."
+      "tip": "Mark the equipment clause in the lease and list what you own, rent or borrow.",
+      "quoteLabel": "Get a business quote"
     },
     "es": {
       "caption": "Anaheim Packing House",
@@ -558,13 +592,15 @@
       "intro": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Anaheim. Pida una cotización o llámenos para comparar precios y coberturas.",
       "subject": "El horno ya estaba ahí. ¿Quién lo asegura?",
       "example": "El local incluye un horno y usted compra una vitrina refrigerada. Aunque el horno sea del dueño, el contrato podría asignarle el mantenimiento a usted. Pregunte por separado sobre reparaciones, alimentos perdidos e ingresos durante un cierre.",
-      "tip": "Marque la cláusula de equipo y anote qué compró, qué alquila y qué tiene prestado."
+      "tip": "Marque la cláusula de equipo y anote qué compró, qué alquila y qué tiene prestado.",
+      "quoteLabel": "Cotizar seguro de negocio"
     },
     "resource": {
       "en": "Anaheim licenses and permits",
       "es": "Licencias y permisos de Anaheim",
       "url": "https://www.anaheim.net/624/License-Permits"
-    }
+    },
+    "exampleProduct": "restaurant"
   },
   {
     "slug": "fullerton",
@@ -583,7 +619,8 @@
       "intro": "From a first car or apartment to a family home or a business, explore insurance in Fullerton. Ask about life coverage or review a renewal with us.",
       "subject": "The roommate who borrows your car",
       "example": "One roommate takes the train three days a week. The other sometimes borrows the car to get to class. Before sharing the keys, ask the insurer how to list the household and describe exactly how often the second person drives.",
-      "tip": "Write down who lives there, who drives and where the car spends the night."
+      "tip": "Write down who lives there, who drives and where the car spends the night.",
+      "quoteLabel": "Get an auto quote"
     },
     "es": {
       "caption": "Estación de tren de Fullerton",
@@ -591,13 +628,15 @@
       "intro": "Desde su primer auto o departamento hasta su casa o negocio, compare seguros en Fullerton. También puede consultar sobre seguro de vida o una renovación.",
       "subject": "Cuando un compañero usa su auto",
       "example": "Una persona toma el tren tres días a la semana. Su compañero de apartamento a veces le pide prestado el auto para ir a clases. Antes de darle las llaves, explique a la aseguradora con qué frecuencia lo usa y pregunte cómo registrarlo.",
-      "tip": "Anote quién vive en casa, quién maneja y dónde pasa la noche el auto."
+      "tip": "Anote quién vive en casa, quién maneja y dónde pasa la noche el auto.",
+      "quoteLabel": "Cotizar seguro de auto"
     },
     "resource": {
       "en": "Cal State Fullerton off-campus housing",
       "es": "Vivienda fuera del campus de Cal State Fullerton",
       "url": "https://offcampushousing.fullerton.edu/"
-    }
+    },
+    "exampleProduct": "auto-review"
   },
   {
     "slug": "huntington-beach",
@@ -616,7 +655,8 @@
       "intro": "Get an insurance quote in Huntington Beach for your auto, home, condo, life or business. We’ll help you check which limits fit your needs.",
       "subject": "Who would replace the flooring?",
       "example": "A previous owner upgraded the floors. The association’s paperwork mentions the original fixtures. Ask how the two policies would handle damage to the new flooring, what caused it and which deductible would apply. Ask separately about flood coverage.",
-      "tip": "Bring the association’s master policy summary and a list of improvements with approximate costs."
+      "tip": "Bring the association’s master policy summary and a list of improvements with approximate costs.",
+      "quoteLabel": "Get a condo quote"
     },
     "es": {
       "caption": "Atardecer en el muelle de Huntington Beach",
@@ -624,13 +664,15 @@
       "intro": "Pida una cotización en Huntington Beach para su auto, casa, condominio, seguro de vida o negocio. Revisemos qué límites de cobertura le convienen.",
       "subject": "¿Quién reemplazaría el piso?",
       "example": "El dueño anterior cambió el piso y la documentación de la asociación menciona los acabados originales. Pregunte cómo tratarían ambas pólizas un daño al piso nuevo según la causa y qué deducible correspondería. Consulte aparte sobre inundaciones.",
-      "tip": "Tenga el resumen de la póliza de la asociación y una lista de las mejoras con su costo aproximado."
+      "tip": "Tenga el resumen de la póliza de la asociación y una lista de las mejoras con su costo aproximado.",
+      "quoteLabel": "Cotizar seguro de condominio"
     },
     "resource": {
       "en": "FEMA flood maps by address",
       "es": "Mapas de inundación de FEMA por dirección",
       "url": "https://msc.fema.gov/portal/home"
-    }
+    },
+    "exampleProduct": "condo"
   },
   {
     "slug": "santa-ana",
@@ -649,7 +691,8 @@
       "intro": "Protect your car, home, family or business in Santa Ana. Compare quotes for a new policy or ask us to review the coverage you already have.",
       "subject": "A bookkeeper opens a second office",
       "example": "The new landlord asks for proof of liability insurance for the space. A bookkeeping client wants evidence of protection for a missed deadline. Read each clause to the broker and ask which policy could respond to each concern.",
-      "tip": "Underline the names, requested limits and due dates in both contracts. Leave client financial records out."
+      "tip": "Underline the names, requested limits and due dates in both contracts. Leave client financial records out.",
+      "quoteLabel": "Get a business quote"
     },
     "es": {
       "caption": "Antiguo tribunal del condado de Orange en Santa Ana",
@@ -657,12 +700,14 @@
       "intro": "Proteja su auto, vivienda, familia o negocio en Santa Ana. Compare cotizaciones para una póliza nueva o pida una revisión de su cobertura actual.",
       "subject": "Una segunda oficina de contabilidad",
       "example": "El propietario pide un comprobante de responsabilidad civil para el local. Un cliente quiere protección por si se incumple un plazo. Lea cada cláusula con su agente y pregunte qué póliza podría responder en cada caso.",
-      "tip": "Subraye nombres, límites y fechas en ambos contratos. No incluya información financiera de sus clientes."
+      "tip": "Subraye nombres, límites y fechas en ambos contratos. No incluya información financiera de sus clientes.",
+      "quoteLabel": "Cotizar seguro de negocio"
     },
     "resource": {
       "en": "Santa Ana planning and building services",
       "es": "Servicios de planificación y construcción de Santa Ana",
       "url": "https://santa-ana.gov/departments/planning-and-building/"
-    }
+    },
+    "exampleProduct": "business"
   }
 ]

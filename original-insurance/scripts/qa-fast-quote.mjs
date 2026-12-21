@@ -93,13 +93,25 @@ for (const engine of [chromium, webkit]) {
           .replace('<html ', '<html data-direct-quotes="enabled" ');
       return route.fulfill({ body, headers, contentType: mime[extname(file)] });
     });
-    for (const [path, selector] of [
+    const journeys = [
       ['/', 'header a[data-quote]'],
       ['/es', 'a.mobile-quote'],
       ['/insurance/anaheim?coverage=life', '.city-hero .actions [data-quote]'],
       ['/es/servicios/seguro-de-auto?city=downey', '.opening .actions [data-quote]'],
       ['/services/auto', '.opening .actions [data-quote]'],
-    ]) {
+      [
+        '/insurance/montebello?coverage=auto',
+        '.takealong [data-quote]',
+        '?type=life&city=montebello',
+      ],
+      [
+        '/es/seguros/commerce?coverage=life',
+        '.takealong [data-quote]',
+        '?type=commercial&city=commerce&lang=es',
+      ],
+    ];
+    for (const [path, selector, exampleQuery] of journeys) {
+      if (exampleQuery) await p.setViewportSize({ width: 320, height: 640 });
       await p.goto(origin + path);
       await p.waitForLoadState('load');
       assert.deepEqual(await p.evaluate(() => window.blocked), [], path);
@@ -108,6 +120,11 @@ for (const engine of [chromium, webkit]) {
       await a.waitFor({ timeout: 4000 });
       const href = await a.evaluate((el) => el.href);
       const expected = target(href);
+      if (exampleQuery) {
+        assert.equal(new URL(expected).search, exampleQuery, path);
+        const box = await a.boundingBox();
+        assert.ok(box.height >= 44 && box.x >= 0 && box.x + box.width <= 320, path);
+      }
       await a.evaluate((el) => {
         const url = new URL(el.href);
         url.searchParams.set('email', 'test-only');
@@ -122,7 +139,11 @@ for (const engine of [chromium, webkit]) {
       assert.ok(!out[0][1], 'Unexpected referrer');
     }
     assert.deepEqual(errors, []);
-    console.log(engine.name(), '5 direct handoffs passed with no referrer or unapproved fields');
+    console.log(
+      engine.name(),
+      journeys.length,
+      'direct handoffs passed with no referrer or unapproved fields',
+    );
   } finally {
     await b.close();
   }

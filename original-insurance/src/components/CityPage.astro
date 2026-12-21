@@ -219,7 +219,7 @@ const nearby: Record<string, string[]> = {
         <Icon size={20} />
       </a>
     ))}
-    <a class="text-link" href={es ? '/es/servicios' : '/services'}>
+    <a class="text-link" href={contextHref(es ? '/es/servicios' : '/services', { city: slug })}>
       {es ? 'Todos los servicios' : 'Browse all services'} <Icon size={17} />
     </a>
     <div class="local-feedback">

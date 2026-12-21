@@ -79,7 +79,7 @@ export function contextHref(href: string, context: QuoteContext): string {
     intentRoutes[url.pathname] ||
     url.pathname.startsWith('/services/') ||
     url.pathname.startsWith('/es/servicios/') ||
-    ['/services', '/insurance-markets', '/es'].includes(url.pathname)
+    ['/services', '/es/servicios', '/insurance-markets', '/es'].includes(url.pathname)
   ) {
     const safe = cleanContext(context);
     if (safe.city) url.searchParams.set('city', safe.city);
