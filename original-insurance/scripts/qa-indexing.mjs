@@ -32,7 +32,7 @@ const titles = new Set();
 const descriptions = new Set();
 const pairs = new Map();
 const links = new Map();
-// Pin the supplied original and its full-frame brightness, contrast and sharpening correction.
+// Pin the original separately from the corrected photo with old sign residue removed.
 const storefront = readFileSync('src/assets/photos/downey-entrance-clean.webp');
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 assert.equal(
@@ -42,8 +42,8 @@ assert.equal(
 );
 assert.equal(
   sha256(storefront),
-  '35b76ebf2e5e76e315d2751582284754f0e23ceaab682c2f464a12c45f86c37c',
-  'Use the exact Downey-Storefront-Clean.webp from the OIS photo library',
+  '27423900282e9ff4bab7705c9deb41c00934c3eb4944ade81d4c8bb13b3e0202',
+  'Use the reviewed Downey storefront retouch with the original sign and entrance',
 );
 const agencyImages = new Set();
 for (const [url, html] of pages) {

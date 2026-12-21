@@ -51,15 +51,15 @@ const lead = city
         ? {
             image: officeViews.workspace,
             alt: es
-              ? 'Escritorios y área de atención al cliente en la oficina'
-              : 'Desks and seating in the customer service area',
+              ? 'Escritorios y sillas en la oficina de Downey'
+              : 'Desks and seating in the Downey office',
           }
         : originalPath === '/contact'
           ? {
               image: officeViews.consultation,
               alt: es
-                ? 'Una asesora revisa las opciones de seguro con un cliente'
-                : 'An advisor reviewing insurance options with a visitor',
+                ? 'Dos sillas para visitantes frente a un escritorio en la oficina de Downey'
+                : 'Two visitor chairs at a desk in the Downey office',
             }
           : undefined;
 const cityQuote = city ? quoteHref(path, es ? 'es' : undefined) : undefined;

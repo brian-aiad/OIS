@@ -41,6 +41,7 @@ const officeView =
   class:list={[
     'page-hero',
     officeView && 'office-view',
+    (image === officeViews.workspace || image === officeViews.consultation) && 'office-interior',
     image === officeViews.consultation && 'contact-intro',
     variant,
     image || Astro.slots.has('visual') ? 'has-image' : 'text-hero',
@@ -102,6 +103,9 @@ const officeView =
   </div>
 </section>
 <style>
+  .office-interior .page-hero-image :global(img) {
+    filter: brightness(1.14) contrast(0.96);
+  }
   /* Keep both the high storefront sign and the entrance visible on narrow screens. */
   :global(main) .page-hero.office-view .page-hero-image {
     margin: 0;

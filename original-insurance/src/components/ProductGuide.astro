@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import LineMotif from './LineMotif.astro';
 import CoverageDiagram from './CoverageDiagram.astro';
 import Photo from './Photo.astro';
+import { fullFramePhotos } from '../data/photography';
 import { catalog, coverageGroups } from '../data/coverage-catalog';
 import { articles } from '../data/blog';
 import summaries from '../data/service-seo.json';
@@ -115,7 +116,7 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
           <h1>{name}</h1>
         </div>
         <div
-          class:list={['photo', { 'show-document': product.id === 'notary' }]}
+          class:list={['photo', { 'full-frame': fullFramePhotos.has(product.image) }]}
           style={{ '--phone-focus': (mobileFocus[product.id] ?? 31) + '%' }}
         >
           <Photo
@@ -349,6 +350,9 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
     display: block;
     aspect-ratio: 1.58;
     object-fit: cover;
+  }
+  .photo.full-frame :global(img) {
+    aspect-ratio: auto;
   }
   .guide-body {
     padding-bottom: clamp(26px, 4vw, 54px);
@@ -635,9 +639,6 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
     }
     .photo :global(img) {
       aspect-ratio: 2.05;
-    }
-    .photo.show-document :global(img) {
-      aspect-ratio: 1.52;
     }
     .intro {
       font-size: 16px;

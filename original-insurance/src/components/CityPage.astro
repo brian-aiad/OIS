@@ -106,7 +106,12 @@ const nearby: Record<string, string[]> = {
       <h1>{t.title}</h1>
     </div>
     <figure
-      class:list={{ storefront: office }}
+      class:list={{
+        storefront: office,
+        platform: slug === 'commerce',
+        skyline: slug === 'lynwood',
+        twilight: slug === 'paramount',
+      }}
       data-motion="photo"
       style={{ '--city-focus': (phoneFocus[slug] ?? 50) + '%' }}
     >
@@ -393,6 +398,21 @@ const nearby: Record<string, string[]> = {
   .city-opening figure.storefront :global(img) {
     aspect-ratio: 5 / 4;
     max-height: none;
+  }
+  /* Keep the station thumbnail at native size. */
+  .city-opening figure.platform {
+    width: 100%;
+    max-width: 300px;
+    justify-self: center;
+  }
+  .city-opening figure.platform :global(img) {
+    aspect-ratio: 3 / 2;
+  }
+  .city-opening figure.skyline :global(img) {
+    filter: brightness(1.18) contrast(0.91);
+  }
+  .city-opening figure.twilight :global(img) {
+    filter: brightness(1.1) contrast(0.97);
   }
   figcaption {
     position: absolute;

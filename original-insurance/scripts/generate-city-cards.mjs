@@ -1,4 +1,4 @@
-// Keep the complete Commerce thumbnail and the upright Santa Fe Springs photograph.
+// Keep the Commerce thumbnail at native resolution and show the full market scene.
 import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 
@@ -9,7 +9,7 @@ for (const [slug, city] of [
   ['santa-fe-springs', 'Santa Fe Springs'],
 ]) {
   const image = await sharp(file('src/assets/photos/place-' + slug + '.webp'))
-    .resize(494, slug === 'commerce' ? 330 : 540, { fit: 'contain', background: '#102942' })
+    .resize(494, 330, { fit: 'contain', background: '#102942', withoutEnlargement: true })
     .png()
     .toBuffer();
   const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
@@ -22,12 +22,12 @@ for (const [slug, city] of [
       <text x="62" y="393" fill="#f3ce85" font-size="38">California</text>
       <text x="62" y="553" font-size="28">originalinsurance.net</text>
     </g>
-    ${slug === 'commerce' ? '<text x="907" y="544" text-anchor="middle" fill="#dbe7f1" font-family="Arial, sans-serif" font-size="18">Photo © Hikki Nagasaki · CC BY-SA 4.0</text>' : ''}
+    ${slug === 'commerce' ? '<text x="907" y="512" text-anchor="middle" fill="#dbe7f1" font-family="Arial, sans-serif" font-size="18">Photo © Hikki Nagasaki · CC BY-SA 4.0</text>' : ''}
   </svg>`;
   await sharp(Buffer.from(card))
     .composite([
       { input: logo, left: 60, top: 66 },
-      { input: image, left: 660, top: slug === 'commerce' ? 150 : 45 },
+      { input: image, left: 660, top: 150 },
     ])
     .jpeg({ quality: 90, mozjpeg: true })
     .toFile(file('public/images/social/place-' + slug + '.jpg'));

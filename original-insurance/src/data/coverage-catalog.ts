@@ -53,7 +53,7 @@ export const catalog = [
     id: 'sr22',
     title: 'SR-22 Filing Assistance',
     image: 'ois-sr22-coverage.webp',
-    alt: 'Driver reading a notice during a phone call',
+    alt: 'A woman reading a letter while talking on the phone',
     description:
       'Received a California DMV notice? Have the dates and wording ready. We can explain what an insurer files, discuss available auto policies and help you identify what to confirm with the DMV. The filing itself does not authorize driving.',
     intent: 'auto&need=sr22',
@@ -283,7 +283,7 @@ export const catalog = [
     id: 'business-renewal',
     title: 'Commercial Insurance Renewals',
     image: 'ois-business-renewal-coverage.webp',
-    alt: 'Business owner reviewing changes on a laptop',
+    alt: 'A woman wearing earbuds and smiling at her laptop',
     description:
       'Did you hire staff, move into a larger space or buy equipment? Bring your renewal and a list of changes. We’ll review how this year’s operations compare with the details on your policy.',
     intent: 'other&need=business',
@@ -403,7 +403,7 @@ export const catalog = [
     id: 'non-owner',
     title: 'Non-Owner Auto Insurance',
     image: 'ois-non-owner-coverage.webp',
-    alt: 'A driver borrowing a relative’s parked car',
+    alt: 'One man handing another the keys beside a parked car',
     description:
       'Do you borrow a car occasionally or need an SR-22 without owning a vehicle? Tell us which cars you use and how often. We’ll check non-owner options and any restrictions for vehicles in your household.',
     intent: 'auto',
