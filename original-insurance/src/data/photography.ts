@@ -4,7 +4,7 @@ import type { ImageMetadata } from 'astro';
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*', { eager: true });
 export const photoByName = (name: string) => photos['../assets/photos/' + name]?.default;
 export const officeViews = {
-  entrance: 'downey-entrance.png',
+  entrance: 'downey-entrance-clean.webp',
   workspace: 'downey-office.webp',
   consultation: 'downey-consultation.webp',
 };

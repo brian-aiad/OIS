@@ -1,5 +1,6 @@
 // Audit what crawlers receive, including generated pages outside pages.json.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
@@ -31,7 +32,19 @@ const titles = new Set();
 const descriptions = new Set();
 const pairs = new Map();
 const links = new Map();
-const storefront = readFileSync('../docs/brand-assets/ois-logo-sources/OIS STOREFRONT.png');
+// Pin the supplied original and its full-frame brightness, contrast and sharpening correction.
+const storefront = readFileSync('src/assets/photos/downey-entrance-clean.webp');
+const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+assert.equal(
+  sha256(readFileSync('../docs/brand-assets/ois-logo-sources/OIS STOREFRONT.png')),
+  'a414a2fff71540f8787d5ef702afe62456714baad2edbd971b7e405322ffcf60',
+  'Preserve the supplied Downey storefront source',
+);
+assert.equal(
+  sha256(storefront),
+  '35b76ebf2e5e76e315d2751582284754f0e23ceaab682c2f464a12c45f86c37c',
+  'Use the exact Downey-Storefront-Clean.webp from the OIS photo library',
+);
 const agencyImages = new Set();
 for (const [url, html] of pages) {
   const { pathname } = new URL(url);
@@ -168,8 +181,23 @@ const [storefrontUrl] = agencyImages;
 assert.ok(storefrontUrl?.startsWith(origin + '/_astro/'), 'Missing agency photograph');
 assert.ok(
   readFileSync(join('dist', new URL(storefrontUrl).pathname)).equals(storefront),
-  'Use the original Downey storefront photograph for the agency',
+  'Use the cleaned Downey storefront photograph for the agency',
 );
+// Astro keeps the source's content hash in the names of resized and converted photos.
+const storefrontBase = new URL(storefrontUrl).pathname.replace(/\.webp$/, '_');
+const storefrontLeads = ['/locations', '/es/ubicacion', '/insurance/downey', '/es/seguros/downey'];
+for (const path of ['/', '/es', '/about', ...storefrontLeads]) {
+  const html = pages.get(origin + path);
+  const photos = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)];
+  assert.ok(
+    photos.some(([, src]) => src.startsWith(storefrontBase)),
+    'Missing storefront at ' + path,
+  );
+  if (storefrontLeads.includes(path)) {
+    const share = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(share?.startsWith(origin + storefrontBase), 'Wrong storefront preview at ' + path);
+  }
+}
 console.log(
   'Indexing checks passed for ' +
     pages.size +
