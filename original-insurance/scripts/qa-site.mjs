@@ -818,6 +818,10 @@ try {
   });
   await page.locator('button[type="submit"]').click();
   await page.locator('#form-status[data-state="error"]').waitFor();
+  assert.equal(
+    await page.locator('#contact-backup a:visible').getAttribute('href'),
+    'tel:+13105388666',
+  );
   assert.equal(await page.locator('#message').inputValue(), 'Mocked browser test, never sent.');
   assert.equal(await page.locator('#email').inputValue(), 'qa@example.com');
   assert.equal(
@@ -840,6 +844,7 @@ try {
   });
   await page.locator('#form-status[data-state="success"]').waitFor();
   assert.equal(await page.locator('#name').inputValue(), '');
+  assert.equal(await page.locator('#contact-backup').isHidden(), true);
   assert.equal(requestCount, 2);
   await page.unroute('https://quotzal.com/api/forms/original-insurance/contact');
   await page.goto(base + '/es#office-message');
@@ -890,6 +895,18 @@ try {
     await staticPage.locator('.journal-help [data-quote]').getAttribute('href'),
     '/quote?type=commercial&lang=es',
   );
+  for (const path of ['/contact', '/es', '/es/contacto']) {
+    await staticPage.goto(base + path + '#contact-form');
+    assert.equal(await staticPage.locator('#contact-form button').isVisible(), false);
+    assert.equal(
+      await staticPage.locator('#contact-backup a:visible').getAttribute('href'),
+      'tel:+13105388666',
+    );
+    assert.equal(
+      await staticPage.locator('.contact-email-option a:visible').getAttribute('href'),
+      'mailto:contact@originalinsurance.net',
+    );
+  }
   await nojs.close();
   assert.equal(errors.length, 0, 'Browser errors: ' + errors.join('; '));
   writeFileSync(

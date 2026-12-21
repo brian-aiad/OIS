@@ -4,7 +4,7 @@ import type { PageData } from '../data/content';
 import { cityPhoto } from '../data/photography';
 import communities from '../data/communities.json';
 import { catalog } from '../data/coverage-catalog';
-import { guidePath } from '../data/service-links';
+import { guidePath, productLink } from '../data/service-links';
 import translations from '../data/guides-es.json';
 import { contact } from '../data/site';
 import { contextHref, quoteHref } from '../intake/context';
@@ -34,6 +34,8 @@ const phoneFocus: Record<string, number> = {
   whittier: 68,
 };
 const services = city.products.map((id) => catalog.find((x) => x.id === id)!);
+const exampleProduct = services.find((product) => product.id === city.exampleProduct);
+const exampleQuote = exampleProduct && productLink(exampleProduct);
 const directory = es ? '/es/ubicacion' : '/locations';
 const language = es ? 'es' : undefined;
 const quote = quoteHref(page.path, language);
@@ -178,6 +180,16 @@ const nearby: Record<string, string[]> = {
       <div>
         <strong>{es ? 'Para su llamada' : 'For your call'}</strong>
         <p>{t.tip}</p>
+        {exampleQuote && t.quoteLabel && (
+          <a
+            class="text-link"
+            data-quote
+            data-focus={city.exampleProduct}
+            href={contextHref(exampleQuote, { city: slug, language })}
+          >
+            {t.quoteLabel} <Icon size={16} />
+          </a>
+        )}
       </div>
     </div>
     <p class="local-ref">
@@ -256,9 +268,11 @@ const nearby: Record<string, string[]> = {
 </div>
 <script>
   const key = new URLSearchParams(location.search).get('coverage');
-  const choice = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-focus]')).find(
-    (a) => a.dataset.focus === key,
-  );
+  const choice = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>(
+      '.city-choices [data-focus], .more-local [data-focus]',
+    ),
+  ).find((a) => a.dataset.focus === key);
   if (choice) {
     const es = document.documentElement.lang === 'es';
     const place = document.querySelector<HTMLElement>('.city-ribbon')!.dataset.place;
@@ -464,6 +478,10 @@ const nearby: Record<string, string[]> = {
   }
   .takealong :global(svg) {
     color: #18568b;
+  }
+  .takealong .text-link {
+    min-height: 44px;
+    margin-top: 4px;
   }
   .takealong strong {
     display: block;

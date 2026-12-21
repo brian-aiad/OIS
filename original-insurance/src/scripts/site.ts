@@ -276,6 +276,7 @@ if (form) {
   const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const label = button.querySelector('span')!;
   const status = document.querySelector<HTMLElement>('#form-status')!;
+  const backup = form.querySelector<HTMLElement>('#contact-backup')!;
   const initial = label.textContent;
   const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('#name, #message');
   // Keep the receipt in memory only. A response lost after acceptance can be retried safely.
@@ -306,6 +307,7 @@ if (form) {
     form.setAttribute('aria-busy', 'true');
     status.textContent = '';
     status.removeAttribute('data-state');
+    backup.hidden = true;
     // Avoid clearing new edits while a slow submission is in flight.
     const controls = form.querySelectorAll<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -340,9 +342,10 @@ if (form) {
           '. Our office will review your message during business hours.';
     } catch {
       status.dataset.state = 'error';
+      backup.hidden = false;
       status.textContent = es
-        ? 'No pudimos confirmar la entrega. Sus datos siguen aquí. Vuelva a intentarlo o llame al (310) 538-8666.'
-        : "We couldn't confirm receipt. Your details are still here. Try again or call (310) 538-8666.";
+        ? 'No pudimos confirmar la entrega. Sus datos siguen aquí. Puede volver a intentarlo.'
+        : "We couldn't confirm receipt. Your details are still here. You can try again.";
     } finally {
       label.textContent = initial;
       form.removeAttribute('aria-busy');
@@ -358,6 +361,9 @@ if (form) {
     }
   });
   button.disabled = false;
+  backup.hidden = true;
+  document.querySelector<HTMLElement>('.contact-required-note')!.hidden = false;
+  form.dataset.ready = 'true';
 }
 
 document

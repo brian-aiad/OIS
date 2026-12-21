@@ -121,6 +121,16 @@ try {
 
   for (const { path, alternate } of local) {
     await page.goto(base + path);
+    const example = page.locator('.takealong a[data-quote][data-focus]');
+    const slug = path.split('/').pop();
+    const exampleParams = { lynwood: 'type=auto', 'pico-rivera': 'type=home&need=renters' }[slug];
+    const target =
+      '/quote?' + exampleParams + '&city=' + slug + (path.startsWith('/es/') ? '&lang=es' : '');
+    assert.equal(await example.count(), exampleParams ? 1 : 0, path);
+    if (exampleParams) {
+      assert.equal(await example.getAttribute('href'), target, path);
+      checkUrl(target);
+    }
     const generic = await page
       .locator('a[data-quote]:not([data-focus])')
       .evaluateAll((nodes) => nodes.map((a) => a.href));
@@ -155,6 +165,7 @@ try {
       path,
     );
     await page.goto(base + path + '?coverage=life&email=test123');
+    if (exampleParams) assert.equal(await example.getAttribute('href'), target, path);
     const es = path.startsWith('/es/');
     const city = path.split('/').pop();
     const photo = await page.locator('.city-hero img').getAttribute('src');
@@ -171,7 +182,7 @@ try {
     const links = await page
       .locator('a[data-quote][data-focus], .city-hero .actions [data-quote]')
       .evaluateAll((nodes) => nodes.map((a) => a.href));
-    assert.equal(links.length, 11);
+    assert.equal(links.length, exampleParams ? 12 : 11);
     for (const [index, href] of links.entries()) {
       checkUrl(href);
       const q = new URL(href).searchParams;
@@ -194,7 +205,7 @@ try {
   }
 
   console.log(
-    'City photos, language switches, 40 general city pages and 440 campaign links verified.',
+    'City photos, language switches, 40 general city pages and 440 campaign links plus 4 local example quotes verified.',
   );
   const articles = pages.filter((p) => p.article && p.article !== 'index');
   for (const item of articles) {

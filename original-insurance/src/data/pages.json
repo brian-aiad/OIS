@@ -614,13 +614,13 @@
   },
   {
     "path": "/insurance/lynwood",
-    "title": "Insurance in Lynwood, CA | Original Insurance",
-    "description": "Get a quote in Lynwood for auto, home, life or business insurance. Have a renewal notice? We can compare the new offer with what you have now.",
+    "title": "Auto insurance in Lynwood, CA | Original Insurance",
+    "description": "Compare auto insurance quotes in Lynwood, CA. Ask our Downey team about deductibles, lender requirements and when coverage can start.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/lynwood",
-    "h1": "Insurance in Lynwood, CA",
-    "intro": "Get a quote in Lynwood for auto, home, life or business insurance. Have a renewal notice? We can compare the new offer with what you have now."
+    "h1": "Auto insurance in Lynwood, CA",
+    "intro": "Buying a car in Lynwood or renewing your policy? Compare auto quotes with the same limits and deductibles. Our Downey team can also help with home, life and business insurance."
   },
   {
     "path": "/insurance/cerritos",
@@ -674,13 +674,13 @@
   },
   {
     "path": "/insurance/pico-rivera",
-    "title": "Insurance in Pico Rivera, CA | Original Insurance",
-    "description": "Get help choosing coverage in Pico Rivera for a vehicle, a home you own or rent, your family or a business. We’ll explain what each option covers.",
+    "title": "Renters insurance in Pico Rivera, CA | Original Insurance",
+    "description": "Compare renters insurance in Pico Rivera, CA. Ask about belongings during a move, liability limits and proof of insurance for your landlord.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/pico-rivera",
-    "h1": "Insurance in Pico Rivera, CA",
-    "intro": "Get help choosing coverage in Pico Rivera for a vehicle, a home you own or rent, your family or a business. We’ll explain what each option covers."
+    "h1": "Renters insurance in Pico Rivera, CA",
+    "intro": "Moving to a rental in Pico Rivera? Check your lease for the liability limit and proof of insurance your landlord asks for. We can also help with auto, home, life and business coverage."
   },
   {
     "path": "/insurance/montebello",
@@ -943,10 +943,10 @@
     "sections": [],
     "faq": [],
     "alternate": "/insurance/lynwood",
-    "title": "Seguros en Lynwood, CA | Original Insurance",
-    "description": "Pida una cotización en Lynwood para su auto, vivienda, seguro de vida o negocio. Si va a renovar, podemos revisar su póliza actual con usted.",
-    "h1": "Seguros en Lynwood, CA",
-    "intro": "Pida una cotización en Lynwood para su auto, vivienda, seguro de vida o negocio. Si va a renovar, podemos revisar su póliza actual con usted."
+    "title": "Seguro de auto en Lynwood, CA | Original Insurance",
+    "description": "Compare cotizaciones de seguro de auto en Lynwood, CA. Consulte en español los deducibles, los requisitos del prestamista y cuándo puede iniciar la cobertura.",
+    "h1": "Seguro de auto en Lynwood, CA",
+    "intro": "¿Va a comprar un auto en Lynwood o a renovar su póliza? Compare cotizaciones con los mismos límites y deducibles. También le ayudamos con seguros de vivienda, vida y negocio."
   },
   {
     "path": "/es/seguros/cerritos",
@@ -1003,10 +1003,10 @@
     "sections": [],
     "faq": [],
     "alternate": "/insurance/pico-rivera",
-    "title": "Seguros en Pico Rivera, CA | Original Insurance",
-    "description": "Elija qué desea proteger en Pico Rivera. Le explicamos las opciones de seguro para su auto, la vivienda que compra o alquila, su familia o su negocio.",
-    "h1": "Seguros en Pico Rivera, CA",
-    "intro": "Elija qué desea proteger en Pico Rivera. Le explicamos las opciones de seguro para su auto, la vivienda que compra o alquila, su familia o su negocio."
+    "title": "Seguro para inquilinos en Pico Rivera, CA | Original Insurance",
+    "description": "Compare seguros para inquilinos en Pico Rivera, CA. Pregunte por sus pertenencias durante la mudanza y el comprobante de seguro para el propietario.",
+    "h1": "Seguro para inquilinos en Pico Rivera, CA",
+    "intro": "¿Va a alquilar en Pico Rivera? Revise qué límite de responsabilidad civil y qué comprobante de seguro pide el contrato. También le ayudamos con seguros de auto, vivienda, vida y negocio."
   },
   {
     "path": "/es/seguros/montebello",

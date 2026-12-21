@@ -111,25 +111,28 @@
     "license": "CC0",
     "en": {
       "caption": "Lynwood from St. Francis",
-      "title": "Insurance in Lynwood, CA",
-      "intro": "Get a quote in Lynwood for auto, home, life or business insurance. Have a renewal notice? We can compare the new offer with what you have now.",
+      "title": "Auto insurance in Lynwood, CA",
+      "intro": "Buying a car in Lynwood or renewing your policy? Compare auto quotes with the same limits and deductibles. Our Downey team can also help with home, life and business insurance.",
       "subject": "Before a Friday pickup",
       "example": "A buyer plans to collect a car after work near Long Beach Boulevard. A quote alone does not confirm coverage. Check the exact start date and time with the insurer before driving away.",
-      "tip": "Ask for the VIN and the lender’s written requirements."
+      "tip": "Ask for the VIN and the lender’s written requirements.",
+      "quoteLabel": "Get an auto quote"
     },
     "es": {
       "caption": "Vista de Lynwood desde St. Francis",
-      "title": "Seguros en Lynwood, CA",
-      "intro": "Pida una cotización en Lynwood para su auto, vivienda, seguro de vida o negocio. Si va a renovar, podemos revisar su póliza actual con usted.",
+      "title": "Seguro de auto en Lynwood, CA",
+      "intro": "¿Va a comprar un auto en Lynwood o a renovar su póliza? Compare cotizaciones con los mismos límites y deducibles. También le ayudamos con seguros de vivienda, vida y negocio.",
       "subject": "Antes de recoger el auto el viernes",
       "example": "Una persona va por su auto después del trabajo cerca de Long Beach Boulevard. Una cotización por sí sola no confirma la cobertura. Verifique con la aseguradora la fecha y la hora de inicio antes de manejar.",
-      "tip": "Pida el número de identificación del vehículo y los requisitos del prestamista."
+      "tip": "Pida el número de identificación del vehículo y los requisitos del prestamista.",
+      "quoteLabel": "Cotizar seguro de auto"
     },
     "resource": {
       "en": "California DMV guide to private sales",
       "es": "Guía del DMV para compras entre particulares",
       "url": "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/registering-a-vehicle-purchased-from-a-private-party/"
-    }
+    },
+    "exampleProduct": "auto"
   },
   {
     "slug": "cerritos",
@@ -309,25 +312,28 @@
     "license": "CC BY-SA 3.0",
     "en": {
       "caption": "El Rancho High School in Pico Rivera",
-      "title": "Insurance in Pico Rivera, CA",
-      "intro": "Get help choosing coverage in Pico Rivera for a vehicle, a home you own or rent, your family or a business. We’ll explain what each option covers.",
+      "title": "Renters insurance in Pico Rivera, CA",
+      "intro": "Moving to a rental in Pico Rivera? Check your lease for the liability limit and proof of insurance your landlord asks for. We can also help with auto, home, life and business coverage.",
       "subject": "Two addresses in the same week",
       "example": "A tenant gets the keys on Monday but moves the last boxes on Saturday. Ask about belongings at both addresses during the overlap. Confirm the correct apartment number before sharing a certificate.",
-      "tip": "Write down the key pickup and move-out dates."
+      "tip": "Write down the key pickup and move-out dates.",
+      "quoteLabel": "Get a renters quote"
     },
     "es": {
       "caption": "Escuela El Rancho en Pico Rivera",
-      "title": "Seguros en Pico Rivera, CA",
-      "intro": "Elija qué desea proteger en Pico Rivera. Le explicamos las opciones de seguro para su auto, la vivienda que compra o alquila, su familia o su negocio.",
+      "title": "Seguro para inquilinos en Pico Rivera, CA",
+      "intro": "¿Va a alquilar en Pico Rivera? Revise qué límite de responsabilidad civil y qué comprobante de seguro pide el contrato. También le ayudamos con seguros de auto, vivienda, vida y negocio.",
       "subject": "Dos domicilios en una semana",
       "example": "Una inquilina recibe las llaves el lunes y termina la mudanza el sábado. Pregunte por sus pertenencias en ambos domicilios durante esos días. Confirme el número de apartamento antes de entregar el comprobante.",
-      "tip": "Anote cuándo recibe las llaves y cuándo deja la vivienda anterior."
+      "tip": "Anote cuándo recibe las llaves y cuándo deja la vivienda anterior.",
+      "quoteLabel": "Cotizar seguro para inquilinos"
     },
     "resource": {
       "en": "Pico Rivera water services",
       "es": "Servicio de agua en Pico Rivera",
       "url": "https://www.pico-rivera.org/water-services/"
-    }
+    },
+    "exampleProduct": "renters"
   },
   {
     "slug": "montebello",

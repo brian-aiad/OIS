@@ -37,7 +37,7 @@ const copy = (en: string, spanish: string) => (es ? spanish : en);
       </a>
     )}
   </div>
-  <p class="contact-required-note">
+  <p class="contact-required-note" hidden>
     {copy('An asterisk marks required fields.', 'El asterisco indica los campos obligatorios.')}
   </p>
   <form
@@ -130,14 +130,10 @@ const copy = (en: string, spanish: string) => (es ? spanish : en);
       <span>{copy('Send message', 'Enviar mensaje')}</span> <Icon />
     </button>
     <p id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
-    <noscript>
-      <p class="form-note">
-        {copy(
-          'Enable JavaScript or use the email link below.',
-          'Active JavaScript o use el enlace de correo electrónico.',
-        )}
-      </p>
-    </noscript>
+    <p id="contact-backup">
+      {copy('Call our Downey office at', 'Llame a la oficina de Downey al')}{' '}
+      <a href={contact.phoneHref}>{contact.phone}</a>.
+    </p>
   </form>
   <p class="contact-email-option">
     {copy('Prefer email?', '¿Prefiere escribirnos por correo?')}{' '}
@@ -149,6 +145,11 @@ const copy = (en: string, spanish: string) => (es ? spanish : en);
     scroll-margin-top: 24px;
     min-width: 0;
   }
+  /* Keep the contact anchor and direct options usable if the script never loads. */
+  #contact-form:not([data-ready]) > :not(#contact-backup) {
+    display: none;
+  }
+  #contact-backup a,
   #office-message .contact-form-heading a {
     display: inline-flex;
     align-items: center;
