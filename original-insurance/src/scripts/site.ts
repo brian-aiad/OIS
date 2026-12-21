@@ -51,7 +51,12 @@ document.addEventListener('click', (event) => {
 });
 
 const menu = document.querySelector<HTMLDialogElement>('#mobile-nav');
-const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
+const menuButton = document.querySelector<HTMLButtonElement>('button.menu-toggle');
+const menuFallback = document.querySelector<HTMLElement>('[data-menu-fallback]');
+if (menu && menuButton && typeof menu.showModal === 'function') {
+  menuButton.hidden = false;
+  if (menuFallback) menuFallback.hidden = true;
+}
 menuButton?.addEventListener('click', () => {
   menu?.showModal();
   menuButton.setAttribute('aria-expanded', 'true');

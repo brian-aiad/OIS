@@ -262,7 +262,7 @@ try {
         await page.locator('.team-hero a[href^="tel:"]').getAttribute('href'),
         'tel:+13105388666',
       );
-      assert.equal(await page.locator('.team-hero a[href="/contact#contact-form"]').count(), 1);
+      assert.equal(await page.locator('.team-hero a[href="/contact#office-message"]').count(), 1);
       const profiles = page.locator('main .team-owner, main .members li');
       assert.equal(await profiles.count(), 16);
       const names = await profiles.locator('h2, h3').allTextContents();
@@ -310,7 +310,7 @@ try {
       );
       assert.equal(await page.locator('#business a[href="/business-insurance-downey"]').count(), 1);
       assert.equal(await page.locator('#sales a[data-quote]').count(), 1);
-      assert.equal(await page.locator('#service a[href="/contact#contact-form"]').count(), 1);
+      assert.equal(await page.locator('#service a[href="/contact#office-message"]').count(), 1);
       assert.equal(await page.locator('#operations a[href="/about"]').count(), 1);
     }
     if (item.path === '/' || item.path === '/services') {

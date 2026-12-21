@@ -37,6 +37,17 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = 'http://127.0.0.1:' + server.address().port;
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {
+  const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const menuStaticPage = await noJs.newPage();
+  for (const path of ['/', '/es', '/services', '/es/servicios', '/insurance/anaheim', '/es/seguros/anaheim']) {
+    await menuStaticPage.goto(base + path);
+    const fallback = menuStaticPage.locator('[data-menu-fallback]');
+    assert.ok(await fallback.isVisible(), path);
+    await fallback.locator('summary').click();
+    assert.ok(await fallback.locator('nav a').first().isVisible(), path);
+    assert.equal(await menuStaticPage.locator('button.menu-toggle:visible').count(), 0, path);
+  }
+  await noJs.close();
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     reducedMotion: 'reduce',
@@ -325,6 +336,17 @@ try {
     assert.equal(await page.locator('.coverage-tile:visible').count(), productPaths.length, directory);
   }
   await page.setViewportSize({ width: 390, height: 844 });
+  for (const [directory, prefix, terms] of [
+    ['/services', '/services/', [['landlord insurance', 'landlord'], ['coverage for renters', 'renters'], ['home owners insurance', 'home'], ['motor home insurance', 'rv'], ['motor cycle', 'motorcycle']]],
+    ['/es/servicios', '/es/servicios/', [['seguro para mi carro', 'auto'], ['seguro de mi casa', 'home'], ['quiero cotizar mi auto', 'auto']]],
+  ]) {
+    await page.goto(base + directory);
+    for (const [term, id] of terms) {
+      await page.fill('#find-insurance', term);
+      const expected = directory.startsWith('/es') ? prefix + translations[id].slug : prefix + id;
+      assert.equal(await page.locator('#service-matches [data-keywords]:visible').first().getAttribute('href'), expected, term);
+    }
+  }
   await page.goto(base + '/es/servicios');
   for (const [term, id] of [
     ['seguro de vida', 'life'],

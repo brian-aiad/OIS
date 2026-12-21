@@ -89,6 +89,15 @@ for (const [url, html] of pages) {
   if (agency) agencyImages.add(agency.image?.[0]);
   assert.equal(leads.get(url), primary, 'Sitemap and page disagree at ' + url);
   const main = html.split('<main')[1].split('</main>')[0];
+  if (/^\/(?:es\/)?(?:insurance|seguros|services|servicios)\/[^/]+$/.test(pathname)) {
+    const sectionNav = main.match(/<nav class="section-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(sectionNav, 'Missing section navigation at ' + url);
+    const targets = [...sectionNav.matchAll(/href="#([a-z-]+)"/g)].map((m) => m[1]);
+    assert.equal(targets.length, 3, 'Expected three section links at ' + url);
+    for (const target of targets) {
+      assert.ok(main.includes('id="' + target + '"'), 'Missing section ' + target + ' at ' + url);
+    }
+  }
   assert.doesNotMatch(
     main,
     /illustrative (image|view)|photos (are illustrative|illustrate)|enhanced view|imagen (ilustrativa|retocada)|fotos son ilustrativas/i,

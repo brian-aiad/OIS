@@ -10,6 +10,7 @@ import { contact } from '../data/site';
 import { contextHref, quoteHref } from '../intake/context';
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
+import SectionLinks from './SectionLinks.astro';
 interface Props {
   page: PageData;
 }
@@ -177,13 +178,20 @@ const nearby: Record<string, string[]> = {
     </a>
   </div>
 </div>
+<div class="container">
+  <SectionLinks spanish={es} links={[
+    { id: 'local-example', label: es ? 'Ejemplo local' : 'Local example' },
+    { id: 'local-guides', label: es ? 'Guías' : 'Guides' },
+    { id: 'nearby-areas', label: es ? 'Ciudades cercanas' : 'Nearby areas' },
+  ]} />
+</div>
 <section class="container community">
   <div>
     <p class="eyebrow">
       {es ? 'Un ejemplo en ' : 'An example in '}
       {city.name}
     </p>
-    <h2>{t.subject}</h2>
+    <h2 id="local-example">{t.subject}</h2>
     <p>{t.example}</p>
     <div class="takealong">
       <Icon name="file" size={24} />
@@ -214,14 +222,14 @@ const nearby: Record<string, string[]> = {
     <div class="actions">
       <a
         class="button button-ink"
-        href={es ? '/es/contacto#office-message' : '/contact#contact-form'}
+        href={es ? '/es/contacto#office-message' : '/contact#office-message'}
       >
         {es ? 'Escribir a la oficina' : 'Message the office'} <Icon size={17} />
       </a>
     </div>
   </div>
   <aside>
-    <h2>{es ? 'Guías de seguros' : 'Coverage guides'}</h2>
+    <h2 id="local-guides">{es ? 'Guías de seguros' : 'Coverage guides'}</h2>
     {services.map((product) => (
       <a class="place-guide" href={contextHref(guidePath(product.id, es), { city: slug })}>
         <Photo src={product.image} alt="" widths={[96, 160]} sizes="68px" />
@@ -254,7 +262,7 @@ const nearby: Record<string, string[]> = {
       ))}
     </div>
   </section>
-  <nav class="neighbor" aria-label={es ? 'Ciudades cercanas' : 'Nearby areas'}>
+  <nav class="neighbor" id="nearby-areas" aria-label={es ? 'Ciudades cercanas' : 'Nearby areas'}>
     <a href={directory + '#service-areas'}>
       <Icon name="pin" size={19} />
       {es ? 'Todas las ciudades' : 'All service areas'}

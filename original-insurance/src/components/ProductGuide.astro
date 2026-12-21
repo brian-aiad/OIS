@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import LineMotif from './LineMotif.astro';
 import CoverageDiagram from './CoverageDiagram.astro';
 import Photo from './Photo.astro';
+import SectionLinks from './SectionLinks.astro';
 import { fullFramePhotos } from '../data/photography';
 import { catalog, coverageGroups } from '../data/coverage-catalog';
 import { articles } from '../data/blog';
@@ -37,7 +38,7 @@ const helpLink = office
     : '/locations'
   : es
     ? '/es#office-message'
-    : '/contact#contact-form';
+    : '/contact#office-message';
 const helpLabel = office ? (es ? 'Cómo llegar' : 'Plan a visit') : es ? 'Escríbanos' : 'Message us';
 const guide = es ? localized : productGuides[product.id];
 const summary = es ? localized : summaries[product.id];
@@ -145,6 +146,11 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
       </div>
     </div>
     <div class="container guide-body">
+      <SectionLinks spanish={es} links={[
+        { id: 'checklist', label: es ? 'Lista' : 'Checklist' },
+        { id: 'example-title', label: es ? 'Ejemplo' : 'Example' },
+        { id: 'related-guides', label: es ? 'Guías relacionadas' : 'Related guides' },
+      ]} />
       <div class="preparation">
         <div>
           <h2 id="checklist">{es ? 'Qué tener a la mano' : 'What to have ready'}</h2>
@@ -231,7 +237,7 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
         </aside>
       )}
       <div class="related">
-        <h2>{es ? 'Guías relacionadas' : 'Related guides'}</h2>
+        <h2 id="related-guides">{es ? 'Guías relacionadas' : 'Related guides'}</h2>
         <div class="actions">
           {related.map((a) => (
             <a href={guidePath(a.id, es)}>

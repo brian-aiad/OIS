@@ -9,7 +9,7 @@ interface Props {
 }
 const { lang = 'en' } = Astro.props;
 const policyHelp =
-  Astro.props.helpHref ?? (Astro.url.pathname === '/contact' ? '#contact-form' : undefined);
+  Astro.props.helpHref ?? (Astro.url.pathname === '/contact' || Astro.url.pathname === '/es/contacto' ? '#office-message' : undefined);
 ---
 
 <nav

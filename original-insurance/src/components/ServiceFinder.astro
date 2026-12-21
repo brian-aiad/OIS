@@ -35,10 +35,10 @@ const aliases: Partial<Record<(typeof catalog)[number]['id'], string>> = {
   restaurant: 'food cafe bakery restaurante comida مطعم',
   retail: 'store boutique tienda local محل',
   delivery: 'delivery driver courier van reparto entregas توصيل',
-  home: 'house property homeowner homeowners casa vivienda hogar منزل المنزل بيت منازل',
+  home: 'house property homeowner homeowners home owner owners casa vivienda hogar منزل المنزل بيت منازل',
   condo: 'condominium ho6 condominio apartamento',
-  renters: 'apartment tenant lease move in rental inquilino inquilinos renta alquiler مستأجر إيجار',
-  landlord: 'rental owner property duplex arrendador propietario renta مالك العقار',
+  renters: 'renters rental apartment tenant lease move in coverage inquilino inquilinos renta alquiler مستأجر إيجار',
+  landlord: 'landlord rental owner property duplex arrendador arrendadores propietario renta مالك العقار',
   property: 'buildings estructura propiedad عقار',
   flood: 'water inundación فيضان',
   earthquake: 'quake seismic terremoto temblor زلزال',
@@ -47,9 +47,9 @@ const aliases: Partial<Record<(typeof catalog)[number]['id'], string>> = {
   'term-life': 'temporary fixed term years vida plazo término vida temporal حياة مؤقت',
   'whole-life': 'permanent lifetime vida permanente entera حياة دائم',
   'final-expense': 'burial funeral gastos finales entierro',
-  motorcycle: 'bike moto motocicleta دراجة نارية',
+  motorcycle: 'bike motor cycle moto motocicleta دراجة نارية',
   'riding-gear': 'helmet motorcycle accessories casco',
-  rv: 'motorhome camper trailer casa rodante',
+  rv: 'motorhome motor home camper trailer casa rodante',
   boat: 'watercraft marine vessel barco lancha قارب',
   sr22: 'sr 22 reinstatement dmv filing',
   proof: 'insurance card id card proof documents tarjeta comprobante seguro بطاقة التأمين',
@@ -152,6 +152,12 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
       'a',
       'i',
       'my',
+      'mi',
+      'mis',
+      'me',
+      'to',
+      'with',
+      'coverage',
       'for',
       'need',
       'an',
@@ -190,7 +196,10 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
       for (const { node, title, other, primary } of entries) {
         const match =
           tokens.length > 0 &&
-          tokens.every((t) => title.includes(t) || other.includes(t) || primary.includes(t));
+          tokens.every((t) =>
+            [title, other, primary.join(' ')]
+              .some((value) => value.split(' ').some((word) => word.startsWith(t))),
+          );
         node.hidden = !match;
         if (!match) continue;
         const score =

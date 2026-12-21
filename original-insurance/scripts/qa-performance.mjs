@@ -48,10 +48,12 @@ for (const id of [
   'registration',
   'translation',
 ]) {
-  assistance.set('/services/' + id, '/contact#contact-form');
+  assistance.set('/services/' + id, '/contact#office-message');
   assistance.set('/es/servicios/' + translations[id].slug, '/es#office-message');
 }
 for (const route of assistance.keys()) assert.ok(guides.includes(route), route);
+assistance.set('/contact', '#office-message');
+assistance.set('/es/contacto', '#office-message');
 // Include every published route, even when a blog or city is generated separately.
 const paths = [
   ...readFileSync(resolve(dist, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g),
