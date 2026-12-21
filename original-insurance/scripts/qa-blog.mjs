@@ -242,6 +242,29 @@ try {
   assert.deepEqual(new Set(productPaths), new Set(Object.keys(examples).map((id) => '/services/' + id)));
   let quoted = 0;
   page.setDefaultTimeout(6500);
+  for (const [directory, es] of [['/services', false], ['/es/servicios', true]]) {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(base + directory);
+    const shortcuts = page.locator('.highlight-grid a:visible');
+    await shortcuts.first().waitFor();
+    const featured = await shortcuts.evaluateAll((links) =>
+      links.map((link) => [link.dataset.featured, link.pathname]),
+    );
+    assert.equal(new Set(featured.map(([, path]) => path)).size, 6, directory);
+    for (const [id, path] of featured) {
+      assert.equal(path, directory + '/' + (es ? translations[id].slug : id), directory);
+    }
+    await page.locator('#browse-group a[href="#family"]').click();
+    await page.locator('#family').waitFor({ state: 'visible' });
+    assert.equal(await shortcuts.count(), 0, directory);
+    await page.locator('#family [data-all-groups]').click();
+    await shortcuts.first().waitFor();
+    await page.locator('.browse-everything').click();
+    await page.locator('.directory-group:visible').nth(1).waitFor();
+    assert.equal(await shortcuts.count(), 0, directory);
+    assert.equal(await page.locator('.coverage-tile:visible').count(), productPaths.length, directory);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '/es/servicios');
   for (const [term, id] of [
     ['seguro de vida', 'life'],

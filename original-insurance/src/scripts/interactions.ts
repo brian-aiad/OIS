@@ -219,14 +219,13 @@ for (const index of all('.footer-index')) {
 const category = document.querySelector<HTMLElement>('#browse-group');
 if (category) {
   const groups = all('.directory-group');
-  const phone = narrow;
   const highlights = document.querySelector<HTMLElement>('.service-highlights');
   // Leave all guides in the HTML for ordinary anchor navigation without JavaScript.
   function showCategory(scroll: boolean) {
     const anchor = document.getElementById(location.hash.slice(1));
     const target = anchor?.closest('.directory-group');
     const showAll = anchor?.id === 'more-insurance';
-    if (highlights) highlights.hidden = !!target || showAll || phone.matches;
+    if (highlights) highlights.hidden = !!target || showAll;
     for (const group of groups) group.hidden = target ? target !== group : !showAll;
     for (const link of all<HTMLAnchorElement>('a', category!)) {
       if (link.hash === (target ? '#' + target.id : showAll ? '#more-insurance' : ''))
@@ -281,7 +280,6 @@ if (category) {
     }
   });
   window.addEventListener('hashchange', () => showCategory(true));
-  phone.addEventListener('change', () => showCategory(false));
   showCategory(true);
 }
 for (const box of all('.company-lookup')) {

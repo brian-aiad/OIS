@@ -211,11 +211,11 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
       </div>
       <section class="guide-example" aria-labelledby="example-title">
         <h2 id="example-title">{example.heading}</h2>
-        <ul>
+        <ol>
           {example.points.map((point) => (
             <li>{point}</li>
           ))}
-        </ul>
+        </ol>
       </section>
       {product.id === 'business' && <CoverageDiagram type="business" />}
       {article && (
@@ -472,17 +472,24 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
     padding-block: clamp(24px, 3vw, 36px);
     break-inside: avoid;
   }
-  .guide-example ul {
+  .guide-example ol {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 34ch), 1fr));
-    gap: 14px clamp(32px, 5vw, 72px);
-    padding-left: 1.2em;
-    margin: 16px 0 0;
+    gap: 18px clamp(32px, 5vw, 72px);
+    padding-left: 0;
+    margin: 20px 0 0;
     line-height: 1.55;
-    list-style: disc;
+    list-style: decimal-leading-zero;
+  }
+  .guide-example li {
+    margin-left: 1.75em;
+    padding-left: 0.7em;
+    border-left: 2px solid var(--gold);
   }
   .guide-example li::marker {
     color: var(--ois-action);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
   }
   .reading a,
   .related a {

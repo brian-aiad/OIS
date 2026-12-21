@@ -69,7 +69,7 @@ const featured = [
               src={catalog.find((item) => item.id === id)!.image}
               alt=""
               widths={[400, 720, 1080]}
-              sizes="(max-width: 1020px) 34vw, 24vw"
+              sizes="(max-width: 519px) 45vw, (max-width: 1130px) 34vw, 24vw"
             />
             <span>
               {es ? spanish : en}
@@ -420,6 +420,31 @@ const featured = [
     #more-insurance {
       display: flow-root;
     }
+    .service-highlights {
+      margin-top: 28px;
+    }
+    .service-highlights h2 {
+      font-size: 21px;
+    }
+    .highlight-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 14px;
+      margin-top: 14px;
+    }
+    .highlight-grid a {
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+    .highlight-grid span {
+      gap: 5px;
+      padding-block: 9px;
+      min-height: 44px;
+      font-size: 15px;
+    }
+    .highlight-grid span :global(svg) {
+      width: 16px;
+      flex: none;
+    }
     .directory-group {
       padding-top: 18px;
     }
@@ -431,7 +456,8 @@ const featured = [
     }
   }
   @media (min-width: 520px) and (max-width: 760px) {
-    .topic-list {
+    .topic-list,
+    .highlight-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
