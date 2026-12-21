@@ -31,6 +31,8 @@ const titles = new Set();
 const descriptions = new Set();
 const pairs = new Map();
 const links = new Map();
+const storefront = readFileSync('../docs/brand-assets/ois-logo-sources/OIS STOREFRONT.png');
+const agencyImages = new Set();
 for (const [url, html] of pages) {
   const { pathname } = new URL(url);
   const head = html.split('</head>')[0];
@@ -70,6 +72,8 @@ for (const [url, html] of pages) {
     ...head.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs),
   ].map((m) => JSON.parse(m[1]));
   const primary = nodes.find((n) => n['@id'] === url + '#webpage')?.primaryImageOfPage?.url;
+  const agency = nodes.find((n) => n['@type'] === 'InsuranceAgency');
+  if (agency) agencyImages.add(agency.image?.[0]);
   assert.equal(leads.get(url), primary, 'Sitemap and page disagree at ' + url);
   const main = html.split('<main')[1].split('</main>')[0];
   assert.doesNotMatch(
@@ -158,6 +162,13 @@ assert.deepEqual(
   [...pages.keys()].filter((url) => !reachable.has(url)),
   [],
   'No crawlable links from homepage',
+);
+assert.equal(agencyImages.size, 1, 'All agency pages must point to the same office photo');
+const [storefrontUrl] = agencyImages;
+assert.ok(storefrontUrl?.startsWith(origin + '/_astro/'), 'Missing agency photograph');
+assert.ok(
+  readFileSync(join('dist', new URL(storefrontUrl).pathname)).equals(storefront),
+  'Use the original Downey storefront photograph for the agency',
 );
 console.log(
   'Indexing checks passed for ' +

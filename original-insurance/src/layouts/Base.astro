@@ -6,7 +6,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import EditorialTrust from '../components/EditorialTrust.astro';
 import { intentRoutes, quoteHref } from '../intake/context';
-import entrance from '../assets/photos/downey-entrance.webp';
+import entrance from '../assets/photos/downey-entrance.png';
 import { pageImages } from '../data/photography';
 import { getPage } from '../data/content';
 import { agencyLicense, origin, contact, cities, coverage } from '../data/site';
@@ -362,7 +362,10 @@ if (path !== '/' && !noindex)
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:card"
+      content={images && images.height >= images.width ? 'summary' : 'summary_large_image'}
+    />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />

@@ -22,7 +22,6 @@ const office = slug === 'downey';
 const photo = cityPhoto(slug);
 // Keep signs, rooftops and skylines in view above the mobile caption.
 const phoneFocus: Record<string, number> = {
-  downey: 24,
   'la-mirada': 20,
   'huntington-beach': 24,
   'santa-ana': 23,
@@ -106,7 +105,11 @@ const nearby: Record<string, string[]> = {
       </nav>
       <h1>{t.title}</h1>
     </div>
-    <figure data-motion="photo" style={{ '--city-focus': (phoneFocus[slug] ?? 50) + '%' }}>
+    <figure
+      class:list={{ storefront: office }}
+      data-motion="photo"
+      style={{ '--city-focus': (phoneFocus[slug] ?? 50) + '%' }}
+    >
       <Photo
         src={photo}
         alt={t.caption}
@@ -380,6 +383,16 @@ const nearby: Record<string, string[]> = {
     height: auto;
     aspect-ratio: 1.5;
     object-fit: cover;
+  }
+  /* Leave room below the door for the caption on the near-square office photo. */
+  .city-opening figure.storefront {
+    max-width: 447px;
+    width: 100%;
+    justify-self: center;
+  }
+  .city-opening figure.storefront :global(img) {
+    aspect-ratio: 5 / 4;
+    max-height: none;
   }
   figcaption {
     position: absolute;
