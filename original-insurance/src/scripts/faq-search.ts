@@ -1,32 +1,46 @@
 const faqSearch = document.querySelector<HTMLInputElement>('#faq-search');
 if (faqSearch) {
   faqSearch.closest<HTMLElement>('.faq-search')!.hidden = false;
+
+  const normalize = (s: string) =>
+    s
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/sr[\s‐‑–-]*22/g, 'sr22')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim();
+  // Match words across the topic and its answer, excluding decorative row numbers.
+  const groups = [...document.querySelectorAll<HTMLElement>('.information-group')].map((group) => {
+    const heading = group.querySelector('h2')?.textContent ?? '';
+    const answers = [...group.querySelectorAll<HTMLDetailsElement>('.faq-list > details')].map(
+      (answer) => {
+        const question = answer.querySelector('summary span:not([aria-hidden])')?.textContent;
+        const copy = answer.querySelector('.faq-answer')?.textContent;
+        return { answer, text: normalize([heading, question, copy].join(' ')) };
+      },
+    );
+    return {
+      group,
+      answers,
+      link: document.querySelector<HTMLElement>('.information-topics a[href="#' + group.id + '"]'),
+    };
+  });
   faqSearch.addEventListener('input', () => {
-    const normalize = (s: string) =>
-      s
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .replace(/sr[ -]?22/g, 'sr22');
-    const term = normalize(faqSearch.value.trim());
+    const term = normalize(faqSearch.value);
+    const words = term.split(' ');
     let count = 0;
-    document.querySelectorAll<HTMLElement>('.information-group').forEach((group) => {
+    for (const { group, answers, link } of groups) {
       let visible = 0;
-      const matchesTopic = normalize(group.querySelector('h2')?.textContent ?? '').includes(term);
-      group.querySelectorAll<HTMLDetailsElement>('.faq-list > details').forEach((answer) => {
-        const match = matchesTopic || normalize(answer.textContent!).includes(term);
+      for (const { answer, text } of answers) {
+        const match = words.every((word) => text.includes(word));
         answer.hidden = !match;
-        if (match) {
-          visible++;
-          count++;
-        }
-      });
+        if (match) visible++;
+      }
+      count += visible;
       group.hidden = !visible;
-      const link = document.querySelector<HTMLElement>(
-        '.information-topics a[href="#' + group.id + '"]',
-      );
       if (link) link.hidden = !visible;
-    });
+    }
     document.querySelector('#faq-search-status')!.textContent =
       document.documentElement.lang === 'es' && term
         ? count
@@ -35,7 +49,7 @@ if (faqSearch) {
           : 'No hay resultados. Pruebe otra palabra o llámenos.'
         : term
           ? count
-            ? `${count} matching answers. Choose a question to read more.`
+            ? `${count} matching ${count === 1 ? 'answer' : 'answers'}. Choose a question to read more.`
             : 'No matching answers. Try a different word or call our team.'
           : '';
   });

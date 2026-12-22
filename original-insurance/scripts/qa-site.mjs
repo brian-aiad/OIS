@@ -630,7 +630,16 @@ try {
   assert.equal(await page.locator('.coverage-tile:visible').count(), 45);
   for (const route of ['/faq', '/es/preguntas']) {
     await page.goto(base + route);
-    await page.locator('#faq-search').fill('sr22');
+    const search = page.locator('#faq-search');
+    await search.fill(route === '/faq' ? 'Downey insurance cost' : 'Downey seguro cuesta');
+    assert.equal(await page.locator('.faq-list details:visible').count(), 1);
+    assert.match(
+      await page.locator('#faq-search-status').innerText(),
+      route === '/faq' ? /1 matching answer\./ : /Una respuesta/,
+    );
+    await search.fill('noresultxyz');
+    assert.equal(await page.locator('.expand-answers').isVisible(), false);
+    await search.fill('SR‑22');
     await page.locator('.expand-answers').click();
     assert.ok((await page.locator('.faq-list details[open]:visible').count()) >= 5);
     await page.locator('#faq-search').fill('');
