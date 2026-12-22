@@ -143,7 +143,7 @@
       "title": "Is it worth comparing home insurance again?",
       "description": "California home insurers filed new plans in 2026. See what that means for your address and what to compare before replacing an existing policy.",
       "topic": "Home insurance",
-      "alt": "House keys held beside an open front door",
+      "alt": "Two homeowners reviewing a letter outside their house",
       "heading": "Start with your address and renewal date",
       "body": "A statewide announcement cannot tell you whether a company will insure your home. Ask which carriers are currently considering your particular address, construction type and roof. If an inspection or repair is required, get the timing in writing. Leave room before renewal to resolve any conditions.",
       "example": "Helen replaced her roof last year. A lower quote arrives with an older roof date and a smaller dwelling limit than her current policy. She asks for a revised comparison using the roof invoice and the same rebuilding estimate. Now she can tell how much of the price difference came from the assumptions.",
@@ -161,7 +161,7 @@
       "title": "¿Conviene volver a comparar seguros de casa?",
       "description": "En 2026, varias aseguradoras de California presentaron nuevos planes. Vea qué revisar para su domicilio antes de cambiar de póliza de vivienda.",
       "topic": "Seguro de casa",
-      "alt": "Llaves de una casa junto a la puerta de entrada abierta",
+      "alt": "Dos propietarios revisan una carta frente a su casa",
       "heading": "Empiece por su domicilio y la fecha de renovación",
       "body": "Un anuncio estatal no confirma que una compañía aceptará su casa. Pregunte qué aseguradoras están evaluando solicitudes para su dirección, tipo de construcción y techo. Si le piden una inspección o reparación, solicite los plazos por escrito. Deje tiempo antes de la renovación para cumplir los requisitos.",
       "example": "Elena cambió el techo el año pasado. Recibe una oferta más barata, pero la fecha del techo es incorrecta y el límite para la vivienda es menor. Pide que usen la factura del techo y la misma estimación de reconstrucción para volver a comparar. Así puede ver cómo influyeron esos datos en el precio.",
@@ -175,7 +175,7 @@
       "archive": "Seguros de vivienda"
     },
     "group": "home",
-    "image": "article-home.webp"
+    "image": "home-renewal-letter.webp"
   },
   {
     "id": "earthquake",
@@ -397,7 +397,7 @@
       "title": "What changed before your business insurance renewal?",
       "description": "Use a Downey bakery’s equipment purchases and weekend sales to review property values, off-site risks and new contract requirements.",
       "topic": "Small business insurance",
-      "alt": "Pallets and inventory on warehouse shelving",
+      "alt": "A baker reviewing a document beside a commercial mixer",
       "heading": "Start with what has changed since your last renewal",
       "body": "Walk through your business as if you were opening today. Which equipment would you need to replace? Where do you store inventory overnight? Do employees now deliver orders? Bring those answers, your current policy and any new lease or contract to a coverage review. If a change is already happening, ask your broker about it now.",
       "example": "A Downey bakery adds a $12,000 oven and a $3,000 mixer. Its old equipment list is now $15,000 short, before delivery and installation costs. The owner also starts selling at weekend markets. Updating the value of equipment at the shop leaves a separate question about property taken off site.",
@@ -413,7 +413,7 @@
       "title": "¿Qué cambió en su negocio antes de renovar el seguro?",
       "description": "Use el ejemplo de una panadería de Downey para revisar el costo del equipo, los bienes fuera del local y los requisitos de contratos nuevos.",
       "topic": "Seguro para pequeños negocios",
-      "alt": "Tarimas y mercancía en los estantes de una bodega",
+      "alt": "Un panadero revisa un documento junto a una batidora industrial",
       "heading": "Empiece con los cambios desde la última renovación",
       "body": "Recorra el negocio como si fuera a abrir hoy. ¿Qué equipo tendría que reemplazar? ¿Dónde guarda la mercancía por la noche? ¿Ahora sus empleados hacen entregas? Lleve las respuestas, la póliza actual y cualquier contrato nuevo a la revisión. Si un cambio ya está en marcha, consulte a su agente cuanto antes.",
       "example": "Una panadería de Downey compra un horno de $12,000 y una batidora de $3,000. A su lista de equipo le faltan $15,000, sin contar el envío y la instalación. La dueña también empieza a vender en mercados los fines de semana. Además de actualizar el valor del equipo del local, debe averiguar qué sucede con los bienes que lleva al mercado.",
@@ -425,7 +425,7 @@
       "ask": "“¿Qué bienes están cubiertos cuando salimos a vender al mercado y qué límites o exclusiones se aplican durante el traslado?”"
     },
     "group": "work",
-    "image": "article-business.webp"
+    "image": "bakery-renewal.webp"
   },
   {
     "id": "condo",

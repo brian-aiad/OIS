@@ -334,6 +334,16 @@ main .home-hero-art figcaption {
 /* The repeated motions follow the visual purpose of each template. Decorative
    paths, markers and list accents move while labels and controls stay anchored. */
 @media screen and (prefers-reduced-motion: no-preference) {
+  .visit-at-a-glance .button > svg {
+    animation: accent-settle 360ms var(--ease-out) backwards;
+  }
+  .journal-lead .journal-topic::before {
+    animation: original-rule-arrive 480ms var(--ease-out) backwards;
+  }
+  /* The action is available from first paint, even on short pages without a scroll. */
+  :is(.guide-copy, .city-copy) .actions .button > svg:last-child {
+    animation: action-arrow-arrive 420ms var(--ease-out) 90ms backwards;
+  }
   .department-route.reveal-enter > svg path,
   .service-area-map.reveal-enter .area-connections path:not(.lit) {
     stroke-dasharray: 1;
@@ -440,5 +450,23 @@ main .home-hero-art figcaption {
   }
   to {
     transform: none;
+  }
+}
+.journal-lead .journal-topic::before {
+  content: '';
+  display: inline-block;
+  width: 26px;
+  height: 2px;
+  margin-inline-end: 9px;
+  vertical-align: middle;
+  background: var(--gold);
+  transform-origin: left;
+}
+@keyframes action-arrow-arrive {
+  from {
+    translate: -5px 0;
+  }
+  to {
+    translate: 0 0;
   }
 }

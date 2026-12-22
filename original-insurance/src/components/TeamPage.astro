@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { contact } from '../data/site';
 import { departments as team, owner } from '../data/team';
 import { quoteHref } from '../intake/context';
@@ -8,6 +9,15 @@ import PageHero from './PageHero.astro';
 
 import { getPage } from '../data/content';
 import { guidePath } from '../data/service-links';
+// Keep every portrait in the same optical grid, including the owner.
+const portrait = {
+  width: 224,
+  height: 224,
+  widths: [112, 224, 336, 448],
+  sizes: '(max-width: 760px) clamp(80px, 24vw, 110px), (max-width: 1060px) 22vw, min(16vw, 224px)',
+  quality: 84,
+  alt: '',
+};
 const es = Astro.url.pathname.startsWith('/es/');
 const quoteUrl = quoteHref(Astro.url.pathname, es ? 'es' : undefined);
 const message = es ? '/es/contacto#office-message' : '/contact#office-message';
@@ -165,7 +175,7 @@ const departments = es
     </a>
   </div>
   <div class="team-owner" slot="visual">
-    <img src={owner.photo.src} width="224" height="224" alt="" />
+    <Image src={owner.photo} {...portrait} loading="eager" />
     <div>
       <h2>{owner.name}</h2>
       <p class="role">{es ? 'Propietario y corredor principal' : owner.role}</p>
@@ -241,14 +251,7 @@ const departments = es
       <ul class="members">
         {members.map((person) => (
           <li class:list={{ 'department-manager': person.lead }}>
-            <img
-              width="192"
-              height="192"
-              src={person.photo.src}
-              loading="lazy"
-              decoding="async"
-              alt=""
-            />
+            <Image src={person.photo} {...portrait} loading="lazy" />
             <div class="bio">
               <h3>{person.name}</h3>
               <p class="role">{person.role}</p>

@@ -219,6 +219,10 @@ document.querySelectorAll<HTMLDialogElement>('dialog').forEach((dialog) =>
 installSectionMotion({
   scene: [
     '[data-reveal]',
+    '.department-route',
+    '.information-group-heading',
+    '.locations-hours',
+    '.group-title',
     '.coverage-explorer',
     '.coverage-diagram',
     '.customer-stories-heading',

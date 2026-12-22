@@ -97,7 +97,7 @@
 .area-city-links a.lit {
   color: #144f89;
   background: #e4eff8;
-  padding-inline: 8px;
+  box-shadow: 0 0 0 3px #e4eff8;
 }
 .area-connections:has(.lit) {
   opacity: 1;
@@ -520,7 +520,6 @@
   .ready-meter > span::after {
     transition:
       transform 0.25s ease-out,
-      padding 0.22s,
       background-color 0.22s;
   }
   .street a:is(:hover, :focus-visible)::before {

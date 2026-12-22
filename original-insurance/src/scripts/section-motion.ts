@@ -6,8 +6,6 @@ export type MotionGroups = Partial<
 export function installSectionMotion(groups: MotionGroups) {
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const compact = window.matchMedia('(max-width: 760px)');
-  const localScenes =
-    '.department-route, .information-group-heading, .locations-hours, .group-title';
   let observer: IntersectionObserver | undefined;
   const elements = new Set<HTMLElement>();
   const visited = new WeakSet<HTMLElement>();
@@ -23,8 +21,7 @@ export function installSectionMotion(groups: MotionGroups) {
     if (!elements.size) {
       for (const [kind, selector] of Object.entries(groups)) {
         if (!selector) continue;
-        const combinedSelector = kind === 'scene' ? `${selector},${localScenes}` : selector;
-        for (const el of document.querySelectorAll<HTMLElement>(combinedSelector)) {
+        for (const el of document.querySelectorAll<HTMLElement>(selector)) {
           if (elements.has(el) || el.closest('[data-motion="off"], [aria-hidden="true"]')) continue;
           el.dataset.motionKind = kind;
           elements.add(el);

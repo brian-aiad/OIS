@@ -251,7 +251,7 @@ const chapters = page.sections.filter(
         .slice(0, 3)
         .map((c) => (
           <a href={c.path}>
-            <Photo src={c.image} alt="" sizes="100px" />
+            <Photo src={c.image} alt="" widths={[100, 200, 300]} sizes="100px" />
             <div>
               <h3>{c.name}</h3>
               <span class="related-detail">

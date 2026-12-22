@@ -444,3 +444,7 @@
     }
   }
 }
+/* Keep the people and the document in the same frame on wide mobile previews. */
+.journal:is([data-article='home'], [data-article='business']) .journal-lead img {
+  object-position: 50% 23%;
+}

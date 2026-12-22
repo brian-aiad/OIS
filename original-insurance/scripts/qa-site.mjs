@@ -252,6 +252,12 @@ try {
         .locator('.team-owner img, .members img')
         .evaluateAll((images) => images.map((image) => image.offsetWidth));
       assert.equal(sizes.length, 16);
+      const responsivePortraits = await page
+        .locator('.team-owner img, .members img')
+        .evaluateAll((images) =>
+          images.every((image) => image.sizes && image.srcset.includes('224w')),
+        );
+      assert.ok(responsivePortraits, 'Provide a small, sharp portrait for phones');
       assert.ok(
         Math.min(...sizes) > 0 && Math.max(...sizes) - Math.min(...sizes) <= 1,
         'The owner and all four departments use the same portrait widths',
@@ -567,6 +573,18 @@ try {
         window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
         await new Promise(requestAnimationFrame);
       });
+      // A breakpoint must not animate the height of every city row above the footer.
+      assert.deepEqual(
+        await page
+          .locator('.area-city-links a')
+          .evaluateAll((links) =>
+            links
+              .filter((link) => /padding|^all$/.test(getComputedStyle(link).transitionProperty))
+              .map((link) => link.pathname),
+          ),
+        [],
+        'City links must not animate their padding during a resize',
+      );
       const footerStart = (await page.locator('footer').boundingBox()).height;
       for (const index of [1, 2, 3, 0]) {
         await choices.nth(index).click();
