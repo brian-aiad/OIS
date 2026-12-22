@@ -1,19 +1,26 @@
 // Use the public canonical, never the visitor's URL or query string.
-const pageLocation = document.querySelector('link[rel="canonical"]').href;
+const pageLocation = document.querySelector('link[rel="canonical"]')?.href;
 // Evaluate privacy signals before any optional measurement script is requested.
 const browserOptOut =
   window.navigator?.globalPrivacyControl === true ||
   window.navigator?.doNotTrack === '1' ||
   window.doNotTrack === '1';
-let localOptOut = false;
+let localOptOut = true;
 try {
-  localOptOut = window.localStorage?.getItem('ois-measurement') === 'off';
+  localOptOut = window.localStorage.getItem('ois-measurement') === 'off';
 } catch {
   /* The browser may block access to local preferences. */
 }
-if (browserOptOut || localOptOut) {
+// An error page may have a private or arbitrary address, even without a query.
+const publicPath = document.documentElement.dataset.publicPath;
+const knownPath =
+  pageLocation &&
+  new URL(pageLocation).pathname === location.pathname &&
+  (publicPath === location.pathname || location.pathname === '/quote');
+if (browserOptOut || localOptOut || !knownPath) {
   document.documentElement.dataset.measurement = browserOptOut ? 'browser' : 'off';
 } else {
+  document.documentElement.dataset.measurement = 'on';
   window.dataLayer = window.dataLayer || [];
   window.gtag =
     window.gtag ||
@@ -79,6 +86,8 @@ if (browserOptOut || localOptOut) {
     const loadTag = () => {
       const script = document.createElement('script');
       script.async = true;
+      script.fetchPriority = 'low';
+      script.referrerPolicy = 'no-referrer';
       script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZDREMBRV97';
       document.head.appendChild(script);
     };

@@ -2,27 +2,33 @@ import './interactions';
 import { installNavigationStyles } from './navigation-styles';
 import { publicQuoteParams } from '../quote-navigation.js';
 import { installSectionMotion } from './section-motion';
-import { inject } from '@vercel/analytics';
-import { injectSpeedInsights } from '@vercel/speed-insights';
+import { trackAction } from './analytics';
+import { intentRoutes, navigationContext, contextHref } from '../intake/context';
 
+// Keep optional reporting off the initial path. A blocked privacy script must fail closed.
 const hostedSite =
   /^(?:www\.)?originalinsurance\.net$/.test(location.hostname) ||
   location.hostname.endsWith('.vercel.app');
-if (import.meta.env.PROD && hostedSite && !document.documentElement.dataset.measurement) {
-  const beforeSend = <T extends { url: string }>(event: T) => ({
-    ...event,
-    url: event.url.split(/[?#]/)[0],
-  });
-  inject({ beforeSend });
-  injectSpeedInsights({ beforeSend });
+if (import.meta.env.PROD && hostedSite) {
+  const report = () => {
+    if (document.documentElement.dataset.measurement !== 'on') return;
+    void import('./vercel-measurement').catch(() => {
+      // Blocking optional scripts must not interrupt navigation or quote recovery.
+    });
+  };
+  if (document.readyState === 'complete') report();
+  else window.addEventListener('load', report, { once: true });
 }
 
-import { trackAction } from './analytics';
-import { intentRoutes, navigationContext, contextHref } from '../intake/context';
 const referral = navigationContext(location.pathname, location.search);
-document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach((link) => {
-  link.setAttribute('href', contextHref(link.getAttribute('href')!, referral));
-});
+if (referral.city || referral.language) {
+  const selector = referral.city ? 'a[href^="/"]' : 'a[href^="/quote"]';
+  document.querySelectorAll<HTMLAnchorElement>(selector).forEach((link) => {
+    const href = link.getAttribute('href')!;
+    const next = contextHref(href, referral);
+    if (next !== href) link.setAttribute('href', next);
+  });
+}
 if (intentRoutes[location.pathname])
   trackAction('coverage_view', { coverage: intentRoutes[location.pathname].type });
 document.addEventListener('click', (event) => {
@@ -398,88 +404,6 @@ document
     }
   });
 
-import './quote';
-
-// A static set of linked coverage panels becomes a keyboard-operable tab interface.
-document.querySelectorAll<HTMLElement>('[data-coverage-explorer]').forEach((explorer) => {
-  const tablist = explorer.querySelector<HTMLElement>('.explorer-tabs')!;
-  const tabs = [...explorer.querySelectorAll<HTMLButtonElement>('[data-coverage-tab]')];
-  const panels = [...explorer.querySelectorAll<HTMLElement>('[data-coverage-panel]')];
-  tablist.hidden = false;
-  tablist.setAttribute('role', 'tablist');
-  const mobileTabs = matchMedia('(max-width: 760px)');
-  const orient = () =>
-    tablist.setAttribute('aria-orientation', mobileTabs.matches ? 'horizontal' : 'vertical');
-  orient();
-  mobileTabs.addEventListener('change', orient);
-  explorer.dataset.enhanced = '';
-  const select = (index: number) => {
-    tabs.forEach((tab, i) => {
-      tab.setAttribute('role', 'tab');
-      tab.setAttribute('aria-selected', String(i === index));
-      tab.tabIndex = i === index ? 0 : -1;
-      panels[i].setAttribute('role', 'tabpanel');
-      panels[i].setAttribute('aria-labelledby', tab.id);
-      panels[i].hidden = i !== index;
-      panels[i].classList.toggle('coverage-selected', i === index);
-    });
-  };
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => select(index));
-    tab.addEventListener('keydown', (event) => {
-      let next: number;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp')
-        next = (index - 1 + tabs.length) % tabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
-      else return;
-      event.preventDefault();
-      select(next);
-      tabs[next].focus();
-    });
-  });
-  const followTopic = () => {
-    const target = document.getElementById(location.hash.slice(1));
-    const index = panels.findIndex((panel) => !!target && panel.contains(target));
-    if (index >= 0) {
-      select(index);
-      explorer.scrollIntoView({ block: 'start' });
-    }
-  };
-  select(0);
-  if (location.hash) followTopic();
-  window.addEventListener('hashchange', followTopic);
-});
-
-// All market groups remain visible and indexable without JavaScript.
-document.querySelectorAll<HTMLElement>('[data-markets]').forEach((section) => {
-  const filters = section.querySelector<HTMLElement>('.market-filters');
-  if (!filters) return;
-  filters.hidden = false;
-  const initial = section.dataset.marketDefault || 'all';
-  filters
-    .querySelectorAll<HTMLButtonElement>('[data-market]')
-    .forEach((button) =>
-      button.setAttribute('aria-pressed', String(button.dataset.market === initial)),
-    );
-  section.querySelectorAll<HTMLElement>('[data-market-group]').forEach((group) => {
-    group.hidden = initial !== 'all' && group.dataset.marketGroup !== initial;
-  });
-  filters.querySelectorAll<HTMLButtonElement>('[data-market]').forEach((button) =>
-    button.addEventListener('click', () => {
-      filters
-        .querySelectorAll('button')
-        .forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-      section.querySelectorAll<HTMLElement>('[data-market-group]').forEach((group) => {
-        group.hidden =
-          button.dataset.market !== 'all' && group.dataset.marketGroup !== button.dataset.market;
-      });
-      trackAction('carrier_section_interaction', { category: button.dataset.market! });
-    }),
-  );
-});
-
 document
   .querySelectorAll('[data-spanish]')
   .forEach((link) => link.addEventListener('click', () => trackAction('spanish_switch')));
@@ -499,45 +423,3 @@ function openGuideHash() {
 }
 window.addEventListener('hashchange', openGuideHash);
 if (location.hash) openGuideHash();
-const faqSearch = document.querySelector<HTMLInputElement>('#faq-search');
-if (faqSearch) {
-  faqSearch.closest<HTMLElement>('.faq-search')!.hidden = false;
-  faqSearch.addEventListener('input', () => {
-    const normalize = (s: string) =>
-      s
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .replace(/sr[ -]?22/g, 'sr22');
-    const term = normalize(faqSearch.value.trim());
-    let count = 0;
-    document.querySelectorAll<HTMLElement>('.information-group').forEach((group) => {
-      let visible = 0;
-      const matchesTopic = normalize(group.querySelector('h2')?.textContent ?? '').includes(term);
-      group.querySelectorAll<HTMLDetailsElement>('.faq-list > details').forEach((answer) => {
-        const match = matchesTopic || normalize(answer.textContent!).includes(term);
-        answer.hidden = !match;
-        if (match) {
-          visible++;
-          count++;
-        }
-      });
-      group.hidden = !visible;
-      const link = document.querySelector<HTMLElement>(
-        '.information-topics a[href="#' + group.id + '"]',
-      );
-      if (link) link.hidden = !visible;
-    });
-    document.querySelector('#faq-search-status')!.textContent =
-      document.documentElement.lang === 'es' && term
-        ? count
-          ? (count === 1 ? 'Una respuesta.' : count + ' respuestas.') +
-            ' Elija una pregunta para leer más.'
-          : 'No hay resultados. Pruebe otra palabra o llámenos.'
-        : term
-          ? count
-            ? `${count} matching answers. Choose a question to read more.`
-            : 'No matching answers. Try a different word or call our team.'
-          : '';
-  });
-}

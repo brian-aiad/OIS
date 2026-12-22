@@ -1,0 +1,70 @@
+import { trackAction } from './analytics';
+
+// All market groups remain visible and indexable without JavaScript.
+document.querySelectorAll<HTMLElement>('[data-markets]').forEach((section) => {
+  const filters = section.querySelector<HTMLElement>('.market-filters');
+  if (!filters) return;
+  filters.hidden = false;
+  const initial = section.dataset.marketDefault || 'all';
+  filters
+    .querySelectorAll<HTMLButtonElement>('[data-market]')
+    .forEach((button) =>
+      button.setAttribute('aria-pressed', String(button.dataset.market === initial)),
+    );
+  section.querySelectorAll<HTMLElement>('[data-market-group]').forEach((group) => {
+    group.hidden = initial !== 'all' && group.dataset.marketGroup !== initial;
+  });
+  filters.querySelectorAll<HTMLButtonElement>('[data-market]').forEach((button) =>
+    button.addEventListener('click', () => {
+      filters
+        .querySelectorAll('button')
+        .forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      section.querySelectorAll<HTMLElement>('[data-market-group]').forEach((group) => {
+        group.hidden =
+          button.dataset.market !== 'all' && group.dataset.marketGroup !== button.dataset.market;
+      });
+      trackAction('carrier_section_interaction', { category: button.dataset.market! });
+    }),
+  );
+});
+
+for (const box of document.querySelectorAll<HTMLElement>('.company-lookup')) {
+  const input = box.querySelector('input')!;
+  const status = box.querySelector('[role="status"]')!;
+  const section = box.closest('[data-markets]')!;
+  const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const show = () => {
+    const term = normalize(input.value);
+    const market =
+      section.querySelector<HTMLElement>('[data-market][aria-pressed="true"]')?.dataset.market ||
+      'all';
+    const names = new Set<string>();
+    for (const group of section.querySelectorAll<HTMLElement>('[data-market-group]')) {
+      const include = market === 'all' || group.dataset.marketGroup === market;
+      let matches = 0;
+      for (const carrier of group.querySelectorAll<HTMLElement>('[data-company]')) {
+        const name = carrier.dataset.company!;
+        carrier.hidden = !!term && !normalize(name).includes(term);
+        if (include && !carrier.hidden) {
+          names.add(name);
+          matches++;
+        }
+      }
+      group.hidden = !matches;
+    }
+    status.textContent =
+      document.documentElement.lang === 'es'
+        ? names.size
+          ? names.size + (names.size === 1 ? ' compañía' : ' compañías')
+          : 'No hay resultados. Pruebe con otro nombre o elija Todas.'
+        : names.size
+          ? names.size + (names.size === 1 ? ' company' : ' companies')
+          : 'No matches. Try all markets or another name.';
+  };
+  box.hidden = false;
+  input.addEventListener('input', show);
+  section.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('[data-market]')) show();
+  });
+  show();
+}
