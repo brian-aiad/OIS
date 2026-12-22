@@ -1,11 +1,15 @@
 import { defineConfig } from 'astro/config';
 import { addPageImages } from './scripts/image-sitemap.mjs';
+import { addNavigationStyles } from './scripts/navigation-styles.mjs';
 import { intakeDev } from './scripts/intake-dev.mjs';
 
 export default defineConfig({
   site: 'https://originalinsurance.net',
   output: 'static',
-  integrations: [{ name: 'ois-image-sitemap', hooks: { 'astro:build:done': addPageImages } }],
+  integrations: [
+    { name: 'ois-image-sitemap', hooks: { 'astro:build:done': addPageImages } },
+    { name: 'ois-navigation-styles', hooks: { 'astro:build:done': addNavigationStyles } },
+  ],
   trailingSlash: 'never',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   server: { host: '127.0.0.1', port: 3002 },

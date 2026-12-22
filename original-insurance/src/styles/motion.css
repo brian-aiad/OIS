@@ -194,16 +194,8 @@
   animation: none;
 }
 
-/* Native navigation stays intact, including back/forward and deep links. */
+/* Paint the destination immediately. Keep motion local to its content. */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 160ms;
-    animation-timing-function: ease-out;
-  }
   .page-hero-copy > .lede,
   .page-hero-copy > .actions,
   .contact-team-link {

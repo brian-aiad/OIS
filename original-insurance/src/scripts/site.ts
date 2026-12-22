@@ -1,4 +1,5 @@
 import './interactions';
+import { installNavigationStyles } from './navigation-styles';
 import { publicQuoteParams } from '../quote-navigation.js';
 import { installSectionMotion } from './section-motion';
 import { inject } from '@vercel/analytics';
@@ -67,6 +68,8 @@ menu?.addEventListener('close', () => {
   menuButton?.focus();
 });
 menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.close()));
+
+installNavigationStyles();
 
 const recovery = document.querySelector<HTMLElement>('#quote-recovery')!;
 const status = recovery.querySelector<HTMLElement>('[data-quote-status]')!;

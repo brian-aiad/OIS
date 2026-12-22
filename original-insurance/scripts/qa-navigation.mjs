@@ -1,0 +1,210 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { resolve, sep, extname } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { chromium } from 'playwright';
+
+// Simulate a network round trip per uncached request, leaving Chrome's real cache enabled.
+const delay = 150;
+const root = resolve('dist');
+const mime = {
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.html': 'text/html; charset=utf-8',
+  '.woff2': 'font/woff2',
+  '.svg': 'image/svg+xml',
+  '.avif': 'image/avif',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+};
+const requests = [];
+const server = createServer((req, res) => {
+  const { pathname } = new URL(req.url, 'http://localhost');
+  const file = resolve(root, '.' + pathname, extname(pathname) ? '' : 'index.html');
+  if (
+    req.method !== 'GET' ||
+    !file.startsWith(root + sep) ||
+    !existsSync(file) ||
+    !mime[extname(file)]
+  )
+    return res.writeHead(404).end();
+  requests.push({
+    url: req.url,
+    referrer: req.headers.referer,
+    dest: req.headers['sec-fetch-dest'],
+  });
+  const body = readFileSync(file);
+  const compress = /\.(html|css|js|svg)$/.test(file);
+  setTimeout(() => {
+    res.writeHead(200, {
+      'Content-Security-Policy':
+        "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; base-uri 'none'",
+      'Content-Type': mime[extname(file)],
+      'Cache-Control': pathname.startsWith('/_astro/')
+        ? 'public, max-age=31536000, immutable'
+        : 'public, max-age=0, must-revalidate',
+      ...(compress ? { 'Content-Encoding': 'gzip' } : {}),
+    });
+    res.end(compress ? gzipSync(body) : body);
+  }, delay);
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const origin = 'http://127.0.0.1:' + server.address().port;
+const browser = await chromium.launch({ channel: 'chrome' });
+try {
+  for (const mobile of [true, false]) {
+    for (const [home, first, next] of [
+      ['/', '/services', '/contact'],
+      ['/es', '/es/servicios', '/es/contacto'],
+    ]) {
+      const ctx = await browser.newContext({
+        isMobile: mobile,
+        hasTouch: mobile,
+        viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      });
+      const page = await ctx.newPage();
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'connection', {
+          value: { saveData: false, effectiveType: '4g' },
+        });
+        addEventListener(
+          'click',
+          () => {
+            sessionStorage.setItem('click', String(performance.timeOrigin + performance.now()));
+          },
+          true,
+        );
+        addEventListener('pagereveal', (e) => {
+          if (e.viewTransition)
+            window.finished = e.viewTransition.finished.then(() => performance.now());
+        });
+      });
+      await page.goto(origin + home);
+      for (const target of [first, next]) {
+        const link = page.locator(
+          (mobile ? '#mobile-nav nav' : '.desktop-nav') + ' a[href="' + target + '"]',
+        );
+        const start = requests.length;
+        if (mobile) await page.locator('.menu-toggle').tap();
+        else await link.hover();
+        await page.waitForTimeout(400);
+        const before = requests.length;
+        const early = requests.slice(start, before);
+        const styles = early.filter((r) => r.url.endsWith('.css'));
+        assert.equal(styles.length, target === first ? 1 : 0, 'Only warm missing styles');
+        assert.ok(
+          early.every((r) => r.dest !== 'document'),
+          'Never fetch another document on intent',
+        );
+        for (const style of styles) {
+          assert.match(style.url, /^\/_astro\/[\w.-]+\.css$/);
+          assert.equal(style.referrer, undefined, 'Omit referrer on stylesheet hint');
+        }
+        await Promise.all([page.waitForURL(origin + target), mobile ? link.tap() : link.click()]);
+        await page.waitForFunction(
+          () => performance.getEntriesByName('first-contentful-paint').length,
+        );
+        assert.ok(await page.locator('main h1').first().isVisible());
+        const timing = await page.evaluate(async () => {
+          const offset = performance.timeOrigin - Number(sessionStorage.getItem('click'));
+          const fcp = performance.getEntriesByName('first-contentful-paint')[0].startTime;
+          const finish = await window.finished;
+          return {
+            paint: Math.round(offset + fcp),
+            settled: Math.round(offset + Math.max(fcp, finish ?? 0)),
+            css: performance
+              .getEntriesByType('resource')
+              .filter((e) => e.name.endsWith('.css'))
+              .map((e) => Math.round(e.duration)),
+            ttfb: Math.round(performance.getEntriesByType('navigation')[0].responseStart),
+          };
+        });
+        assert.equal(timing.settled, timing.paint, 'No blocking full-page fade');
+        for (const style of styles) {
+          assert.ok(
+            !requests.slice(before).some((r) => r.url === style.url),
+            'Use the warmed stylesheet',
+          );
+        }
+        console.log(
+          JSON.stringify({
+            mobile,
+            target,
+            ...timing,
+            early: styles.map((r) => r.url),
+          }),
+        );
+      }
+      await ctx.close();
+    }
+  }
+  // Simulate opt-outs without disabling the HTTP cache via network interception.
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: 'reduce',
+  });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', {
+      value: { saveData: location.pathname === '/', effectiveType: '4g' },
+    });
+  });
+  page.setDefaultTimeout(5000);
+  await page.goto(origin + '/?campaign=synthetic');
+  const css = page.locator('link[rel="prefetch"]');
+  const link = page.locator('.desktop-nav a[href="/services"]');
+  const guarded = requests.length;
+  await link.hover();
+  await page.waitForTimeout(180);
+  assert.equal(await css.count(), 0);
+  await page.evaluate(() =>
+    Object.assign(navigator.connection, { saveData: false, effectiveType: '3g' }),
+  );
+  await link.focus();
+  await page.waitForTimeout(180);
+  assert.equal(await css.count(), 0);
+  await page.evaluate(() => (navigator.connection.effectiveType = '4g'));
+  await page.locator('.nav-quote').hover();
+  await page.waitForTimeout(180);
+  assert.equal(await css.count(), 0);
+  await page.context().setOffline(true);
+  await link.hover();
+  await page.waitForTimeout(180);
+  assert.equal(await css.count(), 0);
+  await page.context().setOffline(false);
+  await link.blur();
+  assert.ok(!requests.slice(guarded).some((r) => r.url.endsWith('.css') || r.dest === 'document'));
+  await link.focus();
+  await css.waitFor({ state: 'attached' });
+  await page.waitForTimeout(250);
+  const warmed = requests.slice(guarded).filter((r) => r.url.endsWith('.css'));
+  assert.equal(warmed.length, 1);
+  assert.equal(warmed[0].referrer, undefined);
+  await page.keyboard.press('Enter');
+  await page.waitForURL(origin + '/services');
+  const guide = page.locator('main a[href^="/services/"][data-nav-style]:visible').first();
+  const path = await guide.getAttribute('href');
+  await guide.focus();
+  await css.waitFor({ state: 'attached' });
+  await page.keyboard.press('Enter');
+  await page.waitForURL(origin + path);
+  await page.goBack();
+  assert.equal(page.url(), origin + '/services');
+  await page.close();
+
+  const fallback = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  });
+  await fallback.goto(origin + '/es');
+  await fallback.locator('[data-menu-fallback] summary').click();
+  await fallback.locator('[data-menu-fallback] a[href="/es/servicios"]').click();
+  assert.equal(fallback.url(), origin + '/es/servicios');
+  assert.ok(await fallback.locator('main h1').isVisible());
+  await fallback.close();
+  console.log('PASS: intent, reuse, privacy, network guards, keyboard, Back and no-JS menu.');
+} finally {
+  await browser.close();
+  server.close();
+}
