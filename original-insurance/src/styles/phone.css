@@ -462,3 +462,33 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+@media screen and (max-width: 760px) {
+  main :is(.city-ribbon, .city-links, .guide-quick-paths, .policy-tasks) a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  main :is(.neighbor, .guide-quick-paths, .policy-tasks) a {
+    min-height: 44px;
+    align-items: center;
+  }
+  main :is(.neighbor, .guide-quick-paths, .policy-tasks) a svg {
+    flex-shrink: 0;
+  }
+  main .coverage-row > * {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  main .coverage-rows .coverage-row {
+    gap: 8px;
+  }
+  main .guide-example h2,
+  main .more-local h2,
+  main .locations-practical h3 {
+    text-wrap: balance;
+  }
+  main .city-opening figcaption {
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+}

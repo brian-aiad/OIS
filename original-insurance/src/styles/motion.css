@@ -357,3 +357,21 @@
     scale: 1;
   }
 }
+
+/* Keep city captions and coverage rows anchored while their existing accents settle. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .city-opening figure.reveal-enter picture {
+    animation: settle-lens 680ms var(--ease-out) backwards;
+  }
+  .coverage-row.reveal-enter {
+    --arrival-distance: 4px;
+  }
+  .neighbor a svg,
+  .guide-quick-paths a svg,
+  .policy-tasks a svg {
+    transition: translate 180ms var(--ease-out);
+  }
+  :is(.neighbor, .guide-quick-paths, .policy-tasks) a:is(:hover, :focus-visible) svg {
+    translate: 2px 0;
+  }
+}
