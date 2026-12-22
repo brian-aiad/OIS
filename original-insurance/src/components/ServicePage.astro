@@ -2,6 +2,7 @@
 import type { PageData } from '../data/content';
 import { guides } from '../data/service-guides';
 import { coverage } from '../data/site';
+import { guidePath } from '../data/service-links';
 import { quoteHref } from '../intake/context';
 const quoteUrl = quoteHref(Astro.url.pathname);
 import PageHero from './PageHero.astro';
@@ -52,7 +53,10 @@ const chapters = page.sections.filter(
       )}
       <nav class="guide-quick-paths" aria-label="Coverage next steps">
         {service.key === 'commercial' && (
-          <a href="/business-insurance-downey">Liability and property for your business</a>
+          <>
+            <a href="/business-insurance-downey">Liability and property for your business</a>
+            <a href={guidePath('delivery')}>Delivery vehicle insurance</a>
+          </>
         )}
         <a href="#prepare">What to have ready</a>
         <a href="/insurance-markets">Insurance market access</a>
@@ -60,8 +64,15 @@ const chapters = page.sections.filter(
           <>
             <a href="/sr22-insurance-downey">SR-22 help</a>
             <a href="/no-license-auto-insurance-downey">License questions</a>
+            <a href={guidePath('registration')}>Proof for vehicle registration</a>
             <a href="/insurance/lynwood">Car insurance in Lynwood</a>
             <a href="/insurance/pico-rivera">Car insurance in Pico Rivera</a>
+          </>
+        )}
+        {service.key === 'no-license' && (
+          <>
+            <a href={guidePath('foreign-license')}>Foreign license auto insurance</a>
+            <a href={guidePath('registration')}>Proof for vehicle registration</a>
           </>
         )}
       </nav>

@@ -7,6 +7,7 @@ import PreparationChecklist from '../components/PreparationChecklist.astro';
 import Icon from '../components/Icon.astro';
 import { contact, coverageMenu } from '../data/site';
 import { getPage } from '../data/content';
+import { guidePath } from '../data/service-links';
 const page = getPage('/business-insurance-downey');
 const business = coverageMenu.find((item) => item.path === page.path)!;
 const options = [
@@ -25,7 +26,7 @@ const options = [
     title: 'Workers’ compensation',
     text: 'Have your business activities, employee duties, estimated payroll and work locations ready. If you already have coverage, have the policy and available loss information ready for the broker. Do not send employee medical information through this form.',
   },
-];
+] as const;
 ---
 
 <Base
@@ -58,7 +59,8 @@ const options = [
             Start with the insurance section of the lease or contract. A bakery opening a storefront
             might need to discuss its ovens, inventory and customer traffic. A contractor bidding on
             a job may need to review the requested liability limits, subcontractors and work
-            vehicles. Tell us who needs proof of insurance and when it is due.
+            vehicles. Read our <a href={guidePath('contractors')}>contractor insurance guide</a> for
+            a checklist of what to prepare. Tell us who needs proof of insurance and when it is due.
           </p>
           <p>
             Have your current declarations page handy when you call. We can compare the requirements
@@ -98,7 +100,9 @@ const options = [
               </a>
             </div>
             <div>
-              <p>{option.text}</p>
+              <p>
+                {option.text} <a href={guidePath(option.id)}>{option.title} guide</a>.
+              </p>
               <a
                 class="text-link"
                 href={'/quote?type=other&need=' + option.id}
@@ -125,13 +129,18 @@ const options = [
         <a href="/commercial-auto-insurance-downey" class="text-link">
           Compare commercial auto for work vehicles <Icon />
         </a>
+        <p>
+          <a href={guidePath('delivery')}>Delivery vehicle insurance guide</a>
+        </p>
       </article>
       <article>
         <h2>Already insured and need a certificate?</h2>
         <p>
           Contact the team servicing your current policy. Have the certificate holder’s details,
           requirements and deadline ready. We will explain how the request is handled and whether an
-          insurer needs to review changes. A certificate does not change the policy.
+          insurer needs to review changes. A certificate does not change the policy. See our
+          <a href={guidePath('certificates')}>certificate of insurance guide</a> for the details to
+          gather.
         </p>
         <a href="/contact#office-message" class="text-link">
           Request help with an existing policy <Icon />
@@ -159,7 +168,9 @@ const options = [
         Compare the business activities, locations and property listed on each quote. Then check
         limits, deductibles, exclusions, endorsements and the total cost for the same policy term.
         Ask which contract requirements still need the insurer’s approval. Each insurer determines
-        eligibility and pricing.
+        eligibility and pricing. Use our{' '}
+        <a href={guidePath('business-quotes')}>business insurance quote checklist</a> when preparing
+        your comparison.
       </p>
       <div class="actions">
         <a class="button button-ink" href="/contact#office-message">
@@ -170,7 +181,8 @@ const options = [
         </a>
       </div>
       <p>
-        English, Spanish and Arabic assistance is available. <a href="/es/seguro-comercial-downey">Atención en español</a>.
+        English, Spanish and Arabic assistance is available.{' '}
+        <a href="/es/seguro-comercial-downey">Atención en español</a>.
       </p>
       <p>
         <a
