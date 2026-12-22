@@ -143,42 +143,12 @@
     clip-path: inset(0);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .home-hero-copy h1 {
-    animation: hero-heading-enter var(--duration-slow) var(--ease-out) both;
-  }
-  .home-hero-copy > .eyebrow {
-    animation-duration: var(--duration-standard);
-  }
-  .home-hero-copy .lede,
-  .home-hero-copy .actions {
-    animation-duration: var(--duration-slow);
-    animation-delay: 60ms;
-  }
-  .home-hero-art {
-    animation: hero-image-enter var(--duration-slow) var(--ease-out) both;
-  }
-  .home-hero-art figcaption {
-    animation: none;
-  }
-}
-@keyframes hero-heading-enter {
-  from {
-    clip-path: inset(0 0 12% 0);
-    transform: translateY(8px);
-  }
-  to {
-    clip-path: inset(0);
-    transform: none;
-  }
-}
-@keyframes hero-image-enter {
-  from {
-    clip-path: inset(0 0 3% 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
+/* First-frame hero content and its LCP candidate stay fully painted. The street
+   illustration's connectors below provide movement without delaying the photo. */
+main .home-hero-copy :is(.eyebrow, h1, .lede, .actions),
+main .home-hero-art,
+main .home-hero-art figcaption {
+  animation: none;
 }
 
 @keyframes coverage-detail-enter {
@@ -196,16 +166,9 @@
 
 /* Paint the destination immediately. Keep motion local to its content. */
 @media (prefers-reduced-motion: no-preference) {
-  .page-hero-copy > .lede,
   .page-hero-copy > .actions,
   .contact-team-link {
-    animation: detail-arrival 460ms var(--ease-out) backwards;
-  }
-  .page-hero-copy > .actions {
-    animation-delay: 55ms;
-  }
-  .contact-team-link {
-    animation-delay: 110ms;
+    animation: detail-arrival 300ms var(--ease-out) backwards;
   }
   main .page-hero.office-view .page-hero-image.reveal-enter {
     animation: none;
@@ -235,7 +198,7 @@
 @keyframes detail-arrival {
   from {
     transform: translateY(8px);
-    opacity: 0.78;
+    opacity: 1;
   }
   to {
     transform: none;
@@ -365,5 +328,117 @@
   }
   :is(.neighbor, .guide-quick-paths, .policy-tasks) a:is(:hover, :focus-visible) svg {
     translate: 2px 0;
+  }
+}
+
+/* The repeated motions follow the visual purpose of each template. Decorative
+   paths, markers and list accents move while labels and controls stay anchored. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .department-route.reveal-enter > svg path,
+  .service-area-map.reveal-enter .area-connections path:not(.lit) {
+    stroke-dasharray: 1;
+    animation: trace-connection 700ms var(--ease-out) backwards;
+  }
+  .department-route.reveal-enter > svg path:nth-child(even) {
+    animation-delay: 90ms;
+  }
+  .service-area-map.reveal-enter .area-connections path:nth-child(3n) {
+    animation-delay: 100ms;
+  }
+  .service-area-map.reveal-enter .area-office circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: original-marker-arrive 420ms var(--ease-out) backwards;
+  }
+  .market-group.reveal-enter .market-count,
+  .information-group-heading.reveal-enter > span[aria-hidden='true'],
+  .group-title.reveal-enter > a > svg {
+    animation: accent-settle 460ms var(--ease-out) backwards;
+  }
+  .locations-hours.reveal-enter .hours-list > div {
+    animation: accent-settle 420ms var(--ease-out) backwards;
+  }
+  .locations-hours.reveal-enter .hours-list > div:nth-child(2n) {
+    animation-delay: 55ms;
+  }
+
+  /* Keep the actual hit areas steady and give the arrow or icon the response. */
+  main :is(.department-route, .business-jumps, .intro-links, .assistance-links) a > svg,
+  main :is(.information-topics, .category-nav) a > svg {
+    transition: translate 220ms var(--ease-out);
+  }
+  main
+    :is(.department-route, .business-jumps, .intro-links, .assistance-links)
+    a:focus-visible
+    > svg:last-child,
+  main :is(.information-topics, .category-nav) a:focus-visible > svg:last-child {
+    translate: 3px 0;
+  }
+  .mobile-menu[open] {
+    animation: mobile-drawer-arrive 280ms var(--ease-out);
+  }
+  .mobile-menu[open] .mobile-menu-bottom {
+    animation: detail-arrival 260ms var(--ease-out) 70ms backwards;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  main
+    :is(.department-route, .business-jumps, .intro-links, .assistance-links)
+    a:hover
+    > svg:last-child,
+  main :is(.information-topics, .category-nav) a:hover > svg:last-child {
+    translate: 3px 0;
+  }
+}
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  :is(.mobile-menu, main)
+    :is(
+      .button,
+      .icon-button,
+      .quote-start a,
+      .city-choices a,
+      .department-route a,
+      .market-filters button
+    ) {
+    transition:
+      scale 120ms var(--ease-out),
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out),
+      border-color 180ms var(--ease-out);
+  }
+  :is(.mobile-menu, main)
+    :is(
+      .button,
+      .icon-button,
+      .quote-start a,
+      .city-choices a,
+      .department-route a,
+      .market-filters button
+    ):active {
+    scale: 0.98;
+  }
+}
+@keyframes trace-connection {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes accent-settle {
+  from {
+    translate: 0 4px;
+  }
+  to {
+    translate: none;
+  }
+}
+@keyframes mobile-drawer-arrive {
+  from {
+    transform: translateX(15px);
+  }
+  to {
+    transform: none;
   }
 }

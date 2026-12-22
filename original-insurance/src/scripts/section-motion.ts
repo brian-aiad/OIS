@@ -5,6 +5,9 @@ export type MotionGroups = Partial<
 
 export function installSectionMotion(groups: MotionGroups) {
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = window.matchMedia('(max-width: 760px)');
+  const localScenes =
+    '.department-route, .information-group-heading, .locations-hours, .group-title';
   let observer: IntersectionObserver | undefined;
   const elements = new Set<HTMLElement>();
   const visited = new WeakSet<HTMLElement>();
@@ -20,7 +23,8 @@ export function installSectionMotion(groups: MotionGroups) {
     if (!elements.size) {
       for (const [kind, selector] of Object.entries(groups)) {
         if (!selector) continue;
-        for (const el of document.querySelectorAll<HTMLElement>(selector)) {
+        const combinedSelector = kind === 'scene' ? `${selector},${localScenes}` : selector;
+        for (const el of document.querySelectorAll<HTMLElement>(combinedSelector)) {
           if (elements.has(el) || el.closest('[data-motion="off"], [aria-hidden="true"]')) continue;
           el.dataset.motionKind = kind;
           elements.add(el);
@@ -28,19 +32,24 @@ export function installSectionMotion(groups: MotionGroups) {
       }
     }
 
+    let initialDelivery = true;
     observer = new IntersectionObserver(
       (entries, instance) => {
         // Recompute the short stagger for siblings arriving together, even in filtered lists.
         if (preference.matches || instance !== observer) return;
+        const initial = initialDelivery;
+        initialDelivery = false;
         const siblings = new Map<Element, number>();
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const el = entry.target as HTMLElement;
           instance.unobserve(el);
           visited.add(el);
-          // Leave restored scroll positions, keyboard targets and deep links steady.
+          // Keep the initial viewport, restored scroll positions and navigation targets steady.
+          // Initial scenes may still animate their decorative, non-LCP elements.
           if (
             entry.boundingClientRect.top < 0 ||
+            (initial && el.dataset.motionKind !== 'scene') ||
             el.matches(':focus-within, :target') ||
             el.closest(':target')
           )
@@ -48,7 +57,8 @@ export function installSectionMotion(groups: MotionGroups) {
           const group = el.parentElement;
           if (group && el.dataset.motionKind === 'item') {
             const index = siblings.get(group) ?? 0;
-            el.style.setProperty('--motion-delay', Math.min(index, 3) * 42 + 'ms');
+            const delay = compact.matches ? Math.min(index, 2) * 30 : Math.min(index, 3) * 45;
+            el.style.setProperty('--motion-delay', `${delay}ms`);
             siblings.set(group, index + 1);
           }
           el.classList.add('reveal-enter');
