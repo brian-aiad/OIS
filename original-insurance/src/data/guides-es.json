@@ -189,7 +189,7 @@
   "delivery": {
     "slug": "vehiculos-de-reparto",
     "title": "Seguro para vehículos de reparto",
-    "alt": "Cajas listas para subir a una camioneta de reparto",
+    "alt": "Un repartidor lleva un paquete de la camioneta a una tienda",
     "intro": "Una florería puede hacer entregas solo en días festivos o tener una ruta diaria. Díganos de quién es el vehículo, si reparte productos propios o de terceros y cómo recibe los pedidos.",
     "description": "Revise el uso de su auto para entregas. Pregunte por el trayecto hacia el pedido, el tiempo de espera y el regreso después del reparto.",
     "ready": [
@@ -315,7 +315,7 @@
   "certificates": {
     "slug": "certificado-de-seguro",
     "title": "Certificado de seguro comercial",
-    "alt": "Una persona toma notas junto a su computadora portátil",
+    "alt": "La dueña de una carpintería revisa un documento junto a su computadora",
     "intro": "Si un cliente necesita un certificado antes de darle acceso a una obra, copie el nombre legal y la dirección tal como aparecen en el contrato. Avísenos si pide algún texto especial.",
     "description": "Solicite ayuda con un certificado de seguro comercial. Identifique al destinatario, la fecha límite y cualquier requisito de asegurado adicional.",
     "ready": [
@@ -506,7 +506,7 @@
   "proof": {
     "slug": "comprobante-de-seguro",
     "title": "Comprobante de seguro",
-    "alt": "Bolígrafo sobre un calendario abierto",
+    "alt": "Una conductora revisa una tarjeta en un auto estacionado",
     "intro": "Antes de pedir una copia, revise qué documento necesita la persona que se lo solicita. Puede pedir datos de un vehículo específico o un período determinado de su póliza.",
     "description": "Solicite ayuda con su comprobante de seguro. Revise el nombre, el vehículo y la vigencia antes de entregar una copia al destinatario.",
     "ready": [

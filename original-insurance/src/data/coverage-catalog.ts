@@ -243,7 +243,7 @@ export const catalog = [
     id: 'certificates',
     title: 'Certificates of Insurance',
     image: 'guide-certificates.webp',
-    alt: 'Using a laptop and a notebook to prepare a request',
+    alt: 'A business owner reviews a document beside her laptop in a woodworking shop',
     description:
       'Have the certificate holder’s full name, address, requested wording and deadline ready. We’ll review the request against your policy. A certificate does not change coverage.',
     intent: 'call',
@@ -313,7 +313,7 @@ export const catalog = [
     id: 'proof',
     title: 'Proof of Insurance and Start Dates',
     image: 'guide-proof.webp',
-    alt: 'A pen resting across an open calendar',
+    alt: 'A driver checks a card in a parked car',
     description:
       'Need proof for a lender, dealer or property manager? Tell us who needs the document and by when. We can check what the insurer has issued and review the effective date shown.',
     intent: 'call',
@@ -393,7 +393,7 @@ export const catalog = [
     id: 'delivery',
     title: 'Delivery Vehicle Insurance',
     image: 'guide-delivery.webp',
-    alt: 'Boxes ready to load into a delivery van',
+    alt: 'A driver carries a package from a delivery van toward a storefront',
     description:
       'Do you deliver flowers, meals or supplies? Tell us who owns the vehicle, what you carry and whether you use a delivery app. We’ll review the driving you do and check which policies may fit.',
     intent: 'commercial',

@@ -12,7 +12,7 @@ import FAQ from './FAQ.astro';
 import CTA from './CTA.astro';
 import CarrierMarkets from './CarrierMarkets.astro';
 import Photo from './Photo.astro';
-import CoverageCards from './CoverageCards.astro';
+import GuideChoices from './GuideChoices.astro';
 import PreparationChecklist from './PreparationChecklist.astro';
 interface Props {
   page: PageData;
@@ -98,29 +98,7 @@ const chapters = page.sections.filter(
   </div>
 </section>
 {(service.key === 'auto' || service.key === 'home' || service.key === 'commercial') && (
-  <section class="section guide-choices">
-    <div class="container">
-      <h2>
-        {service.key === 'auto'
-          ? 'Compare price and protection'
-          : service.key === 'home'
-            ? 'Do you own a condo or rent your home?'
-            : 'Insurance for the rest of your business'}
-      </h2>
-      <CoverageCards
-        ids={
-          service.key === 'auto'
-            ? ['auto-payments', 'auto-review']
-            : service.key === 'home'
-              ? ['condo', 'renters']
-              : ['contractors', 'general-liability']
-        }
-      />
-      <a class="text-link" style="margin-top:22px" href="/services">
-        Explore all insurance services <Icon />
-      </a>
-    </div>
-  </section>
+  <GuideChoices kind={service.key} />
 )}
 <section class="section service-editorial-guide">
   <div class="container guide-layout">

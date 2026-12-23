@@ -18,6 +18,7 @@ import PageHero from './PageHero.astro';
 import OfficeMessage from './OfficeMessage.astro';
 import CarrierMarkets from './CarrierMarkets.astro';
 import Icon from './Icon.astro';
+import GuideChoices from './GuideChoices.astro';
 interface Props {
   page: PageData;
   lead?: { image: string; alt: string };
@@ -227,6 +228,9 @@ const links = about
     <Process spanish />
     <Reviews spanish />
   </>
+)}
+{(product?.id === 'auto' || product?.id === 'home' || product?.id === 'commercial') && (
+  <GuideChoices kind={product.id} spanish />
 )}
 {product?.id === 'commercial' && (
   <aside class="container commercial-market-note">

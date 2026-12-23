@@ -15,13 +15,8 @@ December 15, 2026. These illustrative photographs come from the free collection 
 | article-business.webp | [Photo jcav1COVvOc](https://unsplash.com/photos/warehouse-shelving-with-cardboard-boxes-jcav1COVvOc) |
 | article-condo.webp | [Photo t0tpZNlkaOU](https://unsplash.com/photos/an-empty-kitchen-with-white-cabinets-and-wood-floors-t0tpZNlkaOU) |
 | article-used-car.webp | [Photo vMneecAwo34](https://unsplash.com/photos/cars-parked-on-parking-lot-during-daytime-vMneecAwo34) |
-| guide-delivery.webp | [Photo SnQFBHazLK8](https://unsplash.com/photos/person-loading-boxes-into-blue-van-SnQFBHazLK8) |
 | guide-property.webp | [Photo eDKrWCFn8is](https://unsplash.com/photos/sunny-modern-apartment-living-room-with-balcony-and-kitchen-counter-eDKrWCFn8is) |
-| guide-auto-review.webp | [Photo 7MUrU_bYC0M](https://unsplash.com/photos/persons-hands-on-a-car-steering-wheel-7MUrU_bYC0M) |
-| guide-proof.webp | [Photo 7ja5zM7PBu8](https://unsplash.com/photos/an-open-planner-with-a-pen-on-a-wooden-desk-7ja5zM7PBu8) |
-| guide-certificates.webp | [Photo 45u1mboQtQE](https://unsplash.com/photos/person-is-working-on-a-laptop-and-writing-in-a-notebook-45u1mboQtQE) |
 | downey-sr22.webp | [Photo LNnmSumlwO4](https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-calculator-and-a-notebook-LNnmSumlwO4) |
-| downey-business.webp | [Photo q5EilynfZuo](https://unsplash.com/photos/cafe-storefront-with-coffee-bread-baked-goods-sign-q5EilynfZuo) |
 
 The delivery article retains the brokerage site's existing florist photograph to match its example. The Downey vehicle and home pages reuse the existing editorial collection. The office and city images retain their separate sources and credits. See `src/data/communities.json` for the location photographs.
 
@@ -37,3 +32,13 @@ The Commerce preview uses [Hikki Nagasaki’s photograph](https://commons.wikime
 ## December 21, 2026
 
 The shared AI Brain folder `Assets/Brand/OIS_Google_Photos_2026-12-21` contains the approved location photographs and publishing guidance. Use the retouched storefront for the exterior and the balanced office and consultation photographs for interior views. Check the current premises before reuse and avoid duplicate Google uploads. Generated concepts in the separate internal folder change signs or furnishings and are unsuitable for location listings. Google submissions may remain pending review.
+
+## December 23, 2026 · Bilingual editorial scenes
+
+These generated scenes replace the previous stock photos. They illustrate coverage situations and do not document OIS staff, customers, premises or a specific business. Use daylight, natural skin tones and restrained navy accents. Keep the action legible in both mobile and desktop crops. Keep verified place and team photos separate.
+
+- guide-delivery.webp — Driver carrying a package from a van
+- guide-auto-review.webp — Driver on a residential street
+- guide-proof.webp — Driver checking a card while parked
+- guide-certificates.webp — Business owner reviewing a document in a workshop
+- downey-business.webp — Café owner preparing cups

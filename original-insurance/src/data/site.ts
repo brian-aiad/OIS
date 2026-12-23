@@ -118,8 +118,8 @@ export const featuredCoverage = [
     path: '/business-insurance-downey',
     icon: 'briefcase',
     image: 'downey-business.webp',
-    alt: 'A neighborhood café window with a drawing of a coffee cup',
-    altEs: 'Ventana de una cafetería con el dibujo de una taza de café',
+    alt: 'A café owner arranges cups beside an espresso machine',
+    altEs: 'La dueña de una cafetería acomoda tazas junto a la máquina de café',
     description:
       'Opening a shop, hiring your first employee or bidding on a job? Bring your lease or contract so we can review the insurance it calls for.',
     topics: ['Liability', 'Business property', 'Workers’ comp'],

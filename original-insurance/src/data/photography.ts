@@ -13,6 +13,8 @@ export const cityPhoto = (slug: string) =>
 
 // Preserve faces and the action together where a wide preview would cut one off.
 export const fullFramePhotos = new Set([
+  'guide-certificates.webp',
+  'guide-proof.webp',
   'ois-contractors-coverage.webp',
   'ois-notary-coverage.webp',
   'ois-workers-comp-coverage.webp',

@@ -1,0 +1,39 @@
+---
+import CoverageCards from './CoverageCards.astro';
+import Icon from './Icon.astro';
+
+const choices = {
+  auto: {
+    ids: ['auto-payments', 'auto-review'],
+    en: 'Compare price and protection',
+    es: 'Compare el precio y la cobertura',
+  },
+  home: {
+    ids: ['condo', 'renters'],
+    en: 'Do you own a condo or rent your home?',
+    es: '¿Es dueño de un condominio o alquila su vivienda?',
+  },
+  commercial: {
+    ids: ['contractors', 'general-liability'],
+    en: 'Insurance for the rest of your business',
+    es: 'Otras coberturas para su negocio',
+  },
+} as const;
+
+interface Props {
+  kind: keyof typeof choices;
+  spanish?: boolean;
+}
+const { kind, spanish = false } = Astro.props;
+const choice = choices[kind];
+---
+
+<section class="section guide-choices">
+  <div class="container">
+    <h2>{spanish ? choice.es : choice.en}</h2>
+    <CoverageCards ids={choice.ids} spanish={spanish} />
+    <a class="text-link" style="margin-top:22px" href={spanish ? '/es/servicios' : '/services'}>
+      {spanish ? 'Ver todos los seguros y servicios' : 'Explore all insurance services'} <Icon />
+    </a>
+  </div>
+</section>
