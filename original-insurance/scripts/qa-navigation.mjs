@@ -191,6 +191,29 @@ try {
   await page.waitForURL(origin + path);
   await page.goBack();
   assert.equal(page.url(), origin + '/services');
+
+  // A Spanish local referral must survive landing-page and nested guide navigation.
+  const businessPath = '/es/seguro-comercial-downey';
+  await page.goto(origin + '/es/seguros/commerce');
+  const businessLink = page.locator(`footer a[href^="${businessPath}"]`).first();
+  assert.equal(
+    new URL(await businessLink.getAttribute('href'), origin).searchParams.get('city'),
+    'commerce',
+  );
+  await businessLink.click();
+  for (const guidePath of [
+    '/es/servicios/seguro-para-contratistas',
+    '/es/servicios/comparar-cotizaciones-comerciales',
+  ]) {
+    await page.locator(`.es-read-next a[href^="${guidePath}"]`).click();
+    assert.equal(new URL(page.url()).searchParams.get('city'), 'commerce');
+    const quote = new URL(await page.locator('.opening [data-quote]').getAttribute('href'), origin);
+    assert.equal(quote.searchParams.get('type'), 'other');
+    assert.equal(quote.searchParams.get('need'), 'business');
+    assert.equal(quote.searchParams.get('city'), 'commerce');
+    assert.equal(quote.searchParams.get('lang'), 'es');
+    await page.goBack();
+  }
   await page.close();
 
   const fallback = await browser.newPage({

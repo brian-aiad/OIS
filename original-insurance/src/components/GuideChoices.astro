@@ -1,31 +1,14 @@
 ---
 import CoverageCards from './CoverageCards.astro';
 import Icon from './Icon.astro';
-
-const choices = {
-  auto: {
-    ids: ['auto-payments', 'auto-review'],
-    en: 'Compare price and protection',
-    es: 'Compare el precio y la cobertura',
-  },
-  home: {
-    ids: ['condo', 'renters'],
-    en: 'Do you own a condo or rent your home?',
-    es: '¿Es dueño de un condominio o alquila su vivienda?',
-  },
-  commercial: {
-    ids: ['contractors', 'general-liability'],
-    en: 'Insurance for the rest of your business',
-    es: 'Otras coberturas para su negocio',
-  },
-} as const;
+import { guideChoices } from '../data/service-links';
 
 interface Props {
-  kind: keyof typeof choices;
+  kind: keyof typeof guideChoices;
   spanish?: boolean;
 }
 const { kind, spanish = false } = Astro.props;
-const choice = choices[kind];
+const choice = guideChoices[kind];
 ---
 
 <section class="section guide-choices">

@@ -12,7 +12,7 @@ import Process from './Process.astro';
 import TeamLink from './TeamLink.astro';
 import { catalog } from '../data/coverage-catalog';
 import translations from '../data/guides-es.json';
-import { guidePath } from '../data/service-links';
+import { guideChoices, guidePath } from '../data/service-links';
 import { quoteHref } from '../intake/context';
 import PageHero from './PageHero.astro';
 import OfficeMessage from './OfficeMessage.astro';
@@ -45,6 +45,10 @@ const businessGuides = [
   'general-liability',
   'delivery',
 ] as const;
+const featured =
+  product?.id === 'auto' || product?.id === 'home' || product?.id === 'commercial'
+    ? guideChoices[product.id].ids
+    : [];
 const options =
   product?.id === 'business'
     ? businessGuides.map((id) => catalog.find((item) => item.id === id)!)
@@ -55,6 +59,7 @@ const options =
             .filter(
               (p) =>
                 p.id !== product.id &&
+                !featured.some((id) => id === p.id) &&
                 p.intent.split('&')[0] === product.intent.split('&')[0] &&
                 p.intent !== 'call',
             )

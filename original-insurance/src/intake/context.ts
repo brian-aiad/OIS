@@ -30,6 +30,15 @@ export const intentRoutes: Record<string, { type: string; need?: string }> = {
   '/sr22-insurance-downey': { type: 'auto', need: 'sr22' },
   '/no-license-auto-insurance-downey': { type: 'auto', need: 'license' },
 };
+// Translated coverage landing pages retain the same public city referral as their English counterparts.
+const spanishIntentPaths = [
+  '/es/seguro-de-auto-downey',
+  '/es/seguro-de-vivienda-downey',
+  '/es/auto-comercial-downey',
+  '/es/seguro-comercial-downey',
+  '/es/sr22-downey',
+  '/es/seguro-sin-licencia-downey',
+];
 export type QuoteContext = { need?: 'sr22' | 'license'; city?: string; language?: 'es' };
 export function cleanContext(raw: unknown): QuoteContext {
   if (!raw || typeof raw !== 'object') return {};
@@ -77,9 +86,12 @@ export function contextHref(href: string, context: QuoteContext): string {
   if (
     url.pathname === '/quote' ||
     intentRoutes[url.pathname] ||
+    spanishIntentPaths.includes(url.pathname) ||
     url.pathname.startsWith('/services/') ||
     url.pathname.startsWith('/es/servicios/') ||
-    ['/services', '/es/servicios', '/insurance-markets', '/es'].includes(url.pathname)
+    ['/services', '/es/servicios', '/insurance-markets', '/es/aseguradoras', '/es'].includes(
+      url.pathname,
+    )
   ) {
     const safe = cleanContext(context);
     if (safe.city) url.searchParams.set('city', safe.city);

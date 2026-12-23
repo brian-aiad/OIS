@@ -85,6 +85,11 @@ try {
       const guideLinks = [...doc.querySelectorAll('.related a[href]')].map((a) =>
         a.getAttribute('href'),
       );
+      const suggestedGuides = [
+        ...doc.querySelectorAll(
+          '.es-read-next a[href^="/es/servicios/"], .guide-choices a[href^="/es/servicios/"]',
+        ),
+      ].map((a) => a.getAttribute('href'));
       const guide = /^\/(services|es\/servicios)\//.test(route);
       const form = doc.querySelector('#office-message form');
       const privacy = form?.querySelector('a[href$="privacidad"],a[href$="privacy"]');
@@ -120,10 +125,14 @@ try {
           : '',
         wrongLang ? 'Spanish quote language' : '',
         guide &&
-        (new Set(guideLinks).size !== 3 ||
+        (guideLinks.length !== 3 ||
+          new Set(guideLinks).size !== 3 ||
           guideLinks.includes(route) ||
           guideLinks.some((href) => !href.startsWith(spanish ? '/es/servicios/' : '/services/')))
           ? 'related guides'
+          : '',
+        new Set(suggestedGuides).size !== suggestedGuides.length
+          ? 'duplicate suggested guides'
           : '',
         form && privacy?.getAttribute('href') !== (spanish ? '/es/privacidad' : '/privacy')
           ? 'privacy language'

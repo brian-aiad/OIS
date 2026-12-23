@@ -39,6 +39,24 @@ export const groupNames = {
   'office-services': 'Servicios de oficina',
 } satisfies Record<(typeof coverageGroups)[number]['id'], string>;
 
+export const guideChoices = {
+  auto: {
+    ids: ['auto-payments', 'auto-review'],
+    en: 'Compare price and protection',
+    es: 'Compare el precio y la cobertura',
+  },
+  home: {
+    ids: ['condo', 'renters'],
+    en: 'Do you own a condo or rent your home?',
+    es: '¿Es dueño de un condominio o alquila su vivienda?',
+  },
+  commercial: {
+    ids: ['contractors', 'general-liability'],
+    en: 'Insurance for the rest of your business',
+    es: 'Otras coberturas para su negocio',
+  },
+} as const;
+
 // Match the next question a visitor is likely to have, irrespective of directory order.
 export const relatedGuides = {
   auto: ['used-car', 'auto-review', 'non-owner'],
