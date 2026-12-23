@@ -7,7 +7,7 @@ body.intake {
 }
 .intake .quote-aside h1 {
   font-family: var(--body);
-  font-size: clamp(32px, 3.4vw, 48px);
+  font-size: var(--type-h1);
   font-weight: 550;
   line-height: 1.12;
 }
@@ -383,7 +383,7 @@ body.intake {
     gap: var(--space-4);
   }
   .intake .quote-aside h1 {
-    font-size: 28px;
+    font-size: var(--type-h1);
     margin-block: 10px;
   }
   .intake .form-card {
