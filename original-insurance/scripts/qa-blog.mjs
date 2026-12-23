@@ -438,7 +438,7 @@ try {
       checkUrl(spanishUrl);
       quoted++;
     } else {
-      assert.equal(spanishUrl, '/es#ayuda');
+      assert.equal(spanishUrl, '/es/contacto#office-message');
       assert.equal(await page.locator('[data-quote]').count(), 0, route);
     }
     await page.locator('.read-guide').click();
@@ -457,7 +457,16 @@ try {
       );
     } else {
       assert.equal(quoteLinks.length, 0, translated);
-      assert.equal(await page.locator('.mobile-quote').getAttribute('href'), '/es#office-message');
+      const visit = ['/services/notary', '/services/translation'].includes(route);
+      assert.equal(
+        await page.locator('#overview .actions .button').getAttribute('href'),
+        visit ? '/es/ubicacion' : '/es/contacto#office-message',
+        translated,
+      );
+      assert.equal(
+        await page.locator('.mobile-quote').getAttribute('href'),
+        '/es/contacto#office-message',
+      );
     }
     const fields = page.locator('.ready-list input');
     assert.equal(await fields.count(), 3);

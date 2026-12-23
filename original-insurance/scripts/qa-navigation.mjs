@@ -225,6 +225,20 @@ try {
   await fallback.locator('[data-menu-fallback] a[href="/es/servicios"]').click();
   assert.equal(fallback.url(), origin + '/es/servicios');
   assert.ok(await fallback.locator('main h1').isVisible());
+  // Policy help should land at the Spanish contact form without loading the homepage.
+  await fallback.goto(origin + '/es/servicios/comprobante-de-seguro');
+  await fallback.locator('#overview .actions .button').click();
+  assert.equal(fallback.url(), origin + '/es/contacto#office-message');
+  // Poll from Node because the page has no JavaScript timers. Let native fragment scrolling settle.
+  const backup = fallback.locator('#contact-backup a[href^="tel:"]');
+  const deadline = Date.now() + 5000;
+  while (true) {
+    const box = await backup.boundingBox();
+    const header = await fallback.locator('header').first().boundingBox();
+    if (box && header && box.y >= header.y + header.height && box.y + box.height <= 770) break;
+    assert.ok(Date.now() < deadline, 'Spanish no-JS phone fallback outside mobile viewport');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
   await fallback.close();
   console.log('PASS: intent, reuse, privacy, network guards, keyboard, Back and no-JS menu.');
 } finally {

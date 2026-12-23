@@ -49,7 +49,7 @@ for (const id of [
   'translation',
 ]) {
   assistance.set('/services/' + id, '/contact#office-message');
-  assistance.set('/es/servicios/' + translations[id].slug, '/es#office-message');
+  assistance.set('/es/servicios/' + translations[id].slug, '/es/contacto#office-message');
 }
 for (const route of assistance.keys()) assert.ok(guides.includes(route), route);
 assistance.set('/contact', '#office-message');

@@ -34,10 +34,10 @@ const topic = topics.find(([id]) => id === group.id)!;
 const office = group.id === 'office-services';
 const helpLink = office
   ? es
-    ? '/es#oficina'
+    ? '/es/ubicacion'
     : '/locations'
   : es
-    ? '/es#office-message'
+    ? '/es/contacto#office-message'
     : '/contact#office-message';
 const helpLabel = office ? (es ? 'Cómo llegar' : 'Plan a visit') : es ? 'Escríbanos' : 'Message us';
 const guide = es ? localized : productGuides[product.id];
@@ -209,7 +209,7 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
                       Cotizar en español
                     </a>
                   ) : (
-                    <a lang="es" href="/es#ayuda" data-spanish>
+                    <a lang="es" href="/es/contacto#office-message" data-spanish>
                       Ayuda en español
                     </a>
                   ))}
