@@ -304,12 +304,48 @@ if (form) {
   const backup = form.querySelector<HTMLElement>('#contact-backup')!;
   const initial = label.textContent;
   const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('#name, #message');
+  const controls = form.querySelectorAll<
+    HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+  >('input,select,textarea');
+  const snapshot = () => JSON.stringify(Object.fromEntries(new FormData(form)));
+  const blankDraft = snapshot();
+  let pending = false;
+  const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
+    if (!pending && snapshot() === blankDraft) return;
+    event.preventDefault();
+    event.returnValue = true;
+  };
+  const syncDraftGuard = () => {
+    // Keep drafts on this page only. Do not store contact details in browser storage.
+    window.removeEventListener('beforeunload', warnBeforeLeaving);
+    if (pending || snapshot() !== blankDraft)
+      window.addEventListener('beforeunload', warnBeforeLeaving);
+  };
   // Keep the receipt in memory only. A response lost after acceptance can be retried safely.
   let attempt: { body: string; id: string } | undefined;
+  let submittedDraft = '';
+  const syncDraftState = () => {
+    syncDraftGuard();
+    if (pending || status.dataset.state !== 'error') return;
+    const changed = snapshot() !== submittedDraft;
+    const nextLabel = changed ? initial : es ? 'Reintentar envío' : 'Try again';
+    if (label.textContent !== nextLabel) label.textContent = nextLabel;
+    const message = changed
+      ? es
+        ? 'No se confirmó el envío anterior. Al enviar estos cambios, se iniciará un nuevo mensaje.'
+        : 'The previous message was not confirmed. Sending these changes starts a new message.'
+      : es
+        ? 'No pudimos confirmar la recepción. Sus datos siguen aquí. Puede reintentar el mismo envío.'
+        : "We couldn't confirm receipt. Your details are still here. You can retry the same message.";
+    if (status.textContent !== message) status.textContent = message;
+  };
   fields.forEach((field) => field.addEventListener('input', () => field.setCustomValidity('')));
+  form.addEventListener('input', syncDraftState);
+  form.addEventListener('change', syncDraftState);
+  window.addEventListener('pageshow', syncDraftGuard);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (button.disabled) return;
+    if (pending || button.disabled) return;
     for (const field of fields)
       field.setCustomValidity(
         field.value.trim()
@@ -327,16 +363,19 @@ if (form) {
       consent: data.has('consent'),
     };
     const body = JSON.stringify(values);
-    button.disabled = true;
+    submittedDraft = snapshot();
+    pending = true;
+    syncDraftGuard();
+    // Retain the submit button's focus while guarding keyboard and pointer re-submission.
+    button.setAttribute('aria-disabled', 'true');
+    button.setAttribute('aria-busy', 'true');
     label.textContent = es ? 'Enviando…' : 'Sending…';
-    form.setAttribute('aria-busy', 'true');
-    status.textContent = '';
-    status.removeAttribute('data-state');
+    status.dataset.state = 'pending';
+    status.textContent = es
+      ? 'Enviando su mensaje… Espere la confirmación.'
+      : 'Sending your message… Waiting for confirmation.';
     backup.hidden = true;
-    // Avoid clearing new edits while a slow submission is in flight.
-    const controls = form.querySelectorAll<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >('input,select,textarea');
+    // Keep the submitted snapshot stable while a response is in flight.
     controls.forEach((el) => {
       el.disabled = true;
     });
@@ -368,17 +407,15 @@ if (form) {
     } catch {
       status.dataset.state = 'error';
       backup.hidden = false;
-      status.textContent = es
-        ? 'No pudimos confirmar la entrega. Sus datos siguen aquí. Puede volver a intentarlo.'
-        : "We couldn't confirm receipt. Your details are still here. You can try again.";
     } finally {
       label.textContent = initial;
-      form.removeAttribute('aria-busy');
+      button.removeAttribute('aria-disabled');
+      button.removeAttribute('aria-busy');
       controls.forEach((el) => {
         el.disabled = false;
       });
-      button.disabled = false;
-      status.focus();
+      pending = false;
+      syncDraftState();
     }
     if (status.dataset.state === 'success') {
       trackAction('contact_message_sent');
@@ -389,6 +426,7 @@ if (form) {
   backup.hidden = true;
   document.querySelector<HTMLElement>('.contact-required-note')!.hidden = false;
   form.dataset.ready = 'true';
+  syncDraftGuard();
 }
 
 document

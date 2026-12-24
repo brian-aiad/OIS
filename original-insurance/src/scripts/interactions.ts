@@ -260,7 +260,11 @@ if (topic) {
       else link.removeAttribute('aria-current');
     }
     heading.textContent = current?.textContent?.trim() || defaultHeading;
-    note.textContent = hints[topic.value] ?? '';
+    note.textContent =
+      hints[topic.value] ??
+      (topic.closest('[lang]')?.getAttribute('lang') === 'es'
+        ? 'Seleccione un tema para ver qué información puede ayudarnos.'
+        : 'Choose a topic for guidance on what to include in your message.');
   };
   topic.addEventListener('change', update);
   for (const link of links) {
@@ -273,6 +277,7 @@ if (topic) {
         event.altKey
       )
         return;
+      if (topic.disabled) return;
       topic.value = link.dataset.helpTopic!;
       topic.dispatchEvent(new Event('change', { bubbles: true }));
       if (!reduced.matches)

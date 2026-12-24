@@ -127,9 +127,17 @@ const copy = (en: string, spanish: string) => (es ? spanish : en);
       </span>
     </label>
     <button type="submit" class="button button-ink" disabled>
-      <span>{copy('Send message', 'Enviar mensaje')}</span> <Icon />
+      <span>{copy('Send message', 'Enviar mensaje')}</span>
+      <span class="contact-submit-icon" aria-hidden="true">
+        <Icon />
+      </span>
     </button>
-    <p id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+    <p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true">
+      {copy(
+        'After sending, wait for a confirmation with your reference number.',
+        'Después de enviar, espere la confirmación con su número de referencia.',
+      )}
+    </p>
     <p id="contact-backup">
       {copy('Call our Downey office at', 'Llame a la oficina de Downey al')}{' '}
       <a href={contact.phoneHref}>{contact.phone}</a>.
@@ -189,5 +197,64 @@ const copy = (en: string, spanish: string) => (es ? spanish : en);
   #office-message select {
     width: 100%;
     max-width: 100%;
+  }
+  #office-message #topic-help {
+    min-block-size: calc(4lh + 24px);
+  }
+  /* Reserve feedback space for both languages and allow it to grow when text is enlarged. */
+  #office-message #form-status {
+    display: block;
+    min-block-size: calc(4lh + 30px);
+    margin-block: 12px 0;
+    padding: 15px;
+    border-inline-start: 3px solid transparent;
+    overflow-wrap: anywhere;
+  }
+  #office-message #form-status[data-state='pending'] {
+    background: var(--ois-light);
+    border-inline-start-color: var(--color-brand-blue);
+  }
+  #office-message #form-status[data-state='success'] {
+    border-inline-start-color: var(--success);
+  }
+  #office-message #form-status[data-state='error'] {
+    border-inline-start-color: var(--error);
+  }
+  #office-message .contact-submit-icon {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+  #office-message button[aria-disabled='true'] {
+    cursor: wait;
+  }
+  #office-message button[aria-busy='true'] .contact-submit-icon :global(svg) {
+    display: none;
+  }
+  #office-message button[aria-busy='true'] .contact-submit-icon::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #office-message button[aria-busy='true'] .contact-submit-icon::after {
+      animation: contact-progress 900ms linear infinite;
+    }
+  }
+  @media (max-width: 400px) {
+    #office-message #topic-help,
+    #office-message #form-status {
+      min-block-size: calc(6lh + 30px);
+    }
+  }
+  @keyframes contact-progress {
+    to {
+      transform: rotate(360deg);
+    }
   }
 </style>
