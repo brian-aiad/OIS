@@ -24,14 +24,28 @@ const groups = es ? spanishQuestions : faqGroups;
   }
   quote={false}
 >
-  <div class="faq-search" hidden>
+  <div class="faq-search">
     <label for="faq-search">{es ? 'Buscar una respuesta' : 'Find an answer'}</label>
-    <input
-      id="faq-search"
-      type="search"
-      placeholder={es ? 'Pruebe con SR-22, deducible o licencia' : 'Try SR-22, payment, Spanish…'}
-      autocomplete="off"
-    />
+    <div class="local-search-field">
+      <input
+        id="faq-search"
+        type="search"
+        disabled
+        placeholder={es ? 'Pruebe con SR-22, deducible o licencia' : 'Try SR-22, payment, Spanish…'}
+        autocomplete="off"
+        aria-controls="faq-results"
+      />
+      <button type="button" data-clear-search disabled>
+        {es ? 'Borrar' : 'Clear'}
+      </button>
+    </div>
+    <noscript>
+      <p>
+        {es
+          ? 'Sin JavaScript, elija una de las preguntas de abajo.'
+          : 'With JavaScript off, browse the questions below.'}
+      </p>
+    </noscript>
     <p role="status" id="faq-search-status"></p>
   </div>
 </PageHero>
@@ -63,8 +77,8 @@ const groups = es ? spanishQuestions : faqGroups;
         </a>
       </div>
     </aside>
-    <div class="information-answers">
-      <button hidden class="expand-answers" type="button">
+    <div class="information-answers" id="faq-results">
+      <button disabled class="expand-answers" type="button">
         {es ? 'Mostrar todas las respuestas' : 'Expand all answers'}
       </button>
       {groups.map((g, i) => (
@@ -102,3 +116,30 @@ const groups = es ? spanishQuestions : faqGroups;
   }
 />
 <script src="../scripts/faq-search.ts"></script>
+
+<style>
+  .local-search-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .local-search-field input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .local-search-field button {
+    min-height: 44px;
+    padding: 0 8px;
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .expand-answers:disabled,
+  .local-search-field button:disabled {
+    visibility: hidden;
+  }
+</style>

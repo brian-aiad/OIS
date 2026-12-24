@@ -70,7 +70,7 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
 };
 ---
 
-<section class="guide-finder" aria-label={es ? 'Buscar un servicio' : 'Find a service'} hidden>
+<section class="guide-finder" aria-label={es ? 'Buscar un servicio' : 'Find a service'}>
   <label for="find-insurance">
     {es ? 'Buscar un seguro o servicio' : 'Find insurance or policy help'}
   </label>
@@ -87,15 +87,23 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
       }
       dir="auto"
       type="search"
+      disabled
       autocomplete="off"
       spellcheck="false"
       maxlength="70"
       aria-controls="service-matches"
     />
-    <button type="button" hidden>
+    <button type="button" data-clear-search disabled>
       {es ? 'Borrar' : 'Clear'}
     </button>
   </div>
+  <noscript>
+    <p>
+      {es
+        ? 'Sin JavaScript, use los enlaces de servicios o llámenos.'
+        : 'With JavaScript off, browse the service links or call us.'}
+    </p>
+  </noscript>
   <p role="status" aria-live="polite" aria-atomic="true"></p>
   <div id="service-matches" hidden>
     {catalog.map(({ id, title }) => (
@@ -115,6 +123,8 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
   </div>
 </section>
 <script>
+  import { bindLocalSearch } from '../scripts/local-search';
+
   function setupFinder(root: HTMLElement) {
     const spanish = document.documentElement.lang === 'es';
     const field = root.querySelector('input')!;
@@ -220,7 +230,7 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
       for (const { node } of results) list.insertBefore(node, fallback);
       const count = results.length;
       list.scrollTop = 0;
-      list.hidden = clear.hidden = !search;
+      list.hidden = !search;
       fallback.hidden = count > 0 || !search;
       status.textContent = !search
         ? ''
@@ -232,43 +242,13 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
             ? 'No encontramos ese servicio. Pruebe otra palabra o llámenos.'
             : 'No match. Try another term or call us.';
     }
-    function reset() {
-      field.value = '';
-      update();
-      field.focus();
-    }
-    field.addEventListener('input', update);
-    field.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        reset();
-      }
-      if (e.key === 'Enter' || e.key === 'ArrowDown') {
-        const first = list.querySelector<HTMLAnchorElement>('a:not([hidden])');
-        if (first && !list.hidden) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
+    bindLocalSearch({
+      input: field,
+      clear,
+      resultRegion: list,
+      results: () => [...list.querySelectorAll<HTMLAnchorElement>('a:not([hidden])')],
+      update,
     });
-    list.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-        const links = [...list.querySelectorAll<HTMLAnchorElement>('a:not([hidden])')];
-        const i = links.indexOf(e.target as HTMLAnchorElement);
-        if (i === -1) return;
-        e.preventDefault();
-        const next = i + (e.key === 'ArrowUp' ? -1 : 1);
-        if (next < 0) field.focus();
-        else if (links[next]) links[next].focus();
-      }
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        reset();
-      }
-    });
-    clear.addEventListener('click', reset);
-    root.hidden = false;
-    update();
   }
   document.querySelectorAll<HTMLElement>('.guide-finder').forEach(setupFinder);
 </script>
@@ -331,6 +311,9 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
     background: transparent;
     border: 0;
     cursor: pointer;
+  }
+  .finder-field button:disabled {
+    visibility: hidden;
   }
   .guide-finder [role='status'] {
     font-size: 14px;

@@ -1,6 +1,9 @@
+import { bindLocalSearch } from './local-search';
+
 const faqSearch = document.querySelector<HTMLInputElement>('#faq-search');
 if (faqSearch) {
-  faqSearch.closest<HTMLElement>('.faq-search')!.hidden = false;
+  const searchBox = faqSearch.closest<HTMLElement>('.faq-search')!;
+  const resultRegion = document.querySelector<HTMLElement>('#faq-results')!;
 
   const normalize = (s: string) =>
     s
@@ -26,14 +29,15 @@ if (faqSearch) {
       link: document.querySelector<HTMLElement>('.information-topics a[href="#' + group.id + '"]'),
     };
   });
-  faqSearch.addEventListener('input', () => {
-    const term = normalize(faqSearch.value);
+  const update = () => {
+    const query = faqSearch.value.trim();
+    const term = normalize(query);
     const words = term.split(' ');
     let count = 0;
     for (const { group, answers, link } of groups) {
       let visible = 0;
       for (const { answer, text } of answers) {
-        const match = words.every((word) => text.includes(word));
+        const match = !query || (!!term && words.every((word) => text.includes(word)));
         answer.hidden = !match;
         if (match) visible++;
       }
@@ -42,16 +46,25 @@ if (faqSearch) {
       if (link) link.hidden = !visible;
     }
     document.querySelector('#faq-search-status')!.textContent =
-      document.documentElement.lang === 'es' && term
+      document.documentElement.lang === 'es' && query
         ? count
           ? (count === 1 ? 'Una respuesta.' : count + ' respuestas.') +
             ' Elija una pregunta para leer más.'
           : 'No hay resultados. Pruebe otra palabra o llámenos.'
-        : term
+        : query
           ? count
             ? `${count} matching ${count === 1 ? 'answer' : 'answers'}. Choose a question to read more.`
             : 'No matching answers. Try a different word or call our team.'
           : '';
+  };
+  bindLocalSearch({
+    input: faqSearch,
+    clear: searchBox.querySelector<HTMLButtonElement>('[data-clear-search]')!,
+    resultRegion,
+    results: () => [
+      ...resultRegion.querySelectorAll<HTMLElement>('.faq-list details:not([hidden]) > summary'),
+    ],
+    update,
   });
 }
 
@@ -85,5 +98,6 @@ if (expand) {
   });
   answers.forEach((a) => a.addEventListener('toggle', label));
   document.querySelector('#faq-search')?.addEventListener('input', () => queueMicrotask(label));
+  expand.disabled = false;
   label();
 }

@@ -628,6 +628,28 @@ try {
     await page.locator('#browse-group a:not(.browse-everything)').count(),
   );
   assert.equal(await page.locator('.coverage-tile:visible').count(), 45);
+  for (const route of ['/services', '/es/servicios']) {
+    await page.goto(base + route);
+    const search = page.locator('#find-insurance');
+    const clear = page.locator('.guide-finder [data-clear-search]');
+    await search.fill('vida');
+    const first = page.locator('#service-matches [data-keywords]:visible').first();
+    await search.press('ArrowDown');
+    assert.equal(await first.evaluate((node) => node === document.activeElement), true);
+    await page.keyboard.press('ArrowUp');
+    assert.equal(await search.evaluate((node) => node === document.activeElement), true);
+    await search.fill('unknown-987');
+    assert.ok(await page.locator('.finder-fallback').isVisible());
+    await clear.click();
+    assert.equal(await search.inputValue(), '');
+    assert.equal(await search.evaluate((node) => node === document.activeElement), true);
+    assert.ok(await page.locator('#service-matches').isHidden());
+    await search.fill('vida');
+    const href = await first.getAttribute('href');
+    await search.press('Enter');
+    await page.keyboard.press('Enter');
+    await page.waitForURL(base + href);
+  }
   for (const route of ['/faq', '/es/preguntas']) {
     await page.goto(base + route);
     const search = page.locator('#faq-search');
@@ -637,8 +659,21 @@ try {
       await page.locator('#faq-search-status').innerText(),
       route === '/faq' ? /1 matching answer\./ : /Una respuesta/,
     );
+    const first = page.locator('.information-answers details:visible > summary').first();
+    await search.press('ArrowDown');
+    assert.equal(await first.evaluate((node) => node === document.activeElement), true);
+    await page.keyboard.press('Enter');
+    assert.equal(await first.evaluate((node) => node.parentElement.open), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await search.inputValue(), '');
+    assert.equal(await search.evaluate((node) => node === document.activeElement), true);
     await search.fill('noresultxyz');
     assert.equal(await page.locator('.expand-answers').isVisible(), false);
+    await page.locator('.faq-search [data-clear-search]').click();
+    assert.equal(await search.inputValue(), '');
+    assert.equal(await page.locator('.information-group:visible').count(), 4);
+    await search.fill('???');
+    assert.equal(await page.locator('.information-group:visible').count(), 0);
     await search.fill('SR‑22');
     await page.locator('.expand-answers').click();
     assert.ok((await page.locator('.faq-list details[open]:visible').count()) >= 5);
