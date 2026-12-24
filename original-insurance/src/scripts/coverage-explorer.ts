@@ -1,3 +1,4 @@
+import { selectionMarker } from './selection-marker';
 // A static set of linked coverage panels becomes a keyboard-operable tab interface.
 document.querySelectorAll<HTMLElement>('[data-coverage-explorer]').forEach((explorer) => {
   const tablist = explorer.querySelector<HTMLElement>('.explorer-tabs')!;
@@ -11,7 +12,9 @@ document.querySelectorAll<HTMLElement>('[data-coverage-explorer]').forEach((expl
   orient();
   mobileTabs.addEventListener('change', orient);
   explorer.dataset.enhanced = '';
+  const mark = selectionMarker();
   const select = (index: number) => {
+    mark(tabs[index]);
     tabs.forEach((tab, i) => {
       tab.setAttribute('role', 'tab');
       tab.setAttribute('aria-selected', String(i === index));
@@ -25,9 +28,11 @@ document.querySelectorAll<HTMLElement>('[data-coverage-explorer]').forEach((expl
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => select(index));
     tab.addEventListener('keydown', (event) => {
+      const rtl = getComputedStyle(tablist).direction === 'rtl';
       let next: number;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp')
+      if (event.key === (rtl ? 'ArrowLeft' : 'ArrowRight') || event.key === 'ArrowDown')
+        next = (index + 1) % tabs.length;
+      else if (event.key === (rtl ? 'ArrowRight' : 'ArrowLeft') || event.key === 'ArrowUp')
         next = (index - 1 + tabs.length) % tabs.length;
       else if (event.key === 'Home') next = 0;
       else if (event.key === 'End') next = tabs.length - 1;

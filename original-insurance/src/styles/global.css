@@ -197,14 +197,15 @@ summary {
     box-shadow var(--duration);
   text-align: center;
 }
-.button svg {
-  transition: transform var(--duration);
-}
-.button:hover svg {
-  transform: translateX(4px);
-}
-.button:active {
-  transform: translateY(1px);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button[data-quote] > svg:last-child {
+    transition: transform 160ms ease-out;
+    transform: translate(var(--aim-x, 0px), var(--aim-y, 0px));
+  }
+  .button:active {
+    transition-duration: 90ms;
+    filter: brightness(0.93);
+  }
 }
 .button-ink {
   background: var(--ink);

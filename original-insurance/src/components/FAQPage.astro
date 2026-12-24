@@ -121,8 +121,21 @@ const groups = es ? spanishQuestions : faqGroups;
   .local-search-field {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    border: 1px solid #8399ac;
+    background: white;
+    border-radius: 8px;
+    padding-inline-end: 6px;
     align-items: center;
     gap: 8px;
+  }
+  .local-search-field:focus-within {
+    outline: 3px solid #245da0;
+    outline-offset: 3px;
+  }
+  .faq-search .local-search-field input {
+    min-width: 0;
+    border: none;
+    outline: none;
   }
   .local-search-field input::-webkit-search-cancel-button {
     display: none;
@@ -132,9 +145,10 @@ const groups = es ? spanishQuestions : faqGroups;
     padding: 0 8px;
     background: white;
     color: var(--ink);
-    border: 1px solid var(--line);
+    border: 0;
     border-radius: 8px;
     font: inherit;
+    font-size: 14px;
     font-weight: 650;
     cursor: pointer;
   }

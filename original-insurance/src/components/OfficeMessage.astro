@@ -148,7 +148,8 @@ const copy = (en: string, spanish: string) => (es ? spanish : en);
     <a href={contact.emailHref}>{contact.email}</a>
   </p>
 </div>
-<style>
+<!-- IDs scope these rules. Avoid repeating component attributes in the small inline form stylesheet. -->
+<style is:global>
   #office-message {
     scroll-margin-top: 24px;
     min-width: 0;
@@ -230,7 +231,7 @@ const copy = (en: string, spanish: string) => (es ? spanish : en);
   #office-message button[aria-disabled='true'] {
     cursor: wait;
   }
-  #office-message button[aria-busy='true'] .contact-submit-icon :global(svg) {
+  #office-message button[aria-busy='true'] .contact-submit-icon svg {
     display: none;
   }
   #office-message button[aria-busy='true'] .contact-submit-icon::after {

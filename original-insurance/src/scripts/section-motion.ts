@@ -1,9 +1,12 @@
+import { installQuotePointer } from './quote-pointer';
+
 /** One observer per document. Content stays painted and usable before and during entry. */
 export type MotionGroups = Partial<
   Record<'heading' | 'item' | 'photo' | 'art' | 'scene' | 'copy', string>
 >;
 
 export function installSectionMotion(groups: MotionGroups) {
+  installQuotePointer();
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const compact = window.matchMedia('(max-width: 760px)');
   let observer: IntersectionObserver | undefined;

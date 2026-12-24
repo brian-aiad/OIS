@@ -1,3 +1,4 @@
+import { selectionMarker } from './selection-marker';
 import { trackAction } from './analytics';
 
 // All market groups remain visible and indexable without JavaScript.
@@ -5,17 +6,21 @@ document.querySelectorAll<HTMLElement>('[data-markets]').forEach((section) => {
   const filters = section.querySelector<HTMLElement>('.market-filters');
   if (!filters) return;
   filters.hidden = false;
+  const mark = selectionMarker();
   const initial = section.dataset.marketDefault || 'all';
   filters
     .querySelectorAll<HTMLButtonElement>('[data-market]')
     .forEach((button) =>
       button.setAttribute('aria-pressed', String(button.dataset.market === initial)),
     );
+  const selected = filters.querySelector<HTMLElement>('[aria-pressed="true"]');
+  if (selected) mark(selected);
   section.querySelectorAll<HTMLElement>('[data-market-group]').forEach((group) => {
     group.hidden = initial !== 'all' && group.dataset.marketGroup !== initial;
   });
   filters.querySelectorAll<HTMLButtonElement>('[data-market]').forEach((button) =>
     button.addEventListener('click', () => {
+      mark(button);
       filters
         .querySelectorAll('button')
         .forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
@@ -32,7 +37,11 @@ for (const box of document.querySelectorAll<HTMLElement>('.company-lookup')) {
   const input = box.querySelector('input')!;
   const status = box.querySelector('[role="status"]')!;
   const section = box.closest('[data-markets]')!;
-  const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const normalize = (s: string) =>
+    s
+      .normalize('NFD')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
   const show = () => {
     const term = normalize(input.value);
     const market =
@@ -63,6 +72,12 @@ for (const box of document.querySelectorAll<HTMLElement>('.company-lookup')) {
   };
   box.hidden = false;
   input.addEventListener('input', show);
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.isComposing || !input.value) return;
+    event.preventDefault();
+    input.value = '';
+    show();
+  });
   section.addEventListener('click', (e) => {
     if ((e.target as Element).closest('[data-market]')) show();
   });
