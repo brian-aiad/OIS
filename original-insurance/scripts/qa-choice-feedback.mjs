@@ -62,11 +62,21 @@ for (const engine of [chromium, webkit]) {
         if (width === 320) assert.equal(await active.evaluate((e) => e.getAnimations().length), 0);
         const filters = page.locator('[data-market]');
         const last = filters.last();
+        // Separate positioning from activation. WebKit can keep scrolling an off-screen
+        // control between the pointer-down and pointer-up of Playwright's click.
+        await last.evaluate((button) =>
+          button.scrollIntoView({ behavior: 'instant', block: 'center' }),
+        );
         if (phone) await last.tap();
         else await last.click();
         assert.equal(await last.getAttribute('aria-pressed'), 'true');
         assert.equal(await last.locator('.choice-accent').count(), 1);
-        assert.equal(await page.locator('[data-market-group]:visible').count(), 1);
+        assert.deepEqual(
+          await page.locator('[data-market-group]:visible').evaluateAll((groups) =>
+            groups.map((group) => group.dataset.marketGroup),
+          ),
+          ['commercial'],
+        );
         if (width === 390)
           await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
         assert.equal(
