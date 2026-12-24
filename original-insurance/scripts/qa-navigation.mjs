@@ -216,6 +216,60 @@ try {
   }
   await page.close();
 
+  const local = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+  });
+  for (const [cityPath, directory, alternate, lang, group, tile, guide] of [
+    [
+      '/insurance/long-beach', '/services', '/es/servicios', 'es',
+      'recreational', 'boat', 'seguro-de-embarcaciones',
+    ],
+    [
+      '/es/seguros/montebello', '/es/servicios', '/services', 'en',
+      'family', 'term-life', 'term-life',
+    ],
+  ]) {
+    const city = cityPath.split('/').pop();
+    await local.goto(origin + cityPath);
+    await local.locator('.community aside a.text-link').click();
+    await local.waitForURL(`${origin}${directory}?city=${city}`);
+    const languageLinks = local.locator(`a[lang="${lang}"][href^="${alternate}?"]`);
+    await local.locator(`#browse-group a[href="#${group}"]`).click();
+    assert.deepEqual(
+      await languageLinks.evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+      Array(5).fill(`${alternate}?city=${city}#${group}`),
+    );
+    // A deep URL must restore the selected guide even before the first category interaction.
+    await local.goto(`${origin}${directory}?city=${city}&private=synthetic#${tile}`);
+    assert.deepEqual(
+      await languageLinks.evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+      Array(5).fill(`${alternate}?city=${city}#${tile}`),
+    );
+    await local.locator('button.menu-toggle').click();
+    await local.locator(`#mobile-nav a[lang="${lang}"]`).click();
+    await local.waitForURL(`${origin}${alternate}?city=${city}#${tile}`);
+    const product = local.locator(`.coverage-tile#${tile}`);
+    assert.ok(await product.isVisible());
+    await product.locator(`a[href^="${alternate}/${guide}?"]`).click();
+    await local.waitForURL(`${origin}${alternate}/${guide}?city=${city}`);
+    const quote = new URL(await local.locator('.opening [data-quote]').getAttribute('href'), origin);
+    assert.deepEqual(Object.fromEntries(quote.searchParams), {
+      type: tile === 'boat' ? 'boat' : 'life',
+      city,
+      ...(lang === 'es' ? { lang } : {}),
+    });
+    const examplePath = `${lang === 'es' ? '/es/seguros/' : '/insurance/'}${city}#local-example`;
+    await local.locator(`.guide-example a[href="${examplePath}"]`).click();
+    await local.waitForURL(origin + examplePath);
+    await local.waitForFunction(() => {
+      const heading = document.querySelector('#local-example').getBoundingClientRect();
+      const header = document.querySelector('.site-header').getBoundingClientRect();
+      return heading.top >= header.bottom && heading.bottom < innerHeight;
+    });
+  }
+  await local.close();
+
   const fallback = await browser.newPage({
     javaScriptEnabled: false,
     viewport: { width: 390, height: 844 },
@@ -240,7 +294,7 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 50));
   }
   await fallback.close();
-  console.log('PASS: intent, reuse, privacy, network guards, keyboard, Back and no-JS menu.');
+  console.log('PASS: navigation, bilingual city referrals, local examples, keyboard, Back and no-JS menu.');
 } finally {
   await browser.close();
   server.close();

@@ -3,6 +3,10 @@ const category = document.querySelector<HTMLElement>('#browse-group');
 if (category) {
   const groups = document.querySelectorAll<HTMLElement>('.directory-group');
   const highlights = document.querySelector<HTMLElement>('.service-highlights');
+  const spanish = document.documentElement.lang === 'es';
+  const alternatePath = spanish ? '/services' : '/es/servicios';
+  const languageLinks = [...document.querySelectorAll<HTMLAnchorElement>(`a[lang="${spanish ? 'en' : 'es'}"]`)]
+    .filter((link) => link.origin === location.origin && link.pathname === alternatePath);
   // Leave all guides in the HTML for ordinary anchor navigation without JavaScript.
   function showCategory(scroll: boolean) {
     const anchor = document.getElementById(location.hash.slice(1));
@@ -16,8 +20,9 @@ if (category) {
       else link.removeAttribute('aria-current');
     }
     // A previously hidden hash target has no position until its group opens.
-    const alternate = document.querySelector<HTMLAnchorElement>('#directory .intro-links a[lang]');
-    if (alternate) alternate.hash = target || showAll ? location.hash : '';
+    const fragment = target || showAll ? location.hash : '';
+    for (const link of languageLinks)
+      link.setAttribute('href', `${alternatePath}${link.search}${fragment}`);
     if (scroll && anchor && (target || showAll || anchor.id === 'directory')) {
       const input = document.querySelector<HTMLInputElement>('#directory #find-insurance');
       if (input?.value) {

@@ -10,6 +10,7 @@ import { catalog, coverageGroups } from '../data/coverage-catalog';
 import { articles } from '../data/blog';
 import summaries from '../data/service-seo.json';
 import examples from '../data/guide-examples.json';
+import communities from '../data/communities.json';
 import { productGuides } from '../data/product-guides';
 import { contact } from '../data/site';
 
@@ -43,6 +44,11 @@ const helpLabel = office ? (es ? 'Cómo llegar' : 'Plan a visit') : es ? 'Escrí
 const guide = es ? localized : productGuides[product.id];
 const summary = es ? localized : summaries[product.id];
 const example = examples[product.id][lang];
+const exampleCitySlugs: Partial<Record<(typeof catalog)[number]['id'], string>> = {
+  boat: 'long-beach',
+  'term-life': 'montebello',
+};
+const exampleCity = communities.find((city) => city.slug === exampleCitySlugs[product.id]);
 const quote = productLink(product, es);
 // Keep faces and vehicles inside the wider phone crop. Both translations share one photo.
 const mobileFocus: Partial<Record<(typeof catalog)[number]['id'], number>> = {
@@ -225,6 +231,14 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
             <li>{point}</li>
           ))}
         </ol>
+        {exampleCity && (
+          <a
+            class="text-link city-example-link"
+            href={(es ? '/es/seguros/' : '/insurance/') + exampleCity.slug + '#local-example'}
+          >
+            {es ? `Ejemplo en ${exampleCity.name}` : `${exampleCity.name} example`} <Icon size={16} />
+          </a>
+        )}
       </section>
       {product.id === 'business' && <CoverageDiagram type="business" />}
       {article && (
@@ -502,6 +516,10 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
     color: var(--ois-action);
     font-weight: 650;
     font-variant-numeric: tabular-nums;
+  }
+  .city-example-link {
+    margin-top: 12px;
+    min-height: 44px;
   }
   .reading a,
   .related a {
