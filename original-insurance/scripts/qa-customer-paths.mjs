@@ -38,6 +38,24 @@ for (const engine of [chromium, webkit]) {
             });
         };
         await page.goto(origin + (es ? '/es' : '/'));
+        const cafe = page.locator('#coverage-panel-business img');
+        check(
+          'cafe photo description',
+          (await cafe.getAttribute('alt')).includes(es ? 'tazas' : 'cups'),
+        );
+        if (!es) {
+          for (const [path, phrase] of [
+            ['/about', 'in the California Department'],
+            ['/business-insurance-downey', 'See our certificate of insurance guide'],
+          ]) {
+            await page.goto(origin + path);
+            check(
+              'inline link spacing ' + path,
+              (await page.locator('main').textContent()).replace(/\s+/g, ' ').includes(phrase),
+            );
+          }
+          await page.goto(origin + '/');
+        }
         const policy = page.locator('.home-hero-start a[href$="#policy-tasks"]');
         await shot('home');
         check('existing policy shortcut', (await policy.count()) === 1);

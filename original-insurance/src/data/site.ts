@@ -105,7 +105,8 @@ export const featuredCoverage = [
     path: '/services/life',
     icon: 'heart',
     image: 'ois-life-coverage.webp',
-    alt: 'Father and adult daughter sharing a moment on the porch',
+    alt: 'A father and his adult daughter smiling at each other',
+    altEs: 'Un padre y su hija adulta se sonríen',
     description:
       'Who relies on your income, and for how long? Compare term and whole life options with a broker who can walk you through the costs.',
     topics: ['Coverage amount', 'Time frame', 'Budget'],

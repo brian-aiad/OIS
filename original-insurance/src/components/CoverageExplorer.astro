@@ -12,7 +12,6 @@ const local = {
     name: 'Seguro de auto',
     short: 'Para sus viajes diarios.',
     path: '/es/seguro-de-auto-downey',
-    alt: 'Camioneta en una calle residencial',
     description:
       '¿Quién maneja su auto y con qué frecuencia? Compare los límites de responsabilidad civil y el deducible por daños a su vehículo.',
     topics: ['Conductores', 'Uso del auto', 'Deducible'],
@@ -22,7 +21,6 @@ const local = {
     name: 'Vivienda e inquilinos',
     short: 'Para el lugar donde vive.',
     path: '/es/seguro-de-vivienda-downey',
-    alt: 'Casa de un piso con jardín y techo de tejas',
     description:
       'Díganos si es propietario o inquilino. Le explicaremos cómo comparar la protección de su vivienda y de sus pertenencias.',
     topics: ['Vivienda', 'Pertenencias', 'Responsabilidad civil'],
@@ -32,7 +30,6 @@ const local = {
     name: 'Seguro de vida',
     short: 'Para quienes dependen de usted.',
     path: '/es/servicios/seguro-de-vida',
-    alt: 'Un padre y su hija adulta en el porche',
     description:
       '¿Quién depende de sus ingresos y por cuánto tiempo? Compare los costos de un seguro de vida temporal y uno permanente.',
     topics: ['Monto', 'Plazo', 'Presupuesto'],
@@ -42,7 +39,6 @@ const local = {
     name: 'Seguro para negocios',
     short: 'Para su local y su equipo.',
     path: '/es/seguro-comercial-downey',
-    alt: 'Ventana de una cafetería de barrio',
     description:
       'Si va a abrir un local o firmar un contrato, tenga a la mano los requisitos de seguro. Le ayudaremos a revisar los límites que le piden.',
     topics: ['Responsabilidad civil', 'Bienes', 'Empleados'],
@@ -52,7 +48,6 @@ const local = {
     name: 'Auto comercial',
     short: 'Para vehículos de trabajo.',
     path: '/es/auto-comercial-downey',
-    alt: 'Una camioneta y una furgoneta junto a un taller',
     description:
       'Cuéntenos qué transporta, dónde trabaja y quién maneja cada vehículo para revisar las opciones de su negocio.',
     topics: ['Vehículos', 'Uso comercial', 'Conductores'],
@@ -62,6 +57,7 @@ const local = {
 const choices = featuredCoverage.map((item) => ({
   ...item,
   source: item.path,
+  alt: es ? item.altEs : item.alt,
   ...(es ? local[item.key as keyof typeof local] : {}),
 }));
 ---
