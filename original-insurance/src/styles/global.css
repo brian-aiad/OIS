@@ -2549,6 +2549,7 @@ dialog[open] {
   }
 }
 @media print {
+  .skip-link,
   .site-header,
   .utility-bar,
   .site-footer,

@@ -341,9 +341,20 @@
   .journal-checklist {
     font-size: 11pt;
   }
+  .journal-help .button[href^='tel:'] {
+    background: none;
+    color: #142b44;
+    padding: 0;
+    border: 0;
+    justify-content: flex-start;
+    text-decoration: underline;
+  }
   .journal h2 {
     break-after: avoid;
   }
+  .journal-checklist,
+  .journal blockquote,
+  .journal-update,
   .journal li,
   .journal-source,
   .journal-help {
