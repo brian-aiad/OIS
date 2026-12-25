@@ -149,10 +149,16 @@ const serviceTeam = ['business', 'delivery'].includes(lead.id) ? 'business' : 's
                   : ' OIS does not sell deposit insurance or represent the FDIC.'}
               </p>
             )}
-            <a href={story.source}>
+            <a
+              href={
+                deposits && es
+                  ? 'https://www.fdic.gov/resources/deposit-insurance/brochures/documents/deposit-insurance-at-a-glance-spanish.pdf'
+                  : story.source
+              }
+            >
               {deposits
                 ? es
-                  ? 'Guía de la FDIC sobre depósitos (PDF en inglés)'
+                  ? 'Guía de la FDIC sobre depósitos (PDF en español)'
                   : 'FDIC deposit insurance guide (PDF)'
                 : es
                   ? 'Fuente en inglés del Departamento de Seguros de California'

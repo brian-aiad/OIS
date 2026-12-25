@@ -252,6 +252,12 @@ try {
     if (item.article === 'term-life') {
       const sources = page.locator('.journal-source a');
       assert.equal(await sources.count(), 3);
+      const pdf = sources.last();
+      const spanish = item.path.startsWith('/es/');
+      assert.ok(
+        (await pdf.getAttribute('href')).endsWith(spanish ? '-spanish.pdf' : '-english.pdf'),
+      );
+      assert.ok((await pdf.innerText()).includes(spanish ? 'PDF en español' : '(PDF)'));
       for (const url of await sources.evaluateAll((nodes) => nodes.map((node) => node.href))) {
         assert.match(url, /^https:\/\/(www|banks\.data|edie)\.fdic\.gov\//);
       }
