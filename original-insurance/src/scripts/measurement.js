@@ -1,32 +1,57 @@
 // Use the public canonical, never the visitor's URL or query string.
 const pageLocation = document.querySelector('link[rel="canonical"]')?.href;
-// Evaluate privacy signals before any optional measurement script is requested.
-const browserOptOut =
-  window.navigator?.globalPrivacyControl === true ||
-  window.navigator?.doNotTrack === '1' ||
-  window.doNotTrack === '1';
-let localOptOut = true;
-try {
-  localOptOut = window.localStorage.getItem('ois-measurement') === 'off';
-} catch {
-  /* The browser may block access to local preferences. */
-}
 // An error page may have a private or arbitrary address, even without a query.
 const publicPath = document.documentElement.dataset.publicPath;
 const knownPath =
   pageLocation &&
   new URL(pageLocation).pathname === location.pathname &&
   (publicPath === location.pathname || location.pathname === '/quote');
-if (browserOptOut || localOptOut || !knownPath) {
-  document.documentElement.dataset.measurement = browserOptOut ? 'browser' : 'off';
-} else {
-  document.documentElement.dataset.measurement = 'on';
+
+// A restored document can miss storage events. Check the preference again at dispatch.
+function preference() {
+  try {
+    if (
+      window.navigator?.globalPrivacyControl === true ||
+      window.navigator?.doNotTrack === '1' ||
+      window.doNotTrack === '1'
+    )
+      return 'browser';
+    if (knownPath && window.localStorage.getItem('ois-measurement') !== 'off') return 'on';
+  } catch {
+    // Storage may become inaccessible after this page has opened.
+  }
+  return 'off';
+}
+
+// Once stopped, never replay this document's commands. Re-enable on a fresh page.
+let stopped = false;
+function refreshMeasurement(event) {
+  const mode = preference();
+  const data = document.documentElement.dataset;
+  const changed = data.measurement !== mode;
+  if (changed) data.measurement = mode;
+  if (
+    !stopped &&
+    (mode !== 'on' || (event?.key === 'ois-measurement' && event.newValue === 'off'))
+  ) {
+    stopped = true;
+    window['ga-disable-G-ZDREMBRV97'] = true;
+    if (Array.isArray(window.dataLayer)) window.dataLayer.length = 0;
+  }
+  if (changed) window.dispatchEvent?.(new Event('ois:measurement-change'));
+  return !stopped && mode === 'on';
+}
+window.oisMeasurementAllowed = refreshMeasurement;
+for (const name of ['storage', 'pageshow', 'focus', 'visibilitychange']) {
+  window.addEventListener?.(name, refreshMeasurement);
+}
+if (refreshMeasurement()) {
   window.dataLayer = window.dataLayer || [];
   window.gtag =
     window.gtag ||
     function () {
       // Preserve the Google tag command format for config and conversion events.
-      window.dataLayer.push(arguments);
+      if (refreshMeasurement()) window.dataLayer.push(arguments);
     };
   let referrer = '';
   try {
@@ -84,6 +109,7 @@ if (browserOptOut || localOptOut || !knownPath) {
   // Visitors may tap to call and leave before the old timer ran.
   if (/^(?:www\.)?originalinsurance\.net$/.test(location.hostname)) {
     const loadTag = () => {
+      if (!refreshMeasurement()) return;
       const script = document.createElement('script');
       script.async = true;
       script.fetchPriority = 'low';

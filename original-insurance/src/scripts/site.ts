@@ -12,7 +12,7 @@ const hostedSite =
   location.hostname.endsWith('.vercel.app');
 if (import.meta.env.PROD && hostedSite) {
   const report = () => {
-    if (document.documentElement.dataset.measurement !== 'on') return;
+    if (!window.oisMeasurementAllowed?.()) return;
     void import('./vercel-measurement').catch(() => {
       // Blocking optional scripts must not interrupt navigation or quote recovery.
     });
@@ -368,7 +368,7 @@ if (form) {
   const controls = form.querySelectorAll<
     HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
   >('input,select,textarea');
-  const snapshot = () => JSON.stringify(Object.fromEntries(new FormData(form)));
+  const snapshot = (source = form) => JSON.stringify(Object.fromEntries(new FormData(source)));
   // Tabbing can leave only the first line of the message box above the fold.
   form.querySelector('textarea')?.addEventListener('focus', (event) => {
     const field = event.target as HTMLTextAreaElement;
@@ -381,7 +381,13 @@ if (form) {
       }
     });
   });
-  const blankDraft = snapshot();
+  // WebKit can restore fields before this module runs. Compare against markup defaults,
+  // without resetting the customer's actual form or retaining a copy of its inputs.
+  const blankDraft = (() => {
+    const defaults = form.cloneNode(true) as HTMLFormElement;
+    defaults.reset();
+    return snapshot(defaults);
+  })();
   let pending = false;
   const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
     if (!pending && snapshot() === blankDraft) return;
@@ -424,7 +430,29 @@ if (form) {
   fields.forEach((field) => field.addEventListener('input', () => field.setCustomValidity('')));
   form.addEventListener('input', syncDraftState);
   form.addEventListener('change', syncDraftState);
-  window.addEventListener('pageshow', syncDraftGuard);
+  // A fresh history document can recover native inputs without the in-memory receipt.
+  // Keep only an uncertainty flag on this entry. Never store draft values or attempt IDs.
+  const markUnconfirmed = (value: boolean) => {
+    try {
+      const entry = { ...history.state };
+      if (value) entry.oisUnconfirmed = true;
+      else delete entry.oisUnconfirmed;
+      history.replaceState(entry, '');
+    } catch {
+      // Restricted history must not prevent sending or showing the actual result.
+    }
+  };
+  if (history.state?.oisUnconfirmed) {
+    status.dataset.state = 'unconfirmed';
+    status.textContent = es
+      ? 'No se pudo confirmar el envío anterior. Antes de enviar otro mensaje, llame a la oficina para verificar si lo recibió.'
+      : 'The previous message was not confirmed. Before sending another message, call the office to check whether it arrived.';
+  }
+  window.addEventListener('pageshow', () => {
+    syncDraftState();
+    // Some browsers restore their native field values after pageshow.
+    setTimeout(syncDraftState, 0);
+  });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (pending || button.disabled) return;
@@ -451,6 +479,7 @@ if (form) {
     button.setAttribute('aria-disabled', 'true');
     button.setAttribute('aria-busy', 'true');
     label.textContent = es ? 'Enviando…' : 'Sending…';
+    markUnconfirmed(true);
     status.dataset.state = 'pending';
     status.textContent = es
       ? 'Enviando su mensaje… Espere la confirmación.'
@@ -476,6 +505,7 @@ if (form) {
       if (!response.ok || result.success !== true || result.reference !== id)
         throw Error('No matching receipt');
       const ref = id.slice(0, 8).toUpperCase();
+      markUnconfirmed(false);
       lastReceipt = ref;
       submittedDraft = '';
       attemptIds.clear();
@@ -508,7 +538,7 @@ if (form) {
     }
   });
   button.disabled = false;
-  backup.hidden = true;
+  backup.hidden = status.dataset.state !== 'unconfirmed';
   document.querySelector<HTMLElement>('.contact-required-note')!.hidden = false;
   form.dataset.ready = 'true';
   syncDraftGuard();

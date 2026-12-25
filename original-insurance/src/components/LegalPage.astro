@@ -182,39 +182,55 @@ const title = es ? 'Comuníquese con la oficina' : 'Contact our office';
   const status = document.querySelector<HTMLElement>('[data-privacy-status]');
   if (change && status) {
     const es = document.documentElement.lang === 'es';
-    const mode = document.documentElement.dataset.measurement;
-    if (mode === 'browser') {
-      status.textContent = es
-        ? 'Su navegador pide que no se haga seguimiento. La medición opcional está desactivada.'
-        : 'Your browser requested no tracking. Optional analytics are off.';
-    } else {
-      const disabled = mode === 'off';
-      status.textContent = disabled
-        ? es
-          ? 'La medición opcional está desactivada en este navegador.'
-          : 'Optional analytics are off in this browser.'
-        : es
-          ? 'La medición opcional está permitida en este navegador.'
-          : 'Optional analytics are allowed in this browser.';
-      change.hidden = false;
-      change.textContent = disabled
-        ? es
-          ? 'Permitir la medición'
-          : 'Allow analytics'
-        : es
-          ? 'Desactivar la medición'
-          : 'Turn off analytics';
-      change.addEventListener('click', () => {
-        try {
-          if (disabled) localStorage.removeItem('ois-measurement');
-          else localStorage.setItem('ois-measurement', 'off');
-          location.reload();
-        } catch {
-          status.textContent = es
-            ? 'No se pudo guardar su preferencia. Puede activar el Control Global de Privacidad en su navegador.'
-            : 'Your preference could not be saved. You can enable Global Privacy Control in your browser.';
-        }
-      });
-    }
+    const render = () => {
+      const mode = document.documentElement.dataset.measurement;
+      change.hidden = true;
+      if (!mode) return;
+      if (mode === 'browser') {
+        status.textContent = es
+          ? 'Su navegador pide que no se haga seguimiento. La medición opcional está desactivada.'
+          : 'Your browser requested no tracking. Optional analytics are off.';
+      } else {
+        const disabled = mode === 'off';
+        status.textContent = disabled
+          ? es
+            ? 'La medición opcional está desactivada en este navegador.'
+            : 'Optional analytics are off in this browser.'
+          : es
+            ? 'La medición opcional está permitida en este navegador.'
+            : 'Optional analytics are allowed in this browser.';
+        change.hidden = false;
+        change.textContent = disabled
+          ? es
+            ? 'Permitir la medición'
+            : 'Allow analytics'
+          : es
+            ? 'Desactivar la medición'
+            : 'Turn off analytics';
+      }
+    };
+    render();
+    window.addEventListener('ois:measurement-change', render);
+    change.addEventListener('click', () => {
+      const previous = document.documentElement.dataset.measurement;
+      window.oisMeasurementAllowed?.();
+      if (
+        !previous ||
+        previous === 'browser' ||
+        previous !== document.documentElement.dataset.measurement
+      )
+        return;
+      const disabled = previous === 'off';
+      try {
+        if (disabled) localStorage.removeItem('ois-measurement');
+        else localStorage.setItem('ois-measurement', 'off');
+        window.oisMeasurementAllowed?.();
+        location.reload();
+      } catch {
+        status.textContent = es
+          ? 'No se pudo guardar su preferencia. Puede activar el Control Global de Privacidad en su navegador.'
+          : 'Your preference could not be saved. You can enable Global Privacy Control in your browser.';
+      }
+    });
   }
 </script>

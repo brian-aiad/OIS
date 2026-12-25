@@ -74,7 +74,7 @@ export function trackAction(name: string, raw: Record<string, string | number> =
   // Useful for QA and a future analytics adapter, with exactly the same safe payload.
   window.dispatchEvent(new CustomEvent('ois:conversion', { detail: { name, parameters } }));
   if (!/^(?:www\.)?originalinsurance\.net$/.test(location.hostname)) return;
-  if (document.documentElement.dataset.measurement !== 'on') return;
+  if (!window.oisMeasurementAllowed?.()) return;
   try {
     (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.('event', name, parameters);
   } catch {
