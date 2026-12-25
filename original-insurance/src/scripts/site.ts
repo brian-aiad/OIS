@@ -369,6 +369,18 @@ if (form) {
     HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
   >('input,select,textarea');
   const snapshot = () => JSON.stringify(Object.fromEntries(new FormData(form)));
+  // Tabbing can leave only the first line of the message box above the fold.
+  form.querySelector('textarea')?.addEventListener('focus', (event) => {
+    const field = event.target as HTMLTextAreaElement;
+    if (!field.matches(':focus-visible')) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== field) return;
+      const rect = field.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight && rect.height < window.innerHeight) {
+        field.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    });
+  });
   const blankDraft = snapshot();
   let pending = false;
   const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
