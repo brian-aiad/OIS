@@ -1,5 +1,5 @@
 import { bindCopy } from './copy-feedback';
-import './interactions';
+import { documentEntry } from './interactions';
 import { installNavigationStyles } from './navigation-styles';
 import { publicQuoteParams } from '../quote-navigation.js';
 import { installSectionMotion } from './section-motion';
@@ -383,22 +383,36 @@ if (form) {
   });
   // WebKit can restore fields before this module runs. Compare against markup defaults,
   // without resetting the customer's actual form or retaining a copy of its inputs.
+  let shortcutDraft: string | undefined;
   const blankDraft = (() => {
     const defaults = form.cloneNode(true) as HTMLFormElement;
     defaults.reset();
-    return snapshot(defaults);
+    const blank = snapshot(defaults);
+    if (documentEntry) {
+      defaults.querySelector<HTMLSelectElement>('#topic')!.value = documentEntry;
+      shortcutDraft = snapshot(defaults);
+    }
+    return blank;
   })();
   let pending = false;
+  const needsWarning = () => {
+    const draft = snapshot();
+    return (
+      pending ||
+      status.dataset.state === 'unconfirmed' ||
+      status.dataset.state === 'error' ||
+      (draft !== blankDraft && draft !== shortcutDraft)
+    );
+  };
   const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
-    if (!pending && snapshot() === blankDraft) return;
+    if (!needsWarning()) return;
     event.preventDefault();
     event.returnValue = true;
   };
   const syncDraftGuard = () => {
     // Keep drafts on this page only. Do not store contact details in browser storage.
     window.removeEventListener('beforeunload', warnBeforeLeaving);
-    if (pending || snapshot() !== blankDraft)
-      window.addEventListener('beforeunload', warnBeforeLeaving);
+    if (needsWarning()) window.addEventListener('beforeunload', warnBeforeLeaving);
   };
   // Keep attempted drafts in this page only so restoring an earlier draft also restores its ID.
   const attemptIds = new Map<string, string>();
@@ -506,6 +520,8 @@ if (form) {
         throw Error('No matching receipt');
       const ref = id.slice(0, 8).toUpperCase();
       markUnconfirmed(false);
+      // After confirmation, selecting proof again starts a new message.
+      shortcutDraft = undefined;
       lastReceipt = ref;
       submittedDraft = '';
       attemptIds.clear();

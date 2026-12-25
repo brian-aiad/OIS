@@ -216,6 +216,8 @@ for (const index of all('.footer-index')) {
   adaptFooter();
 }
 
+const proofTopic = 'Proof of insurance or documents';
+export const documentEntry = location.hash === '#request-documents' ? proofTopic : '';
 const topic = document.querySelector<HTMLSelectElement>('#topic');
 if (topic) {
   const note = document.querySelector('#topic-help')!;
@@ -253,7 +255,14 @@ if (topic) {
   const links = all<HTMLAnchorElement>('[data-help-topic]');
   const heading = document.getElementById('message-heading')!;
   const defaultHeading = heading.textContent;
+  const translation = document.querySelector<HTMLAnchorElement>('#request-documents a[lang]');
+  const refreshTranslation = () => {
+    // Carry only the public guide shortcut. Never encode a customer's selection.
+    if (translation && documentEntry)
+      translation.hash = topic.value === documentEntry ? 'request-documents' : 'office-message';
+  };
   const update = () => {
+    refreshTranslation();
     const current = links.find((link) => link.dataset.helpTopic === topic.value);
     for (const link of links) {
       if (link === current) link.setAttribute('aria-current', 'true');
@@ -267,10 +276,15 @@ if (topic) {
         : 'Choose a topic for guidance on what to include in your message.');
   };
   // Public guide shortcut only. Never override a restored or deliberately changed topic.
-  if (!topic.value && location.hash === '#request-documents') {
-    const documents = links.find((link) => link.dataset.helpTopic === 'Proof of insurance or documents');
-    if (documents?.dataset.helpTopic) topic.value = documents.dataset.helpTopic;
-  }
+  if (
+    !topic.value &&
+    documentEntry &&
+    links.some((link) => link.dataset.helpTopic === documentEntry)
+  )
+    topic.value = documentEntry;
+  // A history traversal may restore native controls after pageshow, without change events.
+  window.addEventListener('pageshow', () => setTimeout(update, 0));
+  window.addEventListener('popstate', () => setTimeout(update, 0));
   topic.addEventListener('change', update);
   for (const link of links) {
     link.addEventListener('click', (event) => {
