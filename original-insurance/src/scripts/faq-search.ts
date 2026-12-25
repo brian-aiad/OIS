@@ -71,12 +71,12 @@ if (faqSearch) {
       : null;
     for (const link of links) link.setAttribute('href', alternate + (target ? location.hash : ''));
     if (!target) return;
-    if (target.hidden) {
+    if (faqSearch!.value) {
       faqSearch!.value = '';
       faqSearch!.dispatchEvent(new Event('input', { bubbles: true }));
     }
     target.open = true;
-    target.scrollIntoView({ block: 'start' });
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
   };
   window.addEventListener('hashchange', revealAnswer);
   bindLocalSearch({
@@ -88,7 +88,13 @@ if (faqSearch) {
     ],
     update,
   });
-  if (location.hash) revealAnswer();
+  if (location.hash === '#sr22-filing') {
+    revealAnswer();
+    // A reload can restore the old filtered scroll offset after the answer opens.
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) requestAnimationFrame(revealAnswer);
+    }, { once: true });
+  }
 }
 
 const expand = document.querySelector<HTMLButtonElement>('.expand-answers');

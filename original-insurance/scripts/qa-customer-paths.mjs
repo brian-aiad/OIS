@@ -46,6 +46,15 @@ for (const engine of [chromium, webkit]) {
           await page.waitForURL('**#policy-tasks');
           check('policy destination', await page.locator('#policy-tasks').isVisible());
         }
+        if (width === 320) {
+          await page.goto(origin + (es ? '/es/contacto' : '/contact'));
+          await page.evaluate(() => {
+            document.documentElement.style.fontSize = '200%';
+          });
+          await page.evaluate(() => document.fonts.ready.then(() => true));
+          check('enlarged contact', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+          await shot('contact-large');
+        }
         await page.goto(origin + (es ? '/es/servicios/pagos-del-seguro-de-auto' : '/services/auto-payments'));
         const example = await page.locator('.guide-example li').last().innerText();
         const amounts = example.match(/\d+/g)?.map(Number) ?? [];
@@ -66,6 +75,10 @@ for (const engine of [chromium, webkit]) {
           await page.keyboard.press('Enter');
           await filing.locator('a[href="#sr22-filing"]').click();
           await page.reload();
+          await page.evaluate(() => document.fonts.ready.then(() => true));
+          await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+          const box = await filing.locator('summary').boundingBox();
+          check('filing within viewport ' + box?.y, box && box.y >= 68 && box.y + box.height <= 570);
           check('filing reload', await filing.locator('.faq-answer').isVisible());
           const alt = await page.locator('.language-switch').first().getAttribute('href');
           check('filing bilingual', alt.endsWith('#sr22-filing'));

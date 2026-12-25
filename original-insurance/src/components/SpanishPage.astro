@@ -262,6 +262,16 @@ const links = about
 
 {!support && <CTA quoteTo={quoteHref(path, 'es')} />}
 <style>
+  .contact-workspace a[href^="mailto:"],
+  .contact-intro-actions a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  @container (max-width: 610px) {
+    :global(main .page-hero) .contact-intro-actions {
+      grid-template-columns: minmax(0, auto) minmax(0, auto);
+    }
+  }
   .spanish-information {
     display: grid;
     grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
