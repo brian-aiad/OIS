@@ -34,12 +34,15 @@ await context.route('**/*', async (route) => {
 
 try {
   const page = await context.newPage();
+  page.setDefaultTimeout(6000);
   let observedRecovery;
   await page.exposeFunction('recordQuoteRecovery', (message) => {
     observedRecovery?.(message);
   });
   await page.addInitScript(() => {
     document.addEventListener('DOMContentLoaded', () => {
+      // Exercise the direct handoff on the mocked origin without changing build settings.
+      document.documentElement.dataset.directQuotes = 'enabled';
       const panel = document.querySelector('#quote-recovery');
       if (!panel) return;
       new MutationObserver(() => {

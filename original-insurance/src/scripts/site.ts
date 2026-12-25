@@ -77,34 +77,40 @@ function isSameTabActivation(event: MouseEvent, link: HTMLAnchorElement) {
 
 if (menu && menuButton && typeof menu.showModal === 'function') {
   const mobile = window.matchMedia('(max-width: 980px)');
+  const restoreMenuFocus = () => {
+    if (menu.open) return;
+    menuButton.setAttribute('aria-expanded', 'false');
+    // The browser can finish removing the backdrop and hidden mobile opener after close.
+    requestAnimationFrame(() => {
+      if (menu.open) return;
+      const active = document.activeElement;
+      if (active !== document.body && active !== menuButton && !menu.contains(active)) return;
+      const destination = mobile.matches
+        ? menuButton
+        : (desktopNav?.querySelector<HTMLElement>('a[aria-current]') ??
+          desktopNav?.querySelector<HTMLElement>('a'));
+      if (active !== destination) destination?.focus({ preventScroll: true });
+    });
+  };
   menuButton.hidden = false;
   if (menuFallback) menuFallback.hidden = true;
   menuButton.addEventListener('click', () => {
     if (menu.open) return;
+    menuButton.focus({ preventScroll: true });
     menu.showModal();
     menu.scrollTop = 0;
     menuButton.setAttribute('aria-expanded', 'true');
   });
   menu.querySelector('[data-close-menu]')?.addEventListener('click', () => menu.close());
-  menu.addEventListener('close', () => {
-    if (menu.open) return;
-    menuButton.setAttribute('aria-expanded', 'false');
-    if (document.activeElement !== document.body) return;
-    if (mobile.matches) {
-      menuButton.focus({ preventScroll: true });
-    } else {
-      const desktopLink =
-        desktopNav?.querySelector<HTMLElement>('a[aria-current]') ??
-        desktopNav?.querySelector<HTMLElement>('a');
-      desktopLink?.focus();
-    }
-  });
+  menu.addEventListener('close', restoreMenuFocus);
   menu.addEventListener('click', (event) => {
     const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
     if (link && isSameTabActivation(event, link)) menu.close();
   });
   mobile.addEventListener('change', ({ matches }) => {
-    if (!matches && menu.open) menu.close();
+    if (matches || !menu.open) return;
+    menu.close();
+    restoreMenuFocus();
   });
 }
 
