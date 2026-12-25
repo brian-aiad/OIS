@@ -93,6 +93,7 @@ const groups = es ? spanishQuestions : faqGroups;
             </div>
           </header>
           <FAQ
+            spanish={es}
             items={g.items.map((item) => ({
               ...item,
               ...(es && g.id === 'sr22' && item === g.items[0]

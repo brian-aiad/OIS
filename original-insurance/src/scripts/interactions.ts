@@ -266,6 +266,11 @@ if (topic) {
         ? 'Seleccione un tema para ver qué información puede ayudarnos.'
         : 'Choose a topic for guidance on what to include in your message.');
   };
+  // Public guide shortcut only. Never override a restored or deliberately changed topic.
+  if (!topic.value && location.hash === '#request-documents') {
+    const documents = links.find((link) => link.dataset.helpTopic === 'Proof of insurance or documents');
+    if (documents?.dataset.helpTopic) topic.value = documents.dataset.helpTopic;
+  }
   topic.addEventListener('change', update);
   for (const link of links) {
     link.addEventListener('click', (event) => {

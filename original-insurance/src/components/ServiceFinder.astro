@@ -11,7 +11,7 @@ interface Props {
 }
 const { spanish: es = false, compact = false } = Astro.props;
 const aliases: Partial<Record<(typeof catalog)[number]['id'], string>> = {
-  auto: 'car vehicle personal coche carro automóvil auto autos سيارات سيارة السيارة عربيات',
+  auto: 'car vehicle personal son daughter teen hijo hija adolescente coche carro automóvil auto autos سيارات سيارة السيارة عربيات',
   'used-car': 'preowned used vehicle carro usado سيارة مستعملة',
   'auto-payments': 'bill pay plan installments pago cuotas دفع أقساط',
   'auto-review': 'renew car compare premium renovar auto تجديد السيارة',
@@ -170,6 +170,8 @@ const mainTerms: Partial<Record<(typeof catalog)[number]['id'], string>> = {
       'coverage',
       'for',
       'need',
+      'today',
+      'hoy',
       'an',
       'of',
       'the',

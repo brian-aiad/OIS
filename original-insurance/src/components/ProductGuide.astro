@@ -33,17 +33,22 @@ const article = articles(lang).find((post) => post.id === product.id);
 const group = coverageGroups.find((g) => g.items.some((key) => key === product.id))!;
 const topic = topics.find(([id]) => id === group.id)!;
 const office = group.id === 'office-services';
+const documents = product.id === 'proof' || product.id === 'certificates';
+const messageAnchor = documents ? '#request-documents' : '#office-message';
 const helpLink = office
   ? es
     ? '/es/ubicacion'
     : '/locations'
   : es
-    ? '/es/contacto#office-message'
-    : '/contact#office-message';
+    ? '/es/contacto' + messageAnchor
+    : '/contact' + messageAnchor;
 const helpLabel = office ? (es ? 'Cómo llegar' : 'Plan a visit') : es ? 'Escríbanos' : 'Message us';
 const guide = es ? localized : productGuides[product.id];
 const summary = es ? localized : summaries[product.id];
 const example = examples[product.id][lang];
+const comparisonTerms = product.id === 'whole-life'
+  ? (es ? ['monto garantizado', 'dividendos, pida un ejemplo sin ellos'] : ['guaranteed amount', 'dividends, ask for an example without them'])
+  : [];
 const exampleCitySlugs: Partial<Record<(typeof catalog)[number]['id'], string>> = {
   boat: 'long-beach',
   'term-life': 'montebello',
@@ -215,7 +220,7 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
                       Cotizar en español
                     </a>
                   ) : (
-                    <a lang="es" href="/es/contacto#office-message" data-spanish>
+                    <a lang="es" href={'/es/contacto' + messageAnchor} data-spanish>
                       Ayuda en español
                     </a>
                   ))}
@@ -227,9 +232,15 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
       <section class="guide-example" aria-labelledby="example-title">
         <h2 id="example-title">{example.heading}</h2>
         <ol>
-          {example.points.map((point) => (
-            <li>{point}</li>
-          ))}
+          {example.points.map((point, index) => {
+            const term = comparisonTerms[index];
+            const start = term ? point.indexOf(term) : -1;
+            return (
+              <li>{start < 0 ? point : (
+                <>{point.slice(0, start)}<strong>{term}</strong>{point.slice(start + term.length)}</>
+              )}</li>
+            );
+          })}
         </ol>
         {exampleCity && (
           <a

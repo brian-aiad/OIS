@@ -431,6 +431,9 @@ try {
     assert.equal(await page.locator('.language a[href^="tel:"]').count(), 1);
     const es = page.locator('.language a[lang="es"]');
     assert.equal(await es.count(), 1);
+    const supportUrl = ['/services/proof', '/services/certificates'].includes(route)
+      ? '/es/contacto#request-documents'
+      : '/es/contacto#office-message';
     const spanishUrl = await es.getAttribute('href');
     const primary = page.locator('#overview .actions [data-quote]');
     if (spanishUrl.startsWith('/quote')) {
@@ -438,7 +441,7 @@ try {
       checkUrl(spanishUrl);
       quoted++;
     } else {
-      assert.equal(spanishUrl, '/es/contacto#office-message');
+      assert.equal(spanishUrl, supportUrl);
       assert.equal(await page.locator('[data-quote]').count(), 0, route);
     }
     await page.locator('.read-guide').click();
@@ -460,7 +463,7 @@ try {
       const visit = ['/services/notary', '/services/translation'].includes(route);
       assert.equal(
         await page.locator('#overview .actions .button').getAttribute('href'),
-        visit ? '/es/ubicacion' : '/es/contacto#office-message',
+        visit ? '/es/ubicacion' : supportUrl,
         translated,
       );
       assert.equal(

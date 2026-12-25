@@ -226,7 +226,7 @@ const serviceTeam = ['business', 'delivery'].includes(lead.id) ? 'business' : 's
           <h2 id="more-articles">{es ? 'Artículos por tema' : 'Browse by topic'}</h2>
           <div class="journal-filter" hidden role="group" aria-labelledby="more-articles">
             {groups.map(([key, en, label]) => (
-              <button type="button" data-filter={key} aria-pressed={key === 'all'}>
+              <button type="button" id={'topic-' + key} data-filter={key} aria-pressed={key === 'all'}>
                 {es ? label : en}
               </button>
             ))}
@@ -296,22 +296,33 @@ const serviceTeam = ['business', 'delivery'].includes(lead.id) ? 'business' : 's
     const buttons = filters.querySelectorAll<HTMLButtonElement>('button');
     const rows = document.querySelectorAll<HTMLElement>('.journal-row');
     const mark = selectionMarker();
-    mark(filters.querySelector<HTMLButtonElement>('[aria-pressed=true]') ?? buttons[0]);
-    buttons.forEach((button) =>
-      button.addEventListener('click', () => {
-        mark(button);
-        buttons.forEach((b) => b.setAttribute('aria-pressed', String(button === b)));
-        let total = 0;
-        rows.forEach((row) => {
-          row.hidden =
-            button.dataset.filter !== 'all' && row.dataset.group !== button.dataset.filter;
-          if (!row.hidden) total++;
-        });
-        filters.querySelector('[role=status]')!.textContent =
-          (document.documentElement.lang === 'es' ? 'Artículos visibles: ' : 'Articles shown: ') +
-          total;
-      }),
+    const alternate = document.documentElement.lang === 'es' ? '/blog' : '/es/blog';
+    const switches = [...document.querySelectorAll<HTMLAnchorElement>('a[lang]')].filter(
+      (link) => link.origin === location.origin && link.pathname === alternate,
     );
+    function select(button: HTMLButtonElement, announce: boolean) {
+      const hash = button.dataset.filter === 'all' ? '' : '#topic-' + button.dataset.filter;
+      for (const link of switches) link.setAttribute('href', alternate + hash);
+      if (announce) history.replaceState(history.state, '', location.pathname + location.search + hash);
+      mark(button);
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(button === b)));
+      let total = 0;
+      rows.forEach((row) => {
+        row.hidden =
+          button.dataset.filter !== 'all' && row.dataset.group !== button.dataset.filter;
+        if (!row.hidden) total++;
+      });
+      if (announce) filters!.querySelector('[role=status]')!.textContent =
+        (document.documentElement.lang === 'es' ? 'Artículos visibles: ' : 'Articles shown: ') +
+        total;
+    }
+    const restore = () => {
+      const button = [...buttons].find((b) => location.hash === '#topic-' + b.dataset.filter);
+      select(button ?? buttons[0], false);
+    };
+    buttons.forEach((button) => button.addEventListener('click', () => select(button, true)));
+    window.addEventListener('hashchange', restore);
+    restore();
   }
   const tools = document.querySelector<HTMLElement>('.journal-tools');
   if (tools) {

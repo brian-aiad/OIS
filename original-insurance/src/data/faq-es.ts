@@ -67,6 +67,7 @@ export const spanishQuestions: FAQGroup[] = [
         a: 'Consulte las fechas con el DMV. Si piensa cambiar de aseguradora, pregunte cómo coordinar las fechas para evitar una interrupción.',
       },
       {
+        anchor: 'sr22-filing',
         q: '¿Cuánto tarda el trámite?',
         a: 'Pida a la aseguradora la fecha de presentación y confirme con el DMV si quedan otros requisitos. La presentación por sí sola no restablece su licencia.',
       },

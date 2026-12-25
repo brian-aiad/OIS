@@ -20,7 +20,10 @@ if (faqSearch) {
       (answer) => {
         const question = answer.querySelector('summary span:not([aria-hidden])')?.textContent;
         const copy = answer.querySelector('.faq-answer')?.textContent;
-        return { answer, text: normalize([heading, question, copy].join(' ')) };
+        const aliases = answer.id === 'sr22-filing'
+          ? 'reinstatement reinstating license restablecer licencia recuperar reactivar'
+          : '';
+        return { answer, text: normalize([heading, question, copy, aliases].join(' ')) };
       },
     );
     return {
@@ -57,6 +60,25 @@ if (faqSearch) {
             : 'No matching answers. Try a different word or call our team.'
           : '';
   };
+  // Only carry the paired answer ID across languages. Search terms stay on the page.
+  const alternate = document.documentElement.lang === 'es' ? '/faq' : '/es/preguntas';
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[lang]')].filter(
+    (link) => link.origin === location.origin && link.pathname === alternate,
+  );
+  const revealAnswer = () => {
+    const target = location.hash === '#sr22-filing'
+      ? resultRegion.querySelector<HTMLDetailsElement>('#sr22-filing')
+      : null;
+    for (const link of links) link.setAttribute('href', alternate + (target ? location.hash : ''));
+    if (!target) return;
+    if (target.hidden) {
+      faqSearch!.value = '';
+      faqSearch!.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    target.open = true;
+    target.scrollIntoView({ block: 'start' });
+  };
+  window.addEventListener('hashchange', revealAnswer);
   bindLocalSearch({
     input: faqSearch,
     clear: searchBox.querySelector<HTMLButtonElement>('[data-clear-search]')!,
@@ -66,6 +88,7 @@ if (faqSearch) {
     ],
     update,
   });
+  if (location.hash) revealAnswer();
 }
 
 const expand = document.querySelector<HTMLButtonElement>('.expand-answers');

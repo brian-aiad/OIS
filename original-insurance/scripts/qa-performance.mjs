@@ -48,8 +48,9 @@ for (const id of [
   'registration',
   'translation',
 ]) {
-  assistance.set('/services/' + id, '/contact#office-message');
-  assistance.set('/es/servicios/' + translations[id].slug, '/es/contacto#office-message');
+  const fragment = ['proof', 'certificates'].includes(id) ? '#request-documents' : '#office-message';
+  assistance.set('/services/' + id, '/contact' + fragment);
+  assistance.set('/es/servicios/' + translations[id].slug, '/es/contacto' + fragment);
 }
 for (const route of assistance.keys()) assert.ok(guides.includes(route), route);
 assistance.set('/contact', '#office-message');

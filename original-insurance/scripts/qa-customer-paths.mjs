@@ -1,0 +1,142 @@
+import { chromium, webkit } from 'playwright';
+import { resolve, sep, extname } from 'node:path';
+import { strict as assert } from 'node:assert';
+
+const root = resolve('dist');
+const origin = 'http://127.0.0.1:3002';
+const failed = [];
+for (const engine of [chromium, webkit]) {
+  const browser = await engine.launch();
+  try {
+    for (const width of [320, 1440]) {
+      const page = await browser.newPage({
+        viewport: { width, height: 640 },
+        reducedMotion: 'reduce',
+        serviceWorkers: 'block',
+      });
+      page.setDefaultTimeout(4000);
+      await page.route('**/*', (route) => {
+        const url = new URL(route.request().url());
+        const file = resolve(root, '.' + url.pathname, extname(url.pathname) ? '' : 'index.html');
+        if (
+          url.origin !== origin ||
+          !file.startsWith(root + sep) ||
+          route.request().method() !== 'GET'
+        )
+          return route.abort();
+        return route.fulfill({ path: file });
+      });
+      for (const es of [false, true]) {
+        const key = [engine.name(), width, es ? 'es' : 'en'].join('-');
+        const check = (name, valid) => {
+          if (!valid) failed.push(key + ' ' + name);
+        };
+        const shot = async (name) => {
+          if (process.env.OIS_EVIDENCE && width === 320 && engine === chromium)
+            await page.screenshot({
+              path: resolve(process.env.OIS_EVIDENCE, key + '-' + name + '.png'),
+            });
+        };
+        await page.goto(origin + (es ? '/es' : '/'));
+        const policy = page.locator('.home-hero-start a[href$="#policy-tasks"]');
+        await shot('home');
+        check('existing policy shortcut', (await policy.count()) === 1);
+        if (await policy.count()) {
+          await policy.click();
+          await page.waitForURL('**#policy-tasks');
+          check('policy destination', await page.locator('#policy-tasks').isVisible());
+        }
+        await page.goto(origin + (es ? '/es/servicios/pagos-del-seguro-de-auto' : '/services/auto-payments'));
+        const example = await page.locator('.guide-example li').last().innerText();
+        const amounts = example.match(/\d+/g)?.map(Number) ?? [];
+        const [start, installment, fee, total, upfront, difference] = amounts;
+        check('payment comparison', amounts.length === 6 && start + 5 * (installment + fee) === total && total - upfront === difference);
+        await page.goto(origin + (es ? '/es/servicios/seguro-de-vida-entera' : '/services/whole-life'));
+        check('separate guaranteed and dividend examples', (await page.locator('.guide-example li strong').count()) === 2);
+        await page.goto(origin + (es ? '/es/preguntas' : '/faq'));
+        const faq = page.locator('#faq-search');
+        await faq.fill(es ? 'restablecer licencia' : 'DMV reinstatement');
+        const filing = page.locator('#sr22-filing');
+        check('filing found', await filing.isVisible());
+        if (await filing.isVisible()) {
+          await faq.press('ArrowDown');
+          for (let i = 0; i < 5 && !(await filing.locator('summary:focus').count()); i++)
+            await page.keyboard.press('ArrowDown');
+          check('filing keyboard', !!(await filing.locator('summary:focus').count()));
+          await page.keyboard.press('Enter');
+          await filing.locator('a[href="#sr22-filing"]').click();
+          await page.reload();
+          check('filing reload', await filing.locator('.faq-answer').isVisible());
+          const alt = await page.locator('.language-switch').first().getAttribute('href');
+          check('filing bilingual', alt.endsWith('#sr22-filing'));
+        }
+        await shot('faq');
+        await page.goto(origin + (es ? '/es/servicios' : '/services'));
+        const field = page.locator('.guide-finder input');
+        const terms = es
+          ? {
+              'camioneta de trabajo': 'seguro-de-auto-comercial',
+              comprobante: 'comprobante-de-seguro',
+              póliza: 'revision-de-poliza',
+              poliza: 'revision-de-poliza',
+              'auto para mi hijo': 'seguro-de-auto',
+              'necesito comprobante hoy': 'comprobante-de-seguro',
+            }
+          : {
+              'work van': 'commercial',
+              'truck for work': 'commercial',
+              'used car': 'used-car',
+              'SR 22': 'sr22',
+              renters: 'renters',
+              'car for my son': 'auto',
+              'I need proof today': 'proof',
+            };
+        for (const [query, slug] of Object.entries(terms)) {
+          await field.fill(query);
+          const href = await page
+            .locator('[data-keywords]:visible')
+            .first()
+            .getAttribute('href', { timeout: 300 })
+            .catch(() => null);
+          check(query + ' => ' + href, href?.endsWith('/' + slug));
+        }
+        await shot('finder');
+        await field.press('Escape');
+        check('clear', (await field.inputValue()) === '');
+        await page.goto(origin + (es ? '/es/blog' : '/blog'));
+        await page.locator('[data-filter="auto"]').click();
+        const switcher = page.locator('.journal a[lang]').first();
+        const dest = await switcher.getAttribute('href');
+        await page.goto(new URL(dest, origin).href);
+        check(
+          'blog language',
+          (await page.locator('[data-filter="auto"]').getAttribute('aria-pressed')) === 'true',
+        );
+        await page
+          .locator('[data-filter="auto"]')
+          .evaluate((el) => el.scrollIntoView({ block: 'center' }));
+        await shot('blog');
+        for (const path of es
+          ? ['/es/servicios/comprobante-de-seguro', '/es/servicios/certificado-de-seguro']
+          : ['/services/proof', '/services/certificates']) {
+          await page.goto(origin + path);
+          await page.locator('#overview .actions .button').click();
+          await page.waitForURL(origin + (es ? '/es/contacto' : '/contact') + '#*');
+          check(
+            path,
+            (await page.locator('#topic').inputValue()) === 'Proof of insurance or documents',
+          );
+          await page.locator('#topic').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+          await shot('proof');
+          await page.selectOption('#topic', 'Billing question');
+          check('correctable', (await page.locator('#topic').inputValue()) === 'Billing question');
+        }
+      }
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+}
+assert.deepEqual(failed, []);
+console.log('Bilingual customer paths passed in both engines at 320 and 1440');

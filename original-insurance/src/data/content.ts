@@ -1,5 +1,6 @@
 import data from './pages.json';
 export interface Answer {
+  anchor?: string;
   q: string;
   a: string;
 }

@@ -201,15 +201,18 @@ try {
     'commerce',
   );
   await businessLink.click();
-  for (const guidePath of [
-    '/es/servicios/seguro-para-contratistas',
-    '/es/servicios/comparar-cotizaciones-comerciales',
+  for (const [guidePath, type, need] of [
+    ['/es/servicios/seguro-para-contratistas', 'other', 'business'],
+    ['/es/servicios/comparar-cotizaciones-comerciales', 'other', 'business'],
+    ['/es/servicios/paquete-para-negocios', 'other', 'business-package'],
+    ['/es/servicios/seguro-de-auto-comercial', 'commercial', null],
+    ['/es/servicios/compensacion-laboral', 'other', 'workers-comp'],
   ]) {
     await page.locator(`.es-read-next a[href^="${guidePath}"]`).click();
     assert.equal(new URL(page.url()).searchParams.get('city'), 'commerce');
     const quote = new URL(await page.locator('.opening [data-quote]').getAttribute('href'), origin);
-    assert.equal(quote.searchParams.get('type'), 'other');
-    assert.equal(quote.searchParams.get('need'), 'business');
+    assert.equal(quote.searchParams.get('type'), type);
+    assert.equal(quote.searchParams.get('need'), need);
     assert.equal(quote.searchParams.get('city'), 'commerce');
     assert.equal(quote.searchParams.get('lang'), 'es');
     await page.goBack();
@@ -282,7 +285,7 @@ try {
   // Policy help should land at the Spanish contact form without loading the homepage.
   await fallback.goto(origin + '/es/servicios/comprobante-de-seguro');
   await fallback.locator('#overview .actions .button').click();
-  assert.equal(fallback.url(), origin + '/es/contacto#office-message');
+  assert.equal(fallback.url(), origin + '/es/contacto#request-documents');
   // Poll from Node because the page has no JavaScript timers. Let native fragment scrolling settle.
   const backup = fallback.locator('#contact-backup a[href^="tel:"]');
   const deadline = Date.now() + 5000;
