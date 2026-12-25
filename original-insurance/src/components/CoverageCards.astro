@@ -92,7 +92,6 @@ const items = ids.map((key) => catalog.find((row) => row.id === key)!);
     aspect-ratio: 1.94;
   }
   .coverage-tile:is(
-      #renters,
       #sr22,
       #workers-comp,
       #term-life,
@@ -102,6 +101,9 @@ const items = ids.map((key) => catalog.find((row) => row.id === key)!);
     )
     :global(img) {
     object-position: 50% 22%;
+  }
+  .coverage-tile#renters :global(img) {
+    object-position: 60% top;
   }
   .coverage-info {
     display: flex;

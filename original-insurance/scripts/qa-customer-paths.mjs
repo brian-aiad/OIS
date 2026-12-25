@@ -37,6 +37,18 @@ for (const engine of [chromium, webkit]) {
               path: resolve(process.env.OIS_EVIDENCE, key + '-' + name + '.png'),
             });
         };
+        for (const route of es
+          ? ['/es/seguro-de-vivienda-downey', '/es/auto-comercial-downey', '/es/seguro-de-auto-downey']
+          : ['/home-insurance-downey-ca', '/commercial-auto-insurance-downey', '/auto-insurance-downey-ca']) {
+          await page.goto(origin + route);
+          const deck = page.locator('.guide-choices .coverage-deck');
+          await deck.scrollIntoViewIfNeeded();
+          const gap = await deck.evaluate(async el => {
+            await document.fonts.ready;
+            return el.getBoundingClientRect().top - el.previousElementSibling.getBoundingClientRect().bottom;
+          });
+          check('guide spacing ' + route + ' ' + gap, gap >= 15);
+        }
         await page.goto(origin + (es ? '/es' : '/'));
         const cafe = page.locator('#coverage-panel-business img');
         check(
