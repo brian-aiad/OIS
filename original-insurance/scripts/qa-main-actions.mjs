@@ -19,10 +19,12 @@ for (const engine of [chromium, webkit]) {
           : {}),
       });
       const origin = 'http://127.0.0.1:3998';
+      let missingLogo = false;
       await page.route('**/*', (route) => {
         const url = new URL(route.request().url());
         const file = resolve(root, '.' + url.pathname, extname(url.pathname) ? '' : 'index.html');
         if (
+          (missingLogo && url.pathname.startsWith('/_astro/progressive.')) ||
           url.origin !== origin ||
           !file.startsWith(root + sep) ||
           route.request().method() !== 'GET'
@@ -123,6 +125,21 @@ for (const engine of [chromium, webkit]) {
             );
           }
         }
+      }
+      missingLogo = true;
+      for (const path of ['/insurance-markets', '/es/aseguradoras']) {
+        await page.goto(origin + path);
+        const field = page.locator('#market-name');
+        await field.fill('progressive');
+        const cell = page.locator('[data-company="Progressive"]');
+        await cell.scrollIntoViewIfNeeded();
+        await cell.getByText('Progressive', { exact: true }).waitFor();
+        assert.equal(await cell.locator('img').count(), 0);
+        assert(await cell.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+        await field.fill('unlisted-000');
+        assert.equal(await cell.isVisible(), false);
+        await field.fill('');
+        assert(await cell.isVisible());
       }
       assert.deepEqual(errors, []);
       await page.close();

@@ -3,6 +3,20 @@ import { trackAction } from './analytics';
 
 // All market groups remain visible and indexable without JavaScript.
 document.querySelectorAll<HTMLElement>('[data-markets]').forEach((section) => {
+  // Some browsers render only a missing-image icon even with descriptive alt text.
+  section.querySelectorAll<HTMLImageElement>('[data-company] img').forEach((image) => {
+    const showName = () => {
+      const cell = image.closest<HTMLElement>('[data-company]');
+      if (!cell?.dataset.company) return;
+      const label = document.createElement('span');
+      label.textContent = cell.dataset.company;
+      cell.dataset.logoShape = 'text';
+      image.replaceWith(label);
+    };
+    if (image.complete && !image.naturalWidth) showName();
+    else image.addEventListener('error', showName, { once: true });
+  });
+
   const filters = section.querySelector<HTMLElement>('.market-filters');
   if (!filters) return;
   filters.hidden = false;
