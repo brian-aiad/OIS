@@ -385,9 +385,17 @@ if (form) {
   // Keep attempted drafts in this page only so restoring an earlier draft also restores its ID.
   const attemptIds = new Map<string, string>();
   let submittedDraft = '';
+  let lastReceipt = '';
   const syncDraftState = () => {
     syncDraftGuard();
-    if (pending || status.dataset.state !== 'error') return;
+    if (pending) return;
+    if (status.dataset.state === 'success' && snapshot() !== blankDraft) {
+      status.dataset.state = 'draft';
+      status.textContent = es
+        ? 'Nuevo mensaje sin enviar. Referencia del mensaje anterior: ' + lastReceipt + '.'
+        : 'New message not sent. Previous message reference: ' + lastReceipt + '.';
+    }
+    if (status.dataset.state !== 'error') return;
     const draft = snapshot();
     const changed = draft !== submittedDraft && !attemptIds.has(draft);
     const nextLabel = changed ? initial : es ? 'Reintentar envío' : 'Try again';
@@ -456,6 +464,8 @@ if (form) {
       if (!response.ok || result.success !== true || result.reference !== id)
         throw Error('No matching receipt');
       const ref = id.slice(0, 8).toUpperCase();
+      lastReceipt = ref;
+      submittedDraft = '';
       attemptIds.clear();
       form.reset();
       topic.dispatchEvent(new Event('change'));

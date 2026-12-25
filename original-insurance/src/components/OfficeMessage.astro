@@ -27,6 +27,12 @@ const copy = (en: string, spanish: string) => (es ? spanish : en);
         'Atendemos mensajes de lunes a viernes, de 10 a. m. a 5:30 p. m., hora del Pacífico.',
       )}
     </p>
+    <p id="loss-route">
+      {copy(
+        'To report a loss, use the claims contact on your policy.',
+        'Para reportar un siniestro, llame al número de reclamos de su póliza.',
+      )}
+    </p>
     {es ? (
       <a href="/contact#office-message" lang="en">
         Write in English
@@ -103,7 +109,7 @@ const copy = (en: string, spanish: string) => (es ? spanish : en);
         rows="5"
         required
         maxlength="5000"
-        aria-describedby="sensitive-note"
+        aria-describedby="loss-route sensitive-note"
       ></textarea>
     </div>
     <p id="sensitive-note" class="form-note">
