@@ -362,6 +362,7 @@ if (form) {
   const label = button.querySelector('span')!;
   const status = document.querySelector<HTMLElement>('#form-status')!;
   const backup = form.querySelector<HTMLElement>('#contact-backup')!;
+  const topic = form.querySelector<HTMLSelectElement>('#topic')!;
   const initial = label.textContent;
   const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('#name, #message');
   const controls = form.querySelectorAll<
@@ -381,13 +382,14 @@ if (form) {
     if (pending || snapshot() !== blankDraft)
       window.addEventListener('beforeunload', warnBeforeLeaving);
   };
-  // Keep the receipt in memory only. A response lost after acceptance can be retried safely.
-  let attempt: { body: string; id: string } | undefined;
+  // Keep attempted drafts in this page only so restoring an earlier draft also restores its ID.
+  const attemptIds = new Map<string, string>();
   let submittedDraft = '';
   const syncDraftState = () => {
     syncDraftGuard();
     if (pending || status.dataset.state !== 'error') return;
-    const changed = snapshot() !== submittedDraft;
+    const draft = snapshot();
+    const changed = draft !== submittedDraft && !attemptIds.has(draft);
     const nextLabel = changed ? initial : es ? 'Reintentar envío' : 'Try again';
     if (label.textContent !== nextLabel) label.textContent = nextLabel;
     const message = changed
@@ -422,7 +424,6 @@ if (form) {
       locale: es ? 'es' : 'en',
       consent: data.has('consent'),
     };
-    const body = JSON.stringify(values);
     submittedDraft = snapshot();
     pending = true;
     syncDraftGuard();
@@ -440,22 +441,24 @@ if (form) {
       el.disabled = true;
     });
     try {
-      if (attempt?.body !== body) attempt = { body, id: crypto.randomUUID() };
+      const id = attemptIds.get(submittedDraft) ?? crypto.randomUUID();
+      attemptIds.set(submittedDraft, id);
       const response = await fetch(form.action, {
         method: 'POST',
         redirect: 'error',
         credentials: 'omit',
         referrerPolicy: 'strict-origin',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...values, id: attempt.id }),
+        body: JSON.stringify({ ...values, id }),
         signal: AbortSignal.timeout(20000),
       });
       const result = await response.json();
-      if (!response.ok || result.success !== true || result.reference !== attempt.id)
+      if (!response.ok || result.success !== true || result.reference !== id)
         throw Error('No matching receipt');
-      const ref = attempt.id.slice(0, 8).toUpperCase();
-      attempt = undefined;
+      const ref = id.slice(0, 8).toUpperCase();
+      attemptIds.clear();
       form.reset();
+      topic.dispatchEvent(new Event('change'));
       status.dataset.state = 'success';
       status.textContent = es
         ? 'Mensaje recibido. Su referencia es ' +
