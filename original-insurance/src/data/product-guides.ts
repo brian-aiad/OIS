@@ -178,7 +178,7 @@ export const productGuides = {
   },
   proof: {
     ready: [
-      'Name of the person or company requesting proof',
+      'Policyholder and person or company requesting proof',
       'Vehicle or property to show',
       'Deadline and requested start date',
     ],

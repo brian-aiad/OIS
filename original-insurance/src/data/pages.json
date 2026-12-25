@@ -606,12 +606,12 @@
   {
     "path": "/insurance/bellflower",
     "title": "Insurance in Bellflower, CA | Original Insurance",
-    "description": "Compare quotes in Bellflower for your car, the place you own or rent, life insurance or your business. See what changes when you adjust a deductible.",
+    "description": "Compare quotes in Bellflower for your car, the place you own or rent, life insurance or your business. Sharing a home? See what two roommates can ask before sending proof.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/bellflower",
     "h1": "Insurance in Bellflower, CA",
-    "intro": "Compare quotes in Bellflower for your car, the place you own or rent, life insurance or your business. See what changes when you adjust a deductible."
+    "intro": "Compare quotes in Bellflower for your car, the place you own or rent, life insurance or your business. Sharing a home? See what two roommates can ask before sending proof."
   },
   {
     "path": "/insurance/lynwood",
@@ -666,12 +666,12 @@
   {
     "path": "/insurance/south-gate",
     "title": "Insurance in South Gate, CA | Original Insurance",
-    "description": "Start a South Gate quote for your car, home, life insurance or business. We can help you compare the total cost beyond the first payment.",
+    "description": "Start a South Gate quote for your car, home, life insurance or business. See what a catering team checks before a wedding.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/south-gate",
     "h1": "Insurance in South Gate, CA",
-    "intro": "Start a South Gate quote for your car, home, life insurance or business. We can help you compare the total cost beyond the first payment."
+    "intro": "Start a South Gate quote for your car, home, life insurance or business. See what a catering team checks before a wedding."
   },
   {
     "path": "/insurance/pico-rivera",
@@ -686,12 +686,12 @@
   {
     "path": "/insurance/montebello",
     "title": "Insurance in Montebello, CA | Original Insurance",
-    "description": "Compare insurance in Montebello for your car, home, family or business. We’ll help you weigh monthly cost against what you might pay after a claim.",
+    "description": "Compare insurance in Montebello for your car, home, family or business. See how one family compares the years left on a mortgage with the years of child care ahead.",
     "sections": [],
     "faq": [],
     "alternate": "/es/seguros/montebello",
     "h1": "Insurance in Montebello, CA",
-    "intro": "Compare insurance in Montebello for your car, home, family or business. We’ll help you weigh monthly cost against what you might pay after a claim."
+    "intro": "Compare insurance in Montebello for your car, home, family or business. See how one family compares the years left on a mortgage with the years of child care ahead."
   },
   {
     "path": "/insurance/commerce",
@@ -935,9 +935,9 @@
     "faq": [],
     "alternate": "/insurance/bellflower",
     "title": "Seguros en Bellflower, CA | Original Insurance",
-    "description": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Bellflower. Le explicamos cómo cambia el precio al ajustar el deducible.",
+    "description": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Bellflower. ¿Comparte casa? Vea qué pueden preguntar dos compañeros antes de entregar el comprobante.",
     "h1": "Seguros en Bellflower, CA",
-    "intro": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Bellflower. Le explicamos cómo cambia el precio al ajustar el deducible."
+    "intro": "Compare seguros de auto, vivienda, inquilinos, vida y negocios en Bellflower. ¿Comparte casa? Vea qué pueden preguntar dos compañeros antes de entregar el comprobante."
   },
   {
     "path": "/es/seguros/lynwood",
@@ -995,9 +995,9 @@
     "faq": [],
     "alternate": "/insurance/south-gate",
     "title": "Seguros en South Gate, CA | Original Insurance",
-    "description": "Cotice en South Gate un seguro de auto, vivienda, vida o negocios. Le ayudamos a comparar el costo total de la póliza, incluido el pago inicial.",
+    "description": "Cotice en South Gate un seguro de auto, vivienda, vida o negocios. Vea qué revisa un restaurante antes de entregar comida para una boda.",
     "h1": "Seguros en South Gate, CA",
-    "intro": "Cotice en South Gate un seguro de auto, vivienda, vida o negocios. Le ayudamos a comparar el costo total de la póliza, incluido el pago inicial."
+    "intro": "Cotice en South Gate un seguro de auto, vivienda, vida o negocios. Vea qué revisa un restaurante antes de entregar comida para una boda."
   },
   {
     "path": "/es/seguros/pico-rivera",
@@ -1015,9 +1015,9 @@
     "faq": [],
     "alternate": "/insurance/montebello",
     "title": "Seguros en Montebello, CA | Original Insurance",
-    "description": "Compare seguros para su auto, vivienda, familia o negocio en Montebello. Revise el costo mensual y cuánto tendría que pagar en caso de un siniestro.",
+    "description": "Compare seguros para su auto, vivienda, familia o negocio en Montebello. Vea cómo una familia compara los años que le quedan de hipoteca y de cuidado infantil.",
     "h1": "Seguros en Montebello, CA",
-    "intro": "Compare seguros para su auto, vivienda, familia o negocio en Montebello. Revise el costo mensual y cuánto tendría que pagar en caso de un siniestro."
+    "intro": "Compare seguros para su auto, vivienda, familia o negocio en Montebello. Vea cómo una familia compara los años que le quedan de hipoteca y de cuidado infantil."
   },
   {
     "path": "/es/seguros/commerce",

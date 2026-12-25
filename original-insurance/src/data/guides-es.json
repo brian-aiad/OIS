@@ -510,9 +510,9 @@
     "intro": "Antes de pedir una copia, revise qué documento necesita la persona que se lo solicita. Puede pedir datos de un vehículo específico o un período determinado de su póliza.",
     "description": "Solicite ayuda con su comprobante de seguro. Revise el nombre, el vehículo y la vigencia antes de entregar una copia al destinatario.",
     "ready": [
-      "Nombre del titular",
+      "Nombre del titular y de quien solicita el comprobante",
       "Vehículo o propiedad que debe figurar",
-      "Fecha para la que necesita el documento"
+      "Fecha límite de entrega e inicio solicitado de la cobertura"
     ],
     "question": "¿Puede confirmar la fecha y hora de inicio que figuran en mi póliza?"
   },

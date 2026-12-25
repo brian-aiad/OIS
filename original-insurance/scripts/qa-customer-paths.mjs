@@ -38,14 +38,25 @@ for (const engine of [chromium, webkit]) {
             });
         };
         for (const route of es
-          ? ['/es/seguro-de-vivienda-downey', '/es/auto-comercial-downey', '/es/seguro-de-auto-downey']
-          : ['/home-insurance-downey-ca', '/commercial-auto-insurance-downey', '/auto-insurance-downey-ca']) {
+          ? [
+              '/es/seguro-de-vivienda-downey',
+              '/es/auto-comercial-downey',
+              '/es/seguro-de-auto-downey',
+            ]
+          : [
+              '/home-insurance-downey-ca',
+              '/commercial-auto-insurance-downey',
+              '/auto-insurance-downey-ca',
+            ]) {
           await page.goto(origin + route);
           const deck = page.locator('.guide-choices .coverage-deck');
           await deck.scrollIntoViewIfNeeded();
-          const gap = await deck.evaluate(async el => {
+          const gap = await deck.evaluate(async (el) => {
             await document.fonts.ready;
-            return el.getBoundingClientRect().top - el.previousElementSibling.getBoundingClientRect().bottom;
+            return (
+              el.getBoundingClientRect().top -
+              el.previousElementSibling.getBoundingClientRect().bottom
+            );
           });
           check('guide spacing ' + route + ' ' + gap, gap >= 15);
         }
@@ -82,16 +93,31 @@ for (const engine of [chromium, webkit]) {
             document.documentElement.style.fontSize = '200%';
           });
           await page.evaluate(() => document.fonts.ready.then(() => true));
-          check('enlarged contact', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+          check(
+            'enlarged contact',
+            await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+          );
           await shot('contact-large');
         }
-        await page.goto(origin + (es ? '/es/servicios/pagos-del-seguro-de-auto' : '/services/auto-payments'));
+        await page.goto(
+          origin + (es ? '/es/servicios/pagos-del-seguro-de-auto' : '/services/auto-payments'),
+        );
         const example = await page.locator('.guide-example li').last().innerText();
         const amounts = example.match(/\d+/g)?.map(Number) ?? [];
         const [start, installment, fee, total, upfront, difference] = amounts;
-        check('payment comparison', amounts.length === 6 && start + 5 * (installment + fee) === total && total - upfront === difference);
-        await page.goto(origin + (es ? '/es/servicios/seguro-de-vida-entera' : '/services/whole-life'));
-        check('separate guaranteed and dividend examples', (await page.locator('.guide-example li strong').count()) === 2);
+        check(
+          'payment comparison',
+          amounts.length === 6 &&
+            start + 5 * (installment + fee) === total &&
+            total - upfront === difference,
+        );
+        await page.goto(
+          origin + (es ? '/es/servicios/seguro-de-vida-entera' : '/services/whole-life'),
+        );
+        check(
+          'separate guaranteed and dividend examples',
+          (await page.locator('.guide-example li strong').count()) === 2,
+        );
         await page.goto(origin + (es ? '/es/preguntas' : '/faq'));
         const faq = page.locator('#faq-search');
         await faq.fill(es ? 'restablecer licencia' : 'DMV reinstatement');
@@ -106,9 +132,17 @@ for (const engine of [chromium, webkit]) {
           await filing.locator('a[href="#sr22-filing"]').click();
           await page.reload();
           await page.evaluate(() => document.fonts.ready.then(() => true));
-          await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+          await page.evaluate(
+            () =>
+              new Promise((resolve) =>
+                requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+              ),
+          );
           const box = await filing.locator('summary').boundingBox();
-          check('filing within viewport ' + box?.y, box && box.y >= 68 && box.y + box.height <= 570);
+          check(
+            'filing within viewport ' + box?.y,
+            box && box.y >= 68 && box.y + box.height <= 570,
+          );
           check('filing reload', await filing.locator('.faq-answer').isVisible());
           const alt = await page.locator('.language-switch').first().getAttribute('href');
           check('filing bilingual', alt.endsWith('#sr22-filing'));
@@ -159,10 +193,31 @@ for (const engine of [chromium, webkit]) {
           .locator('[data-filter="auto"]')
           .evaluate((el) => el.scrollIntoView({ block: 'center' }));
         await shot('blog');
+        for (const [city, en, spanish] of [
+          ['bellflower', 'roommates', 'compañeros'],
+          ['montebello', 'child care', 'cuidado infantil'],
+          ['south-gate', 'catering', 'comida'],
+        ]) {
+          await page.goto(origin + (es ? '/es/seguros/' : '/insurance/') + city);
+          const topic = es ? spanish : en;
+          const meta = await page.locator('meta[name="description"]').getAttribute('content');
+          const lead = (await page.locator('main').innerText()).slice(0, 360);
+          check(
+            city + ' example preview',
+            [meta, lead].every((t) => t.toLowerCase().includes(topic)),
+          );
+        }
         for (const path of es
           ? ['/es/servicios/comprobante-de-seguro', '/es/servicios/certificado-de-seguro']
           : ['/services/proof', '/services/certificates']) {
           await page.goto(origin + path);
+          if (path.endsWith('/proof') || path.endsWith('/comprobante-de-seguro')) {
+            const text = (await page.locator('main').innerText()).toLowerCase();
+            const terms = es
+              ? ['titular', 'quien solicita', 'fecha límite', 'inicio solicitado']
+              : ['policyholder', 'requesting proof', 'deadline', 'requested start'];
+            for (const term of terms) check('proof checklist ' + term, text.includes(term));
+          }
           await page.locator('#overview .actions .button').click();
           await page.waitForURL(origin + (es ? '/es/contacto' : '/contact') + '#*');
           check(
