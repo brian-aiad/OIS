@@ -200,13 +200,13 @@ export const productGuides = {
     es: 'Ten a la mano la carta de la aseguradora y la fecha límite.',
   },
   notary: {
-    ready: ['Document type', 'Number of signers', 'Preferred visit time'],
-    question: 'What identification should each signer bring?',
+    ready: ['Document type', 'Number of signers', 'Recipient instructions and preferred visit time'],
+    question: 'What ID should each signer bring, and when should they sign?',
     es: 'Llama antes de venir para confirmar disponibilidad y requisitos de identificación.',
   },
   translation: {
-    ready: ['Source and target languages', 'Receiving organization', 'Format and deadline'],
-    question: 'Does the recipient require a certified translation?',
+    ready: ['Source and target languages', 'Recipient and page count', 'Format and deadline'],
+    question: 'What format does the recipient require, and must the translation be certified?',
     es: 'Consulta los requisitos de traducción de la institución que recibirá el documento.',
   },
   registration: {

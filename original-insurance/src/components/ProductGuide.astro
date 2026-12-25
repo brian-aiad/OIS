@@ -194,7 +194,11 @@ const related = relatedGuides[product.id].map((key) => catalog.find((a) => a.id 
         </div>
         <div class="question">
           <div class="question-title">
-            <h2>{es ? 'Pregúntele a su agente' : 'Ask your broker'}</h2>
+            <h2>
+              {office
+                ? es ? 'Antes de llamar' : 'Before you call'
+                : es ? 'Pregúntele a su agente' : 'Ask your broker'}
+            </h2>
             {['life', 'term-life', 'whole-life'].includes(product.id) && (
               <div class="life-sketch" data-reveal>
                 <LineMotif kind="life" />

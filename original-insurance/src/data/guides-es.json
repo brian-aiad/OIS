@@ -548,8 +548,8 @@
     "alt": "Una notaria estampa el sello en un documento frente al cliente",
     "intro": "Antes de venir, pregunte a la entidad que recibirá el documento qué acto notarial necesita. Llame a la oficina con el número de personas que van a firmar para consultar horarios.",
     "description": "Consulte la disponibilidad del servicio notarial en Downey. Confirme la tarifa, los requisitos de identificación y qué documentos llevar a la cita.",
-    "ready": ["Tipo de documento", "Número de firmantes", "Instrucciones de la entidad receptora"],
-    "question": "¿Qué debe llevar cada persona y en qué momento hay que firmar?"
+    "ready": ["Tipo de documento", "Número de firmantes", "Instrucciones de la entidad y horario de su preferencia"],
+    "question": "¿Qué identificación debe llevar cada firmante y cuándo debe firmar?"
   },
   "translation": {
     "slug": "traduccion-de-documentos",
@@ -557,7 +557,7 @@
     "alt": "Dos mujeres conversan sobre un documento",
     "intro": "La institución que recibirá su documento puede tener instrucciones sobre la presentación de la traducción. Confirme los requisitos antes de encargar el trabajo y tenga a la mano la fecha de entrega.",
     "description": "Consulte la disponibilidad para traducir un documento en Downey. Indique los idiomas, el número de páginas y si la institución exige una certificación.",
-    "ready": ["Idioma original y de destino", "Cantidad de páginas", "Formato y fecha de entrega"],
-    "question": "¿Pueden preparar el documento en el formato que me solicita la institución?"
+    "ready": ["Idioma original y de destino", "Destinatario y número de páginas", "Formato y fecha de entrega"],
+    "question": "¿Qué formato pide la institución y exige una traducción certificada?"
   }
 }

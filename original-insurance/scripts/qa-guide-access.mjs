@@ -32,6 +32,19 @@ try {
   const page = await context.newPage();
   for (const path of paths) {
     await page.goto(origin + path);
+    if (/\/(notary|translation|servicio-notarial|traduccion-de-documentos)$/.test(path)) {
+      const es = path.startsWith('/es/');
+      assert.equal(await page.locator('.question-title h2').innerText(), es ? 'Antes de llamar' : 'Before you call');
+      const checklist = await page.locator('.ready-list').innerText();
+      const question = await page.locator('.question').innerText();
+      if (/notar/.test(path)) {
+        assert.match(checklist, es ? /Instrucciones/ : /Recipient instructions/);
+        assert.match(question, es ? /identificación/ : /ID/);
+      } else {
+        assert.match(checklist, es ? /número de páginas/ : /page count/);
+        assert.match(question, es ? /certificada/ : /certified/);
+      }
+    }
     const first = page.locator('.ready-list input').first();
     await first.focus();
     await page.keyboard.press('Space');
