@@ -164,12 +164,15 @@ for (const engine of [chromium, webkit]) {
             await go('/privacy', '/es/privacidad');
             await tab('[data-privacy-change]');
             const mode = await page.locator('html').getAttribute('data-measurement');
-            await key('Space');
+            // Storage updates the existing page before the preference reload finishes.
+            await Promise.all([page.waitForEvent('load'), key('Space')]);
             await page.waitForFunction(
               (m) => document.documentElement.dataset.measurement !== m,
               mode,
             );
-            await key('Enter');
+            await tab('[data-privacy-change]');
+            await Promise.all([page.waitForEvent('load'), key('Enter')]);
+            assert.equal(await page.locator('html').getAttribute('data-measurement'), mode);
           },
           async office() {
             await go('/contact', '/es/contacto');
