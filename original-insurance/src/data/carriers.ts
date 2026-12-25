@@ -5,6 +5,7 @@
 export type MarketCategory = 'auto' | 'property' | 'commercial';
 export type Carrier = { name: string; logo?: string; width?: number; height?: number };
 const officialLogos: Record<string, string> = {
+  Progressive: 'progressive.svg',
   Kemper: 'kemper' + '.png',
   'National General': 'national-general' + '.png',
   MAPFRE: 'mapfre' + '.png',

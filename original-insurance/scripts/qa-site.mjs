@@ -729,7 +729,10 @@ try {
   assert.equal(await page.locator('.ready-list input:checked').count(), 0);
   await page.goto(base + '/insurance-markets');
   await page.locator('#market-name').fill('progressive');
-  assert.ok(await page.locator('[data-company="Progressive"]:visible').count());
+  const progressive = page.locator('[data-company="Progressive"]:visible img[alt="Progressive"]');
+  await progressive.scrollIntoViewIfNeeded();
+  await progressive.evaluate((image) => image.decode());
+  assert.ok(await progressive.isVisible());
   await page.locator('#market-name').fill('unknown-987');
   assert.equal(await page.locator('[data-company]:visible').count(), 0);
   await page.goto(base + '/auto-insurance-downey-ca');
