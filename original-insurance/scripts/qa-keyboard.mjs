@@ -183,6 +183,13 @@ for (const engine of [chromium, webkit]) {
             await key('ArrowDown');
             await tab('#message');
             await page.keyboard.type('Synthetic office test only');
+            await tab('#sensitive-note a');
+            const notice = await page.locator('#sensitive-note a').boundingBox();
+            const arrow = await page.locator('#sensitive-note a svg').boundingBox();
+            assert(
+              notice.height >= 44 &&
+                Math.abs(arrow.y + arrow.height / 2 - notice.y - notice.height / 2) < 1,
+            );
             await tab('[name=consent]');
             await key('Space');
             await tab('#contact-form button[type=submit]');

@@ -191,9 +191,21 @@ const copy = (en: string, spanish: string) => (es ? spanish : en);
     accent-color: var(--ink);
     margin: 2px 0 0;
   }
+  #office-message .form-note {
+    font-size: 0.875rem !important;
+  }
   #office-message .form-note a {
-    display: inline-block;
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 44px;
+    align-items: center;
+    gap: 6px;
     text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #office-message .form-note a svg {
+    flex: none;
   }
   #office-message .field-pair {
     align-items: end;
