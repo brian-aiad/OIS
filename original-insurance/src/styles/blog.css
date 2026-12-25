@@ -261,6 +261,9 @@
     grid-template-columns: 1fr;
   }
   .journal-lead picture {
+    /* Give the absolutely positioned photo a definite inline size in WebKit. */
+    width: 100%;
+    align-self: start;
     aspect-ratio: 2.2;
   }
   .journal-body article p,
