@@ -62,6 +62,20 @@ try {
         if (!document.fonts.check('16px "DM Sans Variable"')) errors.push('Missing font');
         return { size, errors };
       });
+      if (width === 320) {
+        const enlargedWidth = await page.evaluate(async () => {
+          const root = document.documentElement;
+          const originalSize = root.style.fontSize;
+          try {
+            root.style.fontSize = '200%';
+            await document.fonts.ready;
+            return root.scrollWidth;
+          } finally {
+            root.style.fontSize = originalSize;
+          }
+        });
+        if (enlargedWidth > width + 1) result.errors.push('200% text width ' + enlargedWidth);
+      }
       const key = width + ' ' + result.size;
       sizes.set(key, (sizes.get(key) || 0) + 1);
       if (result.errors.length) issues.push({ path, width, errors: result.errors });

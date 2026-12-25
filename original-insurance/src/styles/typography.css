@@ -82,3 +82,14 @@
     font-size: var(--type-body);
   }
 }
+
+/* At enlarged text sizes, long words must also shrink the minimum grid track. */
+@media screen and (max-width: 640px) {
+  main,
+  #main-content :is(h1, h2, h3) {
+    overflow-wrap: anywhere;
+  }
+  main .text-link {
+    max-width: 100%;
+  }
+}
