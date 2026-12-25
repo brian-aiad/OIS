@@ -39,3 +39,23 @@ const policyHelp =
     <Icon size={18} />
   </a>
 </nav>
+
+<style>
+  @media (max-width: 760px) and (min-height: 501px) {
+    :global(html:has(.mobile-actions)) {
+      scroll-padding-block-end: calc(68px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  .mobile-actions a { border-radius: var(--radius-small); }
+  .mobile-actions a:focus-visible { outline-offset: -3px; }
+  .mobile-actions a:not(.mobile-quote):active { background-color: var(--color-surface-soft); }
+  .mobile-actions .mobile-quote:active { background-color: var(--color-brand-blue); }
+  @media (hover: hover) and (pointer: fine) {
+    .mobile-actions a:not(.mobile-quote):hover { background-color: var(--color-surface-soft); }
+    .mobile-actions .mobile-quote:hover { background-color: var(--color-brand-blue); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-actions a { transition: background-color 160ms var(--ease-out); }
+    .mobile-actions a:active { transition-duration: 80ms; }
+  }
+</style>

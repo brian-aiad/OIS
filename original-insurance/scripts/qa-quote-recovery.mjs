@@ -64,7 +64,45 @@ try {
   assert.equal(requests.length, 1);
 
   await open('/es');
+  await page.setViewportSize({ width: 390, height: 844 });
+  const drawer = page.locator('#mobile-nav');
+  const opener = page.locator('.menu-toggle');
+  const closeDrawer = drawer.getByRole('button', { name: 'Cerrar navegación' });
+  const retry = recovery.getByRole('link', { name: 'Volver a intentar' });
+  const dock = page.locator('.mobile-actions');
+  assert.deepEqual(
+    await dock.getByRole('link').evaluateAll((links) =>
+      links.map((link) => [link.protocol, link.getBoundingClientRect().height >= 44]),
+    ),
+    [['tel:', true], ['mailto:', true], ['https:', true]],
+  );
+  await opener.focus();
+  await page.keyboard.press('Space');
+  await drawer.waitFor({ state: 'visible' });
+  assert.ok(await closeDrawer.evaluate((button) => button === document.activeElement));
+  assert.equal(await drawer.evaluate((dialog) => getComputedStyle(dialog).overscrollBehaviorY), 'contain');
+  await page.keyboard.press('Escape');
+  await drawer.waitFor({ state: 'hidden' });
+  assert.ok(await opener.evaluate((button) => button === document.activeElement));
+
+  await opener.click();
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await drawer.waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => document.activeElement.matches('.desktop-nav a'));
+
+  await page.setViewportSize({ width: 390, height: 844 });
   await context.setOffline(true);
+  await opener.click();
+  await drawer.locator('[data-quote]').click();
+  await recovery.waitFor({ state: 'visible' });
+  await page.waitForFunction(() => document.activeElement.matches('[data-quote-status]'));
+  await retry.focus();
+  await page.keyboard.press('Enter');
+  assert.ok(await retry.evaluate((link) => link === document.activeElement));
+  await page.keyboard.press('Escape');
+  assert.equal(await recovery.isVisible(), false);
+  assert.ok(await opener.evaluate((button) => button === document.activeElement));
+
   await quote.click();
   await recovery.waitFor({ state: 'visible' });
   assert.match(await recovery.innerText(), /No tiene conexión/);
@@ -92,7 +130,10 @@ try {
   await quote.click();
   await recovery.waitFor({ state: 'visible' });
   await context.setOffline(false);
-  await recovery.getByRole('link', { name: 'Volver a intentar' }).click();
+  await page.waitForFunction(() =>
+    document.querySelector('[data-quote-status]').textContent.includes('Se restableció la conexión'),
+  );
+  await retry.click();
   await page.waitForURL('https://quotzal.com/f/original-insurance**');
   assert.equal(requests.at(-1).searchParams.get('lang'), 'es');
 
@@ -134,7 +175,7 @@ try {
   assert.equal(await recovery.locator('[data-quote-retry]').getAttribute('href'), origin + canonical);
   await context.setOffline(false);
   console.log(
-    'Fast quote navigation: normal, bilingual offline, retry, slow handoff, pageshow and modified click passed.',
+    'Mobile navigation, dock, fast quote, keyboard recovery, reconnect, slow handoff and modified click passed.',
   );
 } finally {
   await browser.close();

@@ -60,73 +60,137 @@ document.addEventListener('click', (event) => {
 const menu = document.querySelector<HTMLDialogElement>('#mobile-nav');
 const menuButton = document.querySelector<HTMLButtonElement>('button.menu-toggle');
 const menuFallback = document.querySelector<HTMLElement>('[data-menu-fallback]');
+const desktopNav = document.querySelector<HTMLElement>('.desktop-nav');
+
+function isSameTabActivation(event: MouseEvent, link: HTMLAnchorElement) {
+  return (
+    !event.defaultPrevented &&
+    event.button === 0 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey &&
+    (!link.target || link.target === '_self') &&
+    !link.hasAttribute('download')
+  );
+}
+
 if (menu && menuButton && typeof menu.showModal === 'function') {
+  const mobile = window.matchMedia('(max-width: 980px)');
   menuButton.hidden = false;
   if (menuFallback) menuFallback.hidden = true;
+  menuButton.addEventListener('click', () => {
+    if (menu.open) return;
+    menu.showModal();
+    menu.scrollTop = 0;
+    menuButton.setAttribute('aria-expanded', 'true');
+  });
+  menu.querySelector('[data-close-menu]')?.addEventListener('click', () => menu.close());
+  menu.addEventListener('close', () => {
+    if (menu.open) return;
+    menuButton.setAttribute('aria-expanded', 'false');
+    if (document.activeElement !== document.body) return;
+    if (mobile.matches) {
+      menuButton.focus({ preventScroll: true });
+    } else {
+      const desktopLink =
+        desktopNav?.querySelector<HTMLElement>('a[aria-current]') ??
+        desktopNav?.querySelector<HTMLElement>('a');
+      desktopLink?.focus();
+    }
+  });
+  menu.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
+    if (link && isSameTabActivation(event, link)) menu.close();
+  });
+  mobile.addEventListener('change', ({ matches }) => {
+    if (!matches && menu.open) menu.close();
+  });
 }
-menuButton?.addEventListener('click', () => {
-  menu?.showModal();
-  menuButton.setAttribute('aria-expanded', 'true');
-});
-document.querySelector('[data-close-menu]')?.addEventListener('click', () => menu?.close());
-menu?.addEventListener('close', () => {
-  menuButton?.setAttribute('aria-expanded', 'false');
-  menuButton?.focus();
-});
-menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.close()));
 
 installNavigationStyles();
 
 const recovery = document.querySelector<HTMLElement>('#quote-recovery')!;
 const status = recovery.querySelector<HTMLElement>('[data-quote-status]')!;
 const retry = recovery.querySelector<HTMLAnchorElement>('[data-quote-retry]')!;
+const announcement = document.querySelector<HTMLElement>('[data-quote-announcement]')!;
 let quoteTimer: number | undefined;
 let lastQuoteLink: HTMLAnchorElement | null = null;
 
-function hideQuoteRecovery() {
+function clearQuoteTimer() {
   window.clearTimeout(quoteTimer);
   quoteTimer = undefined;
-  recovery.hidden = true;
-  retry.removeAttribute('href');
 }
 
-function showQuoteRecovery(offline: boolean) {
-  status.textContent = offline ? status.dataset.offline! : status.dataset.slow!;
+function hideQuoteRecovery() {
+  clearQuoteTimer();
+  recovery.hidden = true;
+  retry.removeAttribute('href');
+  announcement.textContent = '';
+}
+
+function showQuoteRecovery(state: 'offline' | 'slow' | 'opening' | 'online') {
+  const wasHidden = recovery.hidden;
+  const message = status.dataset[state]!;
+  if (status.textContent !== message) status.textContent = message;
   recovery.hidden = false;
+  const active = document.activeElement;
   if (
-    offline ||
-    document.activeElement === lastQuoteLink ||
-    document.activeElement === document.body
-  )
+    wasHidden &&
+    (active === lastQuoteLink ||
+      active === document.body ||
+      (active === menuButton && menu?.contains(lastQuoteLink)))
+  ) {
     status.focus();
+  } else if (announcement.textContent !== message) {
+    announcement.textContent = message;
+  }
 }
 
 function startQuoteNavigation(destination: string, link: HTMLAnchorElement | null) {
-  hideQuoteRecovery();
+  clearQuoteTimer();
   lastQuoteLink = link;
   retry.href = destination;
   if (!navigator.onLine) {
-    showQuoteRecovery(true);
+    showQuoteRecovery('offline');
     return false;
   }
-  quoteTimer = window.setTimeout(() => showQuoteRecovery(false), 4000);
+  if (!recovery.hidden) showQuoteRecovery('opening');
+  quoteTimer = window.setTimeout(() => {
+    quoteTimer = undefined;
+    showQuoteRecovery('slow');
+  }, 4000);
   return true;
 }
 
 retry.addEventListener('click', (event) => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-    return;
+  if (!isSameTabActivation(event, retry)) return;
   if (!startQuoteNavigation(retry.href, lastQuoteLink)) event.preventDefault();
 });
-recovery.querySelector('[data-quote-dismiss]')!.addEventListener('click', () => {
+
+function dismissQuoteRecovery() {
   hideQuoteRecovery();
-  if (lastQuoteLink?.getClientRects().length) lastQuoteLink.focus();
-  else menuButton?.focus();
+  const destination = lastQuoteLink?.getClientRects().length
+    ? lastQuoteLink
+    : menuButton?.getClientRects().length
+      ? menuButton
+      : document.querySelector<HTMLElement>('.nav-quote, #main-content');
+  destination?.focus({ preventScroll: true });
+}
+
+recovery.querySelector('[data-quote-dismiss]')!.addEventListener('click', dismissQuoteRecovery);
+recovery.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') dismissQuoteRecovery();
 });
 window.addEventListener('offline', () => {
   if (quoteTimer !== undefined || !recovery.hidden) {
-    window.clearTimeout(quoteTimer);
-    showQuoteRecovery(true);
+    clearQuoteTimer();
+    showQuoteRecovery('offline');
+  }
+});
+window.addEventListener('online', () => {
+  if (!recovery.hidden && status.textContent === status.dataset.offline) {
+    showQuoteRecovery('online');
   }
 });
 window.addEventListener('pageshow', hideQuoteRecovery);
@@ -159,18 +223,7 @@ document.addEventListener('click', (event) => {
 
   // Keep other activation modes and the no-JS link native. Read the final campaign
   // choice once, and only accelerate the same-tab navigation on the public OIS site.
-  if (
-    event.defaultPrevented ||
-    event.button !== 0 ||
-    event.metaKey ||
-    event.ctrlKey ||
-    event.shiftKey ||
-    event.altKey ||
-    (link.target && link.target !== '_self') ||
-    link.hasAttribute('download') ||
-    link.hasAttribute('data-quote-retry')
-  )
-    return;
+  if (!isSameTabActivation(event, link) || link.hasAttribute('data-quote-retry')) return;
 
   const direct =
     document.documentElement.dataset.directQuotes === 'enabled' &&

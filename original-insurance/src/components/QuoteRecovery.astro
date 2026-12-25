@@ -4,6 +4,7 @@ const { lang = 'en' } = Astro.props;
 const es = lang === 'es';
 ---
 
+<span class="sr-only" role="status" data-quote-announcement></span>
 <aside
   class="quote-recovery"
   id="quote-recovery"
@@ -12,7 +13,6 @@ const es = lang === 'es';
 >
   <p
     data-quote-status
-    role="status"
     tabindex="-1"
     data-offline={
       es
@@ -23,6 +23,12 @@ const es = lang === 'es';
       es
         ? 'La cotización está tardando en abrir. Puede volver a intentarlo o llamarnos.'
         : 'The quote form is taking a while to open. Try again or give us a call.'
+    }
+    data-opening={es ? 'Abriendo la cotización…' : 'Opening the quote form…'}
+    data-online={
+      es
+        ? 'Se restableció la conexión. Puede volver a intentar abrir la cotización.'
+        : 'You’re back online. You can try opening the quote form again.'
     }
   ></p>
   <div class="quote-recovery-actions">
@@ -48,6 +54,7 @@ const es = lang === 'es';
     padding: 20px;
     max-height: calc(100dvh - max(106px, calc(env(safe-area-inset-bottom) + 88px)));
     overflow-y: auto;
+    overscroll-behavior: contain;
     border: 1px solid var(--color-border);
     border-radius: 12px;
     background: var(--color-surface);
@@ -67,10 +74,14 @@ const es = lang === 'es';
     align-items: center;
     gap: 12px 16px;
   }
+  .quote-recovery-actions .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
   [data-quote-dismiss] {
     border: 0;
     background: transparent;
-    min-height: 44px;
     cursor: pointer;
     padding: 0;
   }
