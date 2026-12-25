@@ -199,6 +199,14 @@
   max-height: 54px;
   max-width: min(130px, 100%);
 }
+/* Reserve at least one wordmark height of clear space on each side. */
+.carrier-logo[data-company='Progressive'][data-logo-shape='wide'] {
+  padding-inline: 0;
+}
+.carrier-logo[data-company='Progressive'] img {
+  width: 78%;
+  max-width: 175px;
+}
 .carrier-logo[data-company^='ISC '] img {
   max-height: 56px;
 }

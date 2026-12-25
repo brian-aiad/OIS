@@ -9,6 +9,11 @@ const { carrier } = Astro.props;
 const assets = import.meta.glob<{ default: ImageMetadata }>('../assets/carriers/*.png', {
   eager: true,
 });
+// Progressive requires Agent Ads clearance before public use. Keep this preview local.
+const previewLogo =
+  import.meta.env.DEV && carrier.name === 'Progressive'
+    ? (await import('../assets/carriers/progressive.svg?url')).default
+    : undefined;
 const source = carrier.logo ? assets[`../assets/carriers/${carrier.logo}`]?.default : undefined;
 ---
 
@@ -16,16 +21,27 @@ const source = carrier.logo ? assets[`../assets/carriers/${carrier.logo}`]?.defa
   class="carrier-logo"
   data-company={carrier.name}
   data-logo-shape={
-    source
-      ? source.width / source.height > 6
-        ? 'wide'
-        : source.width / source.height < 2.5
-          ? 'compact'
-          : 'standard'
-      : 'text'
+    previewLogo
+      ? 'wide'
+      : source
+        ? source.width / source.height > 6
+          ? 'wide'
+          : source.width / source.height < 2.5
+            ? 'compact'
+            : 'standard'
+        : 'text'
   }
 >
-  {source ? (
+  {previewLogo ? (
+    <img
+      src={previewLogo}
+      alt={carrier.name}
+      width="489"
+      height="59"
+      loading="lazy"
+      decoding="async"
+    />
+  ) : source ? (
     <Image
       src={source}
       alt={carrier.name}
