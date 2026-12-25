@@ -3,7 +3,7 @@ import { chromium, webkit } from 'playwright';
 import { resolve, sep, extname } from 'node:path';
 
 // Only static build fixtures. Block all third-party requests.
-const root = resolve('dist');
+const root = resolve(process.env.OIS_QA_DIST || 'dist');
 for (const engine of [chromium, webkit]) {
   const browser = await engine.launch();
   try {
@@ -39,6 +39,19 @@ for (const engine of [chromium, webkit]) {
           const menu = page.locator('button.menu-toggle');
           await menu.tap();
           await page.locator('#mobile-nav[open]').waitFor();
+          const aligned = await page
+            .locator('#mobile-nav .mobile-menu-bottom a[lang]')
+            .evaluate((link) => {
+              const range = document.createRange();
+              range.selectNodeContents(link.firstChild);
+              const text = range.getBoundingClientRect();
+              const arrow = link.querySelector('svg').getBoundingClientRect();
+              return (
+                arrow.left > text.right &&
+                Math.abs(text.top + text.height / 2 - arrow.top - arrow.height / 2) < 4
+              );
+            });
+          assert(aligned, 'Language switch arrow should align with its label');
           await page.keyboard.press('Escape');
           await page.waitForFunction(() => document.activeElement.matches('button.menu-toggle'));
         } else if (width === 1440) {
@@ -72,9 +85,9 @@ for (const engine of [chromium, webkit]) {
         assert.equal(await last.getAttribute('aria-pressed'), 'true');
         assert.equal(await last.locator('.choice-accent').count(), 1);
         assert.deepEqual(
-          await page.locator('[data-market-group]:visible').evaluateAll((groups) =>
-            groups.map((group) => group.dataset.marketGroup),
-          ),
+          await page
+            .locator('[data-market-group]:visible')
+            .evaluateAll((groups) => groups.map((group) => group.dataset.marketGroup)),
           ['commercial'],
         );
         if (width === 390)

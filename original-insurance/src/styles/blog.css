@@ -197,6 +197,10 @@
   padding: 0;
 }
 .journal-tools p {
+  flex: 0 0 100%;
+  min-height: 1.5em;
+  margin: 0;
+  text-align: center;
   overflow-wrap: anywhere;
   max-width: 100%;
 }
@@ -354,6 +358,7 @@
   margin: 0 0 18px;
 }
 .journal-filter button {
+  position: relative;
   font: inherit;
   font-weight: 600;
   background: transparent;
@@ -363,8 +368,17 @@
   min-height: 44px;
   padding: 4px 0;
 }
+.journal-filter .choice-accent {
+  inset-inline: 0;
+  bottom: -3px;
+  background: var(--color-brand-blue);
+}
+@media (forced-colors: active) {
+  .journal-filter .choice-accent {
+    background: Highlight;
+  }
+}
 .journal-filter button[aria-pressed='true'] {
-  border-color: var(--color-brand-blue);
   color: var(--ink);
 }
 .journal-row[hidden] {

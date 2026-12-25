@@ -287,14 +287,19 @@ const serviceTeam = ['business', 'delivery'].includes(lead.id) ? 'business' : 's
   }
 </style>
 <script>
+  import { bindCopy } from '../scripts/copy-feedback';
+  import { selectionMarker } from '../scripts/selection-marker';
   import { trackAction } from '../scripts/analytics';
   const filters = document.querySelector<HTMLElement>('.journal-filter');
   if (filters) {
     filters.hidden = false;
     const buttons = filters.querySelectorAll<HTMLButtonElement>('button');
     const rows = document.querySelectorAll<HTMLElement>('.journal-row');
+    const mark = selectionMarker();
+    mark(filters.querySelector<HTMLButtonElement>('[aria-pressed=true]') ?? buttons[0]);
     buttons.forEach((button) =>
       button.addEventListener('click', () => {
+        mark(button);
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(button === b)));
         let total = 0;
         rows.forEach((row) => {
@@ -313,16 +318,12 @@ const serviceTeam = ['business', 'delivery'].includes(lead.id) ? 'business' : 's
     tools.hidden = false;
     const es = document.documentElement.lang === 'es';
     tools.querySelector('[data-print]')!.addEventListener('click', () => window.print());
-    tools.querySelector('[data-copy]')!.addEventListener('click', async () => {
-      const url = document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href;
-      const status = tools.querySelector('[role=status]')!;
-      try {
-        await navigator.clipboard.writeText(url);
-        status.textContent = es ? 'Enlace copiado.' : 'Link copied.';
-        trackAction('article_share');
-      } catch {
-        status.textContent = url;
-      }
-    });
+    bindCopy(
+      tools.querySelector<HTMLButtonElement>('[data-copy]')!,
+      tools.querySelector<HTMLElement>('[role=status]')!,
+      document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href,
+      es ? 'Enlace copiado.' : 'Link copied.',
+      () => trackAction('article_share'),
+    );
   }
 </script>

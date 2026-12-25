@@ -450,8 +450,17 @@ dialog::backdrop {
 .mobile-menu-bottom {
   margin-top: 35px;
 }
-.mobile-menu-bottom > a:first-child {
-  font-size: 25px;
+.mobile-menu-bottom > a[lang] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.mobile-menu-bottom > a[lang] svg {
+  flex-shrink: 0;
 }
 .mobile-menu-bottom p {
   font-size: 13px;
@@ -2570,5 +2579,33 @@ dialog[open] {
   }
   figure {
     break-inside: avoid;
+  }
+}
+
+[data-copy-state='manual'] span {
+  display: block;
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+[data-copy-state='success']::before {
+  content: '';
+  display: inline-block;
+  width: 0.75em;
+  height: 0.4em;
+  border-inline-start: 2px solid;
+  border-bottom: 2px solid;
+  margin-inline-end: 0.5em;
+  transform: translateY(-0.2em) rotate(-45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-copy-state='success']::before {
+    animation: copy-confirm 160ms ease-out;
+  }
+}
+@keyframes copy-confirm {
+  from {
+    opacity: 0;
+    transform: translateY(-0.2em) rotate(-45deg) scale(0.65);
   }
 }

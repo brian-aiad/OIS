@@ -24,12 +24,14 @@
   border-bottom: 1px solid currentColor;
   padding-inline: 0;
 }
-.locations-visit #copy-status:empty {
-  display: none;
+.locations-visit #copy-status {
+  min-height: 1.5em;
+  line-height: 1.5;
+  margin: 4px 0 0;
 }
 .locations-visit .office-map {
   height: 340px;
-  margin-top: 26px;
+  margin-top: 4px;
   border: 1px solid #142b4430;
   background: var(--sand);
 }

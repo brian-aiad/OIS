@@ -5,11 +5,25 @@ document.querySelectorAll<HTMLElement>('[data-review-gallery]').forEach((gallery
   if (support) support.hidden = false;
   let index = 0;
   const stops = gallery.querySelectorAll('.review-path i');
-  const show = () => {
+  const es = document.documentElement.lang === 'es';
+  const forward = getComputedStyle(gallery).direction === 'rtl' ? -1 : 1;
+  const show = (step = 0) => {
+    if (step) {
+      index = (index + step + reviews.length) % reviews.length;
+      gallery.dataset.direction = step * forward > 0 ? 'next' : 'prev';
+      const name = reviews[index].querySelector('strong')!.textContent;
+      gallery.querySelector('[data-review-status]')!.textContent =
+        (es ? 'Reseña ' : 'Review ') +
+        (index + 1) +
+        (es ? ' de ' : ' of ') +
+        reviews.length +
+        ', ' +
+        name;
+    }
     stops.forEach((stop, i) => stop.classList.toggle('passed', i <= index));
     reviews.forEach((review, i) => {
       review.hidden = i !== index;
-      if (i === index) review.classList.add('review-enter');
+      review.classList.toggle('review-enter', Boolean(step) && i === index);
     });
     supporting.forEach((review, i) => {
       review.hidden = i !== (index + 1) % reviews.length && i !== (index + 2) % reviews.length;
@@ -19,12 +33,10 @@ document.querySelectorAll<HTMLElement>('[data-review-gallery]').forEach((gallery
   };
   gallery.querySelector<HTMLElement>('.review-controls')!.hidden = false;
   gallery.querySelector('[data-review-prev]')!.addEventListener('click', () => {
-    index = (index + reviews.length - 1) % reviews.length;
-    show();
+    show(-1);
   });
   gallery.querySelector('[data-review-next]')!.addEventListener('click', () => {
-    index = (index + 1) % reviews.length;
-    show();
+    show(1);
   });
   // A horizontal swipe on the featured review moves only one story.
   const stage = gallery.querySelector<HTMLElement>('.customer-stage')!;
@@ -49,17 +61,29 @@ document.querySelectorAll<HTMLElement>('[data-review-gallery]').forEach((gallery
       start = undefined;
       if (Math.abs(dx) < 55 || Math.abs(dx) < 2 * Math.abs(dy) || window.getSelection()?.toString())
         return;
-      index = (index + (dx < 0 ? 1 : -1) + reviews.length) % reviews.length;
-      show();
+      show(dx < 0 ? forward : -forward);
     },
     { passive: true },
   );
   gallery.querySelector('.review-controls')!.addEventListener('keydown', (event) => {
-    if (!(event instanceof KeyboardEvent) || !['ArrowLeft', 'ArrowRight'].includes(event.key))
+    if (
+      !(event instanceof KeyboardEvent) ||
+      event.altKey ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey
+    )
       return;
+    const steps: Record<string, number> = {
+      ArrowRight: forward,
+      ArrowLeft: -forward,
+      Home: -index,
+      End: reviews.length - 1 - index,
+    };
+    const step = steps[event.key];
+    if (typeof step !== 'number') return;
     event.preventDefault();
-    index = (index + (event.key === 'ArrowRight' ? 1 : -1) + reviews.length) % reviews.length;
-    show();
+    if (step) show(step);
   });
   show();
 });

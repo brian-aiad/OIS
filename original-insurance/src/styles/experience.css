@@ -222,15 +222,26 @@
   font-variant-numeric: tabular-nums;
 }
 .review-controls .icon-button {
-  width: 41px;
-  height: 41px;
+  width: 44px;
+  height: 44px;
   border-color: #9ba5a3;
 }
 .reverse-arrow {
   transform: rotate(180deg);
 }
-.review-enter {
-  animation: copy-rise 320ms var(--ease);
+@media (prefers-reduced-motion: no-preference) {
+  .review-enter {
+    animation: review-arrive 190ms ease-out;
+  }
+  [data-review-gallery][data-direction='prev'] {
+    --review-start: -8px;
+  }
+}
+@keyframes review-arrive {
+  from {
+    transform: translateX(var(--review-start, 8px));
+    opacity: 0.65;
+  }
 }
 @keyframes draw-line {
   from {

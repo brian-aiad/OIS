@@ -62,7 +62,8 @@ const reviews = [
           >
             <Icon name="arrow" class="reverse-arrow" />
           </button>
-          <span data-review-count aria-live="polite">
+          <span class="sr-only" role="status" data-review-status></span>
+          <span data-review-count>
             01 / 04
           </span>
           <button

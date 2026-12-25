@@ -1,3 +1,4 @@
+import { bindCopy } from './copy-feedback';
 import './interactions';
 import { installNavigationStyles } from './navigation-styles';
 import { publicQuoteParams } from '../quote-navigation.js';
@@ -488,22 +489,16 @@ if (form) {
   syncDraftGuard();
 }
 
-document
-  .querySelector<HTMLButtonElement>('[data-copy-address]')
-  ?.addEventListener('click', async (event) => {
-    const button = event.currentTarget as HTMLButtonElement;
-    const status = document.querySelector<HTMLElement>('#copy-status');
-    const es = document.documentElement.lang === 'es';
-    try {
-      await navigator.clipboard.writeText(button.dataset.copyAddress ?? '');
-      if (status) status.textContent = es ? 'Dirección copiada.' : 'Address copied.';
-    } catch {
-      if (status)
-        status.textContent = es
-          ? 'Seleccione la dirección de arriba para copiarla manualmente.'
-          : 'Could not copy. Select the address above to copy it manually.';
-    }
-  });
+const addressButton = document.querySelector<HTMLButtonElement>('[data-copy-address]');
+const copyStatus = document.querySelector<HTMLElement>('#copy-status');
+if (addressButton?.dataset.copyAddress && copyStatus) {
+  bindCopy(
+    addressButton,
+    copyStatus,
+    addressButton.dataset.copyAddress,
+    document.documentElement.lang === 'es' ? 'Dirección copiada.' : 'Address copied.',
+  );
+}
 
 document
   .querySelectorAll('[data-spanish]')
