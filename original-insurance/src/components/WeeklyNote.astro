@@ -1,0 +1,22 @@
+---
+import { guidePath } from '../data/service-links';
+import Icon from './Icon.astro';
+interface Props {
+  spanish: boolean;
+  note: readonly [string, Parameters<typeof guidePath>[0], string, string, string, string];
+}
+const { spanish: es, note: [when, id, title, body, titulo, texto] } = Astro.props;
+---
+<article data-publish={when}>
+  <time datetime={when}>
+    {new Intl.DateTimeFormat(es ? 'es-US' : 'en-US', {
+      dateStyle: 'long',
+      timeZone: 'UTC',
+    }).format(new Date(when))}
+  </time>
+  <h2>{es ? titulo : title}</h2>
+  <p>{es ? texto : body}</p>
+  <a class="text-link" href={guidePath(id, es)}>
+    {es ? 'Preparar mi llamada' : 'Plan my call'} <Icon size={16} />
+  </a>
+</article>

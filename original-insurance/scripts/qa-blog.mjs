@@ -47,6 +47,20 @@ try {
     assert.ok(await fallback.locator('nav a').first().isVisible(), path);
     assert.equal(await menuStaticPage.locator('button.menu-toggle:visible').count(), 0, path);
   }
+  for (const path of ['/blog', '/es/blog']) {
+    await menuStaticPage.goto(base + path);
+    const column = menuStaticPage.locator('[data-column]');
+    const latest = await column.getAttribute('data-last');
+    const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Los_Angeles' }).format();
+    assert(latest && latest <= date, path);
+    assert.equal(await column.locator('[data-featured] time').getAttribute('datetime'), latest);
+    assert(await column.locator('[data-featured] article').isVisible());
+    assert.equal(await column.locator('[data-featured] time').evaluate(el => getComputedStyle(el).fontSize), '14px');
+    assert.equal(await column.locator('[data-featured] article').evaluate(el => getComputedStyle(el).paddingBottom), '12px');
+    const dates = await column.locator('article time').evaluateAll(nodes => nodes.map(n => n.dateTime));
+    assert.deepEqual(dates, [...new Set(dates)].sort().reverse());
+    assert(dates.every(d => d <= latest));
+  }
   await noJs.close();
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -565,6 +579,7 @@ try {
     'All ' + Object.keys(cases).length + ' Spanish city and coverage transitions passed.',
   );
   for (const [date, count] of [
+    ['2026-12-14T07:59:59Z', 0],
     ['2026-12-21T07:59:59Z', 1],
     ['2026-12-21T08:00:00Z', 2],
     ['2027-02-01T09:00:00Z', 8],
@@ -573,7 +588,7 @@ try {
     for (const path of ['/blog', '/es/blog']) {
       await page.goto(base + path);
       assert.equal(await page.locator('.field-note article').count(), count);
-      assert.equal(await page.locator('.field-note [data-featured] article').count(), 1);
+      assert.equal(await page.locator('.field-note [data-featured] article').count(), count ? 1 : 0);
     }
   }
   console.log('Scheduled columns verified across the midnight Pacific boundary.');

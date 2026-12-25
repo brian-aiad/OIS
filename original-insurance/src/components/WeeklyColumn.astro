@@ -1,6 +1,5 @@
 ---
-import { guidePath } from '../data/service-links';
-import Icon from './Icon.astro';
+import WeeklyNote from './WeeklyNote.astro';
 interface Props {
   spanish: boolean;
 }
@@ -71,36 +70,34 @@ const notes = [
     'Busque el deducible de su póliza y el de la asociación de condominios. Pregunte en qué circunstancias le podrían cobrar una parte del segundo.',
   ],
 ] as const;
+// Keep the current note in the first paint. Later editions stay inert until their Pacific date.
+const today = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format();
+const published = notes.filter(([date]) => date <= today).reverse();
+const [latest, ...past] = published;
 ---
 
-<section class="field-note" data-column hidden>
+<section class="field-note" data-column hidden={!latest} data-last={latest?.[0] ?? ''}>
   <p class="eyebrow">{es ? 'Desde la oficina de Downey' : 'From the Downey desk'}</p>
-  {notes.map(([when, id, title, body, titulo, texto]) => (
-    <template data-publish={when}>
-      <article>
-        <time datetime={when}>
-          {new Intl.DateTimeFormat(es ? 'es-US' : 'en-US', {
-            dateStyle: 'long',
-            timeZone: 'UTC',
-          }).format(new Date(when))}
-        </time>
-        <h2>{es ? titulo : title}</h2>
-        <p>{es ? texto : body}</p>
-        <a class="text-link" href={guidePath(id, es)}>
-          {es ? 'Preparar mi llamada' : 'Plan my call'} <Icon size={16} />
-        </a>
-      </article>
-    </template>
-  ))}
-  <div data-featured></div>
-  <details>
+  <div data-featured>{latest && <WeeklyNote note={latest} spanish={es} />}</div>
+  <details hidden={!past.length}>
     <summary>{es ? 'Notas anteriores' : 'Previous notes'}</summary>
-    <div data-past></div>
+    <div data-past>{past.map(note => <WeeklyNote note={note} spanish={es} />)}</div>
   </details>
+  {notes.filter(([date]) => date > today).map(note => (
+    <template data-publish={note[0]}><WeeklyNote note={note} spanish={es} /></template>
+  ))}
 </section>
 <script>
   const column = document.querySelector<HTMLElement>('[data-column]');
   if (column) {
+    // Keep a reference to each original so Back and date changes can reuse the rendered notes.
+    const editions = Array.from(column.querySelectorAll<HTMLElement>('[data-publish]'))
+      .map((node) =>
+        node instanceof HTMLTemplateElement ? node.content.querySelector<HTMLElement>('article')! : node,
+      )
+      .sort((a, b) => b.dataset.publish!.localeCompare(a.dataset.publish!));
     const showNotes = () => {
       const date = new Intl.DateTimeFormat('sv-SE', {
         timeZone: 'America/Los_Angeles',
@@ -108,19 +105,11 @@ const notes = [
         month: '2-digit',
         day: '2-digit',
       }).format();
-      const ready = Array.from(
-        column.querySelectorAll<HTMLTemplateElement>('template[data-publish]'),
-      )
-        .filter((t) => t.dataset.publish! <= date)
-        .reverse();
-      if (column.dataset.last === ready[0]?.dataset.publish) return;
+      const ready = editions.filter((note) => note.dataset.publish! <= date);
+      if (column.dataset.last === (ready[0]?.dataset.publish ?? '')) return;
       column.dataset.last = ready[0]?.dataset.publish ?? '';
-      column
-        .querySelector('[data-featured]')!
-        .replaceChildren(...ready.slice(0, 1).map((t) => t.content.cloneNode(true)));
-      column
-        .querySelector('[data-past]')!
-        .replaceChildren(...ready.slice(1).map((t) => t.content.cloneNode(true)));
+      column.querySelector('[data-featured]')!.replaceChildren(...ready.slice(0, 1));
+      column.querySelector('[data-past]')!.replaceChildren(...ready.slice(1));
       column.querySelector('details')!.hidden = ready.length < 2;
       column.hidden = !ready.length;
     };
@@ -138,15 +127,15 @@ const notes = [
     background: #eff5fa;
     border-left: 4px solid #d5a33e;
   }
-  .field-note time {
+  .field-note :global(time) {
     font-size: 14px;
     color: #41576b;
   }
-  .field-note h2 {
+  .field-note :global(h2) {
     font-size: clamp(23px, 2.3vw, 31px);
     margin: 12px 0;
   }
-  .field-note p {
+  .field-note :global(p) {
     line-height: 1.6;
     margin-bottom: 12px;
   }
@@ -155,10 +144,10 @@ const notes = [
     font-weight: 650;
     padding-block: 14px;
   }
-  .field-note article {
+  .field-note :global(article) {
     padding-bottom: 12px;
   }
-  .field-note details article {
+  .field-note details :global(article) {
     padding-top: 16px;
     border-top: 1px solid #bacbdb;
   }
